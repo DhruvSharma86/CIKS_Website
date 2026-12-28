@@ -118,10 +118,34 @@ try {
   await page.goto("about:blank");
   await page.goto(base.href, { waitUntil: "networkidle" });
   await page.waitForSelector(".passage[data-ready=true]");
-  await page.locator("[data-reader]").click();
-  assert.match(await page.innerText("dialog"), /Mission/);
+  const modal = page.locator(".facade dialog");
+  const vision = page.locator('button[data-statement="vision"]');
+  const mission = page.locator('button[data-statement="mission"]');
+  await modal.waitFor({ state: "visible" });
+  assert.equal(await modal.locator("h2").innerText(), "Vision");
+  assert.equal(
+    await modal.locator("p").innerText(),
+    await page.innerText('[data-copy="vision"] p'),
+  );
+  const saved = await page.evaluate(() => scrollY);
+  await page.mouse.wheel(0, 700);
   await page.keyboard.press("Escape");
-  await page.locator('.book-actions a[href="#domains"]').click();
+  await modal.waitFor({ state: "hidden" });
+  assert.equal(await page.evaluate(() => scrollY), saved);
+  assert(await vision.evaluate((el) => el === document.activeElement));
+  await page.keyboard.press("Tab");
+  assert(await mission.evaluate((el) => el === document.activeElement));
+  await page.keyboard.press("Enter");
+  await modal.waitFor({ state: "visible" });
+  assert.equal(
+    await modal.locator("p").innerText(),
+    await page.innerText('[data-copy="mission"] p'),
+  );
+  await modal.locator("button").click();
+  await page.locator('nav a[href="#vision"]').click();
+  await modal.waitFor({ state: "visible" });
+  await page.keyboard.press("Escape");
+  await page.locator('nav a[href="#domains"]').click();
   const row = page.locator("[data-domain]");
   await row.first().waitFor({ state: "visible" });
   assert.equal(await row.count(), 11);
@@ -173,9 +197,21 @@ try {
     await page.evaluate(() =>
       document.querySelector("#vision").scrollIntoView({ behavior: "instant" }),
     );
-    await page
-      .locator('.book-actions a[href="#domains"]')
-      .waitFor({ state: "visible" });
+    await page.waitForFunction(
+      () => !document.querySelector(".study-painting").inert,
+    );
+    const upper = await vision.boundingBox(),
+      lower = await mission.boundingBox();
+    assert(upper.y + upper.height < lower.y && Math.abs(upper.x - lower.x) < 1);
+    assert(
+      upper.x >= 0 &&
+        lower.x + lower.width <= width &&
+        lower.y + lower.height <= height,
+    );
+    await mission.tap();
+    await modal.waitFor({ state: "visible" });
+    assert.equal(await modal.locator("h2").innerText(), "Mission");
+    await page.keyboard.press("Escape");
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.waitForSelector(".guided", { state: "detached" });

@@ -1,9 +1,7 @@
 import { surface, texture, type Materials } from "./room";
 import { domains } from "../data/domains";
-import { draft } from "../data/site";
 
-type Page =
-  "vision" | "mission" | "indexLeft" | "indexRight" | "chapter" | "detail";
+type Page = "indexLeft" | "indexRight" | "chapter" | "detail";
 export const pageWidth = 900,
   pageHeight = 1200;
 export const rowTop = 183,
@@ -18,7 +16,7 @@ export function print(art: Materials, kind: Page, chapter = 0) {
   c.globalAlpha = 0.19;
   c.drawImage(art.paper.image, 0, 0, 900, 1200);
   c.globalAlpha = 1;
-  const left = ["vision", "indexLeft", "chapter"].includes(kind);
+  const left = ["indexLeft", "chapter"].includes(kind);
   const wash = c.createLinearGradient(left ? 900 : 0, 0, left ? 0 : 900, 0);
   wash.addColorStop(0, "#46190764");
   wash.addColorStop(0.065, "#6b341212");
@@ -74,12 +72,7 @@ export function print(art: Materials, kind: Page, chapter = 0) {
   }
   text("C I K S     •     P A R U L   U N I V E R S I T Y", 103, 24, red);
   const d = domains[chapter];
-  if (kind === "vision" || kind === "mission") {
-    flower(450, 296, 81);
-    text(kind === "vision" ? "Vision" : "Mission", 490, 105, red);
-    wrap(draft[kind], 615, 44);
-    text("Draft for review", 1046, 34, red);
-  } else if (kind === "indexLeft" || kind === "indexRight") {
+  if (kind === "indexLeft" || kind === "indexRight") {
     text(left ? "Knowledge Domains" : "Index   ·   VII – XI", 166, 48, red);
     const start = left ? 0 : 6;
     domains.slice(start, left ? 6 : 11).forEach((domain, i) => {
@@ -105,16 +98,7 @@ export function print(art: Materials, kind: Page, chapter = 0) {
     flower(450, 967, 64);
   }
   text(
-    String(
-      [
-        "vision",
-        "mission",
-        "indexLeft",
-        "indexRight",
-        "chapter",
-        "detail",
-      ].indexOf(kind) + 1,
-    ),
+    String(["indexLeft", "indexRight", "chapter", "detail"].indexOf(kind) + 1),
     1147,
     31,
     red,

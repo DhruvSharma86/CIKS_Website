@@ -1,4 +1,4 @@
-# Editing the CIKS site (V13)
+# Editing the CIKS site (V14)
 
 ## Run and check
 
@@ -16,7 +16,13 @@ Validate with `npm run check`, `npm run lint`, `npm run build` (production fallb
 | **Chessboard camera targets** | [chess.ts](../src/data/chess.ts) → `chessScene` (`bookOnTable`, `establish`, `pawnsOverview`, `travel`, `pawnGap`, `pawnCardWidth`) and each leader's `camera: { x, y, scale }` + `anchor: { x, y }`. |
 | Official marks | [assets.ts](../src/data/assets.ts) supplies the approved centre logo for the binding and header. |
 | Library | [animation.ts](../src/data/animation.ts) contains the library settings. [Architecture](ANIMATION_ARCHITECTURE.md) explains the camera, geometry, print and control model. |
-| Review artwork | Keep the mode guards in src/main.tsx and src/library/room.ts. Change the shelf and wood imports only in src/library/review.ts. |
+| Review artwork | Keep the mode guard in src/main.tsx for the other review illustrations. The approved library uses src/art/study.webp in both builds. |
+
+## Library wall and print
+
+Edit the two paragraphs in `draft.vision` and `draft.mission` in [site.ts](../src/data/site.ts). Preserve draft status in LibraryStage until approval. Edit the frame titles, centres and dimensions in `study` in [animation.ts](../src/data/animation.ts). Coordinates are pixels of the original 1672×941 study. Keep Vision above Mission. The controls inherit the wall transform. If the composition changes, recalibrate the desk anchor and masks in [library.css](../src/components/library.css) and check the approach in both directions.
+
+The closed book opens straight to the 6+5 index. Keep the domain ordering in domains.ts. Check row targets against the print layout and verify longer subtitles and paragraphs fit. The book contains no institutional statements.
 
 ## How to Replace Portraits
 

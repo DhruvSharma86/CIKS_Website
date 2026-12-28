@@ -12,16 +12,66 @@ export function walkthrough() {
   let world: Awaited<ReturnType<typeof createScene>> | undefined;
   let alive = true,
     visible = false;
-  if (!canvas.getContext("webgl2", { alpha: false, antialias: false })) return;
+  if (!canvas.getContext("webgl2", { alpha: true, antialias: false })) return;
   const index = get(".index-actions"),
     controls = get(".book-actions"),
     back = get("[data-back]");
   const dialog = root.querySelector("dialog")!;
+  const painting = get(".study-painting");
   const clock = { time: 0, chapter: 0 };
   let selected = 0,
     chapterFrame = 0;
   const events = new AbortController(),
     options = { signal: events.signal };
+  let pendingVision = location.hash === "#vision";
+  // Keep the wall pose stable through touch momentum and resize. Native
+  // dialog handles focus containment, Escape and returning to the opener.
+  let wallTime: number | undefined;
+  dialog.addEventListener(
+    "close",
+    () => {
+      if (wallTime === undefined || dialog.open) return;
+      const time = wallTime;
+      wallTime = undefined;
+      if (Math.abs(time - clock.time) > 0.001) {
+        const start =
+          root.getBoundingClientRect().top +
+          scrollY -
+          parseFloat(getComputedStyle(stage).top);
+        window.scrollTo({
+          top:
+            start +
+            ((root.offsetHeight - stage.offsetHeight) * time) / library.end,
+          behavior: "instant",
+        });
+      }
+    },
+    options,
+  );
+  function read(source: HTMLElement, label: string, statement?: string) {
+    if (dialog.open) return;
+    dialog.setAttribute("aria-label", label);
+    if (statement) {
+      dialog.dataset.statement = statement;
+      wallTime = clock.time;
+    } else delete dialog.dataset.statement;
+    dialog
+      .querySelector("div")!
+      .replaceChildren(
+        ...Array.from(source.children, (n) => n.cloneNode(true)),
+      );
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  function readStatement(frame: HTMLElement) {
+    const id = frame.dataset.statement!;
+    frame.focus({ preventScroll: true });
+    read(
+      get('[data-copy="' + id + '"]'),
+      frame.querySelector("b")!.innerText,
+      id,
+    );
+  }
   function chapter(target: 0 | 1) {
     cancelAnimationFrame(chapterFrame);
     if (target) {
@@ -68,16 +118,12 @@ export function walkthrough() {
         chapter(1);
       }
       if (button === back) chapter(0);
+      if (button.dataset.statement) readStatement(button);
       if (button.hasAttribute("data-reader")) {
-        const source =
-          clock.time < library.turn[0]
-            ? get("#vision")
-            : clock.chapter
-              ? get("#domains li:nth-child(" + (selected + 1) + ")")
-              : get("#domains");
-        dialog.querySelector("div")!.innerHTML = source.innerHTML;
-        dialog.showModal();
-        dialog.scrollTop = 0;
+        const source = clock.chapter
+          ? get("#domains li:nth-child(" + (selected + 1) + ")")
+          : get("#domains");
+        read(source, "Knowledge Book");
       }
     },
     options,
@@ -85,14 +131,43 @@ export function walkthrough() {
   document.addEventListener(
     "click",
     (e) => {
+      const link = (e.target as HTMLElement).closest("a");
       if (
-        (e.target as HTMLElement).closest('a[href="#domains"]') &&
-        clock.chapter
+        !link ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.shiftKey ||
+        e.altKey ||
+        e.defaultPrevented
       )
-        chapter(0);
+        return;
+      pendingVision = link.hash === "#vision";
+      if (pendingVision) requestAnimationFrame(paint);
+      if (link.hash === "#domains" && clock.chapter) chapter(0);
     },
     options,
   );
+  window.addEventListener(
+    "hashchange",
+    () => {
+      if (dialog.open && location.hash !== "#vision") {
+        wallTime = undefined;
+        dialog.close();
+      }
+      pendingVision = location.hash === "#vision" && !dialog.open;
+      if (location.hash === "#domains" && clock.chapter) chapter(0);
+      paint();
+    },
+    options,
+  );
+  for (const event of ["wheel", "touchstart", "pointerdown"])
+    window.addEventListener(
+      event,
+      () => {
+        pendingVision = false;
+      },
+      options,
+    );
   document.addEventListener(
     "keydown",
     (e) => {
@@ -104,7 +179,8 @@ export function walkthrough() {
   root.style.setProperty("--intro", String(library.vision / library.end));
   root.style.setProperty("--index", String(library.domains / library.end));
   function paint() {
-    const t = clock.time;
+    if (!alive) return;
+    const t = wallTime ?? clock.time;
     const step = gsap.utils.clamp(
       0,
       1,
@@ -114,21 +190,24 @@ export function walkthrough() {
     door.hidden = !!world && scale > 9;
     if (!door.hidden)
       door.style.transform = "scale(" + (world ? scale : 1) + ")";
-    const intro = t >= library.open[1] && t <= library.turn[0];
-    const margin = Math.min(t - library.turn[1], library.close[0] - t);
+    painting.inert = !world || t < library.enter[1] || t > library.approach[0];
+    const margin = Math.min(t - library.open[1], library.close[0] - t);
     if (margin <= 0 && (chapterFrame || clock.chapter)) {
       cancelAnimationFrame(chapterFrame);
       chapterFrame = 0;
       clock.chapter = 0;
     }
     const fold = gsap.utils.clamp(0, 1, margin / 0.095);
-    controls.hidden = !world || (!intro && margin < 0.095);
-    index.hidden = controls.hidden || intro || clock.chapter > 0;
+    controls.hidden = !world || margin < 0.095;
+    index.hidden = controls.hidden || clock.chapter > 0;
     back.hidden = clock.chapter === 0;
-    get('.book-actions a[href="#domains"]').hidden = !intro;
-    get('.book-actions a[href="#vision"]').hidden = intro || !back.hidden;
-    if (visible)
-      world?.draw(t, clock.chapter * fold * fold * (3 - 2 * fold), selected);
+    if (visible && world) {
+      world.draw(t, clock.chapter * fold * fold * (3 - 2 * fold), selected);
+      if (pendingVision && Math.abs(t - library.vision) < 0.015) {
+        pendingVision = false;
+        readStatement(get('[data-statement="vision"]'));
+      }
+    }
   }
   function resize() {
     root.style.setProperty(
@@ -208,7 +287,7 @@ export function walkthrough() {
   void import("./library/scene")
     .then(async ({ createScene }) => {
       if (!alive) return;
-      const created = await createScene(canvas);
+      const created = await createScene(canvas, painting);
       if (!alive) {
         created.dispose();
         return;
