@@ -32,3 +32,9 @@ TypeScript, ESLint and Vite production builds passed. The [Playwright smoke suit
 - Verified keyboard skip link, menu activation, Escape, touch navigation, anchor offsets, return to top, twelve founders, leadership and staff placeholders, image loading and console errors.
 - Verified pause and resume, parallax and cleanup across two reduced-motion switches. Automated axe WCAG A/AA tag scans reported no violations at 390 and 1440 after correcting the home link name.
 - Real-device, Safari, Firefox, screen reader, full manual WCAG review, field performance and university hosting validation remain open. No Core Web Vitals compliance claim.
+
+## V2 heritage refinement
+
+TypeScript, ESLint, root and /ciks/ static builds passed. Chromium 156 Playwright runs on both paths passed the six MVP viewport checks, navigation, direct mobile founders load, axe scans, asset and console checks. Verified reduced-motion static layout, two motion preference cycles with cleanup, absent hero pause control, four desktop leaves reaching and holding ground positions, bird exit and matching door angles forward and backward. A mobile midpoint check gave opposing 45.5 degree angles.
+
+Inspected eleven Chromium captures including both hero sizes, closed, halfway and open doors, Vision and Mission, domains corridor, leadership, A.S.T.R.Ā and both full founder galleries. All twelve mounts use placeholders. The figurative scene, real-device and cross-browser review and field metrics remain pending.

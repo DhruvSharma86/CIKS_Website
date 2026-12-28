@@ -4,7 +4,7 @@ Use a predominantly light heritage palette and contemporary academic typography.
 
 ## Hero composition
 
-Frame a gurukul-inspired outdoor lesson beneath a mature, expansive banyan. Paint naturally proportioned branches, foliage and aerial roots. A raised traditional otla surrounds or adjoins the tree, with stone or cement construction and wooden seating. Seat a female guru on the left, physically above twelve symbolic students seated naturally on the ground facing her. A likeness of the director requires her permission and an approved reference photograph.
+Frame a gurukul-inspired outdoor lesson beneath a mature, expansive banyan. Paint naturally proportioned branches, foliage and aerial roots. A raised traditional otla surrounds or adjoins the tree, with stone or cement construction and wooden seating. Frame the lesson at a 45–60 degree three-quarter angle. Seat a symbolic guru of any gender on the left, elevated above exactly twelve distinct students facing the teacher in an informal semicircle on the ground. No director likeness is required. Reserve clear courtyard space for their shadows and use soft directional morning light without a decorative sun disc.
 
 Use warm morning sunlight, realistic contact shadows, natural vegetation and grounded details in a timeless setting. Seek a hand-painted fine-art appearance with credible anatomy, proportions and expressions. Exclude cartoons, anime, distorted figures, artificial expressions and fantasy lighting.
 
@@ -17,3 +17,9 @@ Prefer commissioned originals or authorized photography. Require explicit review
 Plan separate stationary and moving layers. Lock the guru, students, otla and main trunk together. Move leaves and smaller branches gently, with occasional falling leaves, subtle atmosphere, restrained sunlight and light environmental parallax. Keep scroll transitions smooth and native. The resting frame must read as a complete painting.
 
 Plan wide, tablet and narrow compositions from a common master. Protect the guru’s elevation, sightlines and all twelve figures. Recompose or scale the whole scene for portrait screens instead of clipping people. Reserve quiet space for live text or place it outside the painting. Align layers to the same frame and check crops across orientations. Supply a static responsive fallback for reduced motion, unavailable scripts and constrained devices.
+
+## V2 — A Journey Through Vadodara
+
+The updated sequence moves from the banyan through the entrance and About, the doors and Vision and Mission, a corridor of knowledge domains and heritage, the leadership interior, the A.S.T.R.Ā founders gallery and finally the closing courtyard. Lakshmi Vilas Palace, Tambekar Wada, Kirti Mandir and Gujarati woodwork inform original architectural interpretations. No exact historical reconstruction is intended.
+
+Keep the teaching group registered with the platform. Limit independent environmental motion to five seconds. Birds glide away, while a fixed set of leaves drift, contact the ground at different depths and remain there. Use scroll progress for additional depth.

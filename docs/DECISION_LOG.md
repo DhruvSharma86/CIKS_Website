@@ -12,3 +12,5 @@
 | Keep Phase 00 documentation-only | Agree on requirements before implementation | Confirmed | Separate authorization for later phases |
 
 The authorized MVP sprint implemented the static stack and motion proposal in [architecture](ARCHITECTURE.md). Missing original marks and unapproved figurative art led to text branding and a replaceable botanical scene. Hosting and release decisions remain open.
+
+V2 supersedes the female guru and director resemblance requirement. The teacher symbolizes mentorship. A finite environmental sequence replaces looping motion and the pause button. Native scroll drives reversible hinged panels with no wheel interception. The gallery replaces founder cards while retaining the twelve structured records. Institutional artwork and content remain pending.

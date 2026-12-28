@@ -1,3 +1,4 @@
+import { Entrance, Arcade } from "../components/Architecture";
 import {
   ArrowRight,
   ArrowUp,
@@ -36,6 +37,7 @@ export function Page() {
           <p data-enter>{draft.intro}</p>
         </div>
       </section>
+      <Entrance />
       <section id="vision" className="wrap split">
         {(["vision", "mission"] as const).map((key) => (
           <article data-enter key={key}>
@@ -45,22 +47,28 @@ export function Page() {
           </article>
         ))}
       </section>
-      <section className="wrap" id="domains">
-        <Heading label="Illustrative themes" title="Indian Knowledge Domains" />
-        <ul className="domains">
-          {domains.map(([name, desc], i) => {
-            const Icon = icons[i];
-            return (
-              <li data-enter key={name}>
-                <Icon size={34} strokeWidth={1.35} />
-                <h3>{name}</h3>
-                <p>{desc}</p>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      <div className="corridor">
+        <section className="wrap" id="domains">
+          <Heading
+            label="Illustrative themes"
+            title="Indian Knowledge Domains"
+          />
+          <ul className="domains">
+            {domains.map(([name, desc], i) => {
+              const Icon = icons[i];
+              return (
+                <li data-enter key={name}>
+                  <Icon size={34} strokeWidth={1.35} />
+                  <h3>{name}</h3>
+                  <p>{desc}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      </div>
       <section id="heritage">
+        <Arcade />
         <div className="wrap split">
           <Heading
             label="Vadodara, Gujarat"
@@ -93,6 +101,7 @@ export function Page() {
         )}
       </section>
       <section id="astra">
+        <div className="screen" aria-hidden="true" />
         <div className="wrap split">
           <div data-enter>
             <h2>{lab.name}</h2>
@@ -108,12 +117,15 @@ export function Page() {
           </div>
         </div>
       </section>
-      <section id="founders" className="wrap text-center">
-        <Heading label={lab.name} title="The Founding Twelve" />
-        <p>Names and portraits pending confirmation.</p>
-        <Profiles people={founders} />
+      <section id="founders" className="text-center">
+        <div className="wrap">
+          <Heading label={lab.name} title="The Founding Twelve" />
+          <p>Names and portraits pending confirmation.</p>
+          <Profiles people={founders} />
+        </div>
       </section>
       <section id="contact">
+        <Arcade />
         <div className="wrap split">
           <Heading label="Contact" title={centre} />
           <div data-enter>
