@@ -95,3 +95,18 @@ Branch `feature/ciks-v8-knowledge-book` based on `e46ad67` (PR #8).
   - No horizontal overflow on desktop (`1265px` in `1280px`) or mobile (`375px` in `390px`).
   - Note: headless browser reported a single `403` on favicon `assets/hero/leaf.svg`; direct HTTP check (`curl`) confirmed `dist/assets/hero/leaf.svg` serves `200 OK` with mode `0644`.
 - **Open items**: Official logos, authoritative 12th domain, approved Director name/portrait/quote/bio, approved Faculty/Staff rosters & portraits, confirmed 12 founder identities, release approval for the six AI-assisted studies, and real-device/cross-browser performance review.
+
+## V9 unified Knowledge Book & Chessboard Experience
+
+Branch `feature/ciks-v8-knowledge-book` (V9 on top of V8 `1b105d0`).
+
+- **Static checks & builds**: `npm run check`, `npm run lint`, `npm run build` (production), and `npm run build:review` all passed with exit code 0.
+- **Asset gate verified**: Production `dist/assets/` cleanly excludes all seven AI-assisted review assets (`gurukul`, `gate`, `hall`, `corridor`, `study`, `garden`, `chessboard`). Review build includes all seven WebP files.
+- **Targeted browser validation (`1280×712` desktop & `390×844` mobile on `vite preview`)**:
+  - Gurukul hero preserves 1 teacher and 12 students (3 rows of 4).
+  - Unified Knowledge Book: Vision & Mission → retreat → closed maroon/gold CIKS cover → opens **the same physical book** directly to the real interactive **11-domain Index** (6 left / 5 right + restrained lotus ornament). Zero dummy index lines, zero duplicate `#domains` section, zero 12th placeholder. Clicking `03 Gaṇita` opens only Chapter 03 (`3 / 11`) and `Return to Index` restores the Index cleanly.
+  - Chessboard Leadership (`#leadership`): `chessboard.webp` loads cleanly with book-on-table → full board → `King` (`UNDER THE GUIDANCE OF` / `Name pending` / `Director, Centre for Indian Knowledge Systems` / `Parul University`) → `Queen` → `Bishop` → `Knight` → `Rook`. Clamped camera pan eliminated the left-edge brown gap on entry.
+  - Founding A.S.T.R.Ā Pawns (`#founders`): **exactly 8 founding pawns (`01`–`08`)** render cleanly at full card width (`256px` desktop, mobile swipe corridor with Prev/Next controls), dark-brown framing, gold brass plaques, crisp pawn silhouettes, zero text overflow or clipping, and zero duplicate 12-slot gallery.
+  - Separate `Faculty` and `Staff` corridors, `A.S.T.R.Ā`, `Contact`, and `Footer` render cleanly with zero horizontal document overflow.
+  - Post-inspection CSS fixes removed legacy `#domains { width: min(88%, 1340px) }` so the book-stage dark scrim spans 100% viewport width, and neutralized global `article` / `article:before` rules so opened Chapters match the Index spread edge-to-edge.
+- **Open items**: Official logos, approved Director name/portrait/quote/bio (`King`), identities/portraits for `Queen`/`Bishop`/`Knight`/`Rook`, confirmed names/portraits for the **8** founding A.S.T.R.Ā pawns, Faculty/Staff rosters & portraits, visual/usage clearance for the 7 AI-assisted review studies, and real-device/cross-browser review.

@@ -34,3 +34,13 @@ The sticky facade reserves `310svh` clamped to `1600–2900px` (`220svh` on phon
 ## Ambient motion and cleanup
 
 [CourtyardLife.tsx](../src/components/CourtyardLife.tsx) keeps a fixed pool of broad elliptical banyan leaf paths (4 desktop, 2 mobile) and one staggered bird group. Both respect `prefers-reduced-motion` and pause offscreen. `matchMedia.revert()` cleans up all GSAP timelines on breakpoint/preference changes and unmount.
+
+## V9 unified Knowledge Book & Chessboard camera
+
+- **Unified Knowledge Book**: `BookTransition` now contains the **single real interactive `KnowledgeBook`** directly underneath its closing/reopening CIKS cover. No dummy preview lines and no duplicate `#domains` section exist. Once the cover reopens (`reopenBookEnd`), `pointer-events` enable immediately so visitors can click any of the **11 domains** (6 left / 5 right + decorative ornament) or scroll onward directly to the chessboard.
+- **Chessboard Camera (`src/components/ChessboardScene.tsx`, `src/data/chess.ts`)**: One coordinated sticky GSAP `ScrollTrigger` timeline (`chessScene.travel = 460svh`, desktop `> 800px`) interpolates a single world container across the chessboard:
+  1. Closed book resting beside the board (`bookOnTable`)
+  2. Smooth retreat to establish the full chessboard (`establish`)
+  3. Sequential piece zoom & transparent profile hold: `King` (Director) → `Queen` → `Bishop` → `Knight` → `Rook`
+  4. Slight retreat toward the founding pawns row (`pawnsOverview`)
+- **Eight Founding Pawns (`src/components/FoundingPawnGallery.tsx`)**: Desktop pins and translates horizontally along all **eight** pawns via native vertical scroll. Mobile and reduced-motion use a swipeable horizontal corridor with accessible Previous/Next controls.

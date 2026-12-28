@@ -11,7 +11,7 @@ type BookChapterProps = {
 };
 
 /**
- * Individual chapter spread opened when a visitor selects a domain from the Index.
+ * Individual chapter spread opened when a visitor selects one of the 11 domains from the Index.
  * Manages focus cleanly on open so keyboard and screen-reader users land on the chapter title.
  */
 export function BookChapter({
@@ -32,7 +32,7 @@ export function BookChapter({
 
   return (
     <article
-      className={`kb-spread kb-spread-chapter${domain.pending ? " is-pending" : ""}`}
+      className="kb-spread kb-spread-chapter"
       aria-labelledby={`kb-chapter-title-${num}`}
     >
       <div className="kb-page kb-chapter-left">
@@ -53,11 +53,6 @@ export function BookChapter({
             {domain.name}
           </h3>
           <p className="kb-chapter-field">{domain.field}</p>
-          {domain.pending && (
-            <span className="kb-pending-badge">
-              Reserved slot · Pending CIKS approval
-            </span>
-          )}
         </div>
         <div className="kb-folio-foot" aria-hidden="true">
           <span>Ch. {num}</span>
@@ -73,12 +68,10 @@ export function BookChapter({
         </div>
         <div className="kb-chapter-content">
           <p className="kb-chapter-desc">{domain.description}</p>
-          {!domain.pending && (
-            <p className="kb-chapter-note">
-              Reference summary supplied for review. Institutional academic
-              approval remains pending.
-            </p>
-          )}
+          <p className="kb-chapter-note">
+            Reference summary supplied for review. Institutional academic
+            approval remains pending.
+          </p>
         </div>
 
         <nav

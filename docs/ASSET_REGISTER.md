@@ -78,3 +78,21 @@ No new images were generated in V8; all six V7 AI-assisted studies (`src/art/*.w
 - Approved Director photograph for `directorPortrait.src` in `src/data/people.ts` (supports `seated`, `framed`, or `standing` modes).
 - Approved Faculty and Staff portraits for the horizontal heritage galleries.
 - Approved Founding Twelve member portraits.
+
+## V9 review asset addition
+
+- `src/art/chessboard.webp` (1344×756 WebP, quality 84, ~229 KB): AI-assisted gouache study of a carved teak table, sandalwood/rosewood chessboard, closed heritage-maroon book beside the board, and sunlit Gujarati courtyard veranda. **Review-only** (`src/art/review.css`), excluded from default production builds pending visual & rights clearance.
+- Reusable existing `src/art/study.webp` and `src/components/DirectorChamber.tsx` remain preserved in the repository for reference even though V9 replaces them in active rendering.
+
+## Official brand logos received & wired (`public/assets/branding/`)
+
+All four originals supplied by the project owner are preserved unchanged under `public/assets/branding/`:
+
+| File | Format / Mode | Dimensions | Bytes | SHA-256 (prefix) | Status & placement |
+| --- | --- | --- | --- | --- | --- |
+| `CIKS.webp` | WebP / RGB | 2000×2000 | 218,338 | `06c570e845c67059` | Wired (`logos.centre`): header & closed CIKS Book cover (circular crop) |
+| `ASTRA.webp` | WebP / RGB | 2000×2000 | 141,780 | `4ddc1c94ec02000c` | Wired (`logos.astra`): `#astra` section (circular crop) |
+| `pu_logo1.webp` | WebP / RGBA (transparent) | 1536×206 | 11,964 | `95d09c6d36d8a300` | Wired (`logos.university`): horizontal lockup on light sticky header |
+| `PU_Logo.webp` | WebP / RGBA (transparent) | 1182×552 | 16,596 | `7331527dea8b2654` | Preserved original stacked variant |
+
+Director details (name, portrait, message, bio) remain intentionally blank placeholders in `src/data/chess.ts` (`piece: "king"`) for the owner to fill in directly when ready.

@@ -1,10 +1,9 @@
 // Supplied reference text, pending institutional approval.
-// Keep 12 slots: 11 approved reference entries + 1 pending official slot.
+// Official V9 count: EXACTLY ELEVEN Indian Knowledge Domains (6 left / 5 right).
 export type DomainEntry = {
   name: string;
   field: string;
   description: string;
-  pending?: boolean;
 };
 
 export const domains: DomainEntry[] = [
@@ -73,12 +72,5 @@ export const domains: DomainEntry[] = [
     field: "State, Society and Polity",
     description:
       "Statecraft, economy and governance: the Arthaśāstra, sabhās and local self-rule.",
-  },
-  {
-    name: "Twelfth Domain Pending",
-    field: "Official title awaiting confirmation",
-    description:
-      "A twelfth chapter slot is reserved for the Knowledge Book spread (six chapters per page). Replace this pending entry in src/data/domains.ts once CIKS confirms the authoritative twelfth domain.",
-    pending: true,
   },
 ];

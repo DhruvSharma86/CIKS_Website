@@ -716,3 +716,38 @@ article:before {
 .drift3 {
   --start: -680%;
 }
+
+/* Official brand logos — keep proportions exact with zero distortion */
+.brand img {
+  display: block;
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+.brand > img:first-child {
+  border-radius: 50%;
+}
+.brand span img {
+  height: 22px;
+  width: auto;
+}
+@media (max-width: 480px) {
+  .brand img {
+    height: 36px;
+  }
+  .brand span {
+    margin-left: 10px;
+    padding-left: 10px;
+  }
+  .brand span img {
+    height: 16px;
+  }
+}
+#astra h2 img {
+  width: clamp(160px, 22vw, 240px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #c69a4688, 0 12px 28px rgb(12 5 2 / 0.5);
+}
