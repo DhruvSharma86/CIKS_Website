@@ -1,14 +1,7 @@
-import { reviewArt, logos } from "../data/assets";
+import { reviewArt } from "../data/assets";
 import { Entrance, Arcade } from "../components/Architecture";
-import { ArrowRight, ArrowUp } from "lucide-react";
-import {
-  centre,
-  university,
-  location,
-  draft,
-  lab,
-  contact,
-} from "../data/site";
+import { ArrowUp } from "lucide-react";
+import { centre, university, location, draft, contact } from "../data/site";
 import { Leadership } from "./Leadership";
 
 function Heading({ label, title }: { label: string; title: string }) {
@@ -31,37 +24,10 @@ export function Page() {
         </div>
       </section>
       <div className="lintel timber" aria-hidden="true" />
-      {/* Unified Entrance -> Vision & Mission -> Retreat -> Closing Cover -> Real Interactive 11-Domain Knowledge Book */}
+      {/* Continuous Entrance -> Vision & Mission -> Retreat -> Clean Ivory Unified 11-Domain Knowledge Book */}
       <Entrance />
-      {/* Seamless handoff to the V9 Chessboard Leadership, 8 Founding Pawns, and Faculty/Staff Galleries */}
+      {/* Seamless handoff to Chessboard Leadership (King -> Rook) & 8 Founding A.S.T.R.Ā Pawns */}
       <Leadership />
-      <div className="lintel timber" aria-hidden="true" />
-      <section id="astra">
-        <div className="screen" aria-hidden="true" />
-        <div className="wrap split">
-          <div data-enter>
-            <h2>
-              {logos.astra ? (
-                <img
-                  src={import.meta.env.BASE_URL + logos.astra}
-                  alt={lab.name}
-                />
-              ) : (
-                lab.name
-              )}
-            </h2>
-            <p>{lab.full}</p>
-          </div>
-          <div data-enter>
-            <h3>A Student Collective &amp; Working Lab</h3>
-            <p>{draft.lab}</p>
-            <p>{lab.tagline}</p>
-            <a className="action" href="#founders">
-              Meet the eight founders <ArrowRight />
-            </a>
-          </div>
-        </div>
-      </section>
       <div className="lintel timber" aria-hidden="true" />
       <section id="contact">
         <Arcade />

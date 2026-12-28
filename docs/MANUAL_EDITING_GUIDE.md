@@ -18,3 +18,8 @@ Validate with `npm run check`, `npm run lint`, `npm run build` (production fallb
 | **Official logos** | [assets.ts](../src/data/assets.ts) → `logos.centre`, `logos.university`, `logos.astra`. Setting `logos.centre` replaces the typographic rosette on the closed CIKS Book cover automatically. |
 | **Book & Vision camera timing** | [animation.ts](../src/data/animation.ts) → `camera.*` and `book.pageTurnSeconds`. |
 | **Review artwork** | [review.css](../src/art/review.css) maps all seven AI-assisted WebP files (`gurukul`, `gate`, `hall`, `garden`, `study`, `corridor`, `chessboard`). Keep the inline mode check in `src/main.tsx` intact. |
+
+## V10 note
+
+- Standalone Faculty, Staff, and A.S.T.R.Ā promotional sections have been removed. `A.S.T.R.Ā` and `Founders` navigation links both point to `#founders` (`FoundingPawnGallery`) via `navTargets` in [site.ts](../src/data/site.ts).
+- The Knowledge Book renders against a clean opaque warm ivory stage in [book.css](../src/components/book.css) with a single spine-hinged `.front-cover-leaf` in [BookTransition.tsx](../src/components/BookTransition.tsx) and [camera.ts](../src/camera.ts).

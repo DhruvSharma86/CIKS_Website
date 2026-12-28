@@ -4,80 +4,52 @@ import { centre, university } from "../data/site";
 import { KnowledgeBook } from "./KnowledgeBook";
 import "./book.css";
 
-function Rosette({ petals = 16 }: { petals?: number }) {
-  return (
-    <svg
-      viewBox="-54 -54 108 108"
-      fill="none"
-      stroke="currentColor"
-      aria-hidden="true"
-    >
-      <circle r="51" />
-      <circle r="48" />
-      <circle r="19" />
-      {Array.from({ length: petals }, (_, i) => (
-        <g key={i} transform={`rotate(${(i * 360) / petals})`}>
-          <path d="M0 -15 Q-11 -26 0 -46 Q11 -26 0 -15Z" />
-          <path d="M0 -20V-38 M0 -9Q-6 -16 0 -21Q6 -16 0 -9" />
-        </g>
-      ))}
-      <circle r="9" />
-      <circle r="4" fill="currentColor" />
-    </svg>
+function CoverEmblem() {
+  return logos.centre ? (
+    <img
+      className="binding-logo"
+      src={import.meta.env.BASE_URL + logos.centre}
+      alt={centre}
+    />
+  ) : (
+    <span className="binding-mark">CIKS</span>
   );
 }
 
 /**
- * Single unified physical Knowledge Book experience.
- * After the camera retreats from the Vision & Mission wall:
- * 1. The room is framed inside an open illustrated manuscript spread.
- * 2. The manuscript closes naturally around its central spine.
- * 3. The closed deep heritage-maroon & antique-gold CIKS cover holds briefly.
- * 4. THE SAME physical book opens directly to the REAL interactive KnowledgeBook Index (11 domains).
- * Zero dummy index lines. Zero duplicate book sections.
+ * Single physical CIKS Knowledge Book on a clean warm ivory background.
+ * Coordinate system:
+ * - `.book` holds BOTH the real interactive `<KnowledgeBook>` page block AND the
+ *   hinged `.front-cover-leaf` mounted on the central spine (right half `inset: 0 0 0 50%`,
+ *   `transform-origin: left center`).
+ * - Closed (`rotateY(0deg)`): front cover sits over the right page; `.book-real-index`
+ *   left half is clipped out (`clip-path: inset(0 0 0 50%)`) so ZERO pages show outside the cover.
+ * - Opening (`0 -> -180deg`): cover rotates naturally around the spine through 90deg.
+ *   Right index page (07-11) is uncovered immediately; left index page (01-06) reveals only
+ *   as the cover sweeps past -90deg onto the left side.
+ * - Closing (`-180deg -> 0deg`): reverses the exact same hinge before the Chessboard transition.
  */
 export function BookTransition() {
   return (
     <div className="book-stage" id="domains">
-      <div className="book-frame" aria-hidden="true">
-        <div className="book-spine-shadow" />
-      </div>
-
       <div className="book">
-        {/* The ONE real interactive Knowledge Book revealed directly when the cover opens */}
+        {/* Physical page block — THE ONE real interactive 11-domain Knowledge Book */}
         <div className="book-real-index">
           <KnowledgeBook domains={domains} />
         </div>
 
-        {/* Right static illustrated folio during initial manuscript framing & closing */}
-        <div className="folio right-page" aria-hidden="true">
-          <Rosette petals={12} />
-          <span className="folio-sanskrit">Vijñāna</span>
-          <small className="folio-roman">II</small>
-        </div>
-
-        {/* Left hinged leaf: inner illustrated face + outer maroon/gold CIKS cover */}
-        <div className="turning-page" aria-hidden="true">
-          <div className="folio left-page">
-            <Rosette petals={8} />
-            <span className="folio-sanskrit">Pramāṇa</span>
-            <small className="folio-roman">I</small>
-          </div>
-          <div className="binding">
+        {/* Hinged front cover rotating about the central spine (left edge of right half) */}
+        <div className="front-cover-leaf" aria-hidden="true">
+          <div className="binding-face binding-front">
             <div className="binding-frame">
-              {logos.centre ? (
-                <img
-                  className="binding-logo"
-                  src={import.meta.env.BASE_URL + logos.centre}
-                  alt={centre}
-                />
-              ) : (
-                <Rosette petals={16} />
-              )}
+              <CoverEmblem />
               <span className="binding-mark">CIKS</span>
               <span className="binding-title">{centre}</span>
               <span className="binding-uni">{university}</span>
             </div>
+          </div>
+          <div className="binding-face binding-inside">
+            <div className="binding-inside-border" />
           </div>
         </div>
       </div>

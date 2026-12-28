@@ -110,3 +110,20 @@ Branch `feature/ciks-v8-knowledge-book` (V9 on top of V8 `1b105d0`).
   - Separate `Faculty` and `Staff` corridors, `A.S.T.R.Ā`, `Contact`, and `Footer` render cleanly with zero horizontal document overflow.
   - Post-inspection CSS fixes removed legacy `#domains { width: min(88%, 1340px) }` so the book-stage dark scrim spans 100% viewport width, and neutralized global `article` / `article:before` rules so opened Chapters match the Index spread edge-to-edge.
 - **Open items**: Official logos, approved Director name/portrait/quote/bio (`King`), identities/portraits for `Queen`/`Bishop`/`Knight`/`Rook`, confirmed names/portraits for the **8** founding A.S.T.R.Ā pawns, Faculty/Staff rosters & portraits, visual/usage clearance for the 7 AI-assisted review studies, and real-device/cross-browser review.
+
+## V10 targeted corrections validation
+
+Branch `feature/ciks-v8-knowledge-book` (on top of `f21563e`).
+
+- **Static checks & builds**: `npm run check`, `npm run lint`, `npm run build` (production), and `npm run build:review` all passed with exit code `0`.
+- **Asset gate verified**: Production `dist/assets/` cleanly excludes all seven AI-assisted review studies (`gurukul`, `gate`, `hall`, `corridor`, `study`, `garden`, `chessboard`). Review build includes all seven.
+- **Browser validation (`1280×712` desktop & `390×844` mobile on `vite preview`)**:
+  - Header logos (`CIKS.webp` circular + `pu_logo1.webp` horizontal transparent) render crisply with zero distortion or overflow on desktop and mobile.
+  - Book backdrop is a clean opaque warm ivory/parchment studio gradient — no Vision/Mission boards, pillars, doors, or palace walls remain visible.
+  - **Closed book**: centered maroon/gold cover with crisp circular `CIKS.webp` logo, zero exposed left page outside the cover.
+  - **~50% open**: clean inner parchment left, Chapters `07–11` right.
+  - **~75% open**: explicit face visibility swap at `-90°` plus `translateZ(1px)` eliminated all mirrored `"SKIC"` / logo / `"ytisrevinU luraP"` bleed-through.
+  - **Note on ~25% open**: the browser validator observed a thin parchment/text edge (`IN... 0...`) near the lifting cover at `scrollY ≈ 2560–2620`; the right page begins uncovering as the cover swings open (`rotateY(-45deg)`). Further real-device frame-by-frame tuning of the right page inset can be done on request.
+  - **100% open Index**: clean 11-domain spread (6 left `01–06`, 5 right `07–11` + lotus ornament). Reverse scrolling smoothly closes and reopens the book. Chapter `03` (`Gaṇita`) opens cleanly and `Return to Index` restores the Index.
+  - **Removed sections**: `#faculty`, `#staff`, and `#astra` are absent from the DOM. Both `A.S.T.R.Ā` and `Founders` nav links resolve to `#founders` and scroll directly to the 8 founding pawns.
+  - **Preserved**: `#leadership` Chessboard, `#founders` 8 pawns (desktop & mobile swipe), Contact, Footer, and zero horizontal document overflow.

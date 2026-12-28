@@ -47,10 +47,8 @@ export function walkthrough() {
     front = find(".exterior"),
     porch = find(".veranda"),
     bookStage = find(".book-stage"),
-    bookFrame = find(".book-frame"),
     bookEl = find(".book"),
-    turningPage = find(".turning-page"),
-    rightPage = find(".right-page"),
+    coverLeaf = find(".front-cover-leaf"),
     realIndex = find(".book-real-index");
 
   const near = plane(porch, 0.76),
@@ -65,6 +63,7 @@ export function walkthrough() {
     near(z);
     threshold(z);
 
+    // 1. Rigid Vision & Mission chamber approach -> hold -> mandatory retreat back to scale 1.0
     let wallScale = 1;
     if (z < 1.0) {
       const enterProgress = Math.max(0, z / 1.0);
@@ -73,22 +72,70 @@ export function walkthrough() {
       const closeFactor = (z - 1.0) / 0.2;
       wallScale = camera.retreat + (approach - camera.retreat) * closeFactor;
     }
-
-    if (t > camera.frameBookStart) {
-      const u = Math.min(
-        1,
-        (t - camera.frameBookStart) /
-          (camera.frameBookEnd - camera.frameBookStart),
-      );
-      const ease = u * u * (3 - 2 * u);
-      wallScale = 1 - (1 - camera.bookFrameScale) * ease;
-    }
-
     wall.style.transform =
       Math.abs(wallScale - 1) < 0.0005 ? "none" : `scale(${wallScale})`;
 
-    // Enable clicks on the REAL interactive Knowledge Book ONLY once the cover reopens
-    const interactive = t >= camera.reopenBookEnd - 0.06;
+    // 2. Physical book open progress (0 = completely closed, 1 = completely open)
+    let openProgress = 0;
+    if (t >= camera.openBookStart && t <= camera.openBookEnd) {
+      const u =
+        (t - camera.openBookStart) /
+        (camera.openBookEnd - camera.openBookStart);
+      openProgress = u * u * (3 - 2 * u);
+    } else if (t > camera.openBookEnd && t < camera.closeExitStart) {
+      openProgress = 1;
+    } else if (t >= camera.closeExitStart && t <= camera.closeExitEnd) {
+      const u =
+        (t - camera.closeExitStart) /
+        (camera.closeExitEnd - camera.closeExitStart);
+      openProgress = 1 - u * u * (3 - 2 * u);
+    }
+
+    // Rotate front cover around central spine (0deg closed -> -180deg flat open on left)
+    const isDesktop = stage.clientWidth > 860;
+    const frontFace = coverLeaf.querySelector<HTMLElement>(".binding-front");
+    const insideFace = coverLeaf.querySelector<HTMLElement>(".binding-inside");
+    if (isDesktop) {
+      const angle = -180 * openProgress;
+      coverLeaf.style.transform = `rotateY(${angle}deg)`;
+      // Center the closed book (-25%) smoothly to full open spread (0%) as ONE rigid object
+      const shiftX = -25 * (1 - openProgress);
+      bookEl.style.transform = `translate3d(${shiftX}%, 0, 0)`;
+
+      // Clip left half + spine edge while closed/opening so zero strip peeks out left of the spine
+      const leftReveal =
+        openProgress <= 0.5
+          ? 50.8
+          : Math.max(0, 50.8 * (1 - (openProgress - 0.5) / 0.42));
+      realIndex.style.clipPath = `inset(0 0 0 ${leftReveal}%)`;
+
+      // Swap front exterior cover & inside parchment face strictly at -90deg (50%).
+      // Guarantees zero mirrored cover text ("SKIC" / logo) in every browser engine.
+      const pastHalf = openProgress >= 0.5;
+      if (frontFace) {
+        frontFace.style.visibility = pastHalf ? "hidden" : "visible";
+        frontFace.style.opacity = pastHalf ? "0" : "1";
+      }
+      if (insideFace) {
+        insideFace.style.visibility = pastHalf ? "visible" : "hidden";
+        insideFace.style.opacity = pastHalf ? "1" : "0";
+      }
+
+      // Fade out inside cover smoothly as the real left interactive Index finishes settling open
+      coverLeaf.style.opacity =
+        openProgress > 0.88
+          ? String(Math.max(0, (1 - openProgress) / 0.12))
+          : "1";
+    } else {
+      coverLeaf.style.transform = "none";
+      bookEl.style.transform = "none";
+      realIndex.style.clipPath = "none";
+      if (frontFace) frontFace.style.removeProperty("visibility");
+      if (insideFace) insideFace.style.removeProperty("visibility");
+    }
+
+    // Interactive clicks enabled only when the book is comfortably open on the Index
+    const interactive = openProgress > 0.85;
     realIndex.style.pointerEvents = interactive ? "auto" : "none";
     bookStage.style.pointerEvents = interactive ? "auto" : "none";
   };
@@ -135,11 +182,11 @@ export function walkthrough() {
     .addLabel("arrive", camera.arriveRoom)
     .addLabel("read", camera.readStart)
     .addLabel("retreat", camera.retreatStart)
-    .addLabel("frameBook", camera.frameBookStart)
-    .addLabel("closeBook", camera.closeBookStart)
-    .addLabel("coverHold", camera.closeBookEnd)
-    .addLabel("reopenBook", camera.reopenBookStart)
-    .addLabel("index", camera.reopenBookEnd)
+    .addLabel("ivory", camera.fadeToIvoryStart)
+    .addLabel("closed", camera.fadeToIvoryEnd)
+    .addLabel("openBook", camera.openBookStart)
+    .addLabel("index", camera.openBookEnd)
+    .addLabel("closeExit", camera.closeExitStart)
     .addLabel("end", camera.end)
     .to(clock, { time: camera.end, duration: camera.end }, 0)
     // 1. Palace doors open naturally on outer hinges
@@ -157,122 +204,35 @@ export function walkthrough() {
     )
     .fromTo(".door i", { opacity: 0 }, { opacity: 0.52, duration: 0.3 }, "open")
     .fromTo(".shade", { opacity: 0.32 }, { opacity: 0, duration: 0.26 }, 0.6)
-    // 2. After mandatory retreat, reveal the room framed as an open manuscript
+    // 2. Smoothly transition away from the Vision chamber onto the clean opaque warm ivory book stage
     .fromTo(
       bookStage,
       { opacity: 0 },
       {
         opacity: 1,
-        duration: camera.frameBookEnd - camera.frameBookStart,
+        duration: camera.fadeToIvoryEnd - camera.fadeToIvoryStart,
         ease: "sine.inOut",
       },
-      camera.frameBookStart,
-    )
-    .fromTo(
-      bookFrame,
-      { opacity: 0, scale: 1.06 },
-      {
-        opacity: 1,
-        scale: 1,
-        duration: camera.frameBookEnd - camera.frameBookStart,
-        ease: "sine.out",
-      },
-      camera.frameBookStart,
-    )
-    .fromTo(
-      bookEl,
-      { opacity: 0, scale: 0.96 },
-      {
-        opacity: 1,
-        scale: 1,
-        duration: (camera.frameBookEnd - camera.frameBookStart) * 0.85,
-        ease: "sine.out",
-      },
-      camera.frameBookStart + 0.03,
-    )
-    // 3. Close manuscript naturally around spine, centering the closed CIKS cover
-    .fromTo(
-      turningPage,
-      { rotationY: 0 },
-      {
-        rotationY: camera.rotation,
-        ease: "sine.inOut",
-        duration: camera.closeBookEnd - camera.closeBookStart,
-      },
-      camera.closeBookStart,
-    )
-    .to(
-      bookEl,
-      {
-        xPercent: -25,
-        ease: "sine.inOut",
-        duration: camera.closeBookEnd - camera.closeBookStart,
-      },
-      camera.closeBookStart,
-    )
-    .to(
-      bookFrame,
-      {
-        opacity: 0,
-        duration: (camera.closeBookEnd - camera.closeBookStart) * 0.45,
-        ease: "sine.inOut",
-      },
-      camera.closeBookStart + (camera.closeBookEnd - camera.closeBookStart) * 0.55,
-    )
-    .to(
-      rightPage,
-      {
-        opacity: 0,
-        duration: (camera.closeBookEnd - camera.closeBookStart) * 0.35,
-      },
-      camera.closeBookStart + (camera.closeBookEnd - camera.closeBookStart) * 0.65,
-    )
-    // 4. Reveal THE REAL interactive Knowledge Book directly as the same cover reopens!
-    .to(
-      realIndex,
-      {
-        opacity: 1,
-        duration: 0.04,
-      },
-      camera.reopenBookStart - 0.02,
-    )
-    .to(
-      turningPage,
-      {
-        rotationY: 0,
-        ease: "sine.inOut",
-        duration: camera.reopenBookEnd - camera.reopenBookStart,
-      },
-      camera.reopenBookStart,
-    )
-    .to(
-      bookEl,
-      {
-        xPercent: 0,
-        ease: "sine.inOut",
-        duration: camera.reopenBookEnd - camera.reopenBookStart,
-      },
-      camera.reopenBookStart,
-    )
-    .to(
-      turningPage.querySelector(".left-page")!,
-      { opacity: 0, duration: 0.04 },
-      camera.reopenBookStart,
-    )
-    .to(
-      turningPage,
-      { opacity: 0, duration: 0.06 },
-      camera.reopenBookEnd - 0.04,
+      camera.fadeToIvoryStart,
     );
 
   return () => {
     warmup.disconnect();
     passage.classList.remove("guided", "moving");
-    realIndex.style.removeProperty("pointer-events");
-    bookStage.style.removeProperty("pointer-events");
-    for (const node of [porch, front, wall]) {
+    for (const node of [
+      porch,
+      front,
+      wall,
+      bookEl,
+      coverLeaf,
+      realIndex,
+      bookStage,
+    ]) {
       node.hidden = false;
       node.style.removeProperty("transform");
+      node.style.removeProperty("clip-path");
+      node.style.removeProperty("opacity");
+      node.style.removeProperty("pointer-events");
     }
   };
 }
