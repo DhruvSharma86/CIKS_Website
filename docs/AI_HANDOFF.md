@@ -1,17 +1,18 @@
 # Start here
 
-CIKS is Parul University’s academic centre. A.S.T.R.Ā is its student collective. The single-page V7 review build has a Gurukul lesson, hinged entrance, shared room camera, folding manuscript, eleven domains and twelve founder mounts.
+CIKS is Parul University’s academic centre. A.S.T.R.Ā is its student collective and working lab. The V8 review build features a Gurukul lesson, hinged entrance, Vision camera with mandatory retreat, CIKS Book cover transition, interactive 12-slot Knowledge Book Index, Director’s scholarly chamber with configurable portrait modes, horizontal Faculty & Staff galleries, and twelve founder mounts.
 
-1. Read [AGENTS.md](../AGENTS.md) then [current state](CURRENT_STATE.md). Verify the checkout of DhruvSharma86/CIKS_Website, remote and latest feature/complete-ciks-website head before editing. Preserve unrelated changes.
-2. Check [project context](PROJECT_CONTEXT.md) for constraints. Read [camera reference](ANIMATION_ARCHITECTURE.md) for motion tasks or the [asset register](ASSET_REGISTER.md) and [content register](CONTENT_REGISTER.md) for replacements.
-3. Start at [main](../src/main.tsx), [page](../src/sections/Page.tsx), [motion](../src/motion.ts) or [camera](../src/camera.ts). Shared elements live in src/components, records in src/data, textures in src/materials and hero layers in public/assets/hero.
+1. Read [AGENTS.md](../AGENTS.md) then [current state](CURRENT_STATE.md). Verify repository `DhruvSharma86/CIKS_Website`, remote, and active branch (`feature/ciks-v8-knowledge-book`). Preserve unrelated changes.
+2. Check [project context](PROJECT_CONTEXT.md) for constraints. Read [camera reference](ANIMATION_ARCHITECTURE.md) for motion tasks, or the [asset register](ASSET_REGISTER.md) and [content register](CONTENT_REGISTER.md) for replacements.
+3. Key entry points:
+   - Entry & art gate: [main.tsx](../src/main.tsx), [review.css](../src/art/review.css), [assets.ts](../src/data/assets.ts)
+   - Settings: [animation.ts](../src/data/animation.ts), [domains.ts](../src/data/domains.ts), [people.ts](../src/data/people.ts), [site.ts](../src/data/site.ts)
+   - Vision camera & book transition: [camera.ts](../src/camera.ts), [VisionCamera.tsx](../src/components/VisionCamera.tsx), [VisionMission.tsx](../src/components/VisionMission.tsx), [BookTransition.tsx](../src/components/BookTransition.tsx)
+   - Interactive Knowledge Book: [Domains.tsx](../src/sections/Domains.tsx), [KnowledgeBook.tsx](../src/components/KnowledgeBook.tsx), [BookIndex.tsx](../src/components/BookIndex.tsx), [BookChapter.tsx](../src/components/BookChapter.tsx)
+   - Leadership & galleries: [Leadership.tsx](../src/sections/Leadership.tsx), [DirectorChamber.tsx](../src/components/DirectorChamber.tsx), [DirectorPortrait.tsx](../src/components/DirectorPortrait.tsx), [HorizontalGallery.tsx](../src/components/HorizontalGallery.tsx), [FacultyGallery.tsx](../src/components/FacultyGallery.tsx), [StaffGallery.tsx](../src/components/StaffGallery.tsx)
 
-Keep the heritage palette, university hierarchy, native scrolling, reversible route, reduced-motion reading path and twelve visible frames. The one teacher and twelve students are visible in review. Their release approval, official marks, portraits and approved institutional text remain pending. Never invent replacements.
+Keep the heritage palette, university hierarchy, native scrolling, reversible route, reduced-motion reading path, and twelve founder frames (independent of the twelve knowledge domains). Never invent institutional copy, likenesses, or an official twelfth domain.
 
-Run npm ci, npm run dev, npm run check, npm run lint and npm run build. Start npm run preview and run npm run smoke in a second shell. Record actual [validation](VALIDATION.md). Avoid deployment without authorization.
+Run `npm ci`, `npm run dev`, `npm run check`, `npm run lint`, and `npm run build`. Use `npm run build:review` followed by `npm run preview` to inspect the six AI-assisted works. The default production build deliberately retains procedural fallback artwork pending approval. Keep the inline mode check in `src/main.tsx` aligned with `reviewArt` in `src/data/assets.ts`.
 
-Use npm run dev or npm run build:review followed by npm run preview to inspect the six AI-assisted works. The default production build deliberately retains V4 artwork pending approval. Check both builds separately. The mode check in main.tsx must stay inline to exclude unpublished image files from Vite output. Keep it aligned with reviewArt in src/data/assets.ts.
-
-Start edits with the [manual guide](MANUAL_EDITING_GUIDE.md). V7 retires the hinged partition after Vision, the seven-site directory and independent exhibit motion. Keep the palace entrance, whole-room approach, stationary reading interval, reversible spine rotation, full HTML index and unobstructed study. Check the hero’s leaf lanes and birds against the approved replacement artwork whenever it changes.
-
-Next obtain visual and usage clearance, approved people records, official logos and institutional review of the supplied text. Recheck both builds and phone orientations before release.
+Start edits with the [manual guide](MANUAL_EDITING_GUIDE.md). Record actual results in [validation](VALIDATION.md). Do not merge to `main` or deploy without explicit authorization.

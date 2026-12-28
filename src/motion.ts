@@ -55,14 +55,6 @@ export function startMotion() {
         scrub: true,
       },
     });
-    gsap.utils.toArray<HTMLElement>(".domains li").forEach((panel, i) => {
-      gsap.from(panel, {
-        x: i % 2 ? 10 : -10,
-        opacity: 0.62,
-        duration: 0.65,
-        scrollTrigger: { trigger: panel, start: "top 95%", once: true },
-      });
-    });
     gsap.utils.toArray<HTMLElement>("#founders li").forEach((frame, i) => {
       gsap
         .timeline({

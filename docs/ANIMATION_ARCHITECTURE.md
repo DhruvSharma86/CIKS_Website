@@ -1,27 +1,36 @@
-# Camera and animation reference · V7
+# Camera and animation reference · V8
 
-[Settings](../src/data/animation.ts) own the scroll cues, room distance, ambient speed and density. [motion.ts](../src/motion.ts) registers GSAP matchMedia. Native scroll owns position. The sticky facade reserves 240svh clamped to 1140–2300px and 170svh at phone widths, with 0.36 seconds of scrub. Short windows below 540px high need at least 540px width and 320px height to guide the camera. Smaller windows and reduced motion leave the HTML exhibit in normal flow. Reduced motion also omits the decorative book and moving vegetation. All eleven entries remain available.
+[Settings](../src/data/animation.ts) own all scroll cues, approach/retreat distances, book timing, page-turn duration, gallery spacing/speed, and ambient speeds. [motion.ts](../src/motion.ts) registers GSAP `matchMedia`. Native scroll owns position.
 
-## Single entrance and book timeline
+The sticky facade reserves `310svh` clamped to `1600–2900px` (`220svh` on phones), with `0.36s` scrub. Reduced motion and very small windows leave the HTML Vision & Mission exhibit in normal flow, omit the decorative book transition, and keep all twelve Knowledge Book index slots immediately accessible.
 
-[Architecture.tsx](../src/components/Architecture.tsx) separates the door assembly from the hall. [camera.ts](../src/camera.ts) samples a continuous Hermite path. The porch and entrance move with inverse distance until the camera clears them. The hall scale moves from the reciprocal of the approach setting to unity. The wall surface extends past the stage by half the extra approach on each side. The chamber, architecture and HTML exhibits share the parent transform. Never animate the boards independently.
+## Single entrance, retreat, and CIKS Book timeline
+
+[VisionCamera.tsx](../src/components/VisionCamera.tsx) separates the door assembly from the hall. [camera.ts](../src/camera.ts) samples a continuous Hermite path so the room, ceiling, floor, pillars, and wall-mounted [VisionMission](../src/components/VisionMission.tsx) boards share one rigid transform. Boards never scale independently.
 
 | Scroll coordinate | Effect |
 | --- | --- |
-| 0–0.35 | Approach the entrance |
-| 0.35–0.65 | Rotate the two exterior panels to ±91° about their outer hinges |
-| 0.65–0.99 | Clear threshold and approach the complete room |
-| 0.99–1.16 | Hold for reading. The Vision anchor targets 1.05 |
-| 1.16–1.24 | Dissolve into the academic arcade before introducing page text |
-| 1.24–1.34 | Lift the open manuscript |
-| 1.34–1.39 | Hold open |
-| 1.39–1.63 | Turn the left folio through 180° and reveal the domain heading |
-| 1.63–1.68 | Rest before the normal-flow index |
+| `0–0.20` | Establish heritage entrance |
+| `0.20–0.35` | Approach the entrance |
+| `0.35–0.65` | Rotate the two exterior doors to `±91°` about outer hinges |
+| `0.65–0.85` | Cross threshold and enter full Vision & Mission chamber (`scale 1.0`) |
+| `0.85–0.96` | Move smoothly toward wall-mounted boards (`scale 1.15` desktop / `1.08` mobile) |
+| `0.96–1.20` | Stationary reading hold. The `#vision` anchor targets `1.08` |
+| `1.20–1.42` | **Mandatory smooth retreat** back to `scale 1.0`, revealing full surrounding room |
+| `1.42–1.56` | Gently tuck the room (`bookFrameScale`) and reveal it as an open book spread with spine & page edges |
+| `1.58–1.80` | Close the book naturally around the central spine (`0° -> 180°`) |
+| `1.80–1.94` | Briefly hold the closed maroon/gold CIKS cover |
+| `1.94–2.14` | Reopen cover (`180° -> 0°`) revealing the miniature Index preview spread |
+| `2.14–2.20` | Rest before entering the interactive `#domains` Knowledge Book |
 
-[BookTransition](../src/components/BookTransition.tsx) supplies decorative geometry. [Book styles](../src/components/book.css) define perspective, the right-edge hinge of the left page, two backface-hidden surfaces, cover depth and paper shadows. The spine remains centred during rotation. No screen-sized gate, adjacent panoramas or second book controller. V4–V6 turns and wipes are obsolete.
+## Interactive Knowledge Book
+
+[KnowledgeBook.tsx](../src/components/KnowledgeBook.tsx) manages chapter selection in local React state completely separate from ScrollTrigger. Selecting a domain triggers a subtle CSS 3D page turn (`book.pageTurnSeconds`, instant under reduced motion), opens only that chapter, focuses the chapter heading, and provides Return to Index plus Previous/Next controls. Visitors may scroll straight past `#domains` without interacting.
+
+## Horizontal Faculty & Staff Galleries
+
+[HorizontalGallery.tsx](../src/components/HorizontalGallery.tsx) uses GSAP `ScrollTrigger` pinning on desktop (`> 800px`, motion allowed) **only when the portrait track overflows the viewport**. Empty lists or lists that fit without overflow introduce zero pinning or empty scroll distance. Mobile and reduced-motion modes provide native horizontal scrolling with accessible Previous/Next buttons.
 
 ## Ambient motion and cleanup
 
-[CourtyardLife](../src/components/CourtyardLife.tsx) uses a fixed pool of four broad elliptical leaf paths, two on phones, and one staggered bird group. Lanes are matched to the review painting. The leaf and wrapper have separate rotations and descent. Both hold after touchdown. Motion finishes within five seconds and pauses offscreen. The OS reduced-motion setting removes automatic flight and falling leaves.
-
-connectRooms pairs each lintel in [Page](../src/sections/Page.tsx) with the immediately following chapter. Each boundary uses one native-flow trigger. MatchMedia reverts GSAP timelines. The walkthrough disconnects its intersection observer and clears manually assigned transforms and hidden states. The hero disconnects its own observer. Recheck cold anchors, resize, reversal and preference changes using [validation](VALIDATION.md).
+[CourtyardLife.tsx](../src/components/CourtyardLife.tsx) keeps a fixed pool of broad elliptical banyan leaf paths (4 desktop, 2 mobile) and one staggered bird group. Both respect `prefers-reduced-motion` and pause offscreen. `matchMedia.revert()` cleans up all GSAP timelines on breakpoint/preference changes and unmount.

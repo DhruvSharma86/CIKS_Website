@@ -78,3 +78,20 @@ Inspected desktop and phone captures of the AI-assisted Gurukul, open and closin
 The hall and both exhibits move as one plane, followed by a reading hold. The first recording exposed a text overlap. Separating the arcade dissolve from the book lift cleared it. A Chromium recording at 1100 × 780 showed the hinge at x 550 in both directions. The scholarly chamber stays separate from the text, with shelves, daylight and a low seat. All twelve founder mounts remain placeholders. The former heritage list, navigation item and partition are absent. Compared all 33 fields of the eleven records against the uploaded brief, ignoring indentation.
 
 The production axe scan initially reported the oversized fallback floor behind the first domain labels. Bounded the floor to its chamber and provided an ivory background under the paper texture. Retest passed. Real-device performance, cross-browser rendering, final accessibility review and institutional approvals remain outstanding.
+
+## V8 cinematic knowledge book & leadership refinement
+
+Branch `feature/ciks-v8-knowledge-book` based on `e46ad67` (PR #8).
+
+- **Static checks & builds**: `npm run check` (`tsc --noEmit`), `npm run lint` (`eslint src`), `npm run build` (production), and `npm run build:review` all passed with exit code 0.
+- **Asset gate verified**: Clean production `dist/assets/` contains zero AI-assisted review artwork (`gurukul`, `gate`, `hall`, `corridor`, `study`, `garden`). Review build includes all six WebP studies.
+- **Browser validation (`1280×712` desktop & `390×844` mobile on `vite preview`)**:
+  - Gurukul hero preserves 1 teacher and 12 students (3 rows of 4).
+  - Entrance doors open (`±91°`), camera approaches and holds on the Vision & Mission boards, retreats smoothly to reveal the full room before closing, frames the room as an open book spread, closes to the heritage-maroon/gold CIKS cover, and reopens to the Index preview. Follow-up polish centered the closed cover (`xPercent: -25` during cover hold, returning to `0` on reopen) and deepened the book-stage vignette.
+  - `#domains` Knowledge Book defaults to the two-page Index (6 left / 6 right = 12 slots: 11 approved reference entries + 1 clearly marked pending 12th slot). Selecting Chapter 03 (`Gaṇita`) opens only Chapter 03 with `Return to Index`, `Previous`, and `Next` controls; `Return to Index` restores the Index cleanly. Mobile stacks to a single vertical column with zero horizontal overflow.
+  - `#leadership` preserves the approved `study.webp` room and transparent dark-wall right column with `UNDER THE GUIDANCE OF` hierarchy and pending portrait/message/bio states.
+  - Separate `Faculty` and `Staff` corridor sections render cleanly without unnecessary pinning while empty.
+  - `#founders` retains exactly 12 founder frames.
+  - No horizontal overflow on desktop (`1265px` in `1280px`) or mobile (`375px` in `390px`).
+  - Note: headless browser reported a single `403` on favicon `assets/hero/leaf.svg`; direct HTTP check (`curl`) confirmed `dist/assets/hero/leaf.svg` serves `200 OK` with mode `0644`.
+- **Open items**: Official logos, authoritative 12th domain, approved Director name/portrait/quote/bio, approved Faculty/Staff rosters & portraits, confirmed 12 founder identities, release approval for the six AI-assisted studies, and real-device/cross-browser performance review.

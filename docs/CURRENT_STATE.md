@@ -1,9 +1,22 @@
-# Current implementation · V7
+# Current implementation · V8
 
-Branch feature/complete-ciks-website builds on 23da6bd. Check git rev-parse HEAD for the current revision. The React 19, Vite, TypeScript, Tailwind and GSAP site retains native scrolling.
+Branch `feature/ciks-v8-knowledge-book` builds on `e46ad67` (merged PR #8). Check `git rev-parse HEAD` for the current revision. The React 19, Vite 7, TypeScript, Tailwind CSS 4, and GSAP site preserves native scrolling and all approved V7 artwork.
 
-Development and local review show a gouache-style AI-assisted lesson with one teacher and twelve students, the palace doors, a shared wall and exhibit camera, a folding manuscript, eleven numbered domains, a scholar’s study, staff, A.S.T.R.Ā, twelve founder frames and a garden. Architectural inspiration is visual only. The landmark directory and V6 timber wipe were removed.
+## What V8 implements
 
-The production build keeps procedural fallback art pending clearance. The figurative lesson and furnished study are review-only. No approved director photograph, official logos, staff roster or founder identities were available. Director and founder placeholders remain. The owner supplied domain text pending institutional approval. Contact details and publication require review.
+- **Vision & Mission Camera (`src/camera.ts`, `src/components/VisionCamera.tsx`, `src/components/VisionMission.tsx`)**: Single rigid Hermite camera path that approaches the heritage entrance, opens the doors (`±91°`), enters the chamber, approaches the stationary wall-mounted boards, holds for reading (`#vision`), **smoothly retreats backwards to reveal the full room**, and transitions into the CIKS Book.
+- **CIKS Book Transition (`src/components/BookTransition.tsx`, `src/components/book.css`)**: After camera retreat, frames the room as an open book spread with spine and page edges, closes naturally around the spine (`0° -> 180°`), holds the rich heritage-maroon & antique-gold CIKS cover (typographic until official logo arrives), and reopens to reveal the Index preview.
+- **Interactive Knowledge Book (`src/components/KnowledgeBook.tsx`, `src/components/BookIndex.tsx`, `src/components/BookChapter.tsx`, `src/components/knowledge-book.css`)**: Replaces the card grid in `#domains`. Default view is a two-page academic Table of Contents (6 left / 6 right on desktop; stacked single-column on mobile). Contains the 11 approved reference entries plus a clearly marked **pending 12th slot**. Selecting a chapter animates a page turn, opens only that chapter with focus management, Return to Index, and Prev/Next controls. Interaction state is separate from scroll; scrolling past is never blocked.
+- **Director's Scholarly Chamber (`src/components/DirectorChamber.tsx`, `src/components/DirectorPortrait.tsx`)**: Preserves the approved `study.webp` room and transparent dark-wall right layout. Updated hierarchy: `UNDER THE GUIDANCE OF` -> Director name -> `Director, Centre for Indian Knowledge Systems` -> `Parul University` -> quote/message -> bio. Configurable `directorPortrait` supports `seated` (with optional foreground occlusion mask), `framed`, and `standing`. Empty room preserved while no approved photograph exists.
+- **Faculty & Staff Horizontal Galleries (`src/components/HorizontalGallery.tsx`, `src/components/FacultyGallery.tsx`, `src/components/StaffGallery.tsx`, `src/components/gallery.css`)**: Separate editable `faculty` and `staff` corridors. Desktop pins and translates horizontally via native vertical scroll **only when overflowing**. Mobile and reduced-motion use native horizontal swipe with accessible Prev/Next buttons.
+- **Preserved**: Gurukul hero (1 teacher, 12 students, banyan leaves, birds), A.S.T.R.Ā, **12 founding member slots** (independent of the 12 domains), Contact garden, Footer, and inline `main.tsx` review artwork gate.
 
-Use the [manual guide](MANUAL_EDITING_GUIDE.md) for workflow and the [camera reference](ANIMATION_ARCHITECTURE.md) for timing. Check [validation](VALIDATION.md) for tested conditions. The manuscript simulates thickness with CSS and the architecture is layered artwork. Real-device performance, other browser engines and human accessibility review remain open.
+## Pending approvals & blockers
+
+- Official logo files (`CIKS.webp`, `PU_Logo.webp`, `pu_logo1.webp`, `ASTRA.webp`) — typographic marks remain active.
+- Authoritative 12th knowledge domain title/description.
+- Approved Director name, photograph, quotation/message, and biography.
+- Approved Faculty and Staff rosters and consented portraits.
+- Confirmed 12 Founding Member names, designations, and portraits.
+- Release clearance for the six AI-assisted studies in `src/art/`.
+- Final contact details and institutional copy approval.
