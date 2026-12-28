@@ -19,3 +19,11 @@ On receipt, preserve each original unchanged. Record source, checksum, actual fo
 | Heritage imagery | Licensed or original source pending | Pending provenance and permission | Vadodara section |
 
 For each asset record creator, rights holder, licence or consent scope, attribution, reviewer, approval date and derived files before publication. Keep private references out of public assets.
+
+## MVP integration
+
+The sprint found no originals in `public/assets/branding/`. Plain text identifies CIKS, Parul University and A.S.T.R.Ā. Both university variants await visual review on the light header.
+
+[Scene manifest](../src/data/assets.ts) lists the original, code-generated botanical study. The layered WebPs depict morning light, a stylized arcade, steps, trunk, canopy and garden. The falling leaf SVG doubles as a temporary favicon. The jali and root SVGs are original decorative patterns. These are temporary visuals for review, without photographic or commissioned art claims. Lucide supplies UI icons and Fontsource supplies locally bundled type.
+
+Place approved WebPs in `public/assets/hero/` using a shared 9:8 transparent canvas. Change the manifest filenames and populate the empty people layer. Register the elevated female guru on the left and twelve students within the central safe area, away from feathered edges. Keep figures, otla and trunk stationary. Check layer registration, contrast, portrait layouts and reduced motion before accepting artwork. Document permission and provenance first.

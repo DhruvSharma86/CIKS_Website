@@ -1,0 +1,80 @@
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { nav, university } from "../data/site";
+export function Header() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+  const button = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const sections = Object.keys(nav).map((id) => document.getElementById(id));
+    function update() {
+      header.current?.classList.toggle("raised", scrollY > 20);
+      const current = sections
+        .filter((s) => s && s.getBoundingClientRect().top <= innerHeight * 0.35)
+        .at(-1);
+      setActive(
+        scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+          ? "contact"
+          : current?.id || "",
+      );
+    }
+    function close(e: Event) {
+      if (!header.current?.contains(e.target as Node)) setOpen(false);
+    }
+    update();
+    window.addEventListener("scroll", update);
+    document.addEventListener("pointerdown", close);
+    return () => {
+      window.removeEventListener("scroll", update);
+      document.removeEventListener("pointerdown", close);
+    };
+  }, []);
+  return (
+    <header
+      ref={header}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          setOpen(false);
+          button.current?.focus();
+        }
+      }}
+    >
+      <div className="wrap flex items-center justify-between">
+        <a
+          href="#top"
+          className="brand"
+          onClick={() => setOpen(false)}
+        >
+          <strong>CIKS</strong>
+          <span>{university}</span>
+        </a>
+        <button
+          ref={button}
+          aria-expanded={open}
+          aria-controls="navigation"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav id="navigation" aria-label="Main" className={open ? "open" : ""}>
+          {Object.entries(nav).map(([id, label]) => (
+            <a
+              key={id}
+              aria-current={active === id ? "location" : undefined}
+              onClick={() => setOpen(false)}
+              href={"#" + id}
+            >
+              {label}
+              {id === "contact" && <ArrowUpRight size={16} />}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+}

@@ -19,3 +19,7 @@ The project owner supplied the following facts. Publication approval and named i
 | Contact | City, state and country | Verified address, channels and links | University administration |
 
 Record source, named approver, revision and date for each accepted item. Reconfirm changes before release. Track photographs and consent separately in the [asset register](ASSET_REGISTER.md).
+
+## MVP sources
+
+[Site data](../src/data/site.ts) contains draft editorial copy and illustrative domains. [People](../src/data/people.ts) holds director placeholders, the empty staff roster and twelve numbered founder slots. Replace records with approved copy and provide portrait paths relative to the public directory. Institutional contact and message placeholders appear in [page sections](../src/sections/Page.tsx). No new publication approvals are implied.

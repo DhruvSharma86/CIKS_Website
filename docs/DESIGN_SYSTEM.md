@@ -24,3 +24,7 @@ Explore restrained editorial headings and highly legible body text. Verify font 
 Propose four columns by three rows for founders on desktop, two columns on mobile where readable and one when needed. Preserve reading order and allow long names to wrap.
 
 Apply [permanent requirements](PROJECT_REQUIREMENTS.md). Check contrast for text, controls and focus states, use cues beyond colour and accommodate keyboard, touch, zoom and reduced motion. Resolve typefaces, sizing, spacing, component states and colour pairings in Phase 01.
+
+## MVP implementation
+
+[Styles](../src/style.css) use locally served Cormorant Garamond for headings and DM Sans for body text. Darker saffron shades support text and actions. Founder grids use one column below 350px, two through 960px, three through 1100px and four above. These implementation choices await institutional review.
