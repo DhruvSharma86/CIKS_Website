@@ -1,3 +1,4 @@
+import { reviewArt } from "../data/assets";
 import { Entrance, Arcade } from "../components/Architecture";
 import {
   ArrowRight,
@@ -14,6 +15,7 @@ import {
   university,
   location,
   draft,
+  landmarks,
   lab,
   domains,
 } from "../data/site";
@@ -61,11 +63,25 @@ export function Page() {
       <section id="heritage">
         <Arcade />
         <div className="wrap split">
-          <Heading
-            label="Vadodara, Gujarat"
-            title="Where Knowledge Meets Heritage"
-          />
-          <p data-enter>{draft.heritage}</p>
+          <div>
+            <Heading
+              label="Vadodara, Gujarat"
+              title="Where Knowledge Meets Heritage"
+            />
+            <p data-enter>{draft.heritage}</p>
+            <p>
+              These seven places are separate sites. The walk brings their
+              details together in an imagined setting.
+            </p>
+          </div>
+          <dl className="landmarks">
+            {landmarks.map(([place, note]) => (
+              <div key={place}>
+                <dt>{place}</dt>
+                <dd>{note}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
       <section id="leadership">
@@ -140,6 +156,7 @@ export function Footer() {
         <span>
           © {new Date().getFullYear()} {university}
         </span>
+        {reviewArt && <span>AI-assisted artwork awaiting approval</span>}
         <a className="action" href="#top">
           Back to top <ArrowUp />
         </a>

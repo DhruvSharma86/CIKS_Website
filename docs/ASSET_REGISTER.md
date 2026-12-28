@@ -39,3 +39,19 @@ The portal and arcade in [Architecture](../src/components/Architecture.tsx), ind
 The local WebPs in src/materials are original procedural studies created for the walkthrough. They use drawn profiles, seeded texture variation and simulated light. The front elevation has a transparent opening. The pillar, teak, plaster and block textures are reused in the entry, hall, corridor and gallery. They depict an imagined setting. No landmark photograph, commissioned painting or new institutional asset was supplied. Visual approval remains pending.
 
 V4 reuses the V3 pillar for the turning corner and leadership chamber, existing courtyard and masonry for the side wall, and the jali pattern for the gallery. No new art sources or approvals. Official marks, personal photographs and the teacher and students remain pending.
+
+## V5 review inventory
+
+OpenAI image generation produced the following five AI-assisted studies for this brief. Each is restricted to project review pending explicit visual and usage clearance. No institutional approval or documentary accuracy is claimed. Source PNGs remain unchanged in the originating workspace under generated_images/exec-<id>.png. Archive them with the rights record before release. WebP derivatives in src/art use quality 84.
+
+| File | Source ID | Intended chapter |
+| --- | --- | --- |
+| gurukul.webp | e6bb2911-1289-4b18-927f-9a627e128d54 | Symbolic teaching scene |
+| gate.webp | 7185b85a-b89d-47aa-9129-281c99a4f0e5 | Entrance and heritage |
+| hall.webp | 9d5ad540-26dd-40b6-8447-52c675e74769 | Vision, turn, leadership and gallery plaster |
+| corridor.webp | 5065f450-6559-4ddf-a3ed-c4293120cd24 | Knowledge |
+| garden.webp | 6481f663-fb49-4112-b180-c6edca924960 | Contact |
+
+Institutional branding, approved photographs and licensed architectural textures remain unavailable. Keep those records distinct from original SVG illustrations (leaf, roots and jali) and temporary procedural renders (V3 materials and botanical layers). No member likenesses were generated.
+
+For an approved complete composition, replace the 9:8 study, update its record and the hero description and review the masks in [review.css](../src/art/review.css). Clear each work separately before changing the build gate. Preserve production fallback assets until replacement approval.

@@ -31,3 +31,20 @@ The approach, opening, threshold and reading position share a centered sightline
 ## V4 — Turning toward knowledge
 
 Hold both exhibits steady before the right turn. Let a stone column pass between the viewer and adjacent walls. The knowledge corridor leads to exhibits, daylight, leadership and a screened gallery with twelve framed portraits. Keep the restrained phone turn and static reading option. Preserve the finite birds and resting leaves without a visible pause button. The symbolic teacher and twelve seated students remain pending approved art.
+
+## V5 review
+
+Protect the whole 9:8 teaching scene on phones. Verify the left seat, three rows of four students, organic bark, aerial roots, uneven canopy and dappled ground shadows. Keep all thirteen people stationary relative to the otla. Obtain approval for the angle, wooden seat and anatomy.
+
+Reject shiny procedural pillars, repeated ornamental bands and floating signs. Use real material cues, connected capitals and bases, weathering and a single vanishing point. The following are design references for separate sites.
+
+| Chapter | Reference | Treatment |
+| --- | --- | --- |
+| Gurukul | Gujarati courtyard | Banyan lesson |
+| About | Lakshmi Vilas Palace | Carved sandstone and wood |
+| Vision and Mission | Tambekar Wada | Timber ceiling and painted frieze |
+| Knowledge | MSU Faculty of Arts | Brick and stone arcade |
+| Heritage | Seven sites including Kirti Mandir | Written guide and a pause for reflection |
+| Leadership | Nyay Mandir | Symmetry in a shared timber chamber |
+| A.S.T.R.Ā and founders | Maharaja Fateh Singh Museum | Warm gallery wall, timber frames and brass plates |
+| Contact | Sayaji Baug | Shaded garden path |

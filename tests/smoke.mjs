@@ -25,6 +25,27 @@ try {
   });
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.locator("#founders li").count(), 12);
+  assert.equal(await page.locator(".landmarks dt").count(), 7);
+  assert.equal(await page.locator(".inscription").count(), 0);
+  if (await page.locator(".scene .people").count()) {
+    // CSS backgrounds are absent from document.images.
+    await page.evaluate(async () => {
+      for (const selector of [
+        ".people",
+        ".masonry",
+        ".hall-view",
+        ".bay",
+        "#contact .arcade",
+      ]) {
+        const image = new Image();
+        const url = getComputedStyle(
+          document.querySelector(selector),
+        ).backgroundImage;
+        image.src = url.match(/url\("([^"]+)"\)/)[1];
+        await image.decode();
+      }
+    });
+  }
   assert.match(await page.innerText("#staff"), /awaiting confirmation/);
   assert.match(await page.innerText("#leadership"), /Name pending/);
   assert(

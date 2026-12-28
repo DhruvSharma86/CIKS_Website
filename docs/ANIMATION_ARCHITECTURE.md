@@ -20,3 +20,7 @@ Vision targets 62.5% of travel (time 1.05). Keep that fraction inside the statio
 ## Lifecycle
 
 [Hero](../src/sections/Hero.tsx) and [styles](../src/style.css) use bounded CSS animations. Birds flap and glide out. Leaves detach, drift, rotate, touch down, settle and hold. Phones show fewer elements. Intersection observers suspend the hero and limit compositor hints around the passage. Revert matchMedia on unmount. Dispose manual transforms, hidden flags, observers and sticky classes on preference changes. Reduced motion leaves the exhibit and all later sections in flow without camera work. Repeat [smoke checks](../tests/smoke.mjs) in both directions after changes.
+
+## V5 scene registration
+
+[Review styles](../src/art/review.css) reuse the original clock. The masonry aperture and two door crops share the gate aspect ratio and hinge coordinates. Recalibrate all three together if the gate changes. The chamber moves the exhibits while the wall spans the viewport to avoid gaps during crossing. The corner uses a timber crop. One moving bay carries the complete corridor perspective. Hidden procedural layers retain their camera hooks. Reduced motion shows the hall and corridor in reading order. The hero moves only masked canopy and ground details over the registered group plus the existing bird and leaf elements.

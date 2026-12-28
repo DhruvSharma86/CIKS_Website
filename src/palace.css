@@ -619,24 +619,6 @@
   background-size: auto, cover;
   backface-visibility: hidden;
 }
-.inscription {
-  position: absolute;
-  z-index: 5;
-  bottom: 11%;
-  left: 50%;
-  translate: -50%;
-  width: max-content;
-  max-width: 78%;
-  padding: 1rem 2rem;
-  text-align: center;
-  font: 600 clamp(24px, 3.6vw, 72px)/1 var(--font-serif);
-  background:
-    linear-gradient(#fff4d9ec, #fff4d9e6), url(./materials/plaster.webp);
-  box-shadow: 0 8px 20px #31170a75;
-  outline: 1px solid #986342;
-  outline-offset: -7px;
-  border: 6px ridge #744326;
-}
 .corner,
 .chamber-wings i {
   position: absolute;
@@ -692,9 +674,6 @@
   overflow: clip;
 }
 @media (max-width: 800px) {
-  .inscription {
-    padding: 15px 20px;
-  }
   .guided .bay:nth-child(4) {
     display: none;
   }
@@ -746,4 +725,16 @@
 }
 .guided .hall-view {
   contain: paint;
+}
+.landmarks > div {
+  border-bottom: 1px solid #bda780;
+  padding-block: 10px;
+}
+.landmarks dt {
+  font: 600 clamp(22px, 1.8vw, 32px)/1.1 var(--font-serif);
+  color: #803315;
+}
+.landmarks dd {
+  margin-top: 4px;
+  line-height: 1.4;
 }

@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "build:review": "npm run build -- --mode review",
     "build": "tsc --noEmit && vite build",
     "lint": "eslint src",
     "check": "tsc --noEmit",

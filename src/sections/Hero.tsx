@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { layers, fallingLeaf } from "../data/assets";
+import { layers, fallingLeaf, reviewArt } from "../data/assets";
 import { ArrowRight, UsersRound } from "lucide-react";
 import { university } from "../data/site";
 export function Hero() {
@@ -14,19 +14,35 @@ export function Hero() {
   }, []);
   return (
     <section className="hero">
-      <div ref={scene} className="scene" aria-hidden="true">
-        {Object.entries(layers).map(
-          ([name, file]) =>
-            file && (
-              <img
-                className={name}
-                key={name}
-                alt=""
-                width="1800"
-                height="1600"
-                src={import.meta.env.BASE_URL + "assets/hero/" + file}
-              />
-            ),
+      <div
+        ref={scene}
+        className="scene"
+        role="img"
+        aria-label={
+          reviewArt
+            ? "AI artwork for review. A guru teaches twelve students under a courtyard banyan."
+            : "Banyan and courtyard"
+        }
+      >
+        {reviewArt ? (
+          <div className="architecture people">
+            <div className="canopy" />
+            <div className="foreground" />
+          </div>
+        ) : (
+          Object.entries(layers).map(
+            ([name, file]) =>
+              file && (
+                <img
+                  className={name}
+                  key={name}
+                  alt=""
+                  width="1800"
+                  height="1600"
+                  src={import.meta.env.BASE_URL + "assets/hero/" + file}
+                />
+              ),
+          )
         )}
         {[0, 1, 2].map((i) => (
           <svg key={i} className={"bird bird" + i} viewBox="0 0 40 18">
