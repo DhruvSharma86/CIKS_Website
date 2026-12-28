@@ -1,0 +1,10 @@
+# CIKS Website
+
+This is the official departmental website project for the Centre for Indian Knowledge Systems (CIKS), Parul University. A.S.T.R.Ā is its student collective and working lab.
+
+- Execute only the authorized [phase](docs/DEVELOPMENT_ROADMAP.md). Stop at its exit review. Seek explicit authorization for extra scope, deployment or publication.
+- Verify repository, remote, base and clean scope before editing. Use a phase branch. Preserve user work, avoid destructive Git operations and history rewrites, stage named files only and never commit credentials or commit directly to the default branch.
+- Follow [Living Heritage](docs/ART_DIRECTION.md) and the [design system](docs/DESIGN_SYSTEM.md). Preserve originals, permissions and provenance. Never invent institutional copy or imply an unapproved endorsement.
+- Treat [requirements](docs/PROJECT_REQUIREMENTS.md), including WCAG 2.2 AA, keyboard use and reduced motion, as acceptance criteria from the start.
+- Each contributor updates the relevant source of truth in the [documentation index](README.md), including decisions, content and asset approvals. Distinguish proposals from verified facts.
+- Read only relevant files, batch independent checks, avoid binary dumps and duplicate documentation. Run applicable [validation](docs/VALIDATION.md), review the diff and report evidence, gaps and pending approvals accurately.

@@ -1,0 +1,21 @@
+# Content register
+
+The project owner supplied the following facts. Publication approval and named institutional reviewers remain pending. Review roles below are proposals.
+
+- Centre for Indian Knowledge Systems (CIKS), Parul University, Vadodara, Gujarat, India.
+- A.S.T.R.Ā stands for Arts, Science, Tradition, Research and Aesthetics. It is the associated student collective and working lab.
+- Existing tagline supplied verbatim — “Decoding Ancient Indian Knowledge • Creating Modern Prototypes”.
+
+| Material | Available | Needed | Proposed reviewer |
+| --- | --- | --- | --- |
+| Navigation, hero and footer | Identity above | Final labels, links, notices and hero copy | University communications |
+| Introduction, vision and mission | Department identity | Official wording | CIKS director |
+| Knowledge domains | Section concept | Verified list and descriptions | CIKS faculty |
+| Vadodara heritage | Visual references only | Sourced narrative and credits | CIKS academic reviewer |
+| Director | One female director | Approved name, title, biography and message | Director |
+| Faculty and staff | Groups identified | Count, roster, titles and biographies | CIKS administration |
+| A.S.T.R.Ā | Role, expansion and tagline | Approved description and activities | Collective and CIKS |
+| Founding members | Twelve associated with A.S.T.R.Ā | Names, order, roles and profiles | Members and CIKS |
+| Contact | City, state and country | Verified address, channels and links | University administration |
+
+Record source, named approver, revision and date for each accepted item. Reconfirm changes before release. Track photographs and consent separately in the [asset register](ASSET_REGISTER.md).
