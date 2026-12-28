@@ -139,3 +139,19 @@ Branch `feature/ciks-v8-knowledge-book` (on top of V10 `a910870`).
   - **Founders (`#founders`)**: all 8 founding pawns (`Founder 01`–`08`) render with 3:4 portrait frames (`226×301.33`, exact `0.75` aspect ratio) — **PASS**.
   - **Zero horizontal overflow** on desktop (`1265px`) and mobile (`375px`); `#faculty`, `#staff`, and `#astra` absent (`count = 0`) — **PASS**.
   - Non-blocking note: headless browser reported `403` on favicon `assets/hero/leaf.svg` (earlier direct HTTP `curl` returned `200 OK`).
+
+## V12 continuous cinematic library experience validation
+
+Branch `feature/ciks-v8-knowledge-book` (on top of V11 `52bf7a2`).
+
+- **Static checks & builds**: `npm run check`, `npm run lint`, `npm run build` (production), and `npm run build:review` all passed (exit code `0`). Production `dist/assets/` cleanly excludes all seven AI-assisted review studies.
+- **Browser validation (`1280×712` desktop & `390×844` mobile on `vite preview`)**:
+  - **Gurukul & header logos**: 1 teacher, 12 students, `CIKS.webp` + `pu_logo1.webp` crisp — **PASS**.
+  - **Doors → Library (`study.webp`)**: palace doors swing open straight into the Library (zero Vision/Mission wall boards, zero Director info) — **PASS**.
+  - **Persistent CIKS hardcover**: burgundy/gold cover with official circular `CIKS.webp` logo, zero exposed left page when closed, zero mirrored text across `0° → -180°` — **PASS**.
+  - **Vision & Mission introductory spread**: Left = Vision (`I`), Right = Mission (`II`), decorative corner borders, ribbon tabs (`Vision & Mission` / `Index (11 Domains)`) — **PASS**.
+  - **11-domain Index & chapter interaction**: 6 left (`01–06`) + 5 right (`07–11` + lotus ornament); clicking `03 Gaṇita` opens only Chapter 03 and `Return to Index` restores the Index — **PASS**.
+  - **Book close → Chessboard (`#leadership`) & Founders (`#founders`)**: enlarged King card (`Rājā · Leadership`, 3:4 `DIRECTOR'S PORTRAIT`), Queen/Bishop/Knight/Rook, and 8 founding pawns — **PASS**.
+  - **Navigation shortcuts & reverse scrolling**: `Vision`, `Domains`, `Leadership`, `A.S.T.R.Ā`, and `Founders` all land accurately; reverse scrolling restores Vision/Mission, closed cover, and opening doors cleanly — **PASS**.
+  - **Mobile (`390×844`) & overflow**: zero horizontal overflow; `#faculty`, `#staff`, `#astra` absent — **PASS**.
+  - **Post-inspection polish**: clipped `.scroll-turn-wrapper` strictly inside the book's paper area (`inset: 58px 20px 20px; overflow: hidden`), overlapped 8-segment `CurvedPageSheet` strips without vertical border seams (`left: 90%; width: 108%`) and softened per-segment bend (`-7°` max), tightened closed cover sizing (`min(88vw, 108svh, 1040px)`) so the bottom gold border fits cleanly in `1280×712`, and sped table book fade-in.

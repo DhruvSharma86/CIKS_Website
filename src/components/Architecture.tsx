@@ -1,4 +1,4 @@
-export { VisionCamera as Entrance } from "./VisionCamera";
+export { LibraryStage as Entrance } from "./LibraryStage";
 
 export function Arcade() {
   return (

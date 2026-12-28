@@ -3,42 +3,50 @@ import { book } from "../data/animation";
 import type { DomainEntry } from "../data/domains";
 import { BookChapter } from "./BookChapter";
 import { BookIndex } from "./BookIndex";
+import { BookIntroSpread } from "./BookIntroSpread";
+import { CurvedPageSheet } from "./CurvedPageSheet";
 import "./knowledge-book.css";
 
-/**
- * Lightweight 4-segment curved paper leaf overlay.
- * Produces natural bending, highlight crest, and moving cast shadow
- * during interactive chapter & return-to-index page turns.
- */
-function TurningLeaf({ dir }: { dir: "forward" | "back" }) {
-  return (
-    <div className={`kb-turn-layer is-${dir}`} aria-hidden="true">
-      <div className="kb-turn-shadow" />
-      <div className="kb-curl-leaf">
-        <div className="kb-seg kb-seg-1">
-          <div className="kb-seg kb-seg-2">
-            <div className="kb-seg kb-seg-3">
-              <div className="kb-seg kb-seg-4" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+export type BookSpreadView = "intro" | "index";
 
 /**
- * Interactive CIKS Knowledge Book.
- * Defaults to the 11-domain Index spread. Interaction state is completely independent
- * of the scroll-driven cinematic timeline so visitors can scroll freely past.
+ * Single persistent interactive CIKS Knowledge Book.
+ * Holds:
+ * - Introductory spread: Vision & Mission
+ * - Index spread: EXACTLY 11 knowledge domains (6 left / 5 right)
+ * - Chapter spreads: optional click-to-open domain details with reverse page turn
+ *
+ * When driven by scroll (`scrollSpread`), visitors can still freely click tabs or domains
+ * at any point without locking document scroll.
  */
-export function KnowledgeBook({ domains }: { domains: DomainEntry[] }) {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+export function KnowledgeBook({
+  domains,
+  scrollSpread = "intro",
+}: {
+  domains: DomainEntry[];
+  scrollSpread?: BookSpreadView;
+}) {
+  // null = follow scrollSpread ("intro" or "index"); string/number = explicit user choice
+  const [userSpread, setUserSpread] = useState<BookSpreadView | null>(null);
+  const [activeChapter, setActiveChapter] = useState<number | null>(null);
   const [turning, setTurning] = useState<"forward" | "back" | null>(null);
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const lastIndexRef = useRef<number | null>(null);
+  const prevScrollSpread = useRef<BookSpreadView>(scrollSpread);
   const swapTimerRef = useRef<number | null>(null);
   const endTimerRef = useRef<number | null>(null);
+
+  // When scroll position genuinely crosses between Vision/Mission and Index, sync view
+  // (closing any manually opened chapter only if user scrolls back to Vision/Mission).
+  useEffect(() => {
+    if (prevScrollSpread.current !== scrollSpread) {
+      prevScrollSpread.current = scrollSpread;
+      setUserSpread(null);
+      if (scrollSpread === "intro") {
+        setActiveChapter(null);
+      }
+    }
+  }, [scrollSpread]);
 
   useEffect(() => {
     return () => {
@@ -47,50 +55,57 @@ export function KnowledgeBook({ domains }: { domains: DomainEntry[] }) {
     };
   }, []);
 
+  const currentSpread = userSpread ?? scrollSpread;
+
   const reducedMotion = () =>
     typeof window !== "undefined" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const transitionTo = (target: number | null, dir: "forward" | "back") => {
+  const runTurn = (dir: "forward" | "back", applyState: () => void) => {
     if (turning) return;
     if (reducedMotion()) {
-      setActiveIndex(target);
-      if (target === null && lastIndexRef.current !== null) {
-        const idx = lastIndexRef.current;
-        requestAnimationFrame(() => buttonRefs.current[idx]?.focus());
-      }
+      applyState();
       return;
     }
-
     const totalMs = Math.round(book.pageTurnSeconds * 1000);
     setTurning(dir);
-    // Swap live HTML content right as the curved paper leaf crosses the spine (48%).
-    swapTimerRef.current = window.setTimeout(() => {
-      setActiveIndex(target);
-      if (target === null && lastIndexRef.current !== null) {
+    swapTimerRef.current = window.setTimeout(applyState, Math.round(totalMs * 0.46));
+    endTimerRef.current = window.setTimeout(() => setTurning(null), totalMs);
+  };
+
+  const handleSelectDomain = (idx: number) => {
+    lastIndexRef.current = idx;
+    runTurn("forward", () => {
+      setUserSpread("index");
+      setActiveChapter(idx);
+    });
+  };
+
+  const handleReturnToIndex = () => {
+    runTurn("back", () => {
+      setActiveChapter(null);
+      setUserSpread("index");
+      if (lastIndexRef.current !== null) {
         const idx = lastIndexRef.current;
         requestAnimationFrame(() => buttonRefs.current[idx]?.focus());
       }
-    }, Math.round(totalMs * 0.48));
-    endTimerRef.current = window.setTimeout(() => {
-      setTurning(null);
-    }, totalMs);
+    });
   };
 
-  const handleSelect = (idx: number) => {
-    lastIndexRef.current = idx;
-    transitionTo(idx, "forward");
-  };
-
-  const handleReturn = () => {
-    transitionTo(null, "back");
-  };
-
-  const handleNavigate = (nextIdx: number) => {
+  const handleNavigateChapter = (nextIdx: number) => {
     const dir =
-      activeIndex !== null && nextIdx < activeIndex ? "back" : "forward";
+      activeChapter !== null && nextIdx < activeChapter ? "back" : "forward";
     lastIndexRef.current = nextIdx;
-    transitionTo(nextIdx, dir);
+    runTurn(dir, () => setActiveChapter(nextIdx));
+  };
+
+  const handleSwitchSpread = (target: BookSpreadView) => {
+    if (activeChapter === null && currentSpread === target) return;
+    const dir = target === "intro" ? "back" : "forward";
+    runTurn(dir, () => {
+      setActiveChapter(null);
+      setUserSpread(target);
+    });
   };
 
   return (
@@ -104,22 +119,48 @@ export function KnowledgeBook({ domains }: { domains: DomainEntry[] }) {
     >
       <div className="kb-shell">
         <div className="kb-pages-stack" aria-hidden="true" />
-        {activeIndex === null ? (
+
+        {/* Unobtrusive top ribbon tabs so visitors can flip directly between Vision/Mission & Index */}
+        <div className="kb-ribbon-tabs" role="tablist" aria-label="Knowledge Book sections">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeChapter === null && currentSpread === "intro"}
+            className={`kb-tab${activeChapter === null && currentSpread === "intro" ? " is-active" : ""}`}
+            onClick={() => handleSwitchSpread("intro")}
+          >
+            Vision &amp; Mission
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeChapter !== null || currentSpread === "index"}
+            className={`kb-tab${activeChapter !== null || currentSpread === "index" ? " is-active" : ""}`}
+            onClick={() => handleSwitchSpread("index")}
+          >
+            Index (11 Domains)
+          </button>
+        </div>
+
+        {activeChapter !== null ? (
+          <BookChapter
+            domain={domains[activeChapter]}
+            index={activeChapter}
+            total={domains.length}
+            onReturn={handleReturnToIndex}
+            onNavigate={handleNavigateChapter}
+          />
+        ) : currentSpread === "intro" ? (
+          <BookIntroSpread onOpenIndex={() => handleSwitchSpread("index")} />
+        ) : (
           <BookIndex
             domains={domains}
-            onSelect={handleSelect}
+            onSelect={handleSelectDomain}
             buttonRefs={buttonRefs}
           />
-        ) : (
-          <BookChapter
-            domain={domains[activeIndex]}
-            index={activeIndex}
-            total={domains.length}
-            onReturn={handleReturn}
-            onNavigate={handleNavigate}
-          />
         )}
-        {turning && <TurningLeaf dir={turning} />}
+
+        {turning && <CurvedPageSheet dir={turning} mode="interactive" />}
       </div>
     </div>
   );
