@@ -78,3 +78,8 @@ No new images were generated in V8; all six V7 AI-assisted studies (`src/art/*.w
 - Approved Director photograph for `directorPortrait.src` in `src/data/people.ts` (supports `seated`, `framed`, or `standing` modes).
 - Approved Faculty and Staff portraits for the horizontal heritage galleries.
 - Approved Founding Twelve member portraits.
+
+## V9 review asset addition
+
+- `src/art/chessboard.webp` (1344×756 WebP, quality 84, ~229 KB): AI-assisted gouache study of a carved teak table, sandalwood/rosewood chessboard, closed heritage-maroon book beside the board, and sunlit Gujarati courtyard veranda. **Review-only** (`src/art/review.css`), excluded from default production builds pending visual & rights clearance.
+- Reusable existing `src/art/study.webp` and `src/components/DirectorChamber.tsx` remain preserved in the repository for reference even though V9 replaces them in active rendering.

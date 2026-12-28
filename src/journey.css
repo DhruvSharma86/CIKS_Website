@@ -34,90 +34,7 @@
   opacity: 0.3;
   mask-image: linear-gradient(90deg, black, transparent);
 }
-/* Cornice, warm plaster, portrait mounts and brass */
-#founders {
-  background:
-    url(./grain.svg),
-    repeating-linear-gradient(90deg, #af774428 0 1px, transparent 2px 8vw),
-    linear-gradient(
-      90deg,
-      #cfa571,
-      #f6dfb1 14%,
-      #fff0cb 50%,
-      #f6dfb1 86%,
-      #cfa571
-    );
-  box-shadow:
-    inset 0 20px 29px #642a1255,
-    inset 0 -16px 24px #66351840;
-  border-top: 9px double #a56c30;
-  border-bottom: 20px ridge #693616;
-}
-#founders .profiles {
-  gap: clamp(32px, 4vw, 70px) 3%;
-  margin-top: 56px;
-}
-#founders li {
-  border: 0;
-  background: radial-gradient(ellipse at 50% 12%, #fff9deab, transparent 75%);
-  padding: 9% 10% 8%;
-  outline: 1px solid #ae773b63;
-  outline-offset: -5px;
-  box-shadow:
-    inset 0 0 0 1px #fff0bd,
-    inset 0 0 0 2px #88562977;
-}
-#founders .portrait {
-  width: 100%;
-  border-radius: 0;
-  border: clamp(8px, 1.2vw, 20px) ridge #a5662f;
-  background:
-    radial-gradient(ellipse at 50% 30%, #ffe9b975, transparent),
-    url(./grain.svg), #94734e;
-  box-shadow:
-    0 0 0 2px #391c0e,
-    inset 0 0 0 3px #ffdc85,
-    inset 0 0 0 6px #5f3218,
-    inset 0 5px 28px 6px #311905be,
-    2px 9px 10px #39180773,
-    0 2px 0 3px #603016;
-}
-#founders .portrait svg {
-  color: #ffedc4;
-  opacity: 0.7;
-}
-#founders h3 {
-  margin: 24px auto 0;
-  position: relative;
-  padding: 9px 12px;
-  font: 600 clamp(14px, 1.17vw, 21px)/1.28 var(--font-serif);
-  letter-spacing: 0;
-  color: #321b08;
-  border: 2px ridge #ad7328;
-  background: linear-gradient(
-    110deg,
-    #c89447,
-    #ffe5a5 42%,
-    #dcad62 80%,
-    #ffdc97
-  );
-  box-shadow: 0 2px 4px #44230b77;
-}
-#founders h3:before,
-#founders h3:after {
-  content: "";
-  width: 4px;
-  height: 4px;
-  position: absolute;
-  background: #69411a;
-  top: 48%;
-  left: 4px;
-  border-radius: 50%;
-}
-#founders h3:after {
-  left: auto;
-  right: 4px;
-}
+/* V9 FoundingPawnGallery styles live in src/components/chess.css */
 #contact {
   position: relative;
   isolation: isolate;
@@ -148,16 +65,6 @@
   .domains {
     gap: 36px;
   }
-  #founders li {
-    padding: 14% 9%;
-  }
-  #founders h3 {
-    font-size: 16px;
-    padding: 6px 8px;
-  }
-  #founders .profiles {
-    row-gap: 20px;
-  }
 }
 :root {
   --paper-texture: url(./materials/plaster.webp);
@@ -180,9 +87,7 @@
     linear-gradient(#fff6dfde, #fcf0d9dd),
     var(--paper-texture) center/600px, var(--color-ivory);
 }
-#domains {
-  width: min(88%, 1340px);
-}
+/* V9 unified Knowledge Book spans full stage width (src/components/book.css) */
 .domains {
   gap: var(--chapter-space) 4%;
 }

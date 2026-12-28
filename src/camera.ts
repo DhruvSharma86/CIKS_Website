@@ -1,10 +1,7 @@
 import { camera } from "./data/animation";
 import { gsap } from "gsap";
 
-// Continuous Hermite knots for the entrance -> room approach -> reading hold -> retreat.
-// Distance z = 0 is the establishing exterior; z = 1.0 enters the full room;
-// z = 1.2 settles close to the Vision & Mission boards; z retreats back to 1.0
-// to reveal the surrounding chamber before the CIKS Book transition.
+// Continuous Hermite knots for entrance -> room approach -> reading hold -> mandatory retreat.
 const path: [number, number, number][] = [
   [camera.establish, 0, 0],
   [camera.approachStart, 0.085, 0.71],
@@ -12,9 +9,9 @@ const path: [number, number, number][] = [
   [0.55, 0.405, 1.03],
   [camera.crossThreshold, 0.55, 1.97],
   [camera.arriveRoom, 1.0, 1.15],
-  [camera.readStart, 1.2, 0], // Settled at reading distance.
-  [camera.retreatStart, 1.2, 0], // Stationary reading hold.
-  [camera.retreatEnd, 1.0, 0], // Mandatory retreat revealing full chamber.
+  [camera.readStart, 1.2, 0],
+  [camera.retreatStart, 1.2, 0],
+  [camera.retreatEnd, 1.0, 0],
 ];
 
 function samplePath(t: number) {
@@ -54,8 +51,7 @@ export function walkthrough() {
     bookEl = find(".book"),
     turningPage = find(".turning-page"),
     rightPage = find(".right-page"),
-    previewLeft = find(".preview-index-left"),
-    previewRight = find(".preview-index-right");
+    realIndex = find(".book-real-index");
 
   const near = plane(porch, 0.76),
     threshold = plane(front, 1);
@@ -69,20 +65,15 @@ export function walkthrough() {
     near(z);
     threshold(z);
 
-    // The entire room (wall, ceiling, floor, pillars & Vision/Mission boards)
-    // shares one rigid parent transform. Boards never scale independently.
     let wallScale = 1;
     if (z < 1.0) {
-      // Entering through the doors up to full-frame room (scale 1.0).
       const enterProgress = Math.max(0, z / 1.0);
       wallScale = 0.92 + enterProgress * 0.08;
     } else {
-      // Approach boards smoothly up to `approach`, hold, then retreat back to `1.0`.
       const closeFactor = (z - 1.0) / 0.2;
       wallScale = camera.retreat + (approach - camera.retreat) * closeFactor;
     }
 
-    // After retreat, gently tuck the whole room into the open book spread.
     if (t > camera.frameBookStart) {
       const u = Math.min(
         1,
@@ -95,6 +86,11 @@ export function walkthrough() {
 
     wall.style.transform =
       Math.abs(wallScale - 1) < 0.0005 ? "none" : `scale(${wallScale})`;
+
+    // Enable clicks on the REAL interactive Knowledge Book ONLY once the cover reopens
+    const interactive = t >= camera.reopenBookEnd - 0.06;
+    realIndex.style.pointerEvents = interactive ? "auto" : "none";
+    bookStage.style.pointerEvents = interactive ? "auto" : "none";
   };
 
   const measure = () => {
@@ -143,6 +139,7 @@ export function walkthrough() {
     .addLabel("closeBook", camera.closeBookStart)
     .addLabel("coverHold", camera.closeBookEnd)
     .addLabel("reopenBook", camera.reopenBookStart)
+    .addLabel("index", camera.reopenBookEnd)
     .addLabel("end", camera.end)
     .to(clock, { time: camera.end, duration: camera.end }, 0)
     // 1. Palace doors open naturally on outer hinges
@@ -160,7 +157,7 @@ export function walkthrough() {
     )
     .fromTo(".door i", { opacity: 0 }, { opacity: 0.52, duration: 0.3 }, "open")
     .fromTo(".shade", { opacity: 0.32 }, { opacity: 0, duration: 0.26 }, 0.6)
-    // 2. After mandatory retreat, reveal the room framed as an open book spread
+    // 2. After mandatory retreat, reveal the room framed as an open manuscript
     .fromTo(
       bookStage,
       { opacity: 0 },
@@ -193,8 +190,7 @@ export function walkthrough() {
       },
       camera.frameBookStart + 0.03,
     )
-    // 3. Close the book naturally around its central spine (0 -> 180deg)
-    // Shift left by 25% so the closed right-half cover sits dead-center in the viewport.
+    // 3. Close manuscript naturally around spine, centering the closed CIKS cover
     .fromTo(
       turningPage,
       { rotationY: 0 },
@@ -214,7 +210,6 @@ export function walkthrough() {
       },
       camera.closeBookStart,
     )
-    // Fade outer frame & static right folio as the maroon cover settles closed
     .to(
       bookFrame,
       {
@@ -232,16 +227,15 @@ export function walkthrough() {
       },
       camera.closeBookStart + (camera.closeBookEnd - camera.closeBookStart) * 0.65,
     )
-    // Prepare preview Index pages underneath before reopening
+    // 4. Reveal THE REAL interactive Knowledge Book directly as the same cover reopens!
     .to(
-      [previewLeft, previewRight],
+      realIndex,
       {
         opacity: 1,
-        duration: 0.05,
+        duration: 0.04,
       },
       camera.reopenBookStart - 0.02,
     )
-    // 4. After brief hold on the closed CIKS cover, reopen to reveal the centered Index spread
     .to(
       turningPage,
       {
@@ -260,19 +254,22 @@ export function walkthrough() {
       },
       camera.reopenBookStart,
     )
-    // Hide the inner decorative faces while reopening so the Index pages show cleanly
     .to(
       turningPage.querySelector(".left-page")!,
-      {
-        opacity: 0,
-        duration: 0.04,
-      },
+      { opacity: 0, duration: 0.04 },
       camera.reopenBookStart,
+    )
+    .to(
+      turningPage,
+      { opacity: 0, duration: 0.06 },
+      camera.reopenBookEnd - 0.04,
     );
 
   return () => {
     warmup.disconnect();
     passage.classList.remove("guided", "moving");
+    realIndex.style.removeProperty("pointer-events");
+    bookStage.style.removeProperty("pointer-events");
     for (const node of [porch, front, wall]) {
       node.hidden = false;
       node.style.removeProperty("transform");
@@ -280,8 +277,6 @@ export function walkthrough() {
   };
 }
 
-// A lintel travels with each native section boundary. It overlaps both
-// environments so that a background never needs to slide past its edge.
 export function connectRooms() {
   const lintels = gsap.utils.toArray<HTMLElement>(".lintel");
   lintels.forEach((beam) => {
@@ -299,9 +294,6 @@ export function connectRooms() {
     timeline.fromTo(beam, { scaleY: 1 }, { scaleY: 1.55, scaleX: 1.06 }, 0);
     if (backdrop) {
       timeline.fromTo(backdrop, { scale: 1.12 }, { scale: 1 }, 0);
-    }
-    if (room.id === "founders") {
-      timeline.fromTo("#founders .profiles", { scale: 0.97 }, { scale: 1 }, 0);
     }
   });
 }

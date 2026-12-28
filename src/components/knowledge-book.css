@@ -347,3 +347,42 @@
     transition: none;
   }
 }
+
+/* V9 decorative manuscript ornament filling the 6th slot on the right page (11 domains) */
+.kb-index-ornament {
+  margin: auto 0 6px;
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #8f5c2d;
+  opacity: 0.78;
+}
+
+.kb-index-ornament svg {
+  width: 58px;
+  height: 58px;
+  stroke-width: 1;
+}
+
+.kb-index-ornament span {
+  font: 600 11px/1 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Neutralize legacy global article rules so Chapter spreads match the Index spread edge-to-edge */
+article.kb-spread-chapter {
+  margin: 0;
+  padding: 0;
+  border: 1px solid #9d7540;
+  background: #f5e8cf;
+  height: auto;
+  max-width: none;
+  box-shadow: inset 0 0 0 1px #fff7e6;
+}
+article.kb-spread-chapter::before {
+  content: none;
+  display: none;
+}

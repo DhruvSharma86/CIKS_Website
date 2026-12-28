@@ -348,17 +348,6 @@
   border: 1px solid #aa8860;
   width: min(79%, 1130px);
 }
-#founders {
-  background:
-    linear-gradient(
-      112deg,
-      #56341a44,
-      #fff3de88 33%,
-      #fff6dfac 60%,
-      #e3d3b780 60%
-    ),
-    url(./materials/plaster.webp) center/520px;
-}
 #astra {
   background:
     linear-gradient(112deg, #291209cf, #53240b99),
@@ -368,17 +357,6 @@
   background: #361e12e8;
   padding: 4%;
   border: 6px ridge #99643c;
-}
-#founders li {
-  box-shadow:
-    inset 1px 2px 3px #4a2e2161,
-    1px 1px 1px #fff2d794;
-}
-#founders .portrait {
-  border-color: #805131;
-}
-#founders h3 {
-  background: linear-gradient(120deg, #b38c56, #e8cf9c, #cda977);
 }
 @media (max-width: 740px) {
   #contact .wrap {

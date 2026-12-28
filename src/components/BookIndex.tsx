@@ -6,6 +6,24 @@ type BookIndexProps = {
   buttonRefs: React.MutableRefObject<Array<HTMLButtonElement | null>>;
 };
 
+function ManuscriptOrnament() {
+  return (
+    <div className="kb-index-ornament" aria-hidden="true">
+      <svg viewBox="-54 -54 108 108" fill="none" stroke="currentColor">
+        <circle r="48" strokeOpacity="0.45" />
+        <circle r="18" strokeOpacity="0.6" />
+        {Array.from({ length: 12 }, (_, i) => (
+          <g key={i} transform={`rotate(${i * 30})`}>
+            <path d="M0 -18 Q-8 -30 0 -44 Q8 -30 0 -18Z" strokeOpacity="0.55" />
+          </g>
+        ))}
+        <circle r="5" fill="currentColor" fillOpacity="0.5" />
+      </svg>
+      <span>Eleven Knowledge Domains</span>
+    </div>
+  );
+}
+
 function IndexList({
   items,
   offset,
@@ -13,6 +31,7 @@ function IndexList({
   buttonRefs,
   pageLabel,
   roman,
+  showOrnament,
 }: {
   items: DomainEntry[];
   offset: number;
@@ -20,6 +39,7 @@ function IndexList({
   buttonRefs: React.MutableRefObject<Array<HTMLButtonElement | null>>;
   pageLabel: string;
   roman: string;
+  showOrnament?: boolean;
 }) {
   return (
     <div className="kb-page kb-index-page">
@@ -38,7 +58,7 @@ function IndexList({
                   buttonRefs.current[idx] = el;
                 }}
                 type="button"
-                className={`kb-index-entry${domain.pending ? " is-pending" : ""}`}
+                className="kb-index-entry"
                 onClick={() => onSelect(idx)}
                 aria-label={`Open chapter ${num}: ${domain.name} — ${domain.field}`}
               >
@@ -57,6 +77,7 @@ function IndexList({
           );
         })}
       </ol>
+      {showOrnament && <ManuscriptOrnament />}
       <div className="kb-folio-foot" aria-hidden="true">
         <span>{roman}</span>
       </div>
@@ -65,20 +86,18 @@ function IndexList({
 }
 
 /**
- * Default open-book Table of Contents for the CIKS Knowledge Book.
- * Desktop displays a two-page spread (6 chapters left, 6 chapters right).
- * Mobile stacks cleanly into a single readable list with full touch targets.
+ * Real interactive Table of Contents for the unified CIKS Knowledge Book.
+ * Official count: 11 domains (6 entries on left page, 5 entries + ornament on right page).
  */
 export function BookIndex({ domains, onSelect, buttonRefs }: BookIndexProps) {
-  const splitAt = Math.ceil(domains.length / 2);
-  const left = domains.slice(0, splitAt);
-  const right = domains.slice(splitAt);
+  const left = domains.slice(0, 6);
+  const right = domains.slice(6, 11);
 
   return (
     <div
       className="kb-spread kb-spread-index"
       role="region"
-      aria-label="Knowledge Book Index"
+      aria-label="Knowledge Book Index — 11 Indian Knowledge Domains"
     >
       <IndexList
         items={left}
@@ -91,11 +110,12 @@ export function BookIndex({ domains, onSelect, buttonRefs }: BookIndexProps) {
       <div className="kb-spine" aria-hidden="true" />
       <IndexList
         items={right}
-        offset={splitAt}
+        offset={6}
         onSelect={onSelect}
         buttonRefs={buttonRefs}
-        pageLabel="Index · Chapters VII – XII"
+        pageLabel="Index · Chapters VII – XI"
         roman="II"
+        showOrnament
       />
     </div>
   );

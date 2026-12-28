@@ -55,22 +55,6 @@ export function startMotion() {
         scrub: true,
       },
     });
-    gsap.utils.toArray<HTMLElement>("#founders li").forEach((frame, i) => {
-      gsap
-        .timeline({
-          scrollTrigger: { trigger: frame, start: "top 96%", once: true },
-        })
-        .from(frame.querySelector(".portrait"), {
-          opacity: 0.6,
-          duration: 0.6,
-          delay: (i % 3) * 0.08,
-        })
-        .from(
-          frame.querySelector("h3"),
-          { opacity: 0.6, duration: 0.3 },
-          "-=.2",
-        );
-    });
     gsap.to(".architecture", {
       yPercent: () => (innerWidth < 741 ? 1 : 3),
       scrollTrigger: {

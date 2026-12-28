@@ -1,5 +1,7 @@
 import { logos } from "../data/assets";
+import { domains } from "../data/domains";
 import { centre, university } from "../data/site";
+import { KnowledgeBook } from "./KnowledgeBook";
 import "./book.css";
 
 function Rosette({ petals = 16 }: { petals?: number }) {
@@ -26,62 +28,36 @@ function Rosette({ petals = 16 }: { petals?: number }) {
 }
 
 /**
- * Reusable scroll-driven CIKS Book Transition.
+ * Single unified physical Knowledge Book experience.
  * After the camera retreats from the Vision & Mission wall:
- * 1. The room is framed inside an open book spread with spine & page edges.
- * 2. The left cover/folio rotates 180deg around the central spine to close.
- * 3. The closed deep heritage-maroon CIKS cover holds briefly.
- * 4. The right-side cover reopens to reveal the Knowledge Book Index preview.
+ * 1. The room is framed inside an open illustrated manuscript spread.
+ * 2. The manuscript closes naturally around its central spine.
+ * 3. The closed deep heritage-maroon & antique-gold CIKS cover holds briefly.
+ * 4. THE SAME physical book opens directly to the REAL interactive KnowledgeBook Index (11 domains).
+ * Zero dummy index lines. Zero duplicate book sections.
  */
 export function BookTransition() {
   return (
-    <div className="book-stage" aria-hidden="true">
-      <div className="book-frame">
+    <div className="book-stage" id="domains">
+      <div className="book-frame" aria-hidden="true">
         <div className="book-spine-shadow" />
       </div>
 
       <div className="book">
-        {/* Revealed right-side preview underneath the closing cover */}
-        <div className="folio preview-index-right">
-          <div className="preview-rule" />
-          <span className="preview-label">Knowledge Domains</span>
-          <small className="preview-sub">Chapters VII – XII</small>
-          <div className="preview-lines">
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-          </div>
-          <small className="preview-folio">Index · II</small>
+        {/* The ONE real interactive Knowledge Book revealed directly when the cover opens */}
+        <div className="book-real-index">
+          <KnowledgeBook domains={domains} />
         </div>
 
-        {/* Underneath left-side index preview shown when cover reopens */}
-        <div className="folio preview-index-left">
-          <div className="preview-rule" />
-          <span className="preview-label">CIKS Index</span>
-          <small className="preview-sub">Chapters I – VI</small>
-          <div className="preview-lines">
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-          </div>
-          <small className="preview-folio">Index · I</small>
-        </div>
-
-        {/* Right static open folio during framing & closing */}
-        <div className="folio right-page">
+        {/* Right static illustrated folio during initial manuscript framing & closing */}
+        <div className="folio right-page" aria-hidden="true">
           <Rosette petals={12} />
           <span className="folio-sanskrit">Vijñāna</span>
           <small className="folio-roman">II</small>
         </div>
 
-        {/* Left hinged leaf: inner open face + outer maroon/gold CIKS cover */}
-        <div className="turning-page">
+        {/* Left hinged leaf: inner illustrated face + outer maroon/gold CIKS cover */}
+        <div className="turning-page" aria-hidden="true">
           <div className="folio left-page">
             <Rosette petals={8} />
             <span className="folio-sanskrit">Pramāṇa</span>

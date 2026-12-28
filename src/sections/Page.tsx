@@ -9,10 +9,8 @@ import {
   lab,
   contact,
 } from "../data/site";
-import { founders } from "../data/people";
-import { Profiles } from "../components/Profile";
-import { Domains } from "./Domains";
 import { Leadership } from "./Leadership";
+
 function Heading({ label, title }: { label: string; title: string }) {
   return (
     <div data-enter>
@@ -21,6 +19,7 @@ function Heading({ label, title }: { label: string; title: string }) {
     </div>
   );
 }
+
 export function Page() {
   return (
     <>
@@ -32,10 +31,9 @@ export function Page() {
         </div>
       </section>
       <div className="lintel timber" aria-hidden="true" />
+      {/* Unified Entrance -> Vision & Mission -> Retreat -> Closing Cover -> Real Interactive 11-Domain Knowledge Book */}
       <Entrance />
-      <div className="lintel carved" aria-hidden="true" />
-      <Domains />
-      <div className="lintel timber" aria-hidden="true" />
+      {/* Seamless handoff to the V9 Chessboard Leadership, 8 Founding Pawns, and Faculty/Staff Galleries */}
       <Leadership />
       <div className="lintel timber" aria-hidden="true" />
       <section id="astra">
@@ -59,17 +57,9 @@ export function Page() {
             <p>{draft.lab}</p>
             <p>{lab.tagline}</p>
             <a className="action" href="#founders">
-              Meet the founders <ArrowRight />
+              Meet the eight founders <ArrowRight />
             </a>
           </div>
-        </div>
-      </section>
-      <div className="lintel carved" aria-hidden="true" />
-      <section id="founders" className="text-center">
-        <div className="wrap">
-          <Heading label={lab.name} title="The Founding Twelve" />
-          <p>Names and portraits pending confirmation.</p>
-          <Profiles people={founders} />
         </div>
       </section>
       <div className="lintel timber" aria-hidden="true" />
@@ -87,6 +77,7 @@ export function Page() {
     </>
   );
 }
+
 export function Footer() {
   return (
     <footer>

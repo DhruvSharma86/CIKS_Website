@@ -30,3 +30,9 @@ Record source, named approver, revision and date for each accepted item. Reconfi
 - **Director**: Hierarchy updated to `UNDER THE GUIDANCE OF` / name / `Director, Centre for Indian Knowledge Systems` / `Parul University` / approved quote or message / optional bio. Actual name, quotation/message, and biography remain pending.
 - **Faculty & Staff**: Separate `faculty` and `staff` arrays in `src/data/people.ts`; both remain empty awaiting approved rosters.
 - **Founding Twelve**: Twelve independent slots preserved in `founders` (`src/data/people.ts`), awaiting confirmed names and roles.
+
+## V9 authoritative content updates
+
+- **Knowledge Domains**: Official count is **ELEVEN (11)** (`src/data/domains.ts`), arranged 6 left / 5 right in the unified Knowledge Book. Previous 12th pending placeholder removed.
+- **Leadership Chessboard Mapping (`src/data/chess.ts`)**: `King` = Director of CIKS (`Name pending`, official portrait/quote/bio pending); `Queen`, `Bishop`, `Knight`, `Rook` = leadership representatives awaiting official confirmation.
+- **Founding A.S.T.R.Ā Representatives (`src/data/chess.ts`)**: Official count is **EIGHT (8)** pawns (`Founding Member 01`–`08`), replacing the previous 12-slot founders gallery. Names, designations, and portraits remain pending.
