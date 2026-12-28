@@ -2,7 +2,7 @@
 
 CIKS Website is an English, single-page departmental website for the **Centre for Indian Knowledge Systems (CIKS)** at Parul University in Vadodara, Gujarat, India. It presents the centre’s academic work and its associated student collective and working lab, A.S.T.R.Ā.
 
-**MVP for review — Phases 01–11.** The single page includes the banyan courtyard, introduction, vision, mission, knowledge domains, Vadodara heritage, director, staff, collective, twelve founders, contact and footer. Artwork, text branding and unconfirmed entries are temporary. University review and production release remain outstanding.
+**V4 heritage walkthrough for review.** The single page includes the banyan courtyard, introduction, vision, mission, knowledge domains, Vadodara heritage, director, staff, collective, twelve founders, contact and footer. Artwork, text branding and unconfirmed entries are temporary. University review and production release remain outstanding.
 
 ## Local development
 
@@ -11,6 +11,8 @@ Use Node.js 22.12+ or 24 and npm. Run `npm install` (or `npm ci` from the lockfi
 Build with `VITE_BASE=/ciks/ npm run build` for an example nested path. Match the actual host directory and pass the matching URL to `npm run smoke -- http://localhost:4173/ciks/`. The default base is `/`.
 
 ## Documentation index
+
+Start with the [AI handoff](docs/AI_HANDOFF.md), [project context](docs/PROJECT_CONTEXT.md), [current state](docs/CURRENT_STATE.md) and [camera reference](docs/ANIMATION_ARCHITECTURE.md).
 
 [AGENTS.md](AGENTS.md) governs repository work. The records in `docs/` own the following topics.
 

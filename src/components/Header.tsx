@@ -8,10 +8,17 @@ export function Header() {
   const header = useRef<HTMLElement>(null);
   useEffect(() => {
     const sections = Object.keys(nav).map((id) => document.getElementById(id));
+    let positions: number[] = [];
+    function measure() {
+      positions = sections.map((el) =>
+        el ? el.getBoundingClientRect().top + scrollY : Infinity,
+      );
+      update();
+    }
     function update() {
       header.current?.classList.toggle("raised", scrollY > 20);
       const current = sections
-        .filter((s) => s && s.getBoundingClientRect().top <= innerHeight * 0.35)
+        .filter((_, i) => positions[i] <= scrollY + innerHeight * 0.35)
         .at(-1);
       setActive(
         scrollY + innerHeight >= document.documentElement.scrollHeight - 2
@@ -22,10 +29,13 @@ export function Header() {
     function close(e: Event) {
       if (!header.current?.contains(e.target as Node)) setOpen(false);
     }
-    update();
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.body);
+    measure();
     window.addEventListener("scroll", update);
     document.addEventListener("pointerdown", close);
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", update);
       document.removeEventListener("pointerdown", close);
     };
@@ -44,11 +54,7 @@ export function Header() {
       }}
     >
       <div className="wrap flex items-center justify-between">
-        <a
-          href="#top"
-          className="brand"
-          onClick={() => setOpen(false)}
-        >
+        <a href="#top" className="brand" onClick={() => setOpen(false)}>
           <strong>CIKS</strong>
           <span>{university}</span>
         </a>

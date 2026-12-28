@@ -38,14 +38,6 @@ export function Page() {
         </div>
       </section>
       <Entrance />
-      <div className="colonnade" aria-hidden="true">
-        {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="bay">
-            <i />
-            <i />
-          </div>
-        ))}
-      </div>
       <div className="corridor">
         <section className="wrap" id="domains">
           <Heading
@@ -77,6 +69,10 @@ export function Page() {
         </div>
       </section>
       <section id="leadership">
+        <div className="chamber-wings" aria-hidden="true">
+          <i />
+          <i />
+        </div>
         <div className="wrap split">
           <div data-enter>
             <Portrait person={director} />

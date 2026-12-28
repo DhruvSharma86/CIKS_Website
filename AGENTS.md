@@ -1,5 +1,7 @@
 # CIKS Website
 
+Start with [AI handoff](docs/AI_HANDOFF.md). For motion work read [animation architecture](docs/ANIMATION_ARCHITECTURE.md) before editing the shared camera. Preserve native scrolling, direct anchors and a static reading path.
+
 This is the official departmental website project for the Centre for Indian Knowledge Systems (CIKS), Parul University. A.S.T.R.Ā is its student collective and working lab.
 
 - Execute only the authorized [phase](docs/DEVELOPMENT_ROADMAP.md). Stop at its exit review. Seek explicit authorization for extra scope, deployment or publication.
