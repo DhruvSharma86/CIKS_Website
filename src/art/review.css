@@ -3,7 +3,6 @@
   --gate-art: url(./gate.webp);
   --hall-art: url(./hall.webp);
   --garden-art: url(./garden.webp);
-  --study-art: url(./study.webp);
   --corridor-art: url(./corridor.webp);
   --chessboard-art: url(./chessboard.webp);
 }
@@ -121,10 +120,6 @@
 }
 .lintel.stone {
   background: var(--gate-art) center bottom / 100% auto;
-}
-.study,
-.library-art-layer {
-  background-image: var(--study-art);
 }
 #contact .arcade {
   background: var(--garden-art) center/cover;

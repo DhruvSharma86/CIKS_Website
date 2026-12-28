@@ -1,58 +1,14 @@
-import { useState } from "react";
-import { logos } from "../data/assets";
+import type { CSSProperties } from "react";
+import { library } from "../data/animation";
 import { domains } from "../data/domains";
-import { centre, university } from "../data/site";
-import { CurvedPageSheet } from "./CurvedPageSheet";
-import { KnowledgeBook, type BookSpreadView } from "./KnowledgeBook";
+import { draft } from "../data/site";
 import "./library.css";
 
-function CoverEmblem() {
-  return logos.centre ? (
-    <img
-      className="binding-logo"
-      src={import.meta.env.BASE_URL + logos.centre}
-      alt={centre}
-    />
-  ) : (
-    <span className="binding-mark">CIKS</span>
-  );
-}
-
-/**
- * V12 Continuous Cinematic Library Experience:
- * Heritage Entrance Doors -> Library (reusing approved study.webp, zero Director info)
- * -> Approach Reading Table -> Persistent Physical CIKS Knowledge Book
- * -> Rigid Hardcover Opens -> Vision & Mission Spread
- * -> Flexible 8-Segment Curved Paper Turn -> Real Interactive 11-Domain Index
- * -> Rigid Hardcover Closes -> Smooth Handoff to Chessboard.
- *
- * Zero duplicate books. Zero crossfade over a Vision room. Zero exposed left page.
- */
 export function LibraryStage() {
-  const [scrollSpread, setScrollSpread] = useState<BookSpreadView>("intro");
-
-  // Callback attached to the DOM node so camera.ts can update the single book's
-  // spread state cleanly ONLY when the scroll crosses the Vision <-> Index threshold.
-  const stageRef = (el: HTMLDivElement | null) => {
-    if (el) {
-      (el as HTMLDivElement & { __setSpread?: (v: BookSpreadView) => void }).__setSpread =
-        setScrollSpread;
-    }
-  };
-
   return (
-    <div className="passage" ref={stageRef}>
+    <div className="passage" data-end={library.end}>
       <div className="facade">
-        {/* Physical Library interior revealed directly through the opening palace doors */}
-        <div className="library-world" aria-hidden="true">
-          <div className="library-art-layer" />
-          <div className="library-lighting" />
-        </div>
-
-        {/* Soft warm dimming scrim that deepens around the open reading book without hiding the library mood */}
-        <div className="library-vignette" aria-hidden="true" />
-
-        {/* Carved heritage entrance doors opening on outer hinges */}
+        <canvas className="library-view" aria-hidden="true" />
         <div className="exterior" aria-hidden="true">
           <div className="pavement" />
           <div className="hinges">
@@ -65,44 +21,52 @@ export function LibraryStage() {
           </div>
           <div className="masonry" />
         </div>
-
-        {/* Single persistent physical Knowledge Book resting on the library reading table */}
-        <div className="book-stage">
-          <div className="book">
-            {/* Real interactive HTML book (Vision/Mission -> 11-Domain Index -> Chapters) */}
-            <div className="book-real-index">
-              <KnowledgeBook domains={domains} scrollSpread={scrollSpread} />
-            </div>
-
-            {/* Scroll-driven flexible 8-segment curved paper sheet for Vision/Mission <-> Index turn */}
-            <div className="scroll-turn-wrapper" aria-hidden="true">
-              <CurvedPageSheet dir="forward" mode="scroll" segments={8} />
-            </div>
-
-            {/* Moving cast shadow sweeping across the right page as the rigid cover lifts */}
-            <div className="book-cover-shadow" aria-hidden="true" />
-
-            {/* Rigid burgundy-leather front hardcover hinged at the central spine */}
-            <div className="front-cover-leaf" aria-hidden="true">
-              <div className="binding-face binding-front">
-                <div className="binding-frame">
-                  <CoverEmblem />
-                  <span className="binding-mark">CIKS</span>
-                  <span className="binding-title">{centre}</span>
-                  <span className="binding-uni">{university}</span>
-                </div>
-              </div>
-              <div className="binding-face binding-inside">
-                <div className="binding-inside-border" />
-              </div>
-            </div>
-          </div>
+        <div className="index-actions" hidden>
+          {domains.map((d, i) => (
+            <button
+              key={d.name}
+              data-domain={i}
+              aria-label={d.name + " — " + d.field}
+              style={
+                { "--row": i % 6, "--side": i < 6 ? -1 : 1 } as CSSProperties
+              }
+            />
+          ))}
         </div>
+        <div className="book-actions" hidden>
+          <button data-reader>Read text</button>
+          <a href="#domains">Index →</a>
+          <a href="#vision">← Vision</a>
+          <button data-back>← Index</button>
+        </div>
+        <dialog aria-label="Knowledge Book">
+          <form method="dialog">
+            <button>Close ×</button>
+          </form>
+          <div />
+        </dialog>
       </div>
-
-      {/* Exact native scroll anchors inside the sticky timeline */}
-      <div id="vision" aria-hidden="true" />
-      <div id="domains" aria-hidden="true" />
+      <div className="library-text wrap">
+        <section id="vision">
+          <small>Draft for review</small>
+          <h2>Vision</h2>
+          <p>{draft.vision}</p>
+          <h2>Mission</h2>
+          <p>{draft.mission}</p>
+        </section>
+        <section id="domains">
+          <h2>Indian Knowledge Domains</h2>
+          <ol>
+            {domains.map((d) => (
+              <li key={d.name}>
+                <h3>{d.name}</h3>
+                <strong>{d.field}</strong>
+                <p>{d.description}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
     </div>
   );
 }

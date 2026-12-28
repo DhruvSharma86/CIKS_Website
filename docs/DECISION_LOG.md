@@ -34,3 +34,7 @@ V10 fixes the Knowledge Book cover/page-block alignment by mounting one spine-hi
 ## V12 Library journey decision
 
 Supersedes the standalone Vision & Mission room. Palace entrance doors now open directly into the approved Library (`src/art/study.webp`, former Director's chamber with all Director content removed). Vision and Mission live as introductory pages (`i` / `ii`) inside the single persistent physical Knowledge Book, followed by a flexible 8-segment curved paper turn directly into the real interactive 11-domain Index. No duplicate books, crossfades over an old room, or heavy full-site Three.js migration.
+
+## V13 shared scene
+
+Use an isolated dynamic Three.js module for the library and physical book. Flat image scaling could not reconcile a frontal wall and an overhead table. CSS strips and midpoint swaps failed to preserve ink across a curved two-sided leaf. Keep the existing React content, GSAP scroll infrastructure and chessboard. Accept the separate WebGL download and keep a semantic fallback. See [geometry and lifecycle](ANIMATION_ARCHITECTURE.md).
