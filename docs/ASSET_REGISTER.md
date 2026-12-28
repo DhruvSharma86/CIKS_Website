@@ -14,7 +14,7 @@ On receipt, preserve each original unchanged. Record source, checksum, actual fo
 | Future material | Expected source | Availability and clearance | Use |
 | --- | --- | --- | --- |
 | Hero master, layers and still | Commission or licensed source to confirm | Pending rights and art review | [Hero](ART_DIRECTION.md) |
-| Director reference and portrait | Authorized institutional or personal source pending | Pending separate likeness and publication consent | Guru reference and profile |
+| Director portrait | Authorized institutional or personal source pending | Pending publication consent | Director profile |
 | Faculty, staff and founder portraits | Approved contributors pending | Pending consent per person | People sections |
 | Heritage imagery | Licensed or original source pending | Pending provenance and permission | Vadodara section |
 
@@ -26,4 +26,10 @@ The sprint found no originals in `public/assets/branding/`. Plain text identifie
 
 [Scene manifest](../src/data/assets.ts) lists the original, code-generated botanical study. The layered WebPs depict morning light, a stylized arcade, steps, trunk, canopy and garden. The falling leaf SVG doubles as a temporary favicon. The jali and root SVGs are original decorative patterns. These are temporary visuals for review, without photographic or commissioned art claims. Lucide supplies UI icons and Fontsource supplies locally bundled type.
 
-Place approved WebPs in `public/assets/hero/` using a shared 9:8 transparent canvas. Change the manifest filenames and populate the empty people layer. Register the elevated female guru on the left and twelve students within the central safe area, away from feathered edges. Keep figures, otla and trunk stationary. Check layer registration, contrast, portrait layouts and reduced motion before accepting artwork. Document permission and provenance first.
+Place approved WebPs in `public/assets/hero/` using a shared 9:8 transparent canvas. Change the manifest filenames and populate the empty people layer. Register the elevated symbolic guru on the left and twelve students within the central safe area, away from feathered edges. Keep figures, otla and trunk stationary. Check layer registration, contrast, portrait layouts and reduced motion before accepting artwork. Document permission and provenance first.
+
+## V2 assets
+
+No approved group painting, otla reference, person photographs or brand originals were available. The current scene uses the earlier botanical assets with original sky and rounded otla SVGs replacing morning.webp and steps.webp. The latter two remain archived in place. On the 900 × 800 design grid reserve the left seat around (145, 540) for the teacher and the ground between x 310–680 and y 580–680 for twelve seated learners. Deliver a coordinated set of full-frame layers with contact shadows and identical registration, then inspect the mobile crop. The people slot disables fallback-only tree sizing.
+
+The portal and arcade in [Architecture](../src/components/Architecture.tsx), independent door surfaces in door.svg, CSS alcove, cornices and mounts in journey.css and procedural grain.svg are original design studies. Replace each decorative surface independently while retaining the HTML and door hinges. All founder frames use neutral placeholders until approved photographs arrive.

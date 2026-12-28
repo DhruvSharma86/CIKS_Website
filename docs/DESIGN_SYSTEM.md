@@ -28,3 +28,7 @@ Apply [permanent requirements](PROJECT_REQUIREMENTS.md). Check contrast for text
 ## MVP implementation
 
 [Styles](../src/style.css) use locally served Cormorant Garamond for headings and DM Sans for body text. Darker saffron shades support text and actions. Founder grids use one column below 350px, two through 960px, three through 1100px and four above. These implementation choices await institutional review.
+
+## V2 architecture
+
+Preserve the ivory split hero and institutional typography. Distinguish the sandstone portal, quiet arched leadership portrait and twelve rectangular wood and brass gallery mounts. Keep the existing grid breakpoints. On phones, simplify the side arches and shorten door travel to 160px. With reduced motion, show the open portal without sticky travel and all portraits immediately.

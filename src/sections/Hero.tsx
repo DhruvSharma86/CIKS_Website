@@ -1,13 +1,20 @@
-import { useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { layers, fallingLeaf } from "../data/assets";
 import { ArrowRight, UsersRound } from "lucide-react";
 import { university } from "../data/site";
 export function Hero() {
-  const [paused, pause] = useState(false);
+  const scene = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = scene.current!;
+    const observer = new IntersectionObserver(([entry]) =>
+      node.classList.toggle("away", !entry.isIntersecting),
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <section className={paused ? "hero paused" : "hero"}>
-      <div className="scene" aria-hidden="true">
+    <section className="hero">
+      <div ref={scene} className="scene" aria-hidden="true">
         {Object.entries(layers).map(
           ([name, file]) =>
             file && (
@@ -21,13 +28,19 @@ export function Hero() {
               />
             ),
         )}
-        {[0, 1, 2].map((n) => (
-          <img
-            key={n}
-            className={"leaf leaf" + n}
-            src={import.meta.env.BASE_URL + "assets/hero/" + fallingLeaf}
-            alt=""
-          />
+        {[0, 1, 2].map((i) => (
+          <svg key={i} className={"bird bird" + i} viewBox="0 0 40 18">
+            <path d="M0 4 Q12 2 20 10 Q26 1 40 0 Q28 4 20 15 Q13 7 0 4" />
+          </svg>
+        ))}
+        {[0, 1, 2, 3].map((n) => (
+          <span key={n} className={"drift drift" + n}>
+            <img
+              className="leaf"
+              src={import.meta.env.BASE_URL + "assets/hero/" + fallingLeaf}
+              alt=""
+            />
+          </span>
         ))}
       </div>
       <div className="copy">
@@ -49,14 +62,6 @@ export function Hero() {
           </a>
         </div>
       </div>
-      <button
-        type="button"
-        className="motion"
-        aria-label={paused ? "Play landscape motion" : "Pause landscape motion"}
-        onClick={() => pause(!paused)}
-      >
-        {paused ? <Play size={17} /> : <Pause size={17} />}
-      </button>
     </section>
   );
 }

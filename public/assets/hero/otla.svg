@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800">
+<defs>
+<linearGradient id="sand"><stop stop-color="#513622"/><stop offset=".28" stop-color="#8e6946"/><stop offset=".65" stop-color="#c69662"/><stop offset=".9" stop-color="#f0ce96"/><stop offset="1" stop-color="#c3966b"/></linearGradient>
+<linearGradient id="wood"><stop stop-color="#402618"/><stop offset=".6" stop-color="#8a4622"/><stop offset="1" stop-color="#cb803c"/></linearGradient>
+<pattern id="boards" width="31" height="32" patternUnits="userSpaceOnUse" patternTransform="skewX(-46)"><rect width="31" height="32" fill="#b97742"/><path stroke="#522910" d="M0 0V32"/><path stroke="#e7ad64" d="M2 0V32"/><path stroke="#63320e" opacity=".4" fill="none" d="M6 0q5 18 0 32M16 0q-2 13 0 32M25 0q-5 29 0 32"/></pattern>
+<radialGradient id="shade"><stop stop-color="#311c12" stop-opacity=".86"/><stop offset="1" stop-color="#4a2812" stop-opacity="0"/></radialGradient>
+<filter id="grain"><feTurbulence baseFrequency=".41" numOctaves="3"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/></filter>
+<path id="base" d="M15 534v55a206 42 0 0 0 412 0v-55Z"/>
+</defs>
+<ellipse cx="180" cy="604" rx="303" ry="60" fill="url(#shade)"/>
+<use href="#base" fill="url(#sand)"/><use href="#base" filter="url(#grain)" opacity=".38"/>
+<g fill="none" stroke="#472d1a" opacity=".65"><path d="M15 580a206 42 0 0 0 412 0M15 573a206 42 0 0 0 412 0M33 559v44M76 573v45M145 578v48M225 578v51M300 576v50M375 570v45M416 554v46"/><path stroke-width="6" d="M15 552a206 42 0 0 0 412 0"/></g>
+<path fill="url(#wood)" d="M8 535v15a213 42 0 0 0 426 0v-15Z"/>
+<path fill="url(#boards)" stroke="#f2c388" stroke-width="2" d="M8 535a213 42 0 0 1 65-30C22 552 349 561 360 504A213 42 0 0 1 434 535A213 42 0 0 1 8 535"/>
+<ellipse cx="195" cy="538" rx="195" ry="32" fill="url(#shade)"/>
+</svg>
