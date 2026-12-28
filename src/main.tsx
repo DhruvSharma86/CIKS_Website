@@ -51,8 +51,14 @@ function App() {
     </div>
   );
 }
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+async function mount() {
+  // Keep uncleared artwork out of the production dependency graph.
+  if (import.meta.env.DEV || import.meta.env.MODE === "review")
+    await import("./art/review.css");
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+}
+void mount();

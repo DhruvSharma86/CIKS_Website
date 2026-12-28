@@ -50,7 +50,6 @@ export function Entrance() {
               <i />
             </div>
           ))}
-          <div className="inscription">Indian Knowledge Domains</div>
         </div>
         <div className="corner" aria-hidden="true" />
       </div>

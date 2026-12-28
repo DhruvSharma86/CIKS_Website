@@ -10,3 +10,4 @@ This is the official departmental website project for the Centre for Indian Know
 - Treat [requirements](docs/PROJECT_REQUIREMENTS.md), including WCAG 2.2 AA, keyboard use and reduced motion, as acceptance criteria from the start.
 - Each contributor updates the relevant source of truth in the [documentation index](README.md), including decisions, content and asset approvals. Distinguish proposals from verified facts.
 - Read only relevant files, batch independent checks, avoid binary dumps and duplicate documentation. Run applicable [validation](docs/VALIDATION.md), review the diff and report evidence, gaps and pending approvals accurately.
+- For V5 run both artwork review and production checks in [validation](docs/VALIDATION.md). Keep AI studies out of release builds until explicit approval. Verify one teacher and exactly twelve seated students at desktop and mobile sizes. Preserve the natural materials and avoid metallic columns.

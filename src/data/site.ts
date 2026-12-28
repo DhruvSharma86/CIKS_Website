@@ -22,6 +22,28 @@ export const draft = {
     "In Vadodara, a banyan canopy can suggest an outdoor classroom. A carved wooden screen invites a closer look at geometry, light and craft. These details of Gujarati courtyards shape the visual language of this site.",
   lab: "A space for students to move between reading and making, exploring how a traditional idea might take shape as a contemporary prototype.",
 };
+// Visual references, ordered as a visitor encounters them.
+export const landmarks = [
+  ["Lakshmi Vilas Palace", "A carved arch frames the palace entrance."],
+  [
+    "Tambekar Wada",
+    "Painted walls and carved wood surround the teaching hall.",
+  ],
+  [
+    "Faculty of Arts, Maharaja Sayajirao University",
+    "Arched walkways inspire the knowledge corridor.",
+  ],
+  [
+    "Kirti Mandir",
+    "A pause in the walk invites reflection on how Vadodara remembers its past.",
+  ],
+  ["Nyay Mandir", "The leadership chamber borrows its sense of symmetry."],
+  [
+    "Maharaja Fateh Singh Museum",
+    "The museum inspires the founders’ portrait gallery.",
+  ],
+  ["Sayaji Baug", "A shaded garden path brings the journey to a close."],
+];
 export const lab = {
   name: "A.S.T.R.Ā",
   full: "Arts, Science, Tradition, Research and Aesthetics",

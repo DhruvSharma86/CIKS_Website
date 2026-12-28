@@ -13,3 +13,5 @@ Preserve native scrolling, direct anchors, visible focus, keyboard and touch use
 ## Implementation and outstanding inputs
 
 The [current state](CURRENT_STATE.md) distinguishes the botanical fallback and simulated camera from the final artwork. The [content register](CONTENT_REGISTER.md) and [asset register](ASSET_REGISTER.md) track official logos, painting rights, approved copy, director, staff, founders, portraits and contact information. Hosting and release need separate university review.
+
+V5 treats the [seven references](ART_DIRECTION.md#v5-review) as separate inspirations joined by an imagined walk. Confirm heritage wording with a local reviewer before publication. A complete lesson with one symbolic guru and twelve students is mandatory. It is visible in review only.
