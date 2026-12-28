@@ -49,3 +49,9 @@ CIKS_Website/
   .github/
     workflows/
 ```
+
+## V3 walkthrough
+
+The About section leads to a single sticky stage. A GSAP timeline drives the approach, two outer hinges, crossing and arrival from native scroll. Each depth plane projects relative to one camera position. Planes drop out when they pass the viewer. The same HTML exhibit remains mounted throughout. The Vision fragment targets the settled end of travel. Without motion enhancement the exhibit sits directly in normal flow. The column bays use separate scroll progress after the hall.
+
+Keep the facade opening centered and align the door pair with the cutout. The visible opening occupies x 1200–1600 and y 120–820 in a 2800 × 1000 elevation. Match any replacement to those coordinates. Verify desktop and phone views, including reverse scrolling, before changing the camera or artwork.

@@ -23,3 +23,7 @@ Plan wide, tablet and narrow compositions from a common master. Protect the guru
 The updated sequence moves from the banyan through the entrance and About, the doors and Vision and Mission, a corridor of knowledge domains and heritage, the leadership interior, the A.S.T.R.Ā founders gallery and finally the closing courtyard. Lakshmi Vilas Palace, Tambekar Wada, Kirti Mandir and Gujarati woodwork inform original architectural interpretations. No exact historical reconstruction is intended.
 
 Keep the teaching group registered with the platform. Limit independent environmental motion to five seconds. Birds glide away, while a fixed set of leaves drift, contact the ground at different depths and remain there. Use scroll progress for additional depth.
+
+## V3 — Entering the hall
+
+The approach, opening, threshold and reading position share a centered sightline. Use varied sandstone courses, recessed screens, timber grain, small brass fittings, contrasting sun and shade and a tiled floor. The geometry and relief are an original interpretation of Gujarati palace craft. Neither historical accuracy nor photographic capture is claimed. Keep the exhibit in the hall when motion is off.

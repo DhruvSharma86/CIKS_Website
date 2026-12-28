@@ -5,6 +5,7 @@ gsap.registerPlugin(ScrollTrigger);
 export function startMotion() {
   const media = gsap.matchMedia();
   media.add("(prefers-reduced-motion: no-preference)", () => {
+    const dispose = walkthrough();
     gsap.from(".copy > *", {
       y: 12,
       opacity: 0.55,
@@ -30,39 +31,21 @@ export function startMotion() {
         scrollTrigger: { trigger: els[0], start: "top 95%", once: true },
       });
     });
-    const passage = document.querySelector<HTMLElement>(".passage")!;
-    const facade = passage.querySelector<HTMLElement>(".facade")!;
-    const sticky = () => "top " + getComputedStyle(facade).top;
-    const doors = gsap.timeline({
-      scrollTrigger: {
-        trigger: passage,
-        start: sticky,
-        end: () => "+=" + (passage.offsetHeight - facade.offsetHeight),
-        scrub: true,
-      },
-    });
-    doors
-      .fromTo(
-        ".left-door",
-        { rotationY: 0 },
-        { rotationY: 91, ease: "none" },
-        0,
-      )
-      .fromTo(
-        ".right-door",
-        { rotationY: 0 },
-        { rotationY: -91, ease: "none" },
-        0,
-      )
-      .from(".alcove", { scale: 0.84, opacity: 0.5 }, 0);
-    gsap.from(".gateway", {
-      scale: 0.89,
-      scrollTrigger: {
-        trigger: passage,
-        start: "top bottom",
-        end: sticky,
-        scrub: true,
-      },
+    gsap.utils.toArray<HTMLElement>(".bay").forEach((bay, i) => {
+      gsap.fromTo(
+        bay,
+        { scale: 1 / (1 + i * 0.48) },
+        {
+          scale: 1 / (0.56 + i * 0.48),
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".colonnade",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        },
+      );
     });
     const depth = (selector: string, trigger: string, vars: gsap.TweenVars) =>
       gsap.to(selector, {
@@ -125,6 +108,122 @@ export function startMotion() {
       "--pattern": "-24px",
       scrollTrigger: { trigger: "#heritage", scrub: true },
     });
+    return dispose;
   });
   return () => media.revert();
+}
+
+// Project each plane from its distance to the same forward-moving camera.
+// Depth is in units of the starting distance to the entrance.
+function project(node: HTMLElement, distance: number, reference = distance) {
+  return (travel: number) => {
+    const gap = distance - travel;
+    node.hidden = gap < 0.055;
+    if (!node.hidden) node.style.transform = "scale(" + reference / gap + ")";
+  };
+}
+function walkthrough() {
+  const passage = document.querySelector<HTMLElement>(".passage")!;
+  const facade = passage.querySelector<HTMLElement>(".facade")!;
+  const targets = [".veranda", ".exterior", ".chamber", ".inner-frame"].map(
+    (s) => facade.querySelector<HTMLElement>(s)!,
+  );
+  const [porch, front, hall, frame] = targets;
+  const near = project(porch, 0.76);
+  const threshold = project(front, 1);
+  const room = project(hall, 2.55, 1.35);
+  const camera = { z: 0 };
+  const paint = () => {
+    near(camera.z);
+    threshold(camera.z);
+    room(camera.z);
+    // Columns share the room transform, so apply only the depth difference.
+    frame.style.transform =
+      "scale(" + ((2.55 - camera.z) / (1.95 - camera.z)) * 0.568 + ")";
+  };
+  passage.classList.add("guided");
+  paint();
+  const timeline = gsap.timeline({
+    defaults: { ease: "none" },
+    scrollTrigger: {
+      trigger: passage,
+      start: () => "top " + getComputedStyle(facade).top,
+      end: () => "+=" + (passage.offsetHeight - facade.offsetHeight),
+      scrub: true,
+    },
+  });
+  timeline
+    .addLabel("establish", 0)
+    .addLabel("approach", 0.2)
+    .addLabel("open", 0.35)
+    .addLabel("cross", 0.65)
+    .addLabel("arrive", 0.85)
+    .fromTo(
+      camera,
+      { z: 0 },
+      { z: 0.085, immediateRender: false, duration: 0.2, onUpdate: paint },
+      "establish",
+    )
+    .fromTo(
+      camera,
+      { z: 0.085 },
+      { z: 0.24, immediateRender: false, duration: 0.15, onUpdate: paint },
+      "approach",
+    )
+    .fromTo(
+      camera,
+      { z: 0.24 },
+      { z: 0.45, immediateRender: false, duration: 0.3, onUpdate: paint },
+      "open",
+    )
+    .fromTo(
+      camera,
+      { z: 0.45 },
+      { z: 1.03, immediateRender: false, duration: 0.2, onUpdate: paint },
+      "cross",
+    )
+    .fromTo(
+      camera,
+      { z: 1.03 },
+      {
+        z: 1.2,
+        immediateRender: false,
+        duration: 0.115,
+        ease: "power1.out",
+        onUpdate: paint,
+      },
+      "arrive",
+    )
+    .to({}, { duration: 0.035 }, 0.965)
+    .fromTo(
+      ".left-door",
+      { rotationY: 0 },
+      { rotationY: 91, duration: 0.3 },
+      "open",
+    )
+    .fromTo(
+      ".right-door",
+      { rotationY: 0 },
+      { rotationY: -91, duration: 0.3 },
+      "open",
+    )
+    .fromTo(
+      ".door",
+      { "--shade": 0.15 },
+      { "--shade": 0.62, duration: 0.3 },
+      "open",
+    )
+    .fromTo(
+      ".chamber",
+      { filter: "brightness(.68)" },
+      { filter: "brightness(1)", duration: 0.26 },
+      0.6,
+    );
+  return () => {
+    passage.classList.remove("guided");
+    targets.forEach((el) => {
+      el.hidden = false;
+      el.style.removeProperty("transform");
+    });
+  };
 }

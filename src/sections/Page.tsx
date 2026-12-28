@@ -38,15 +38,14 @@ export function Page() {
         </div>
       </section>
       <Entrance />
-      <section id="vision" className="wrap split">
-        {(["vision", "mission"] as const).map((key) => (
-          <article data-enter key={key}>
-            <h2 className="capitalize">{key}</h2>
-            <small>Draft for review</small>
-            <p>{draft[key]}</p>
-          </article>
+      <div className="colonnade" aria-hidden="true">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="bay">
+            <i />
+            <i />
+          </div>
         ))}
-      </section>
+      </div>
       <div className="corridor">
         <section className="wrap" id="domains">
           <Heading

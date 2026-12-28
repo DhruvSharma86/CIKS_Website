@@ -1,0 +1,604 @@
+.passage {
+  position: relative;
+  background: #dbcbaf;
+  --travel: 0px;
+  --stage: calc(100svh - var(--bar));
+}
+.passage.guided {
+  --travel: clamp(750px, 162svh, 1600px);
+}
+#vision {
+  position: absolute;
+  top: var(--travel);
+  left: 0;
+  pointer-events: none;
+}
+.facade {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  background: #b6a38b;
+  container-type: inline-size;
+}
+.guided:after {
+  content: "";
+  display: block;
+  height: var(--travel);
+}
+.guided .facade {
+  position: sticky;
+  top: var(--bar);
+}
+.exterior,
+.veranda {
+  display: none;
+}
+.guided .exterior:not([hidden]),
+.guided .veranda:not([hidden]) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.exterior,
+.chamber,
+.veranda {
+  transform-origin: 50% 50%;
+}
+.exterior {
+  container-type: size;
+}
+.masonry {
+  position: absolute;
+  inset: 0;
+  background: url(./materials/front.webp) center/ max(100%, 280cqh) 100%
+    no-repeat;
+}
+.hinges {
+  position: absolute;
+  top: 11%;
+  bottom: 18%;
+  width: max(14.4%, 40.4cqh);
+  left: 50%;
+  translate: -50%;
+  perspective: max(120cqw, 220cqh);
+  perspective-origin: 50% 55%;
+}
+.door {
+  position: absolute;
+  inset: 0 49.93% 0 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+.right-door {
+  inset: 0 0 0 49.93%;
+  transform-origin: right center;
+}
+.door:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#130d09bb, transparent 49%, #1b0f072b 87%, #160e08b0),
+    url(./materials/teak.webp) center/100% 100%;
+  box-shadow:
+    inset 20px 0 35px #140701c9,
+    inset 0 0 0 100vmax rgb(24 12 4 / var(--shade, 0.15)),
+    5px 4px 9px #190b07aa;
+}
+.right-door:before {
+  transform: scaleX(-1);
+}
+.door:after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  height: 100%;
+  width: 7%;
+  background: #311e11;
+  transform-origin: left;
+  transform: rotateY(90deg);
+}
+.right-door:after {
+  left: auto;
+  right: 100%;
+  transform-origin: right;
+  transform: rotateY(-90deg);
+}
+.pavement {
+  position: absolute;
+  inset: 50% -5% 0;
+  overflow: hidden;
+  background: #b69374;
+  perspective: 95vh;
+}
+.pavement:before {
+  content: "";
+  position: absolute;
+  inset: 0 -80% -180%;
+  transform-origin: center top;
+  transform: rotateX(55deg) scale(0.66);
+  background: url(./materials/blocks.webp) center/600px 1000px;
+}
+.pavement:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      168deg,
+      #321a0eb3 4%,
+      transparent 40%,
+      #59372155 74%,
+      #351f1388
+    ),
+    linear-gradient(106deg, transparent 52%, #ffe5ab5c 53% 67%, transparent 68%);
+}
+.exterior .pavement {
+  clip-path: inset(64% 0 0);
+}
+.exterior .pavement:after {
+  background:
+    linear-gradient(#21140b 64%, #43261799 66%, transparent 74%),
+    linear-gradient(125deg, #271607b3 26%, transparent 29% 64%, #20171075 65%);
+}
+.veranda i,
+.inner-frame i,
+.bay i {
+  position: absolute;
+  inset: -14% auto 2% -3%;
+  width: 19%;
+  background: url(./materials/pillar.webp) center/100% 100% no-repeat;
+  filter: drop-shadow(10px 14px 10px #321c10a1);
+}
+.veranda i + i,
+.inner-frame i + i,
+.bay i + i {
+  left: auto;
+  right: -3%;
+}
+.veranda:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    165deg,
+    #261607be,
+    transparent 19% 74%,
+    #341c0e66
+  );
+}
+.chamber {
+  min-height: var(--stage);
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  background: url(./materials/plaster.webp) center/500px;
+}
+.backwall {
+  position: absolute;
+  inset: 0 0 17%;
+  background:
+    linear-gradient(
+      116deg,
+      #392111a6,
+      transparent 35%,
+      #fff7ce5e 54%,
+      #33211655 55%
+    ),
+    url(./materials/plaster.webp) center/540px;
+  box-shadow:
+    inset 0 55px 45px #321c1699,
+    inset 0 -12px 18px #34211188;
+  border-block: 18px ridge #76492e;
+}
+.backwall i {
+  position: absolute;
+  inset: 12% auto 4% 0;
+  width: 16%;
+  background:
+    linear-gradient(#ffc17444, #fffae6),
+    url(./jali.svg) center/58px,
+    #fff2c9;
+  border-radius: 50% 50% 0 0/24% 24% 0 0;
+  box-shadow:
+    0 0 0 5px #764d2b,
+    0 0 0 14px #ba9066,
+    0 0 0 21px #744a32,
+    inset 0 12px 18px #391f1480;
+}
+.backwall i + i {
+  left: auto;
+  right: 0;
+}
+.chamber .pavement {
+  clip-path: inset(66% 0 0);
+}
+.inner-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.inner-frame:before,
+.bay:before {
+  content: "";
+  position: absolute;
+  inset: -1% 0 0;
+  background:
+    linear-gradient(#2a170aa6, transparent 30%),
+    url(./materials/blocks.webp) center/520px;
+  mask: radial-gradient(
+    ellipse 48% 93% at 50% 96%,
+    transparent 96%,
+    black 96.3%
+  );
+  filter: brightness(0.74);
+}
+.inner-frame i {
+  inset: 0 auto 3% 1%;
+  width: 15%;
+}
+.inner-frame i + i {
+  right: 1%;
+}
+.exhibit {
+  position: relative;
+  width: min(65%, 1150px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3vw;
+  padding: 0;
+  margin-block: 14vh 19vh;
+}
+.exhibit article {
+  padding: clamp(20px, 3vw, 58px);
+  height: auto;
+  outline: 1px solid #98794d;
+  border: 9px ridge #714328;
+  background:
+    linear-gradient(110deg, #fffdf2ed, #f7e8cdde),
+    url(./materials/plaster.webp) center/400px;
+  box-shadow:
+    0 0 0 2px #341f13,
+    6px 8px 9px #3c200f8a,
+    16px 28px 28px #46240d47;
+  text-align: center;
+}
+.exhibit h2 {
+  font-size: clamp(36px, 4.6vw, 78px);
+}
+.exhibit p {
+  font-size: clamp(16px, 1.34vw, 23px);
+}
+.exhibit article:before {
+  opacity: 0.16;
+}
+@media (max-width: 800px) {
+  .passage.guided {
+    --travel: 96svh;
+  }
+  .exhibit {
+    width: 74%;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-block: 90px 120px;
+  }
+  .exhibit h2 {
+    font-size: 35px;
+  }
+  .exhibit p {
+    font-size: 16px;
+    line-height: 1.38;
+    margin-top: 7px;
+  }
+  .exhibit small {
+    font-size: 10px;
+    margin-top: 7px;
+  }
+  .exhibit article {
+    padding: 17px;
+    border-width: 6px;
+  }
+  .inner-frame i {
+    width: 13%;
+    left: 0;
+  }
+  .inner-frame i + i {
+    right: 0;
+  }
+  .inner-frame:before {
+    mask: radial-gradient(
+      ellipse 48% 100% at 50% 100%,
+      transparent 94%,
+      black 94.3%
+    );
+  }
+  .veranda i {
+    left: -7%;
+    width: 20%;
+  }
+  .veranda i + i {
+    right: -7%;
+  }
+}
+.colonnade {
+  height: clamp(320px, 60svh, 670px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, #55301d80, transparent 60%, #43251661),
+    var(--courtyard) center 67% / cover,
+    #f4dfc5;
+}
+.colonnade:before {
+  content: "";
+  position: absolute;
+  inset: 57% 0 0;
+  background:
+    linear-gradient(120deg, #2d1b0e8c, transparent 40% 57%, #23171288),
+    url(./materials/blocks.webp) center/460px;
+  transform: perspective(28vh) rotateX(52deg);
+  transform-origin: top;
+}
+.bay {
+  position: absolute;
+  inset: -7% 0 -6%;
+  transform-origin: center 52%;
+}
+.bay:before {
+  inset: -5% 0 16%;
+  mask: radial-gradient(ellipse 34% 90% at 50% 100%, transparent 99%, black);
+}
+.bay i {
+  inset: -10% auto 0 10%;
+  width: 13%;
+}
+.bay i + i {
+  left: auto;
+  right: 10%;
+}
+.bay:nth-child(1) {
+  z-index: 4;
+}
+.bay:nth-child(2) {
+  z-index: 3;
+  transform: scale(0.72);
+}
+.bay:nth-child(3) {
+  z-index: 2;
+  transform: scale(0.54);
+}
+.bay:nth-child(4) {
+  z-index: 1;
+  transform: scale(0.4);
+}
+.corridor {
+  background:
+    linear-gradient(120deg, #ede1cb88, #fff1dbda 42%, #e3caa58c),
+    url(./materials/plaster.webp) center/560px;
+}
+.corridor:before,
+.corridor:after {
+  width: 6%;
+  background: url(./materials/pillar.webp) center/160% 100%;
+}
+.domains li {
+  background:
+    linear-gradient(#fff7e8de, #fffbf3ed), url(./materials/plaster.webp);
+  border: 5px ridge #946744;
+  box-shadow:
+    5px 7px 13px #351c0f44,
+    inset 0 0 16px #5b31152b;
+}
+#heritage,
+#contact {
+  background:
+    linear-gradient(95deg, #f7e8d9ab, #faedcb66),
+    url(./materials/plaster.webp) center/500px;
+  color: #38251b;
+}
+#heritage .eyebrow {
+  color: #893609;
+}
+#heritage .arcade,
+#contact .arcade {
+  opacity: 1;
+  inset: 0 -2%;
+  height: 100%;
+}
+.arcade i {
+  background:
+    linear-gradient(#ffffff22, #fff5dcaa),
+    var(--courtyard) center 72% / cover,
+    #ffefd0;
+  box-shadow:
+    0 0 0 5px #664427,
+    0 0 0 13px #d8b589,
+    0 0 0 18px #826045,
+    inset 8px 10px 20px #2b150b77;
+}
+#heritage .wrap,
+#contact .wrap {
+  background: #fffaecf5;
+  padding: 4%;
+  box-shadow: 4px 8px 24px #29160e50;
+  border: 1px solid #aa8860;
+  width: min(79%, 1130px);
+}
+#leadership,
+#founders {
+  background:
+    linear-gradient(
+      112deg,
+      #56341a44,
+      #fff3de88 33%,
+      #fff6dfac 60%,
+      #e3d3b780 60%
+    ),
+    url(./materials/plaster.webp) center/520px;
+}
+#leadership {
+  border-top-color: #724c31;
+}
+#astra {
+  background:
+    linear-gradient(112deg, #291209cf, #53240b99),
+    url(./materials/teak.webp) center/300px;
+}
+#astra .wrap {
+  background: #361e12e8;
+  padding: 4%;
+  border: 6px ridge #99643c;
+}
+#founders li {
+  box-shadow:
+    inset 1px 2px 3px #4a2e2161,
+    1px 1px 1px #fff2d794;
+}
+#founders .portrait {
+  border-color: #805131;
+}
+#founders h3 {
+  background: linear-gradient(120deg, #b38c56, #e8cf9c, #cda977);
+}
+@media (max-width: 740px) {
+  .colonnade {
+    height: 36svh;
+  }
+  .corridor:before,
+  .corridor:after {
+    width: 4%;
+  }
+  #heritage .wrap,
+  #contact .wrap {
+    width: 87%;
+    padding: 7%;
+  }
+  #contact h2 {
+    font-size: 36px;
+  }
+  #astra .wrap {
+    padding: 10% 6%;
+  }
+}
+/* Continue the floor, side walls and beam ceiling beyond the far wall. */
+.facade {
+  background:
+    linear-gradient(100deg, #291b13a6, #ffdda247 55%, #49250da1),
+    url(./materials/blocks.webp) center/480px;
+}
+.facade:before,
+.facade:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.facade:before {
+  background:
+    repeating-linear-gradient(
+      #24160cc7 0 8px,
+      #835337a6 9px 13px,
+      #381f11a3 14px 52px
+    ),
+    url(./materials/teak.webp) center/260px;
+  clip-path: polygon(0 0, 100% 0, 50% 50%);
+}
+.facade:after {
+  background:
+    linear-gradient(113deg, #24160e9e, #ffe5bb4d 48%, #38271a77),
+    url(./materials/blocks.webp) center/740px;
+  clip-path: polygon(50% 50%, 100% 100%, 0 100%);
+  z-index: -1;
+}
+.chamber {
+  background: none;
+}
+.chamber .pavement {
+  inset: 50% -65% -55%;
+  clip-path: inset(31.42% 0 0);
+}
+.chamber .pavement:after {
+  background:
+    linear-gradient(115deg, #4524117a 38%, transparent 39% 48%, #2e1c1088 49%),
+    linear-gradient(#2b180bcf 31%, transparent 42%);
+}
+.backwall {
+  box-shadow:
+    inset 0 55px 45px #321c1699,
+    inset 0 -12px 18px #34211188,
+    0 0 60px #230f07c7;
+}
+.inner-frame:before {
+  inset: -30% -60% 0;
+  mask: radial-gradient(
+    ellipse 22% 95% at 50% 100%,
+    transparent 96%,
+    black 96.3%
+  );
+  filter: brightness(0.74);
+}
+.exhibit {
+  z-index: 1;
+}
+.inner-frame i {
+  top: -10%;
+}
+@media (max-width: 800px) {
+  .inner-frame:before {
+    inset: -10% -60% 0;
+  }
+  .inner-frame i {
+    top: 0;
+  }
+}
+#domains {
+  width: min(83%, 1300px);
+}
+.colonnade {
+  background-position:
+    center,
+    center 77%;
+  background-size:
+    auto,
+    65% auto;
+  background-repeat: no-repeat;
+}
+.colonnade:before {
+  top: 65%;
+  bottom: -42%;
+  background-size: auto, 370px;
+}
+.bay:before {
+  mask: radial-gradient(
+    ellipse 34% 90% at 50% 100%,
+    transparent 99%,
+    black 99.4%
+  );
+  inset: -7% 0 14%;
+  box-shadow: inset 0 -12px 14px #4227158a;
+}
+.bay i {
+  filter: drop-shadow(8px 9px 5px #2518099c);
+}
+#astra {
+  background:
+    linear-gradient(110deg, #2a1308aa, #512713cc),
+    url(./materials/teak.webp) left 24%/660px auto;
+}
+#staff {
+  border-top: 1px solid #bb9870;
+}
+@media (max-width: 800px) {
+  .colonnade {
+    background-size: auto, cover;
+  }
+  .bay:before {
+    mask: radial-gradient(ellipse 39% 87% at 50% 100%, transparent 99%, black);
+  }
+  #domains {
+    width: 88%;
+  }
+}
