@@ -1,6 +1,8 @@
-# Proposed frontend architecture
+# Frontend architecture
 
-All choices below await implementation and review. No dependencies are installed by Phase 00.
+The MVP uses React 19, TypeScript, Vite 7, Tailwind CSS 4, Lucide React, GSAP ScrollTrigger and native CSS. See the [README](../README.md) for commands. The static entry uses client rendering with a minimal noscript identity. Prerendering and CI remain proposals. The server must serve the built directory at the configured base with appropriate static MIME types. No routing rewrites or runtime API are required.
+
+The header owns scroll tracking and disclosure state. Page sections share typed data, headings and profile rendering. CSS handles ambient motion with pause and reduced-motion controls. GSAP matchMedia reverts scroll effects on cleanup and preference changes. The following design rationale and directory plan date from Phase 00.
 
 ## Delivery and content
 

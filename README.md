@@ -1,10 +1,14 @@
 # CIKS_Website
 
-CIKS Website is the planned English, single-page departmental website for the **Centre for Indian Knowledge Systems (CIKS)** at Parul University in Vadodara, Gujarat, India. It will present the centre’s academic work and its associated student collective and working lab, A.S.T.R.Ā.
+CIKS Website is an English, single-page departmental website for the **Centre for Indian Knowledge Systems (CIKS)** at Parul University in Vadodara, Gujarat, India. It presents the centre’s academic work and its associated student collective and working lab, A.S.T.R.Ā.
 
-**Phase 00 — Repository audit and project foundation.** This repository contains project guidance and planning documents. There is no application, build or deployment process yet. Phase 01 covers visual identity and the design system.
+**MVP for review — Phases 01–11.** The single page includes the banyan courtyard, introduction, vision, mission, knowledge domains, Vadodara heritage, director, staff, collective, twelve founders, contact and footer. Artwork, text branding and unconfirmed entries are temporary. University review and production release remain outstanding.
 
-The proposed static frontend uses React, TypeScript, Vite and Tailwind CSS, with native CSS, GSAP and ScrollTrigger for motion, SVG and responsive WebP/AVIF imagery. Planned tooling includes ESLint, Prettier, Playwright and GitHub Actions.
+## Local development
+
+Use Node.js 22.12+ or 24 and npm. Run `npm install` (or `npm ci` from the lockfile) and `npm run dev`. Use `npm run check` and `npm run lint` for TypeScript and ESLint. Run `npm run build` to produce static files in `dist/`, then `npm run preview`. With the preview running, use `npm run smoke` in a second terminal. The suite defaults to port 4173 and system Chromium or Playwright Chromium. Set `CHROME_PATH` for a different executable.
+
+Build with `VITE_BASE=/ciks/ npm run build` for an example nested path. Match the actual host directory and pass the matching URL to `npm run smoke -- http://localhost:4173/ciks/`. The default base is `/`.
 
 ## Documentation index
 

@@ -10,3 +10,5 @@
 | Start with CSS and reserve GSAP for coordinated effects | Limit script cost and preserve the static frame | Proposed | Motion prototype and profiling |
 | Defer palette roles and university logo selection | Source variants and contrast remain unverified | Pending | Original marks and Phase 01 review |
 | Keep Phase 00 documentation-only | Agree on requirements before implementation | Confirmed | Separate authorization for later phases |
+
+The authorized MVP sprint implemented the static stack and motion proposal in [architecture](ARCHITECTURE.md). Missing original marks and unapproved figurative art led to text branding and a replaceable botanical scene. Hosting and release decisions remain open.

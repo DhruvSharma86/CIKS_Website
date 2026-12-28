@@ -6,7 +6,7 @@ The clean local branch `work` matched fetched `origin/main` at `e99e052` in `Dhr
 
 Phase 00 review passed for all eleven intended documents and 30 local links. Terminology and supplied facts matched the brief. Proposals and outstanding approvals were identified. Diff and whitespace checks found no unintended changes or credentials. No original assets were present to modify. The feature branch was verified before commit.
 
-No application exists at this phase. Build, browser, accessibility, performance, motion and deployment results are unavailable.
+Phase 00 preceded implementation. Build, browser, accessibility, performance, motion and deployment results are unavailable.
 
 ## Future validation procedures
 
@@ -23,3 +23,12 @@ Record revision, environment, tools, steps, expected and observed results, defec
 | Content accuracy | Compare every published field, spelling, count, link and claim with the approved revision in the [content register](CONTENT_REGISTER.md). Obtain reviewer sign-off. |
 | Asset integrity | Compare original checksums, confirm permissions and inspect delivered variants, transparency, aspect ratios, attribution and fallback formats. Exclude private references. |
 | Deployment compatibility | Serve the built site at root and nested paths. Check fragment entry, refresh, case-sensitive URLs, MIME types, caching and security policy. Confirm rollback and approval before release, then repeat smoke checks at the authorized URL. |
+
+## MVP sprint results
+
+TypeScript, ESLint and Vite production builds passed. The [Playwright smoke suite](../tests/smoke.mjs) passed on Chromium 156.0.8078.79 for both root and nested `/ciks/` builds. See the [README](../README.md) for commands.
+
+- 320×640, 360×800, 390×844, 768×1024, 1024×768 and 1440×900 showed zero horizontal overflow, no measured heading clipping, visible hero actions and expected founder column counts.
+- Verified keyboard skip link, menu activation, Escape, touch navigation, anchor offsets, return to top, twelve founders, leadership and staff placeholders, image loading and console errors.
+- Verified pause and resume, parallax and cleanup across two reduced-motion switches. Automated axe WCAG A/AA tag scans reported no violations at 390 and 1440 after correcting the home link name.
+- Real-device, Safari, Firefox, screen reader, full manual WCAG review, field performance and university hosting validation remain open. No Core Web Vitals compliance claim.

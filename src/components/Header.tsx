@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { centre, nav, university } from "../data/site";
+import { nav, university } from "../data/site";
 export function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -47,7 +47,6 @@ export function Header() {
         <a
           href="#top"
           className="brand"
-          aria-label={"CIKS " + university + " home — " + centre}
           onClick={() => setOpen(false)}
         >
           <strong>CIKS</strong>

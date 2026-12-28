@@ -1,0 +1,135 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+const browser = await chromium.launch({
+  executablePath:
+    process.env.CHROME_PATH ||
+    (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined),
+});
+const errors = [];
+try {
+  const page = await browser.newPage({
+    reducedMotion: "reduce",
+    hasTouch: true,
+  });
+  page.setDefaultTimeout(5000);
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text() + m.location().url);
+  });
+  page.on("response", (r) => {
+    if (r.status() >= 400) errors.push(r.url());
+  });
+  await page.goto(process.argv[2] || "http://localhost:4173/", {
+    waitUntil: "networkidle",
+  });
+  await page.evaluate(() => document.fonts.ready);
+  assert.equal(await page.locator("#founders li").count(), 12);
+  assert.match(await page.innerText("#staff"), /awaiting confirmation/);
+  assert.match(await page.innerText("#leadership"), /Name pending/);
+  assert(
+    await page.evaluate(
+      () =>
+        [...document.images].every((i) => i.naturalWidth > 0) &&
+        [...document.links].every((a) =>
+          document.getElementById(a.hash.slice(1)),
+        ),
+    ),
+  );
+  await page.keyboard.press("Tab");
+  assert.equal(await page.locator(":focus").innerText(), "Skip to content");
+  await page.keyboard.press("Enter");
+  await page.evaluate(() => scrollTo(0, 0));
+  const menu = page.locator("header button");
+  for (const [width, height] of [
+    [320, 640],
+    [360, 800],
+    [390, 844],
+    [768, 1024],
+    [1024, 768],
+    [1440, 900],
+  ]) {
+    await page.setViewportSize({ width, height });
+    const metrics = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - innerWidth,
+      columns: getComputedStyle(
+        document.querySelector(".profiles"),
+      ).gridTemplateColumns.split(" ").length,
+      cta: document.querySelector(".actions").getBoundingClientRect().bottom,
+      clipped: [...document.querySelectorAll("h1,h2,h3,.brand")]
+        .filter((h) => h.scrollWidth > h.clientWidth + 1)
+        .map((h) => h.innerText),
+    }));
+    console.log(width, metrics);
+    assert.equal(metrics.overflow, 0);
+    assert.equal(
+      metrics.columns,
+      width < 350 ? 1 : width <= 960 ? 2 : width <= 1100 ? 3 : 4,
+    );
+    assert(metrics.cta <= height);
+    assert.deepEqual(metrics.clipped, []);
+    if (await menu.isVisible()) {
+      await menu.tap();
+      assert.equal(await menu.getAttribute("aria-expanded"), "true");
+      await page.keyboard.press("Escape");
+      assert.equal(await menu.getAttribute("aria-expanded"), "false");
+      await menu.focus();
+      await page.keyboard.press("Enter");
+      await page.locator('nav a[href="#founders"]').tap();
+      assert.equal(await menu.getAttribute("aria-expanded"), "false");
+      assert.equal(new URL(page.url()).hash, "#founders");
+      await page.locator("footer a").click();
+      await page.evaluate(() => scrollTo(0, 0));
+    }
+    if (width === 390 || width === 1440) {
+      await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+      const issues = await page.evaluate(async () =>
+        (
+          await window.axe.run({
+            runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+          })
+        ).violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+      );
+      if (issues.length) errors.push(issues);
+    }
+  }
+  for (const a of await page.locator("nav a,.actions a,footer a").all()) {
+    const hash = await a.getAttribute("href");
+    await a.click();
+    await page.waitForURL((url) => url.hash === hash);
+    const top = await page
+      .locator(hash)
+      .evaluate((e) => e.getBoundingClientRect().top);
+    assert(hash === "#top" ? top === 0 : top >= 85, hash + " " + top);
+  }
+  assert(await page.evaluate(() => document.getAnimations().length === 0));
+  for (let n = 0; n < 2; n++) {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.waitForFunction(
+      () => document.querySelector(".canopy").getAnimations().length === 1,
+    );
+    await page.locator(".motion").click();
+    assert.equal(
+      await page
+        .locator(".canopy")
+        .evaluate((e) => getComputedStyle(e).animationPlayState),
+      "paused",
+    );
+    await page.locator(".motion").click();
+    await page.evaluate(() => scrollTo({ top: 400, behavior: "instant" }));
+    await page.waitForFunction(() =>
+      document
+        .querySelector(".architecture")
+        .style.transform.includes("translate"),
+    );
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.waitForFunction(
+      () => !document.querySelector(".architecture").style.transform,
+    );
+    await page.evaluate(() => scrollTo(0, 0));
+  }
+  assert.deepEqual(errors, []);
+  console.log("Passed Chromium", browser.version());
+} finally {
+  await browser.close();
+}
