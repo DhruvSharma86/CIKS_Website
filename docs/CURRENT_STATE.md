@@ -1,9 +1,9 @@
-# Current implementation · V13
+# Current implementation · V14
 
-Branch `feature/ciks-v8-knowledge-book` builds on 4e04392. The local recovery branch is `recovery/library-4e04392`. Check git status and the active revision before editing.
+Branch `feature/ciks-v14-library-restoration` starts at the merged V13 revision fd20f94. Local recovery branch `recovery/v13-fd20f94` preserves that base.
 
-Gurukul → About → heritage doorway → spatial library and one CIKS book → Vision and Mission → eleven-domain index with optional chapters → close and withdraw → chessboard leadership → eight A.S.T.R.Ā founding pawns → Contact.
+Gurukul → About → doors → illustrated study with Vision and Mission on the wall → closed CIKS book → eleven-domain index and optional chapters → close and withdraw → chessboard leadership → eight founding pawns → Contact.
 
-The older study image included its own book. Separate transforms for the room and manuscript broke perspective, while clipped CSS leaves, eight strips and a timed HTML swap disconnected the print from the paper. The live route now uses a shared perspective scene and double-sided paper geometry. See [architecture](ANIMATION_ARCHITECTURE.md).
+The original study.webp is approved for this revision and used in both builds. The wall and desk are projected illustration layers. The physical book retains the V13 WebGL renderer. Review [camera and interaction details](ANIMATION_ARCHITECTURE.md) and [editing guidance](MANUAL_EDITING_GUIDE.md).
 
-The doorway and approved chessboard are existing artwork. The transition to the latter uses native section scrolling. Shelf contents are textured wall surfaces. Contact and page shadows are approximations. AI studies remain review-only. Copy, portraits and institutional approvals remain pending. Check real mobile GPUs and Safari before release.
+The artwork has a fixed viewpoint. The tablet and phone camera crops and pans to keep the frames usable. Fine tabletop details soften in close-up. Reduced motion and missing WebGL use the semantic reading path. Institutional draft text, portrait approvals and clearance for other review illustrations remain separate. Verify on real mobile devices and Safari before release.

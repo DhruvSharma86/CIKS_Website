@@ -1,29 +1,35 @@
 import * as T from "three";
 import { library } from "../data/animation";
-import { materials, furnish, positionCamera, ease } from "./room";
+import { materials, illuminate, positionCamera, ease, pose } from "./room";
 import { buildBook } from "./book";
 
-export async function createScene(canvas: HTMLCanvasElement) {
+export async function createScene(
+  canvas: HTMLCanvasElement,
+  painting: HTMLElement,
+) {
+  const study = new Image();
+  study.src = new URL("../art/study.webp", import.meta.url).href;
   const [art] = await Promise.all([
     materials(),
+    study.decode(),
     document.fonts.load("600 44px Cormorant Garamond", "Vijñāna"),
   ]);
   const renderer = new T.WebGLRenderer({
     canvas,
     antialias: false,
-    alpha: false,
+    alpha: true,
     powerPreference: "low-power",
   });
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(50, 1, 0.03, 30);
-  scene.background = new T.Color(0x482413);
-  const resizeTable = furnish(scene, art);
+
+  illuminate(scene);
   const book = buildBook(scene, art);
   let last = "";
   function resize(w: number, h: number) {
     last = "";
     camera.aspect = w / h;
-    resizeTable(camera.aspect);
+
     renderer.setPixelRatio(
       Math.min(
         devicePixelRatio,
@@ -35,20 +41,19 @@ export async function createScene(canvas: HTMLCanvasElement) {
   }
   function draw(t: number, chapter: number, selected: number) {
     const open = ease(library.open, t) * (1 - ease(library.close, t));
-    const turn = ease(library.turn, t);
+    const view = pose(t);
     const key = [
-      ease(library.enter, t),
-      ease(library.approach, t),
-      ease(library.withdraw, t),
+      view.pan,
+      view.move,
+      view.entry,
       open,
-      turn,
       chapter,
       selected,
     ].join();
     if (key === last) return;
     last = key;
-    positionCamera(camera, t, open);
-    book(open, turn, chapter, selected);
+    positionCamera(camera, painting, view, open);
+    book(open, chapter, selected);
     renderer.render(scene, camera);
   }
   function dispose() {

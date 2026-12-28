@@ -38,3 +38,7 @@ Supersedes the standalone Vision & Mission room. Palace entrance doors now open 
 ## V13 shared scene
 
 Use an isolated dynamic Three.js module for the library and physical book. Flat image scaling could not reconcile a frontal wall and an overhead table. CSS strips and midpoint swaps failed to preserve ink across a curved two-sided leaf. Keep the existing React content, GSAP scroll infrastructure and chessboard. Accept the separate WebGL download and keep a semantic fallback. See [geometry and lifecycle](ANIMATION_ARCHITECTURE.md).
+
+## V14 wall statements and direct index
+
+Restore the approved illustrated study and retain the V13 physical volume. Register the perspective camera to the painted desk and split the picture along its carved lip. Use real scene-relative buttons and a native reading dialog for Vision and Mission. Remove the introductory sheet and its scroll interval. Start with the eleven-domain index and reserve the flexible leaf for explicit chapter turns.

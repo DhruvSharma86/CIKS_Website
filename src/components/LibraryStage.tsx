@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { library } from "../data/animation";
+import { library, study } from "../data/animation";
 import { domains } from "../data/domains";
 import { draft } from "../data/site";
 import "./library.css";
@@ -8,6 +8,35 @@ export function LibraryStage() {
   return (
     <div className="passage" data-end={library.end}>
       <div className="facade">
+        <div
+          className="study-painting"
+          style={{ width: study.width, height: study.height }}
+        >
+          <div className="study-rear">
+            {study.frames.map(({ id, title, y }) => (
+              <button
+                key={id}
+                className="wall-frame"
+                data-statement={id}
+                style={{
+                  left: study.frameX - study.frameWidth / 2,
+                  top: y - study.frameHeight / 2,
+                  width: study.frameWidth,
+                  height: study.frameHeight,
+                }}
+                aria-haspopup="dialog"
+                aria-label={"Read " + title}
+              >
+                <span>
+                  <b>{title}</b>
+                  <em>Read statement →</em>
+                </span>
+              </button>
+            ))}
+          </div>
+          <div className="desk-details" aria-hidden="true" />
+          <div className="study-apron" />
+        </div>
         <canvas className="library-view" aria-hidden="true" />
         <div className="exterior" aria-hidden="true">
           <div className="pavement" />
@@ -35,24 +64,24 @@ export function LibraryStage() {
         </div>
         <div className="book-actions" hidden>
           <button data-reader>Read text</button>
-          <a href="#domains">Index →</a>
-          <a href="#vision">← Vision</a>
           <button data-back>← Index</button>
         </div>
         <dialog aria-label="Knowledge Book">
           <form method="dialog">
-            <button>Close ×</button>
+            <button autoFocus>Close ×</button>
           </form>
           <div />
         </dialog>
       </div>
       <div className="library-text wrap">
         <section id="vision">
-          <small>Draft for review</small>
-          <h2>Vision</h2>
-          <p>{draft.vision}</p>
-          <h2>Mission</h2>
-          <p>{draft.mission}</p>
+          {study.frames.map(({ id, title }) => (
+            <div key={id} data-copy={id}>
+              <small>Draft for review</small>
+              <h2>{title}</h2>
+              <p>{draft[id]}</p>
+            </div>
+          ))}
         </section>
         <section id="domains">
           <h2>Indian Knowledge Domains</h2>

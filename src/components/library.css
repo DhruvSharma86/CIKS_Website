@@ -87,10 +87,7 @@
 }
 .facade dialog {
   margin: auto;
-  padding: 20px 6%;
-  background: #fff5de;
   color: #481915;
-  max-width: min(92vw, 720px);
   max-height: 78svh;
   overflow: auto;
   overscroll-behavior: contain;
@@ -99,12 +96,6 @@
   position: sticky;
   top: 0;
   text-align: right;
-}
-.facade dialog button {
-  background: #641b20;
-}
-.facade dialog::backdrop {
-  background: #1f0906ac;
 }
 .passage :is(dialog, .library-text) li {
   margin: 1.5em auto;
@@ -131,4 +122,250 @@
 .passage #vision small,
 .facade dialog small {
   color: #602014;
+}
+.study-painting {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.study-rear,
+.study-apron {
+  position: absolute;
+  inset: 0;
+  background: url(../art/study.webp) center / 100% 100%;
+}
+.study-rear {
+  transform: translateY(calc(-1 * var(--rise)));
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    calc(916px + var(--splay)) 100%,
+    calc(916px + var(--splay)) calc(682px + 2 * var(--rise)),
+    916px 681px,
+    910px 683px,
+    902px 693px,
+    892px 695px,
+    807px 695px,
+    800px 687px,
+    759px 686px,
+    753px 681px,
+    763px 659px,
+    761px 652px,
+    706px 652px,
+    686px 652px,
+    675px 649px,
+    620px 649px,
+    605px 659px,
+    597px 660px,
+    583px 674px,
+    544px 673px,
+    548px 686px,
+    543px 695px,
+    538px 704px,
+    calc(538px - var(--splay)) calc(705px + 2 * var(--rise)),
+    calc(538px - var(--splay)) 100%,
+    0 100%
+  );
+}
+.study-apron {
+  transform-origin: 727px 705px;
+  transform: translateY(var(--rise)) scaleX(var(--lip-scale));
+  clip-path: polygon(
+    537px 705px,
+    887px 705px,
+    916px 682px,
+    916px 100%,
+    537px 100%
+  );
+}
+.wall-frame {
+  pointer-events: auto;
+}
+.study-painting[inert] .wall-frame {
+  pointer-events: none;
+}
+.library-view {
+  position: relative;
+  pointer-events: none;
+}
+.wall-frame {
+  position: absolute;
+  padding: 12px;
+  background: linear-gradient(
+    134deg,
+    #d49a58,
+    #643216 20%,
+    #3c190b 85%,
+    #a26834
+  );
+  border: 4px ridge #824923;
+  box-shadow:
+    inset 0 0 0 2px #401806,
+    inset 0 0 0 5px #ae7335,
+    5px 9px 12px #170701cb;
+  color: #53220d;
+  cursor: pointer;
+  transition:
+    transform 0.24s ease,
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
+}
+.wall-frame span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 5px double #ae7130;
+  background:
+    linear-gradient(110deg, #ffe7a857, #ffdf9a44),
+    url(../materials/plaster.webp) center/cover;
+  box-shadow: inset 0 2px 14px #4b200e99;
+}
+.wall-frame span:before,
+.wall-frame span:after {
+  content: "✥";
+  position: absolute;
+  top: calc(50% - 21px);
+  font:
+    36px/42px Georgia,
+    serif;
+  color: #9a5421;
+}
+.wall-frame span:before {
+  left: 35px;
+}
+.wall-frame span:after {
+  right: 35px;
+}
+.wall-frame b {
+  font:
+    600 62px/1 "Cormorant Garamond",
+    serif;
+}
+.wall-frame em {
+  font:
+    600 19px/1.5 Georgia,
+    serif;
+  letter-spacing: 0.05em;
+}
+.wall-frame:is(:hover, :focus-visible, :active) {
+  transform: perspective(900px) translateZ(10px) scale(1.03);
+  border-color: #f2be68;
+  box-shadow:
+    inset 0 0 0 2px #653311,
+    inset 0 0 0 5px #eebb68,
+    7px 15px 20px #120502e6;
+}
+.wall-frame:focus-visible {
+  outline: 4px solid #ffe5a1;
+  outline-offset: 4px;
+}
+html:has(.facade dialog[open]) {
+  overflow: hidden;
+}
+.facade dialog {
+  width: min(92vw, 620px);
+  padding: clamp(24px, 4vw, 50px);
+  background:
+    linear-gradient(#fff0d5df, #fae4bfda),
+    url(../materials/plaster.webp) center/cover;
+  border: 8px ridge #8c4821;
+  outline: 3px double #ad702f;
+  outline-offset: -19px;
+  box-shadow:
+    0 20px 60px #13060380,
+    inset 0 0 45px #91532a60;
+}
+.facade dialog button {
+  background: #641b20;
+  padding: 10px 16px;
+  border: 2px solid #d8a360;
+}
+.facade dialog::backdrop {
+  background: #17090470;
+}
+.facade dialog h2 {
+  margin: 0.18em 0 0.38em;
+  color: #692116;
+}
+.facade dialog[data-statement] p {
+  font:
+    500 clamp(1.15rem, 2.2vw, 1.5rem)/1.6 Georgia,
+    serif;
+}
+/* Borrow the unoccupied walnut panel of the original illustration for the desk. */
+.passage.guided .facade:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, #d884434d, #8b350f21 55%, #19030355),
+    url(../art/study.webp) 93% 22%/405% 245%;
+  filter: brightness(1.55);
+  transform: scale(var(--grain, 1));
+}
+/* Contact pools at the feet of the stack, inkpot, lamp and scrolls. */
+.study-painting:before {
+  content: "";
+  position: absolute;
+  left: 537px;
+  top: 613px;
+  width: 380px;
+  height: 110px;
+  transform: translateY(calc(-1 * var(--rise)));
+  background:
+    radial-gradient(ellipse 76px 10px at 57px 65px, #2b0f07b8, transparent),
+    radial-gradient(ellipse 16px 5px at 181px 43px, #2209048c, transparent),
+    radial-gradient(ellipse 45px 9px at 246px 73px, #220904eb, transparent),
+    radial-gradient(ellipse 58px 7px at 321px 82px, #220904b5, transparent);
+}
+/* Continue only the edges hidden by the old open folio. Reuse the spines
+   directly above it in the source. All positions use the study pixel grid. */
+.desk-details {
+  position: absolute;
+  transform: translateY(calc(-1 * var(--rise)));
+  left: 704px;
+  top: 648px;
+  width: 24px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    #7e400d,
+    #efb553 29%,
+    #703507 80%,
+    #934f0e
+  );
+  border-bottom: 2px solid #532909;
+  box-shadow: 1px 2px 3px #2909009e;
+}
+.desk-details:before,
+.desk-details:after {
+  content: "";
+  position: absolute;
+  background-image: url(../art/study.webp);
+  border-radius: 2px 3px 5px 3px;
+  box-shadow: 2px 3px 4px #1f080299;
+  mask-image: linear-gradient(to right, transparent, black 26px);
+}
+.desk-details:before {
+  left: -132px;
+  top: -5px;
+  width: 92px;
+  height: 17px;
+  background-position: -578px -623px;
+  filter: brightness(0.77);
+}
+.desk-details:after {
+  left: -152px;
+  top: 11px;
+  width: 99px;
+  height: 17px;
+  background-position: -571px -623px;
+  transform: rotate(1deg);
 }

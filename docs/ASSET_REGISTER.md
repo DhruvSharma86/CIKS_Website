@@ -107,3 +107,7 @@ Two AI-generated studies created for local review with OpenAI image generation. 
 | Clear wood grain, unoccupied table | exec-a8840654-e1ea-4df8-9bde-580038e5ab4a.png | src/art/wood.webp, 341 kB |
 
 The existing logo, stone and plaster are reused. All book print and edge textures are drawn locally. No portrait or institutional mark was generated.
+
+## V14 illustrated study restoration
+
+The owner selected `src/art/study.webp` (1672×941) as the approved environment for this revision. Both builds use the original bytes. CSS in src/components/library.css reconstructs the painted folio area using the vacant wood panel, adjacent book spines and shading. The wall text is live HTML. The existing plaster texture supplies parchment. No new raster assets were added. The V13 shelf and wood studies remain archived and their loader was removed. Other review artwork remains gated.
