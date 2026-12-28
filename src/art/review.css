@@ -132,7 +132,6 @@
   display: none;
 }
 .exhibit {
-  margin-block: 24svh 15svh;
   width: min(72%, 1150px);
 }
 .facade .colonnade {
@@ -144,10 +143,21 @@
   background: url(./corridor.webp) center/cover;
   transform-origin: 50% 62%;
 }
+/* A close pass behind carved timber, sampled above the door pulls. */
 .corner {
-  background: url(./hall.webp) 5.6% center/2500% 100%;
-  width: clamp(60px, 8%, 150px);
-  box-shadow: 0 0 35px #25130599;
+  background:
+    linear-gradient(90deg, #210e0799, transparent 25% 75%, #1c0b04aa),
+    url(./gate.webp) 50% 41% / max(365%, 650svh) auto,
+    #432417;
+}
+.lintel.timber {
+  background: url(./hall.webp) center 5% / 100% auto;
+}
+.lintel.carved {
+  background: url(./hall.webp) center 19.5% / 132% auto;
+}
+.lintel.stone {
+  background: url(./gate.webp) center bottom / 100% auto;
 }
 #heritage .arcade {
   background: url(./gate.webp) center/cover;
@@ -186,7 +196,6 @@
 }
 @media (max-width: 800px) {
   .exhibit {
-    margin-block: 16svh 12svh;
     width: 82%;
   }
   #leadership .chamber-wings {

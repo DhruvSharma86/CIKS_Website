@@ -48,3 +48,7 @@ Reject shiny procedural pillars, repeated ornamental bands and floating signs. U
 | Leadership | Nyay Mandir | Symmetry in a shared timber chamber |
 | A.S.T.R.Ā and founders | Maharaja Fateh Singh Museum | Warm gallery wall, timber frames and brass plates |
 | Contact | Sayaji Baug | Shaded garden path |
+
+## V6 architectural continuity
+
+Reject visible rectangular joins, duplicate posts and mismatched floors. Give the reader a still, complete view of both panels before moving past timber. The close partition must fill the stage at the scene change. Check the silhouette against both backgrounds, including reverse travel. Use lintels and sills for normal-flow chapter boundaries. These imagined rooms have independent perspective, so never align them side by side.

@@ -36,24 +36,11 @@ function plane(el: HTMLElement, distance: number, base = distance) {
   };
 }
 
-type Pose = {
-  x: number;
-  y: number;
-  z: number;
-  yaw: number;
-  pitch: number;
-  scale: number;
-};
-function view(
-  target: HTMLElement,
-  pose: Pose,
-  perspective: number,
-  angle = 0,
-  overscan = 1,
-) {
-  const { x, y, z, yaw, pitch, scale } = pose;
-  target.style.transform = `perspective(${perspective}px) translate3d(${-x}px,${-y}px,${perspective}px) rotateX(${pitch}deg) rotateY(${yaw - angle}deg) translateZ(${z - perspective}px) scale(${scale}) scaleY(${overscan})`;
+function smooth(start: number, end: number, value: number) {
+  const x = gsap.utils.clamp(0, 1, (value - start) / (end - start));
+  return x * x * (3 - 2 * x);
 }
+
 export function walkthrough() {
   const passage = document.querySelector<HTMLElement>(".passage")!;
   const find = (s: string) => passage.querySelector<HTMLElement>(s)!;
@@ -68,12 +55,8 @@ export function walkthrough() {
   const near = plane(porch, 0.76),
     threshold = plane(front, 1),
     room = plane(hall, 2.55, 1.35);
-  const bays = Array.from(next.querySelectorAll<HTMLElement>(".bay"));
-  const pose: Pose = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, scale: 1 };
   const clock = { time: 0 };
-  let width = 0,
-    angle = 0,
-    focal = 0;
+  let width = 0;
   const paint = () => {
     const t = clock.time;
     const z = forward(t);
@@ -81,34 +64,30 @@ export function walkthrough() {
     threshold(z);
     room(z);
     frame.style.transform = "scale(" + ((2.55 - z) / (1.95 - z)) * 0.568 + ")";
-    const u = gsap.utils.clamp(0, 1, (t - 1.12) / 0.56);
-    const turn = u * u * (3 - 2 * u);
-    pose.yaw = angle * turn;
-    // Rotate two neighboring walls around the viewer. The corner column
-    // covers their shared edge and travels slightly closer to the eye.
-    const cover = 1 + 0.11 * Math.sin(Math.PI * turn);
-    wall.style.opacity = turn === 1 ? "0" : "";
-    next.style.visibility = turn === 0 ? "hidden" : "";
-    if (turn === 0) wall.style.transform = "none";
-    else view(wall, pose, focal, 0, cover);
-    if (turn > 0) view(next, pose, focal, angle, cover);
-    const edge = Math.tan(((angle / 2 - pose.yaw) * Math.PI) / 180) * focal;
-    corner.style.transform =
-      "translateX(-50%) translateX(" + edge * 1.45 + "px)";
-    bays.forEach((bay, i) => {
-      const depth = 1 + i * 0.48 - 0.29 * turn;
-      bay.style.transform =
-        "translateX(" +
-        ((1 - turn) * -10) / depth +
-        "%) scale(" +
-        1 / depth +
-        ")";
-    });
+    // Only one environment is exposed. The near screen spans 180% of
+    // the viewport and covers both edges around the midpoint of its arc.
+    const progress = (t - 0.99) / (1.68 - 0.99);
+    const entering = progress >= 0.65;
+    const scene = entering ? next : wall;
+    wall.style.opacity = entering ? "0" : "";
+    next.style.visibility = entering ? "" : "hidden";
+    const amount = entering
+      ? 1 - smooth(0.65, 1, progress)
+      : smooth(0.25, 0.65, progress);
+    const yaw = (entering ? -1 : 1) * amount * (width < 801 ? 5 : 10);
+    const scale = 1 + amount * (width < 801 ? 0.14 : 0.22);
+    // Overscan the rotating surface around eye height. Its receding edge
+    // stays outside the stage even before the screen arrives.
+    scene.style.transform =
+      amount === 0
+        ? "none"
+        : `perspective(${width * 1.8}px) translateX(${-yaw * 0.45}%) rotateY(${yaw}deg) scale(${scale})`;
+    const arc = Math.PI * gsap.utils.clamp(0, 1, (progress - 0.33) / 0.64);
+    const offset = Math.cos(arc);
+    corner.style.transform = `translateX(${offset * width * 1.52}px) perspective(${width * 2}px) rotateY(${offset * -9}deg) scale(${0.92 + 0.08 * Math.sin(arc)})`;
   };
   const measure = () => {
     width = stage.clientWidth;
-    angle = width <= 800 ? 26 : width < 1100 ? 35 : 46;
-    focal = width / (2 * Math.tan((angle * Math.PI) / 360));
     paint();
   };
   const warmup = new IntersectionObserver(
@@ -125,7 +104,7 @@ export function walkthrough() {
       trigger: passage,
       start: () => "top " + getComputedStyle(stage).top,
       end: () => "+=" + (passage.offsetHeight - stage.offsetHeight),
-      scrub: 0.65,
+      scrub: 0.38,
       onRefresh: measure,
     },
   });
@@ -136,7 +115,8 @@ export function walkthrough() {
     .addLabel("cross", 0.65)
     .addLabel("arrive", 0.85)
     .addLabel("read", 0.99)
-    .addLabel("turn", 1.12)
+    .addLabel("turn", 1.1625)
+    .addLabel("occluded", 1.4385)
     .addLabel("knowledge", 1.68)
     .to(clock, { time: 1.68, duration: 1.68 }, 0)
     .fromTo(
@@ -156,94 +136,37 @@ export function walkthrough() {
   return () => {
     warmup.disconnect();
     passage.classList.remove("guided", "moving");
-    for (const node of [
-      porch,
-      front,
-      hall,
-      frame,
-      wall,
-      corner,
-      next,
-      ...bays,
-    ]) {
+    for (const node of [porch, front, hall, frame, wall, corner, next]) {
       node.hidden = false;
       node.style.removeProperty("transform");
       node.style.removeProperty("visibility");
+      node.style.removeProperty("opacity");
     }
   };
 }
 
-// Beyond the hall use short, overlapping camera moves as rooms enter normal flow.
+// A lintel travels with each native section boundary. It overlaps both
+// environments so that a background never needs to slide past its edge.
 export function connectRooms() {
-  const narrow = () => window.innerWidth < 801;
-  function chapter(
-    target: string,
-    background: string,
-    foreground: string,
-    direction: number,
-  ) {
-    const shot = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, scale: 1 };
-    const wall = document.querySelector<HTMLElement>(background)!;
-    const posts = document.querySelector<HTMLElement>(foreground)!;
-    let w = innerWidth;
-    const render = () => {
-      view(wall, shot, w * 1.7);
-      posts.style.transform =
-        "translate3d(" +
-        -shot.x * 2.4 +
-        "px,0,0) scale(" +
-        (1 + Math.abs(shot.x) / w) +
-        ")";
-    };
-    gsap
-      .timeline({
-        onUpdate: render,
-        scrollTrigger: {
-          trigger: target,
-          start: "top bottom",
-          end: "top 13%",
-          scrub: 0.6,
-          invalidateOnRefresh: true,
-          onRefresh: () => {
-            w = innerWidth;
-            render();
-          },
-        },
-      })
-      .addLabel(target.slice(1))
-      .fromTo(
-        shot,
-        {
-          x: () => direction * innerWidth * (narrow() ? 0.035 : 0.08),
-          yaw: () => direction * (narrow() ? 4 : 11),
-          z: () => -innerWidth * 0.13,
-        },
-        { x: 0, yaw: 0, z: 0, duration: 1, ease: "sine.inOut" },
-      );
-  }
-  chapter("#heritage", "#heritage .wrap", "#heritage .arcade", 1);
-  chapter("#leadership", "#leadership .wrap", ".chamber-wings", -1);
-  chapter("#astra", "#astra .wrap", "#astra .screen", 1);
-  chapter("#contact", "#contact .wrap", "#contact .arcade", -1);
-  gsap.fromTo(
-    "#founders .profiles",
-    { xPercent: -1.6, scale: 0.965 },
-    {
-      xPercent: 0,
-      scale: 1,
-      ease: "sine.out",
+  const lintels = gsap.utils.toArray<HTMLElement>(".lintel");
+  lintels.forEach((beam) => {
+    const room = beam.nextElementSibling!;
+    const backdrop = room.querySelector(".arcade,.chamber-wings,.screen");
+    const timeline = gsap.timeline({
+      defaults: { ease: "sine.inOut", duration: 1 },
       scrollTrigger: {
-        trigger: "#founders",
+        trigger: beam,
         start: "top bottom",
-        end: "top 12%",
-        scrub: 0.6,
+        end: "bottom top",
+        scrub: true,
       },
-    },
-  );
-  return () =>
-    document
-      .querySelectorAll<HTMLElement>(
-        "#heritage .wrap,#heritage .arcade,#leadership .wrap,.chamber-wings,#astra .wrap,#astra .screen,#contact .wrap,#contact .arcade",
-      )
-      .forEach((el) => el.style.removeProperty("transform"));
+    });
+    timeline.fromTo(beam, { scaleY: 1 }, { scaleY: 1.55, scaleX: 1.06 }, 0);
+    if (backdrop) {
+      timeline.fromTo(backdrop, { scale: 1.12 }, { scale: 1 }, 0);
+    }
+    if (room.id === "founders") {
+      timeline.fromTo("#founders .profiles", { scale: 0.97 }, { scale: 1 }, 0);
+    }
+  });
 }
