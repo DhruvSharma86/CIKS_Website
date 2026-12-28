@@ -1,0 +1,12 @@
+# Decision log
+
+| Decision | Rationale | Status | Open dependency |
+| --- | --- | --- | --- |
+| Lead with university and departmental identity, place the collective within CIKS | Preserve institutional context | Confirmed | Official brand rules and originals |
+| Use Living Heritage and a stationary teaching group | Connect Vadodara with learning while keeping attention on the lesson | Direction approved | Artwork, permissions and crop review |
+| Keep one document, native scrolling and all founders directly visible | Support direct links and predictable reading | Confirmed | Final labels and layout |
+| Target WCAG 2.2 AA and motion fallbacks | Keep content usable across input modes | Required | Manual and automated evidence after implementation |
+| Prefer a static build and typed local content | Fit flexible university paths with little operational overhead | Proposed | Hosting details and stack review |
+| Start with CSS and reserve GSAP for coordinated effects | Limit script cost and preserve the static frame | Proposed | Motion prototype and profiling |
+| Defer palette roles and university logo selection | Source variants and contrast remain unverified | Pending | Original marks and Phase 01 review |
+| Keep Phase 00 documentation-only | Agree on requirements before implementation | Confirmed | Separate authorization for later phases |

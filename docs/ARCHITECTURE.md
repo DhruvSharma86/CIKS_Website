@@ -1,0 +1,49 @@
+# Proposed frontend architecture
+
+All choices below await implementation and review. No dependencies are installed by Phase 00.
+
+## Delivery and content
+
+Use Vite for a static production bundle with a configurable base path. Support a university subdomain at the root or a nested directory. Resolve assets through imports or the configured base, avoid hard-coded root paths and use fragment links within one document. Test direct anchor loads under both configurations. Confirm university URL, cache policy, security headers and MIME support before release.
+
+React would separate page sections and shared elements. TypeScript would check local data records for profiles, domains and links. Keep stable section IDs and reviewed content separate from presentation. Omit unapproved fields and avoid publishing placeholders. Evaluate build-time HTML prerendering to retain core content before hydration and limit client work. No application server or router is needed for the proposed page.
+
+Tailwind CSS could map verified tokens to responsive utilities. Keep bespoke artwork rules in scoped styles and avoid repeating long utility combinations. Use semantic native elements first.
+
+## Media and motion
+
+Keep source masters and private references outside the public bundle. Publish only approved derivatives. Use sanitized SVG for suitable vector details and responsive AVIF with WebP fallback for raster art. Supply intrinsic dimensions, sizes and source sets. Prioritize the initial hero image and defer lower images.
+
+Start with static content and native CSS for simple transitions. Load GSAP and ScrollTrigger only where coordinated timelines justify their cost. Scope effects to sections, animate transforms and opacity, pause offscreen work and dispose of listeners and timelines on unmount or breakpoint changes. Bypass motion for reduced-motion preferences, including changes during a session. Never intercept scrolling. Follow [art direction](ART_DIRECTION.md) for layer boundaries.
+
+## Tooling and proposed structure
+
+Use ESLint for code issues, Prettier for formatting and Playwright for cross-browser flows. GitHub Actions could run frozen installs, type checks, lint, formatting checks, builds and browser checks on reviewed changes. Keep deployment separate. Select versions and a lockfile during initialization.
+
+Create paths only as needed. Only the root documents and documentation directory are part of Phase 00.
+
+```text
+CIKS_Website/
+  AGENTS.md
+  README.md
+  docs/
+  public/
+    assets/
+      branding/
+      hero/
+      director/
+      staff/
+      founders/
+      heritage/
+  src/
+    components/
+    sections/
+    animations/
+    data/
+    hooks/
+    styles/
+    utils/
+  tests/
+  .github/
+    workflows/
+```
