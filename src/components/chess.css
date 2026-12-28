@@ -99,11 +99,14 @@
 .chess-profile {
   background: linear-gradient(
     115deg,
-    rgb(32 15 7 / 0.82),
-    rgb(44 21 10 / 0.68)
+    rgb(32 15 7 / 0.84),
+    rgb(44 21 10 / 0.72)
   );
-  border-left: 2px solid #d4a65a;
-  padding: clamp(20px, 2.8vw, 34px);
+  border-left: 3px solid #d4a65a;
+  padding: clamp(28px, 3.6vw, 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   text-shadow: 0 1px 6px rgb(12 5 2 / 0.72);
   backdrop-filter: blur(4px);
 }
@@ -111,20 +114,20 @@
 .chess-profile-badge {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 16px;
+  margin-bottom: 22px;
 }
 
 .chess-piece-emblem {
-  width: 34px;
-  height: 44px;
+  width: 44px;
+  height: 56px;
   color: #ecc880;
   flex-shrink: 0;
 }
 
 .chess-piece-name {
   display: block;
-  font: 600 13px/1 var(--font-sans);
+  font: 600 15px/1 var(--font-sans);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #f4cf88;
@@ -132,16 +135,16 @@
 
 .chess-piece-hint {
   display: block;
-  margin-top: 3px;
-  font: 400 12px/1.2 var(--font-sans);
-  color: rgb(247 224 180 / 0.78);
+  margin-top: 4px;
+  font: 400 14px/1.2 var(--font-sans);
+  color: rgb(247 224 180 / 0.82);
 }
 
 .chess-profile-body {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
-  align-items: flex-start;
+  gap: clamp(22px, 2.4vw, 34px);
+  align-items: center;
 }
 
 .chess-portrait-mount {
@@ -160,28 +163,28 @@
 
 .chess-profile-copy {
   flex: 1;
-  min-width: 220px;
+  min-width: 240px;
 }
 
 .chess-eyebrow {
   display: block;
-  font: 600 12px/1.2 var(--font-sans);
+  font: 600 14px/1.2 var(--font-sans);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #f4cc83;
-  margin-bottom: 6px;
+  margin-bottom: 12px;
 }
 
 .chess-profile h3 {
-  font: 600 clamp(28px, 3vw, 44px)/1.08 var(--font-serif);
+  font: 600 clamp(34px, 3.8vw, 56px)/1.06 var(--font-serif);
   color: #fff6e6;
-  margin: 0 0 8px;
+  margin: 0 0 12px;
 }
 
 .chess-designation {
-  font: 500 16px/1.45 var(--font-sans);
+  font: 500 clamp(17px, 1.5vw, 22px)/1.42 var(--font-sans);
   color: #f0d095;
-  margin: 0 0 10px;
+  margin: 0 0 14px;
 }
 
 .chess-designation span {
@@ -202,17 +205,17 @@
 }
 
 .chess-quote {
-  margin: 10px 0;
-  padding-left: 14px;
+  margin: 14px 0;
+  padding-left: 18px;
   border-left: 2px solid #cfa152;
-  font: italic 500 clamp(17px, 1.4vw, 22px)/1.45 var(--font-serif);
+  font: italic 500 clamp(19px, 1.75vw, 27px)/1.42 var(--font-serif);
   color: #fff6e6;
 }
 
 .chess-bio {
-  font: 400 14px/1.55 var(--font-sans);
-  color: rgb(251 243 227 / 0.85);
-  margin: 8px 0 0;
+  font: 400 clamp(15px, 1.25vw, 19px)/1.55 var(--font-sans);
+  color: rgb(251 243 227 / 0.88);
+  margin: 12px 0 0;
 }
 
 /* Guided desktop cinematic sticky camera mode */
@@ -292,7 +295,9 @@
 }
 
 .chess-guided .chess-profile {
-  max-width: min(460px, 44vw);
+  width: min(690px, 60vw);
+  max-width: min(690px, 60vw);
+  min-height: min(560px, 78svh);
 }
 
 .chess-guided .chess-profile.align-right {
@@ -479,7 +484,7 @@ article.chess-profile::before {
 }
 
 .portrait-frame-3x4.is-leader {
-  width: clamp(104px, 11vw, 132px);
+  width: clamp(140px, 15.5vw, 198px);
 }
 
 .portrait-frame-3x4.is-pawn {
