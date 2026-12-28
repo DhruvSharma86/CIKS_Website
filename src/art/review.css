@@ -122,7 +122,8 @@
 .lintel.stone {
   background: var(--gate-art) center bottom / 100% auto;
 }
-.study {
+.study,
+.library-art-layer {
   background-image: var(--study-art);
 }
 #contact .arcade {
@@ -132,25 +133,9 @@
   width: min(72%, 900px);
 }
 @media (max-width: 800px) {
-  .exhibit {
-    width: 82%;
-  }
   #contact .wrap {
     width: 87%;
     padding: 7%;
-  }
-}
-.hall-view:before {
-  inset: calc(-1 * var(--bleed, 0%));
-  background: var(--hall-art) center/100% 100%;
-  clip-path: none;
-}
-.chamber {
-  background: none;
-}
-@media (max-width: 800px) {
-  .hall-view:before {
-    background-size: 130% 100%;
   }
 }
 @media (min-width: 821px) {

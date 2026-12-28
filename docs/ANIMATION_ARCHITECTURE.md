@@ -49,3 +49,23 @@ The sticky facade reserves `310svh` clamped to `1600–2900px` (`220svh` on phon
 
 - **Timeline (`src/data/animation.ts`, `src/camera.ts`)**: `1.42–1.56` fades smoothly from the retreated Vision room onto the opaque warm ivory book stage; `1.56–1.68` holds the closed book centered (`translate3d(-25%, 0, 0)`); `1.68–2.02` rotates `.front-cover-leaf` from `0deg` to `-180deg` around its left spine edge while rigidly shifting `.book` from `-25%` to `0%` and unveiling the left half of `.book-real-index` strictly after `-90deg`; `2.02–2.24` holds the interactive 11-domain Index; `2.24–2.48` closes smoothly back to `0deg` before handing off to `ChessboardScene`.
 - **Removed timelines**: Standalone Faculty and Staff horizontal gallery ScrollTriggers removed along with those sections.
+
+## V12 Continuous Library Timeline
+
+Replaced the standalone Vision & Mission hall with direct doorway entry into the reused Library (`src/art/study.webp`) via [LibraryStage.tsx](../src/components/LibraryStage.tsx), [library.css](../src/components/library.css), [camera.ts](../src/camera.ts), and [animation.ts](../src/data/animation.ts) (`library` config object):
+
+| Coordinate | Effect |
+| --- | --- |
+| `0.00–0.24` | Establish heritage entrance & approach doors |
+| `0.24–0.56` | Open carved double doors (`±91°`) revealing Library directly through doorway |
+| `0.56–0.86` | Clear doorway, enter full Library (`enterScale: 1.0`) |
+| `0.86–1.24` | Glide camera onto carved reading table (`x: 40%, y: 71%`, `scale: 1.72`); physical burgundy CIKS book rises into reading perspective |
+| `1.24–1.42` | Hold closed burgundy CIKS hardcover |
+| `1.42–1.76` | Rigid hardcover swings `0° → -180°` (moving cast shadow, strict `-90°` face swap) revealing **Vision & Mission spread** |
+| `1.76–2.12` | Reading hold (`#vision` targets `1.90`) |
+| `2.12–2.52` | Flexible **8-segment curved paper sheet** sweeps Vision/Mission → **real interactive 11-domain Index** |
+| `2.52–3.00` | Interactive Index reading hold (`#domains` targets `2.66`) |
+| `3.00–3.34` | Rigid hardcover closes cleanly (`-180° → 0°`) |
+| `3.34–3.56` | Gentle pullback over Library reading table into Chessboard |
+
+Paper deformation uses [CurvedPageSheet.tsx](../src/components/CurvedPageSheet.tsx) (8 nested CSS 3D segments, zero WebGL overhead). Reduced motion displays the Library header, Vision & Mission, and interactive 11-domain Index in normal flow.

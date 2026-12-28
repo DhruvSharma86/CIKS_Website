@@ -30,3 +30,7 @@ V9 supersedes V8's separate `#domains` section, 12th pending domain slot, Direct
 ## V10 corrections
 
 V10 fixes the Knowledge Book cover/page-block alignment by mounting one spine-hinged `.front-cover-leaf` over the single real `<KnowledgeBook>` page block and clipping the left half while closed (`0deg` to `-90deg`). The Vision & Mission chamber fades out cleanly to an opaque warm ivory backdrop before the closed book opens (`0 -> -180deg`) and closes back (`-180 -> 0deg`) ahead of the Chessboard. Standalone Faculty, Staff, and A.S.T.R.Ā promotional sections are removed; the `A.S.T.R.Ā` and `Founders` navigation links both target the eight founding pawns (`#founders`).
+
+## V12 Library journey decision
+
+Supersedes the standalone Vision & Mission room. Palace entrance doors now open directly into the approved Library (`src/art/study.webp`, former Director's chamber with all Director content removed). Vision and Mission live as introductory pages (`i` / `ii`) inside the single persistent physical Knowledge Book, followed by a flexible 8-segment curved paper turn directly into the real interactive 11-domain Index. No duplicate books, crossfades over an old room, or heavy full-site Three.js migration.

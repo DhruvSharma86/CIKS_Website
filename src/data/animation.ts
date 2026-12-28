@@ -1,41 +1,48 @@
-// Centralized V10 animation settings.
-// Route times are scroll coordinates on the continuous Entrance -> Vision -> Clean Ivory Knowledge Book timeline.
-// Ambient and interactive durations are in seconds.
+// Centralized V12 animation settings.
+// Route times are scroll coordinates on the continuous:
+// Heritage Entrance -> Library -> Table Approach -> CIKS Book -> Vision/Mission -> Curved Turn -> 11-Domain Index -> Close.
 
-export const camera = {
-  // Sticky scroll travel in viewport heights (svh).
-  travel: 360,
-  mobileTravel: 220,
-  scrub: 0.34,
+export const library = {
+  /** Sticky scroll travel in viewport heights (svh) for the continuous Library + Book journey. */
+  travel: 430,
+  mobileTravel: 260,
+  scrub: 0.32,
 
-  // Camera zoom factors relative to the full room (1.0 = full surrounding chamber).
-  approach: 1.15,
-  mobileApproach: 1.08,
-  retreat: 1.0,
+  /** Physical reading-table book coordinates inside src/art/study.webp (1672x941). */
+  tableAnchor: { x: 40, y: 71 },
+  /** Library camera scale entering the room vs approaching the reading table. */
+  enterScale: 1.0,
+  tableZoomScale: 1.72,
+  mobileTableZoomScale: 1.32,
 
-  // Continuous Hermite timeline scroll coordinates.
+  /** Scroll timeline coordinates (continuous 0 -> end). */
   establish: 0,
-  approachStart: 0.2,
-  openDoors: 0.35,
-  crossThreshold: 0.65,
-  arriveRoom: 0.85,
-  readStart: 0.96,
-  vision: 1.08, // #vision anchor target inside stationary reading hold.
-  retreatStart: 1.2, // Mandatory smooth retreat backwards from boards.
-  retreatEnd: 1.42, // Full surrounding room revealed.
-  fadeToIvoryStart: 1.42, // Smoothly leave heritage chamber for clean warm ivory book stage.
-  fadeToIvoryEnd: 1.56,
-  closedHoldEnd: 1.68, // Closed CIKS Knowledge Book held centered on clean ivory.
-  openBookStart: 1.68, // Spine-hinged cover rotates 0deg -> -180deg revealing real Index.
-  openBookEnd: 2.02,
-  readIndexHold: 2.24, // Interactive reading hold on the real 11-domain Index.
-  closeExitStart: 2.24, // Smoothly close book again before transitioning to Chessboard.
-  closeExitEnd: 2.48,
-  end: 2.52,
+  approachDoors: 0.16,
+  openDoorsStart: 0.24,
+  openDoorsEnd: 0.56,
+  enterLibraryEnd: 0.86, // Doors cleared, full Library room visible.
+  approachTableEnd: 1.24, // Camera arrives overhead/angled at the reading table.
+  coverHoldEnd: 1.42, // Closed burgundy CIKS hardcover settles cleanly in center.
+  openCoverStart: 1.42, // Rigid hardcover swings 0 -> -180deg revealing Vision & Mission.
+  openCoverEnd: 1.76,
+  visionHoldStart: 1.76,
+  visionAnchor: 1.9, // #vision nav anchor lands right inside Vision & Mission reading hold.
+  visionHoldEnd: 2.12,
+  turnToIndexStart: 2.12, // Flexible 8-segment curved paper sheet turns Vision/Mission -> Index.
+  turnToIndexEnd: 2.52,
+  indexHoldStart: 2.52,
+  domainsAnchor: 2.66, // #domains nav anchor lands right inside interactive 11-domain Index hold.
+  indexHoldEnd: 3.0,
+  closeBookStart: 3.0, // Rigid cover closes cleanly back over the book (-180deg -> 0deg).
+  closeBookEnd: 3.34,
+  exitLibraryEnd: 3.56, // Camera pulls back subtly from closed book on table before Chessboard.
+  end: 3.56,
 };
 
+// Keep legacy exports alias-compatible for any reference.
 export const book = {
-  pageTurnSeconds: 0.52,
+  pageTurnSeconds: 0.62,
+  curlSegments: 8,
 };
 
 export const environment = {
