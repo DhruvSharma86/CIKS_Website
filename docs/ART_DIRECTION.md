@@ -28,11 +28,11 @@ Keep the teaching group registered with the platform. Limit independent environm
 
 The approach, opening, threshold and reading position share a centered sightline. Use varied sandstone courses, recessed screens, timber grain, small brass fittings, contrasting sun and shade and a tiled floor. The geometry and relief are an original interpretation of Gujarati palace craft. Neither historical accuracy nor photographic capture is claimed. Keep the exhibit in the hall when motion is off.
 
-## V4 — Turning toward knowledge
+## V4 — Turning toward knowledge (obsolete)
 
 Hold both exhibits steady before the right turn. Let a stone column pass between the viewer and adjacent walls. The knowledge corridor leads to exhibits, daylight, leadership and a screened gallery with twelve framed portraits. Keep the restrained phone turn and static reading option. Preserve the finite birds and resting leaves without a visible pause button. The symbolic teacher and twelve seated students remain pending approved art.
 
-## V5 review
+## V5 review (historical mapping)
 
 Protect the whole 9:8 teaching scene on phones. Verify the left seat, three rows of four students, organic bark, aerial roots, uneven canopy and dappled ground shadows. Keep all thirteen people stationary relative to the otla. Obtain approval for the angle, wooden seat and anatomy.
 
@@ -44,11 +44,13 @@ Reject shiny procedural pillars, repeated ornamental bands and floating signs. U
 | About | Lakshmi Vilas Palace | Carved sandstone and wood |
 | Vision and Mission | Tambekar Wada | Timber ceiling and painted frieze |
 | Knowledge | MSU Faculty of Arts | Brick and stone arcade |
-| Heritage | Seven sites including Kirti Mandir | Written guide and a pause for reflection |
+| Heritage | Seven sites including Kirti Mandir | Visual inspiration only |
 | Leadership | Nyay Mandir | Symmetry in a shared timber chamber |
 | A.S.T.R.Ā and founders | Maharaja Fateh Singh Museum | Warm gallery wall, timber frames and brass plates |
 | Contact | Sayaji Baug | Shaded garden path |
 
-## V6 architectural continuity
+## V7 living manuscript
 
-Reject visible rectangular joins, duplicate posts and mismatched floors. Give the reader a still, complete view of both panels before moving past timber. The close partition must fill the stage at the scene change. Check the silhouette against both backgrounds, including reverse travel. Use lintels and sills for normal-flow chapter boundaries. These imagined rooms have independent perspective, so never align them side by side.
+The V7 brief supersedes earlier gates after Vision, directory copy and standalone landmark exhibits. The IIT Delhi IKS site was a style reference only. Retain warm, textured Indian fine-art treatment, natural anatomy and atmospheric light. Disclose AI assistance. Keep broad, smooth-edged banyan leaves and restrained birds within the sky. Preserve one symbolic guru and twelve learners. No pause button or endless particle loops.
+
+Use architectural influences selectively. The palace door belongs only to the entrance. Keep the reading wall intact and introduce an illustrated manuscript with a real perspective hinge. Use the academic corridor behind the book. The director’s room needs visible shelves, traditional seating, manuscripts and daylight, with text on the dark wall. Do not fabricate a face or obscure the room with a large card. Retain the museum-inspired gallery and garden exit.

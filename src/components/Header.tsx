@@ -1,3 +1,4 @@
+import { logos } from "../data/assets";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { nav, university } from "../data/site";
@@ -55,8 +56,21 @@ export function Header() {
     >
       <div className="wrap flex items-center justify-between">
         <a href="#top" className="brand" onClick={() => setOpen(false)}>
-          <strong>CIKS</strong>
-          <span>{university}</span>
+          {logos.centre ? (
+            <img src={import.meta.env.BASE_URL + logos.centre} alt="CIKS" />
+          ) : (
+            <strong>CIKS</strong>
+          )}
+          <span>
+            {logos.university ? (
+              <img
+                src={import.meta.env.BASE_URL + logos.university}
+                alt={university}
+              />
+            ) : (
+              university
+            )}
+          </span>
         </a>
         <button
           ref={button}

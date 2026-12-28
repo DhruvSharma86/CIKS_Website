@@ -5,11 +5,11 @@
   --stage: calc(100svh - var(--bar));
 }
 .passage.guided {
-  --travel: clamp(1140px, 222svh, 2300px);
+  --travel: clamp(1140px, var(--travel-desktop), 2300px);
 }
 #vision {
   position: absolute;
-  top: calc(var(--travel) * 0.625);
+  top: calc(var(--travel) * var(--reading-point, 0));
   left: 0;
   pointer-events: none;
 }
@@ -143,8 +143,7 @@
     linear-gradient(125deg, #271607b3 26%, transparent 29% 64%, #20171075 65%);
 }
 .veranda i,
-.inner-frame i,
-.bay i {
+.inner-frame i {
   position: absolute;
   inset: -14% auto 2% -3%;
   width: 19%;
@@ -152,8 +151,7 @@
   filter: drop-shadow(10px 14px 10px #321c10a1);
 }
 .veranda i + i,
-.inner-frame i + i,
-.bay i + i {
+.inner-frame i + i {
   left: auto;
   right: -3%;
 }
@@ -220,8 +218,7 @@
   inset: 0;
   pointer-events: none;
 }
-.inner-frame:before,
-.bay:before {
+.inner-frame:before {
   content: "";
   position: absolute;
   inset: -1% 0 0;
@@ -276,7 +273,7 @@
 }
 @media (max-width: 800px) {
   .passage.guided {
-    --travel: 138svh;
+    --travel: var(--travel-mobile);
   }
   .exhibit {
     width: 74%;
@@ -322,87 +319,12 @@
     right: -7%;
   }
 }
-.colonnade {
-  height: clamp(320px, 60svh, 670px);
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background:
-    linear-gradient(180deg, #55301d80, transparent 60%, #43251661),
-    var(--courtyard) center 67% / cover,
-    #f4dfc5;
-}
-.colonnade:before {
-  content: "";
-  position: absolute;
-  inset: 57% 0 0;
-  background:
-    linear-gradient(120deg, #2d1b0e8c, transparent 40% 57%, #23171288),
-    url(./materials/blocks.webp) center/460px;
-  transform: perspective(28vh) rotateX(52deg);
-  transform-origin: top;
-}
-.bay {
-  position: absolute;
-  inset: -7% 0 -6%;
-  transform-origin: center 52%;
-}
-.bay:before {
-  inset: -5% 0 16%;
-  mask: radial-gradient(ellipse 34% 90% at 50% 100%, transparent 99%, black);
-}
-.bay i {
-  inset: -10% auto 0 10%;
-  width: 13%;
-}
-.bay i + i {
-  left: auto;
-  right: 10%;
-}
-.bay:nth-child(1) {
-  z-index: 4;
-}
-.bay:nth-child(2) {
-  z-index: 3;
-  transform: scale(0.72);
-}
-.bay:nth-child(3) {
-  z-index: 2;
-  transform: scale(0.54);
-}
-.bay:nth-child(4) {
-  z-index: 1;
-  transform: scale(0.4);
-}
-.corridor {
-  background:
-    linear-gradient(120deg, #ede1cb88, #fff1dbda 42%, #e3caa58c),
-    url(./materials/plaster.webp) center/560px;
-}
-.corridor:before,
-.corridor:after {
-  width: 6%;
-  background: url(./materials/pillar.webp) center/160% 100%;
-}
-.domains li {
-  background:
-    linear-gradient(#fff7e8de, #fffbf3ed), url(./materials/plaster.webp);
-  border: 5px ridge #946744;
-  box-shadow:
-    5px 7px 13px #351c0f44,
-    inset 0 0 16px #5b31152b;
-}
-#heritage,
 #contact {
   background:
     linear-gradient(95deg, #f7e8d9ab, #faedcb66),
     url(./materials/plaster.webp) center/500px;
   color: #38251b;
 }
-#heritage .eyebrow {
-  color: #893609;
-}
-#heritage .arcade,
 #contact .arcade {
   opacity: 1;
   inset: 0 -2%;
@@ -419,7 +341,6 @@
     0 0 0 18px #826045,
     inset 8px 10px 20px #2b150b77;
 }
-#heritage .wrap,
 #contact .wrap {
   background: #fffaecf5;
   padding: 4%;
@@ -427,7 +348,6 @@
   border: 1px solid #aa8860;
   width: min(79%, 1130px);
 }
-#leadership,
 #founders {
   background:
     linear-gradient(
@@ -438,9 +358,6 @@
       #e3d3b780 60%
     ),
     url(./materials/plaster.webp) center/520px;
-}
-#leadership {
-  border-top-color: #724c31;
 }
 #astra {
   background:
@@ -464,14 +381,6 @@
   background: linear-gradient(120deg, #b38c56, #e8cf9c, #cda977);
 }
 @media (max-width: 740px) {
-  .colonnade {
-    height: 36svh;
-  }
-  .corridor:before,
-  .corridor:after {
-    width: 4%;
-  }
-  #heritage .wrap,
   #contact .wrap {
     width: 87%;
     padding: 7%;
@@ -516,10 +425,6 @@
 .chamber {
   background: none;
 }
-.chamber .pavement {
-  inset: 50% -65% -55%;
-  clip-path: inset(31.42% 0 0);
-}
 .chamber .pavement:after {
   background:
     linear-gradient(115deg, #4524117a 38%, transparent 39% 48%, #2e1c1088 49%),
@@ -554,35 +459,6 @@
     top: 0;
   }
 }
-#domains {
-  width: min(83%, 1300px);
-}
-.colonnade {
-  background-position:
-    center,
-    center 77%;
-  background-size:
-    auto,
-    65% auto;
-  background-repeat: no-repeat;
-}
-.colonnade:before {
-  top: 65%;
-  bottom: -42%;
-  background-size: auto, 370px;
-}
-.bay:before {
-  mask: radial-gradient(
-    ellipse 34% 90% at 50% 100%,
-    transparent 99%,
-    black 99.4%
-  );
-  inset: -7% 0 14%;
-  box-shadow: inset 0 -12px 14px #4227158a;
-}
-.bay i {
-  filter: drop-shadow(8px 9px 5px #2518099c);
-}
 #astra {
   background:
     linear-gradient(110deg, #2a1308aa, #512713cc),
@@ -591,75 +467,10 @@
 #staff {
   border-top: 1px solid #bb9870;
 }
-@media (max-width: 800px) {
-  .colonnade {
-    background-size: auto, cover;
-  }
-  .bay:before {
-    mask: radial-gradient(ellipse 39% 87% at 50% 100%, transparent 99%, black);
-  }
-  #domains {
-    width: 88%;
-  }
-}
 .hall-view {
   position: relative;
   isolation: isolate;
-  overflow: clip;
   background-color: #ae937b;
-}
-.facade .colonnade {
-  display: none;
-}
-.guided .colonnade {
-  display: block;
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  background-size: auto, cover;
-  backface-visibility: hidden;
-}
-.chamber-wings i {
-  position: absolute;
-  inset: -8% auto -7% 50%;
-  width: clamp(90px, 15%, 320px);
-  background: url(./materials/pillar.webp) center/100% 100% no-repeat;
-  filter: drop-shadow(9px 10px 9px #1b0c0677);
-  pointer-events: none;
-}
-.corner {
-  position: absolute;
-  pointer-events: none;
-  inset: -18% -40%;
-  background:
-    url(./materials/teak.webp) center 20% / cover,
-    #422410;
-  box-shadow:
-    inset 0 0 32px #200d06,
-    0 0 45px 12px #24100499;
-  display: none;
-}
-.guided .corner {
-  display: block;
-}
-#leadership {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-}
-.chamber-wings {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-}
-.chamber-wings i {
-  left: -6%;
-  width: 13%;
-}
-.chamber-wings i + i {
-  left: auto;
-  right: -6%;
 }
 #astra .screen {
   opacity: 0.85;
@@ -681,14 +492,6 @@
 #founders {
   overflow: clip;
 }
-@media (max-width: 800px) {
-  .guided .bay:nth-child(4) {
-    display: none;
-  }
-  .chamber-wings i {
-    width: 9%;
-  }
-}
 .shade,
 .door i {
   position: absolute;
@@ -698,17 +501,7 @@
   pointer-events: none;
   z-index: 3;
 }
-.moving
-  :is(
-    .corner,
-    .chamber,
-    .veranda,
-    .exterior,
-    .hall-view,
-    .colonnade,
-    .inner-frame,
-    .bay
-  ) {
+.moving :is(.exterior, .hall-view, .turning-page) {
   will-change: transform;
 }
 .moving .shade,
@@ -718,38 +511,9 @@
 .guided .facade {
   contain: paint;
 }
-.guided :is(.veranda, .inner-frame, .bay) i,
-.corner {
-  filter: none;
-}
-.guided .bay:before,
-.guided .inner-frame:before {
-  filter: none;
-  background:
-    linear-gradient(#38230f8a, #29160e44),
-    url(./materials/blocks.webp) center/520px;
-}
+.guided .inner-frame:before,
 .guided .veranda:before {
   display: none;
-}
-.guided .hall-view {
-  contain: paint;
-}
-.landmarks > div {
-  border-bottom: 1px solid #bda780;
-  padding-block: 10px;
-}
-.landmarks dt {
-  font: 600 clamp(22px, 1.8vw, 32px)/1.1 var(--font-serif);
-  color: #803315;
-}
-.landmarks dd {
-  margin-top: 4px;
-  line-height: 1.4;
-}
-
-.guided :is(.hall-view, .colonnade) {
-  transform-origin: 50% 56%;
 }
 main {
   overflow-x: clip;
@@ -805,30 +569,6 @@ main {
   }
 }
 
-/* Recessed stiles give the passing partition a visible return at each edge. */
-.corner:before,
-.corner:after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: clamp(18px, 3vw, 64px);
-  background:
-    linear-gradient(
-      90deg,
-      #1c0d05a1,
-      transparent 36%,
-      #2b1106ba 52%,
-      #e3b87540 55%,
-      #1b0b0480
-    ),
-    url(./materials/teak.webp) left center / 2800% auto;
-  box-shadow: 2px 0 10px #190901aa;
-}
-.corner:after {
-  left: auto;
-  right: 0;
-  transform: scaleX(-1);
-}
 @media (max-height: 400px) {
   .passage .exhibit {
     width: 95%;

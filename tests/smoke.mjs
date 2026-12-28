@@ -25,7 +25,14 @@ try {
   });
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.locator("#founders li").count(), 12);
-  assert.equal(await page.locator(".landmarks dt").count(), 7);
+  assert.equal(
+    await page
+      .locator("#heritage, .landmarks, .corner, a[href='#heritage']")
+      .count(),
+    0,
+  );
+  assert.equal(await page.locator("#domains li").count(), 11);
+  assert.equal(await page.locator(".folio").count(), 2);
   assert.equal(await page.locator(".inscription").count(), 0);
   if (await page.locator(".scene .people").count()) {
     // CSS backgrounds are absent from document.images.
@@ -34,12 +41,14 @@ try {
         ".people",
         ".masonry",
         ".hall-view",
-        ".bay",
+        ".colonnade",
+        ".study",
         "#contact .arcade",
       ]) {
         const image = new Image();
         const url = getComputedStyle(
           document.querySelector(selector),
+          selector === ".hall-view" ? "::before" : null,
         ).backgroundImage;
         image.src = url.match(/url\("([^"]+)"\)/)[1];
         await image.decode();
@@ -147,8 +156,9 @@ try {
       );
       await page.waitForFunction(
         () =>
-          document.querySelector(".drift2").getAnimations()[0]?.playState ===
-          "finished",
+          [...document.querySelectorAll(".drift,.leaf")].every(
+            (el) => el.getAnimations()[0]?.playState === "finished",
+          ),
         null,
         { timeout: 8000 },
       );
@@ -167,7 +177,7 @@ try {
       assert.deepEqual(await positions(), landed);
     }
     for (const fraction of [
-      0, 0.35, 0.5, 0.65, 1.05, 1.15, 1.41, 1.47, 1.68, 1.47, 1.41, 1.15, 1.05,
+      0, 0.35, 0.5, 0.65, 1.05, 1.15, 1.35, 1.51, 1.68, 1.51, 1.35, 1.15, 1.05,
       0.65, 0.5, 0.35, 0,
     ]) {
       await page.locator(".passage").evaluate((el, f) => {
@@ -184,32 +194,29 @@ try {
       await page.waitForFunction((f) => {
         const wall = document.querySelector(".hall-view");
         if (f >= 1.05) {
-          const screen = document.querySelector(".colonnade");
-          if (f === 1.41 || f === 1.47) {
-            const cover = document
-              .querySelector(".corner")
-              .getBoundingClientRect();
-            if (
-              cover.left > 0 ||
-              cover.right < innerWidth ||
-              (wall.style.opacity === "0") !== (f === 1.47) ||
-              (screen.style.visibility === "hidden") !== (f === 1.41)
-            )
-              return false;
-          }
-          if (
-            f === 1.68 &&
-            (wall.style.opacity !== "0" ||
-              Math.abs(screen.getBoundingClientRect().left) > 2)
-          )
-            return false;
+          const book = document.querySelector(".book-stage");
+          const page = document.querySelector(".turning-page");
+          const angle = new DOMMatrix(getComputedStyle(page).transform).m11;
           if (
             f <= 1.15 &&
-            (wall.style.transform !== "none" ||
-              screen.style.visibility !== "hidden")
+            (wall.style.transform !== "none" || Number(book.style.opacity) > 0)
           )
             return false;
+          if (f >= 1.35 && Number(book.style.opacity) < 0.999) return false;
+          if (f === 1.35 && angle < 0.999) return false;
+          if (f === 1.51 && Math.abs(angle) > 0.06) return false;
+          if (f === 1.68 && angle > -0.999) return false;
         }
+        if (
+          document.querySelector(".exhibit").style.transform ||
+          document.querySelector(".chamber").style.transform
+        )
+          return false;
+        if (
+          f === 0.65 &&
+          !(new DOMMatrix(getComputedStyle(wall).transform).m11 < 1)
+        )
+          return false;
         const portal = document.querySelector(".exterior");
         const stage = document.querySelector(".facade");
         return (
@@ -325,14 +332,7 @@ try {
       );
     });
   }
-  for (const id of [
-    "domains",
-    "heritage",
-    "leadership",
-    "astra",
-    "founders",
-    "contact",
-  ]) {
+  for (const id of ["domains", "leadership", "astra", "founders", "contact"]) {
     await page
       .locator("#" + id)
       .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));

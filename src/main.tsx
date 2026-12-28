@@ -1,3 +1,4 @@
+import { heroAsset, layers } from "./data/assets";
 import { startMotion } from "./motion";
 import { StrictMode, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
@@ -12,12 +13,12 @@ import { Header } from "./components/Header";
 import { Hero } from "./sections/Hero";
 import { Page, Footer } from "./sections/Page";
 for (const [token, file] of Object.entries({
-  courtyard: "courtyard",
-  boughs: "canopy",
+  courtyard: layers.architecture,
+  boughs: layers.canopy,
 }))
   document.documentElement.style.setProperty(
     "--" + token,
-    "url(" + import.meta.env.BASE_URL + "assets/hero/" + file + ".webp)",
+    "url(" + heroAsset(file) + ")",
   );
 function App() {
   useLayoutEffect(startMotion, []);

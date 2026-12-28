@@ -32,7 +32,7 @@ Place approved WebPs in `public/assets/hero/` using a shared 9:8 transparent can
 
 No approved group painting, otla reference, person photographs or brand originals were available. The current scene uses the earlier botanical assets with original sky and rounded otla SVGs replacing morning.webp and steps.webp. The latter two remain archived in place. On the 900 × 800 design grid reserve the left seat around (145, 540) for the teacher and the ground between x 310–680 and y 580–680 for twelve seated learners. Deliver a coordinated set of full-frame layers with contact shadows and identical registration, then inspect the mobile crop. The people slot disables fallback-only tree sizing.
 
-The portal and arcade in [Architecture](../src/components/Architecture.tsx), independent door surfaces in door.svg, CSS alcove, cornices and mounts in journey.css and procedural grain.svg are original design studies. Replace each decorative surface independently while retaining the HTML and door hinges. All founder frames use neutral placeholders until approved photographs arrive.
+The portal and arcade in [Architecture](../src/components/Architecture.tsx), retired door surfaces in door.svg (removed in V7), CSS alcove, cornices and mounts in journey.css and procedural grain.svg are original design studies. Replace each decorative surface independently while retaining the HTML and door hinges. All founder frames use neutral placeholders until approved photographs arrive.
 
 ## V3 surfaces
 
@@ -40,7 +40,7 @@ The local WebPs in src/materials are original procedural studies created for the
 
 V4 reuses the V3 pillar for the turning corner and leadership chamber, existing courtyard and masonry for the side wall, and the jali pattern for the gallery. No new art sources or approvals. Official marks, personal photographs and the teacher and students remain pending.
 
-## V5 review inventory
+## V5 review inventory (historical)
 
 OpenAI image generation produced the following five AI-assisted studies for this brief. Each is restricted to project review pending explicit visual and usage clearance. No institutional approval or documentary accuracy is claimed. Source PNGs remain unchanged in the originating workspace under generated_images/exec-<id>.png. Archive them with the rights record before release. WebP derivatives in src/art use quality 84.
 
@@ -56,6 +56,17 @@ Institutional branding, approved photographs and licensed architectural textures
 
 For an approved complete composition, replace the 9:8 study, update its record and the hero description and review the masks in [review.css](../src/art/review.css). Clear each work separately before changing the build gate. Preserve production fallback assets until replacement approval.
 
-## V6 reuse
+## V6 reuse (partition obsolete)
 
 No new source images or permissions. The foreground partition samples wood panels from gate.webp, with teak.webp at its edges and in the production fallback. Sills use the gate paving. Lintels use hall.webp beams and the painted frieze, with local material and jali fallbacks. Close cropping softens the timber detail. Check these crops again if replacing either study. The five studies still require approval. All twelve founder mounts await authorized photographs.
+
+## V7 review changes
+
+OpenAI image generation supplied two new studies for local review only. Visual approval, rights clearance and institutional review remain pending. Originals remain in the originating workspace under generated_images. No reference-site art or branding was imported.
+
+| Derivative | Original | Use |
+| --- | --- | --- |
+| src/art/gurukul.webp | exec-75977f73-0ff3-4bc4-a5ca-33ca5fe535ee.png | Gouache-style reinterpretation of the V5 lesson using its preview, quality 87. Supersedes the V5 derivative |
+| src/art/study.webp | exec-6b3810a7-1eed-4b24-a9cc-c33e87829f91.png | Unoccupied scholarly chamber, quality 85. No director likeness |
+
+Review CSS maps six image paths, including the four retained V5 gate, hall, corridor and garden studies. The manuscript uses original SVG rosettes, grain and the existing procedural plaster texture tinted as paper. Bird and banyan leaf vectors are original decorative illustrations. The legacy leaf file remains the favicon only. The unused door SVG was removed. Text marks remain until authorized logo files arrive.

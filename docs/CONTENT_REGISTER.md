@@ -10,8 +10,8 @@ The project owner supplied the following facts. Publication approval and named i
 | --- | --- | --- | --- |
 | Navigation, hero and footer | Identity above | Final labels, links, notices and hero copy | University communications |
 | Introduction, vision and mission | Department identity | Official wording | CIKS director |
-| Knowledge domains | Section concept | Verified list and descriptions | CIKS faculty |
-| Vadodara heritage | Visual references only | Sourced narrative and credits | CIKS academic reviewer |
+| Knowledge domains | Eleven supplied entries | Academic approval | CIKS faculty |
+| Vadodara heritage | Visual references only | Image clearance and credits | CIKS academic reviewer |
 | Director | One female director | Approved name, title, biography and message | Director |
 | Faculty and staff | Groups identified | Count, roster, titles and biographies | CIKS administration |
 | A.S.T.R.Ā | Role, expansion and tagline | Approved description and activities | Collective and CIKS |
@@ -22,4 +22,4 @@ Record source, named approver, revision and date for each accepted item. Reconfi
 
 ## MVP sources
 
-[Site data](../src/data/site.ts) contains draft editorial copy and illustrative domains. [People](../src/data/people.ts) holds director placeholders, the empty staff roster and twelve numbered founder slots. Replace records with approved copy and provide portrait paths relative to the public directory. Institutional contact and message placeholders appear in [page sections](../src/sections/Page.tsx). No new publication approvals are implied.
+[Site data](../src/data/site.ts) contains draft editorial copy and the navigation order. The [eleven domains](../src/data/domains.ts) reproduce the owner’s V7 reference text pending institutional approval. The standalone landmark list and Heritage navigation are obsolete. [People](../src/data/people.ts) holds director placeholders, the empty staff roster and twelve numbered founder slots. Replace records with approved copy and provide portrait paths relative to the public directory. Institutional contact is in site.ts and the message fallback in [Leadership](../src/sections/Leadership.tsx). No new publication approvals are implied.

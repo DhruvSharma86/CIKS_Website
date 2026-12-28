@@ -1,3 +1,4 @@
+import { BookTransition } from "./BookTransition";
 import { draft } from "../data/site";
 
 export function Entrance() {
@@ -26,32 +27,25 @@ export function Entrance() {
               <i />
             </div>
           </div>
-          <div className="exterior" aria-hidden="true">
-            <div className="pavement" />
-            <div className="hinges">
-              <div className="left-door door">
-                <i />
-              </div>
-              <div className="right-door door">
-                <i />
-              </div>
-            </div>
-            <div className="masonry" />
-          </div>
-          <div className="veranda" aria-hidden="true">
-            <i />
-            <i />
-          </div>
         </div>
-        <div className="colonnade" aria-hidden="true">
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="bay">
-              <i />
+        <div className="exterior" aria-hidden="true">
+          <div className="pavement" />
+          <div className="hinges">
+            <div className="left-door door">
               <i />
             </div>
-          ))}
+            <div className="right-door door">
+              <i />
+            </div>
+          </div>
+          <div className="masonry" />
         </div>
-        <div className="corner" aria-hidden="true" />
+        <div className="veranda" aria-hidden="true">
+          <i />
+          <i />
+        </div>
+        <div className="colonnade" aria-hidden="true" />
+        <BookTransition />
       </div>
       <div id="vision" aria-hidden="true" />
     </div>
