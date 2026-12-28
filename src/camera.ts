@@ -121,6 +121,16 @@ export function walkthrough() {
         insideFace.style.opacity = pastHalf ? "1" : "0";
       }
 
+      // Moving shadow cast by the lifting hardcover onto the right Index page
+      const coverShadow = passage.querySelector<HTMLElement>(".book-cover-shadow");
+      if (coverShadow) {
+        const shadowStrength =
+          openProgress <= 0 || openProgress >= 0.96
+            ? 0
+            : Math.sin(openProgress * Math.PI) * 0.72;
+        coverShadow.style.opacity = shadowStrength.toFixed(3);
+      }
+
       // Fade out inside cover smoothly as the real left interactive Index finishes settling open
       coverLeaf.style.opacity =
         openProgress > 0.88

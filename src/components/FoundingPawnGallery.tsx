@@ -1,15 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { chessScene, foundingPawns, type FoundingPawnRecord } from "../data/chess";
 import { lab } from "../data/site";
 import { ChessPiece } from "./ChessPiece";
+import { PortraitFrame } from "./PortraitFrame";
 
 gsap.registerPlugin(ScrollTrigger);
 
 function PawnCard({ member }: { member: FoundingPawnRecord }) {
-  const [failed, setFailed] = useState(false);
   const slot = String(member.slot).padStart(2, "0");
 
   return (
@@ -18,23 +18,17 @@ function PawnCard({ member }: { member: FoundingPawnRecord }) {
         <ChessPiece type="pawn" />
         <span className="pawn-slot">{slot}</span>
       </div>
-      <div className="pawn-portrait-frame">
-        {member.portrait && !failed ? (
-          <img
-            src={import.meta.env.BASE_URL + member.portrait}
-            alt={member.name}
-            loading="lazy"
-            onError={() => setFailed(true)}
-          />
-        ) : (
-          <div className="pawn-placeholder">
-            <ChessPiece type="pawn" />
-          </div>
-        )}
-      </div>
+      <PortraitFrame
+        src={member.portrait}
+        alt={member.portraitAlt}
+        objectPosition={member.objectPosition}
+        placeholder={member.placeholder}
+        className="is-pawn"
+      />
       <div className="pawn-plaque">
         <h3>{member.name}</h3>
         <p>{member.designation}</p>
+        {member.quote && <small className="pawn-quote">{member.quote}</small>}
       </div>
     </li>
   );

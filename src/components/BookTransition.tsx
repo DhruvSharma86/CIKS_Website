@@ -38,6 +38,9 @@ export function BookTransition() {
           <KnowledgeBook domains={domains} />
         </div>
 
+        {/* Moving cast shadow sweeping across the right page as the hardcover lifts */}
+        <div className="book-cover-shadow" aria-hidden="true" />
+
         {/* Hinged front cover rotating about the central spine (left edge of right half) */}
         <div className="front-cover-leaf" aria-hidden="true">
           <div className="binding-face binding-front">

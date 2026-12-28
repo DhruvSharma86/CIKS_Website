@@ -217,3 +217,19 @@
     min-height: auto;
   }
 }
+
+/* V11 Moving shadow cast by the lifting hardcover onto the right Index page */
+.guided .book-cover-shadow {
+  position: absolute;
+  inset: 0 0 0 50%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    rgb(42 18 7 / 0.42) 0%,
+    rgb(42 18 7 / 0.16) 28%,
+    transparent 65%
+  );
+  border-radius: 0 10px 10px 0;
+}
