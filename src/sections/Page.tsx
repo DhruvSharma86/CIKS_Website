@@ -33,13 +33,16 @@ function Heading({ label, title }: { label: string; title: string }) {
 export function Page() {
   return (
     <>
+      <div className="lintel stone" aria-hidden="true" />
       <section id="about">
         <div className="wrap split">
           <Heading label="About CIKS" title="A Living Tradition of Knowledge" />
           <p data-enter>{draft.intro}</p>
         </div>
       </section>
+      <div className="lintel timber" aria-hidden="true" />
       <Entrance />
+      <div className="lintel carved" aria-hidden="true" />
       <div className="corridor">
         <section className="wrap" id="domains">
           <Heading
@@ -60,6 +63,7 @@ export function Page() {
           </ul>
         </section>
       </div>
+      <div className="lintel timber" aria-hidden="true" />
       <section id="heritage">
         <Arcade />
         <div className="wrap split">
@@ -84,6 +88,7 @@ export function Page() {
           </dl>
         </div>
       </section>
+      <div className="lintel carved" aria-hidden="true" />
       <section id="leadership">
         <div className="chamber-wings" aria-hidden="true">
           <i />
@@ -103,6 +108,7 @@ export function Page() {
           </div>
         </div>
       </section>
+      <div className="lintel stone" aria-hidden="true" />
       <section className="wrap" id="staff">
         <h2 data-enter>Faculty &amp; Staff</h2>
         {staff.length ? (
@@ -111,6 +117,7 @@ export function Page() {
           <p>Faculty and staff profiles are awaiting confirmation.</p>
         )}
       </section>
+      <div className="lintel timber" aria-hidden="true" />
       <section id="astra">
         <div className="screen" aria-hidden="true" />
         <div className="wrap split">
@@ -128,6 +135,7 @@ export function Page() {
           </div>
         </div>
       </section>
+      <div className="lintel carved" aria-hidden="true" />
       <section id="founders" className="text-center">
         <div className="wrap">
           <Heading label={lab.name} title="The Founding Twelve" />
@@ -135,6 +143,7 @@ export function Page() {
           <Profiles people={founders} />
         </div>
       </section>
+      <div className="lintel timber" aria-hidden="true" />
       <section id="contact">
         <Arcade />
         <div className="wrap split">

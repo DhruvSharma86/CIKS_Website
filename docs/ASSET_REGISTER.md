@@ -55,3 +55,7 @@ OpenAI image generation produced the following five AI-assisted studies for this
 Institutional branding, approved photographs and licensed architectural textures remain unavailable. Keep those records distinct from original SVG illustrations (leaf, roots and jali) and temporary procedural renders (V3 materials and botanical layers). No member likenesses were generated.
 
 For an approved complete composition, replace the 9:8 study, update its record and the hero description and review the masks in [review.css](../src/art/review.css). Clear each work separately before changing the build gate. Preserve production fallback assets until replacement approval.
+
+## V6 reuse
+
+No new source images or permissions. The foreground partition samples wood panels from gate.webp, with teak.webp at its edges and in the production fallback. Sills use the gate paving. Lintels use hall.webp beams and the painted frieze, with local material and jali fallbacks. Close cropping softens the timber detail. Check these crops again if replacing either study. The five studies still require approval. All twelve founder mounts await authorized photographs.

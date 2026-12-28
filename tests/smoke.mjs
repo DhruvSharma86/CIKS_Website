@@ -167,7 +167,8 @@ try {
       assert.deepEqual(await positions(), landed);
     }
     for (const fraction of [
-      0, 0.35, 0.5, 0.65, 1.05, 1.4, 1.68, 1.4, 1.05, 0.65, 0.5, 0.35, 0,
+      0, 0.35, 0.5, 0.65, 1.05, 1.15, 1.41, 1.47, 1.68, 1.47, 1.41, 1.15, 1.05,
+      0.65, 0.5, 0.35, 0,
     ]) {
       await page.locator(".passage").evaluate((el, f) => {
         const facade = el.firstElementChild;
@@ -184,12 +185,18 @@ try {
         const wall = document.querySelector(".hall-view");
         if (f >= 1.05) {
           const screen = document.querySelector(".colonnade");
-          const angle = new DOMMatrix(getComputedStyle(wall).transform).m11;
-          if (
-            f === 1.4 &&
-            Math.abs(angle - Math.cos((23 * Math.PI) / 180)) > 0.004
-          )
-            return false;
+          if (f === 1.41 || f === 1.47) {
+            const cover = document
+              .querySelector(".corner")
+              .getBoundingClientRect();
+            if (
+              cover.left > 0 ||
+              cover.right < innerWidth ||
+              (wall.style.opacity === "0") !== (f === 1.47) ||
+              (screen.style.visibility === "hidden") !== (f === 1.41)
+            )
+              return false;
+          }
           if (
             f === 1.68 &&
             (wall.style.opacity !== "0" ||
@@ -197,7 +204,7 @@ try {
           )
             return false;
           if (
-            f === 1.05 &&
+            f <= 1.15 &&
             (wall.style.transform !== "none" ||
               screen.style.visibility !== "hidden")
           )
@@ -290,6 +297,34 @@ try {
     await page.locator(".hall-view").evaluate((el) => el.style.transform),
     "none",
   );
+  for (const [width, height] of [
+    [568, 320],
+    [320, 640],
+    [768, 1024],
+    [1440, 900],
+    [390, 844],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(350);
+    await page
+      .locator("#vision")
+      .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+    await page.waitForFunction(() => {
+      const wall = document.querySelector(".hall-view");
+      const exhibit = document
+        .querySelector(".exhibit")
+        .getBoundingClientRect();
+      return (
+        wall.style.transform === "none" &&
+        !wall.style.opacity &&
+        exhibit.top >=
+          document.querySelector("header").getBoundingClientRect().bottom - 1 &&
+        exhibit.bottom <= innerHeight + 1 &&
+        exhibit.left >= 0 &&
+        exhibit.right <= innerWidth
+      );
+    });
+  }
   for (const id of [
     "domains",
     "heritage",

@@ -60,3 +60,11 @@ Chromium 156 passed the suite in both modes at widths 320, 360, 390, 768, 1024 a
 Inspected 1440 × 900 and 390 × 844 review captures. Counted one guru and twelve students in three groups of four. Checked closed and opening gate, interior, turn, knowledge corridor, heritage guide, leadership, complete gallery and contact. Corrected dark gaps behind the moving exhibit and rechecked the crossing. Twelve frames still use placeholders.
 
 Remaining checks include real phone performance, non-Chromium engines, precise perspective, artwork approval and editorial verification. The district and Gujarat Tourism websites were inaccessible from this workspace. The text describes design inspirations and avoids dates or detailed historical claims.
+
+## V6 continuity review
+
+Based on b098e22. TypeScript, ESLint, production and review builds passed. Chromium 156 passed npm run smoke on both builds, including no horizontal overflow at the six V5 widths, keyboard navigation, cold anchors, motion preference changes, doors, forward and reverse coverage checks, twelve founder frames and browser error checks.
+
+Inspected review frames at 0, 25, 40, 50, 60, 65, 75, 90 and 100 percent of the turn on 1440 × 900 and 390 × 844. For a frame at fraction u, scroll from the sticky start by (0.99 + 0.69 × u) / 1.68 of travel and wait for scrub to settle. The hall stayed still through 25%. No exposed join or double post appeared at the switch. Inspected the other chapter thresholds. Replaced a mismatched strip of pavement below Knowledge with a painted beam.
+
+The first 568 × 320 trial clipped Mission. Compact side-by-side panels now fit from y 106 to 286. Measured the complete exhibit at ten viewport sizes. Added resize and reading bounds assertions to the smoke suite. A 10-second Chromium recording at 1100 × 700 captured continuous forward and reverse scrolling. The partition bounds covered the stage at both changes. Device frame rates remain unverified. Timber detail softens up close. Test on real phones and other engines before release.

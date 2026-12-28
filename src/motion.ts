@@ -5,8 +5,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function startMotion() {
   const media = gsap.matchMedia();
+  // Leave the exhibit in flow where a fixed reading stage cannot fit.
+  media.add(
+    "(prefers-reduced-motion: no-preference) and (min-height: 540px), (prefers-reduced-motion: no-preference) and (min-width: 540px) and (min-height: 320px)",
+    walkthrough,
+  );
   media.add("(prefers-reduced-motion: no-preference)", () => {
-    const dispose = walkthrough();
     gsap.from(".copy > *", {
       y: 12,
       opacity: 0.55,
@@ -32,7 +36,7 @@ export function startMotion() {
         scrollTrigger: { trigger: els[0], start: "top 95%", once: true },
       });
     });
-    const resetRooms = connectRooms();
+    connectRooms();
     gsap.to(".foreground", {
       xPercent: () => (innerWidth < 741 ? -0.5 : -2),
       yPercent: 1,
@@ -85,10 +89,6 @@ export function startMotion() {
         scrub: true,
       },
     });
-    return () => {
-      dispose();
-      resetRooms();
-    };
   });
   return () => media.revert();
 }

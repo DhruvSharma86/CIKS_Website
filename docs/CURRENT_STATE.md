@@ -1,8 +1,8 @@
-# Current implementation — V5
+# Current implementation — V6
 
-Branch feature/complete-ciks-website builds on verified V4 commit be6931878238c74bd8642335cbea6686c2951e58. Use git rev-parse HEAD for the current revision. React 19, TypeScript, Vite 7, Tailwind CSS, GSAP ScrollTrigger, Lucide and local Fontsource fonts deliver a static single page.
+Branch feature/complete-ciks-website builds on verified V5 commit b098e2217c0298ed0dd6fb5bb5eac73b5367c017. Use git rev-parse HEAD for the current revision. React 19, TypeScript, Vite 7, Tailwind CSS, GSAP ScrollTrigger, Lucide and local Fontsource fonts deliver a static single page.
 
-The hero, draft introduction, double doors, wall-mounted Vision and Mission, right turn into a colonnade, domain grid, Vadodara courtyard, director placeholder, staff empty state, A.S.T.R.Ā, twelve framed founder placeholders and footer are implemented. One [camera timeline](ANIMATION_ARCHITECTURE.md) drives the entrance and turn. Short local moves accompany later content. Reduced motion restores the reading layout.
+The hero, draft introduction, double doors, wall-mounted Vision and Mission, right turn into a colonnade, domain grid, Vadodara courtyard, director placeholder, staff empty state, A.S.T.R.Ā, twelve framed founder placeholders and footer are implemented. One [camera timeline](ANIMATION_ARCHITECTURE.md) drives the entrance and turn. A timber partition conceals the switch between full scenes. Stone, timber and painted lintels cover successive chapter boundaries in native scroll. The other chapters do not simulate a continuous 3D building. Reduced motion restores the reading layout.
 
 Local development and npm run build:review show five AI-assisted studies. Screenshots confirm one symbolic guru and twelve seated learners on desktop and mobile. The gate, hall, corridor, gallery wall and garden are imagined settings. Seven named Vadodara references appear in Heritage. Independent editorial verification and artwork clearance remain open.
 
