@@ -1,14 +1,16 @@
 import { logos } from "../data/assets";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { nav, university } from "../data/site";
+import { nav, navTargets, university } from "../data/site";
 export function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
   const button = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   useEffect(() => {
-    const sections = Object.keys(nav).map((id) => document.getElementById(id));
+    const sections = Object.keys(nav).map((id) =>
+      document.getElementById(navTargets[id as keyof typeof nav] ?? id),
+    );
     let positions: number[] = [];
     function measure() {
       positions = sections.map((el) =>
@@ -82,17 +84,20 @@ export function Header() {
           {open ? <X /> : <Menu />}
         </button>
         <nav id="navigation" aria-label="Main" className={open ? "open" : ""}>
-          {Object.entries(nav).map(([id, label]) => (
-            <a
-              key={id}
-              aria-current={active === id ? "location" : undefined}
-              onClick={() => setOpen(false)}
-              href={"#" + id}
-            >
-              {label}
-              {id === "contact" && <ArrowUpRight size={16} />}
-            </a>
-          ))}
+          {Object.entries(nav).map(([id, label]) => {
+            const target = navTargets[id as keyof typeof nav] ?? id;
+            return (
+              <a
+                key={id}
+                aria-current={active === target ? "location" : undefined}
+                onClick={() => setOpen(false)}
+                href={"#" + target}
+              >
+                {label}
+                {id === "contact" && <ArrowUpRight size={16} />}
+              </a>
+            );
+          })}
         </nav>
       </div>
     </header>

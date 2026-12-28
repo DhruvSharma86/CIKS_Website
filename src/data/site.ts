@@ -11,6 +11,10 @@ export const nav = {
   founders: "Founders",
   contact: "Contact",
 };
+// Explicit anchor target map: A.S.T.R.Ā and Founders both target the 8-pawn experience (#founders).
+export const navTargets: Partial<Record<keyof typeof nav, string>> = {
+  astra: "founders",
+};
 export const location = "Vadodara, Gujarat, India";
 // Draft editorial copy for institutional review.
 export const draft = {

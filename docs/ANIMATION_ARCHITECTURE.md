@@ -44,3 +44,8 @@ The sticky facade reserves `310svh` clamped to `1600–2900px` (`220svh` on phon
   3. Sequential piece zoom & transparent profile hold: `King` (Director) → `Queen` → `Bishop` → `Knight` → `Rook`
   4. Slight retreat toward the founding pawns row (`pawnsOverview`)
 - **Eight Founding Pawns (`src/components/FoundingPawnGallery.tsx`)**: Desktop pins and translates horizontally along all **eight** pawns via native vertical scroll. Mobile and reduced-motion use a swipeable horizontal corridor with accessible Previous/Next controls.
+
+## V10 book geometry & ivory backdrop
+
+- **Timeline (`src/data/animation.ts`, `src/camera.ts`)**: `1.42–1.56` fades smoothly from the retreated Vision room onto the opaque warm ivory book stage; `1.56–1.68` holds the closed book centered (`translate3d(-25%, 0, 0)`); `1.68–2.02` rotates `.front-cover-leaf` from `0deg` to `-180deg` around its left spine edge while rigidly shifting `.book` from `-25%` to `0%` and unveiling the left half of `.book-real-index` strictly after `-90deg`; `2.02–2.24` holds the interactive 11-domain Index; `2.24–2.48` closes smoothly back to `0deg` before handing off to `ChessboardScene`.
+- **Removed timelines**: Standalone Faculty and Staff horizontal gallery ScrollTriggers removed along with those sections.

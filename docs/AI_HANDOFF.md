@@ -11,3 +11,5 @@ CIKS is Parul University’s academic centre. A.S.T.R.Ā is its student collecti
    - Preserved Faculty & Staff corridors: [HorizontalGallery.tsx](../src/components/HorizontalGallery.tsx), [FacultyGallery.tsx](../src/components/FacultyGallery.tsx), [StaffGallery.tsx](../src/components/StaffGallery.tsx)
 
 Run `npm ci`, `npm run dev`, `npm run check`, `npm run lint`, `npm run build`, and `npm run build:review`. Keep the inline mode check in `src/main.tsx` aligned with `reviewArt` in `src/data/assets.ts` so the seven AI-assisted studies in `src/art/` stay out of default production builds. Do not merge to `main` or deploy without explicit authorization.
+
+> **V10 update**: Knowledge Book now opens on a clean opaque warm ivory backdrop with a single spine-hinged `.front-cover-leaf` (zero exposed left page when closed). Standalone Faculty, Staff, and A.S.T.R.Ā promotional sections are removed; both `A.S.T.R.Ā` and `Founders` nav links target `#founders` (the eight founding pawns).
