@@ -70,3 +70,11 @@ OpenAI image generation supplied two new studies for local review only. Visual a
 | src/art/study.webp | exec-6b3810a7-1eed-4b24-a9cc-c33e87829f91.png | Unoccupied scholarly chamber, quality 85. No director likeness |
 
 Review CSS maps six image paths, including the four retained V5 gate, hall, corridor and garden studies. The manuscript uses original SVG rosettes, grain and the existing procedural plaster texture tinted as paper. Bird and banyan leaf vectors are original decorative illustrations. The legacy leaf file remains the favicon only. The unused door SVG was removed. Text marks remain until authorized logo files arrive.
+
+## V8 asset status
+
+No new images were generated in V8; all six V7 AI-assisted studies (`src/art/*.webp`) and V3 procedural fallbacks are preserved unchanged. Still pending official delivery & approval:
+- Official logos (`CIKS.webp`, `PU_Logo.webp`, `pu_logo1.webp`, `ASTRA.webp`). The closed CIKS Book cover uses a typographic cover until `logos.centre` is configured in `src/data/assets.ts`.
+- Approved Director photograph for `directorPortrait.src` in `src/data/people.ts` (supports `seated`, `framed`, or `standing` modes).
+- Approved Faculty and Staff portraits for the horizontal heritage galleries.
+- Approved Founding Twelve member portraits.

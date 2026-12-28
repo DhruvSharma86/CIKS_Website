@@ -1,6 +1,7 @@
 .book-stage {
   display: none;
 }
+
 .guided .book-stage {
   position: absolute;
   inset: 0;
@@ -8,123 +9,274 @@
   place-items: center;
   opacity: 0;
   pointer-events: none;
-  background: rgb(36 17 6 / 0.52);
+  z-index: 4;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(32 14 7 / 0.62),
+    rgb(18 8 4 / 0.88)
+  );
 }
+
+/* Open-book outer framing revealed smoothly as the retreated room becomes a spread */
+.book-frame {
+  position: absolute;
+  width: min(88vw, 108svh, 1060px);
+  aspect-ratio: 1.64;
+  border-radius: 1.2%;
+  border: 10px solid #4a1c12;
+  box-shadow:
+    inset 0 0 0 2px #d8b572,
+    0 10px 0 #d9c296,
+    0 14px 0 #6a3d1e,
+    0 20px 0 #c6a468,
+    0 26px 0 #3f180e,
+    0 34px 60px rgb(16 7 4 / 0.62);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.book-spine-shadow {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 6%;
+  translate: -50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(38 17 6 / 0.34) 42%,
+    rgb(22 8 3 / 0.52) 50%,
+    rgb(38 17 6 / 0.34) 58%,
+    transparent
+  );
+}
+
 .book {
   position: relative;
-  width: min(86vw, 100svh, 990px);
+  width: min(84vw, 98svh, 990px);
   aspect-ratio: 1.6;
   container-type: inline-size;
   perspective: max(160vw, 160svh);
   font: 600 1em/1.1 var(--font-serif);
+  transform-style: preserve-3d;
 }
+
 .turning-page,
 .right-page,
-.book-title {
+.preview-index-left,
+.preview-index-right {
   position: absolute;
   inset: 0 50% 0 0;
 }
+
+.right-page,
+.preview-index-right {
+  inset: 0 0 0 50%;
+}
+
 .turning-page {
   transform-style: preserve-3d;
   transform-origin: right center;
+  z-index: 3;
+}
+
+.preview-index-left,
+.preview-index-right {
   z-index: 1;
+  opacity: 0;
 }
+
 .right-page {
-  inset: 0 0 0 50%;
+  z-index: 2;
 }
+
 .folio,
 .binding {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3cqw;
-  font-size: 5cqw;
-  color: #63311d;
+  gap: 2.2cqw;
+  color: #5e2e1a;
   background:
     linear-gradient(
       90deg,
       #4d24054a,
-      transparent 11%,
-      #ffeeca44 90%,
-      #67381933
+      transparent 12%,
+      #ffeeca44 88%,
+      #67381936
     ),
-    var(--paper-texture) center/cover;
-  border-radius: 1% 4% 4% 1%;
-  border: 0.5cqw solid #70301c;
-  outline: 0.17cqw solid currentColor;
-  outline-offset: -2.4cqw;
+    var(--paper-texture) center/cover,
+    #f6ebd4;
+  border-radius: 1% 3.5% 3.5% 1%;
+  border: 0.5cqw solid #5a2215;
+  outline: 0.16cqw solid #a97f3b;
+  outline-offset: -2.2cqw;
   box-shadow:
     0 0.45cqw #dabe8c,
-    0 0.55cqw #684221,
-    0 0.95cqw #cfaf75,
-    0 1.6cqw #4c1f0d,
-    0 3cqw 4cqw #190b09aa;
+    0 0.6cqw #684221,
+    0 1cqw #cfaf75,
+    0 1.6cqw #451b0e,
+    0 3cqw 4.5cqw #190b09aa;
   backface-visibility: hidden;
 }
+
 .left-page,
 .binding {
   position: absolute;
   inset: 0;
 }
+
 .left-page {
-  border-radius: 4% 1% 1% 4%;
+  border-radius: 3.5% 1% 1% 3.5%;
   box-shadow:
-    inset -2cqw 0 4cqw #65341259,
+    inset -2.2cqw 0 4.5cqw #6534125e,
     0 1cqw #cfaf75,
-    0 1.6cqw #4c1f0d,
-    0 3cqw 4cqw #190b09aa;
+    0 1.6cqw #451b0e,
+    0 3cqw 4.5cqw #190b09aa;
 }
-.binding {
-  transform: rotateY(180deg) translateZ(0.7cqw);
-  color: #f5d697;
-  background: var(--grain), #782f20;
-  box-shadow:
-    inset 1cqw 0 0.5cqw #2d0c08aa,
-    inset 1.4cqw 0 #ae7450,
-    0 1.5cqw 3cqw #1e0b0977;
-  letter-spacing: 0.12em;
+
+.folio-sanskrit {
+  font-size: 4.8cqw;
+  letter-spacing: 0.02em;
 }
-.book svg {
-  width: 19cqw;
-  height: 19cqw;
-  stroke-width: 0.65;
-}
-.book small {
-  color: inherit;
-  font: inherit;
-  font-size: 2cqw;
-  margin: 0;
+
+.folio-roman {
+  color: #7c4223;
+  font: 600 2cqw/1 var(--font-serif);
   position: absolute;
-  bottom: 5cqw;
+  bottom: 4.6cqw;
 }
-.book-title {
-  display: grid;
-  place-items: center;
-  color: var(--color-ivory);
-  font-size: 7cqw;
-  text-shadow: 0 2px 8px #190805;
-  padding-right: 4cqw;
+
+/* Closed CIKS Book Cover: deep heritage maroon with restrained antique-gold frame */
+.binding {
+  transform: rotateY(180deg) translateZ(0.8cqw);
+  color: #f3d596;
+  background:
+    radial-gradient(ellipse at 30% 25%, rgb(132 52 30 / 0.4), transparent 62%),
+    var(--grain),
+    #4c1c13;
+  border-color: #2f0e08;
+  border-radius: 1% 3.5% 3.5% 1%;
+  outline: none;
+  box-shadow:
+    inset 1.2cqw 0 0.6cqw #210804cc,
+    inset 1.8cqw 0 #9f7045,
+    inset 0 0 3.5cqw rgb(20 6 2 / 0.55),
+    0 1.8cqw 3.8cqw #120604aa;
+  padding: 4.5cqw;
+  text-align: center;
 }
-@media (max-width: 640px) {
-  .book {
-    width: min(92vw, 100svh);
-    aspect-ratio: 1.23;
-  }
+
+.binding-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2cqw;
+  width: 100%;
+  height: 100%;
+  padding: 3.2cqw;
+  border: 0.22cqw solid #cfa252;
+  box-shadow: inset 0 0 0 0.7cqw #4c1c13, inset 0 0 0 0.85cqw #9a7031;
 }
+
+.binding-logo {
+  width: 16cqw;
+  height: 16cqw;
+  object-fit: contain;
+}
+
+.binding-mark {
+  font-size: 5.2cqw;
+  letter-spacing: 0.16em;
+  color: #f7deb0;
+}
+
+.binding-title {
+  font-size: 2.75cqw;
+  line-height: 1.22;
+  font-weight: 600;
+  color: #e8c780;
+  max-width: 18ch;
+}
+
+.binding-uni {
+  font: 500 1.75cqw/1.2 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d4ad6b;
+  margin-top: 0.6cqw;
+}
+
+.book svg {
+  width: 16cqw;
+  height: 16cqw;
+  stroke-width: 0.7;
+}
+
 .folio:before,
 .folio:after {
   content: "";
-  width: 64%;
-  height: 0.65cqw;
+  width: 62%;
+  height: 0.55cqw;
   border-block: 1px solid #9e663e;
 }
-.folio:before {
-  margin-bottom: 1cqw;
+
+/* Preview Index spread styling revealed on reopen */
+.preview-rule {
+  width: 68%;
+  height: 1px;
+  background: #b08241;
 }
-.binding:before {
-  content: "";
+
+.preview-label {
+  font-size: 3.3cqw;
+  color: #4d2212;
+}
+
+.preview-sub {
+  font: 600 1.65cqw/1 var(--font-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8b3b12;
+}
+
+.preview-lines {
+  width: 68%;
+  display: grid;
+  gap: 1.6cqw;
+  margin-top: 1cqw;
+}
+
+.preview-lines i {
+  display: block;
+  height: 0.65cqw;
+  border-radius: 1px;
+  background: linear-gradient(90deg, #9a6d37 0 14%, #c7b08a 14% 88%, transparent 88%);
+  opacity: 0.65;
+}
+
+.preview-folio {
   position: absolute;
-  inset: 3.5cqw;
-  border: 1px solid currentColor;
+  bottom: 4.6cqw;
+  font: 600 1.8cqw/1 var(--font-serif);
+  color: #7c4223;
+}
+
+@media (max-width: 640px) {
+  .book-frame {
+    width: min(94vw, 102svh);
+    aspect-ratio: 1.3;
+    border-width: 6px;
+  }
+  .book {
+    width: min(90vw, 96svh);
+    aspect-ratio: 1.24;
+  }
+  .binding-title {
+    font-size: 3.3cqw;
+  }
+  .binding-uni {
+    font-size: 2.1cqw;
+  }
 }

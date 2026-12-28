@@ -54,3 +54,9 @@ Reject shiny procedural pillars, repeated ornamental bands and floating signs. U
 The V7 brief supersedes earlier gates after Vision, directory copy and standalone landmark exhibits. The IIT Delhi IKS site was a style reference only. Retain warm, textured Indian fine-art treatment, natural anatomy and atmospheric light. Disclose AI assistance. Keep broad, smooth-edged banyan leaves and restrained birds within the sky. Preserve one symbolic guru and twelve learners. No pause button or endless particle loops.
 
 Use architectural influences selectively. The palace door belongs only to the entrance. Keep the reading wall intact and introduce an illustrated manuscript with a real perspective hinge. Use the academic corridor behind the book. The director’s room needs visible shelves, traditional seating, manuscripts and daylight, with text on the dark wall. Do not fabricate a face or obscure the room with a large card. Retain the museum-inspired gallery and garden exit.
+
+## V8 cinematic knowledge book & leadership refinement
+
+The Vision & Mission chamber and Director’s scholarly chamber are visually approved and preserved without regeneration. After the camera retreats backwards from the Vision & Mission wall to reveal the full room, the scene transitions into the CIKS Book (open spread framing -> spine closure -> rich maroon/antique-gold closed cover -> reopen to Index preview).
+
+`#domains` is now an interactive two-page academic Knowledge Book defaulting to the Table of Contents (6 entries per page across 12 slots: 11 approved reference entries + 1 clearly marked pending twelfth slot). The Director’s chamber preserves the transparent dark-wall right column with the `UNDER THE GUIDANCE OF` hierarchy and configurable `seated` / `framed` / `standing` portrait modes. Faculty and Staff use separate horizontal heritage portrait corridors. The twelve A.S.T.R.Ā founding member slots remain independent of the twelve knowledge domains.

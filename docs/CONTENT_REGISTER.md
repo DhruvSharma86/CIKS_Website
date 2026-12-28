@@ -23,3 +23,10 @@ Record source, named approver, revision and date for each accepted item. Reconfi
 ## MVP sources
 
 [Site data](../src/data/site.ts) contains draft editorial copy and the navigation order. The [eleven domains](../src/data/domains.ts) reproduce the owner’s V7 reference text pending institutional approval. The standalone landmark list and Heritage navigation are obsolete. [People](../src/data/people.ts) holds director placeholders, the empty staff roster and twelve numbered founder slots. Replace records with approved copy and provide portrait paths relative to the public directory. Institutional contact is in site.ts and the message fallback in [Leadership](../src/sections/Leadership.tsx). No new publication approvals are implied.
+
+## V8 content status
+
+- **Knowledge Domains**: Preserves all 11 owner-supplied entries verbatim in `src/data/domains.ts`. No authoritative twelfth domain was found in the repository or supplied material; slot 12 is explicitly marked `pending: true` (`Twelfth Domain Pending`). Do not invent an official twelfth domain.
+- **Director**: Hierarchy updated to `UNDER THE GUIDANCE OF` / name / `Director, Centre for Indian Knowledge Systems` / `Parul University` / approved quote or message / optional bio. Actual name, quotation/message, and biography remain pending.
+- **Faculty & Staff**: Separate `faculty` and `staff` arrays in `src/data/people.ts`; both remain empty awaiting approved rosters.
+- **Founding Twelve**: Twelve independent slots preserved in `founders` (`src/data/people.ts`), awaiting confirmed names and roles.
