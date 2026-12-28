@@ -24,3 +24,8 @@ Branch `feature/ciks-v8-knowledge-book` builds on V9 (`6fd3e7f`) and official lo
 - Confirmed names/designations/portraits for the **8** founding A.S.T.R.Ā pawns.
 - Visual & usage clearance for the 7 AI-assisted review studies in `src/art/`.
 - Final contact details and institutional review of supplied domain text.
+
+## V11 visual refinements
+
+- **Realistic Knowledge Book**: Added leather bevel texture, stacked gilt paper edges, binding gutter curvature, moving hardcover cast shadow synchronized with cover lift (`src/camera.ts`), and a lightweight 4-segment curved paper leaf overlay with moving shadow during interactive chapter/index turns (`src/components/KnowledgeBook.tsx`, `src/components/knowledge-book.css`).
+- **Editable 3:4 Portrait Frames**: Added reusable `src/components/PortraitFrame.tsx` across all 13 profiles (King/Director + Queen/Bishop/Knight/Rook + 8 founding A.S.T.R.Ā pawns) backed by `public/images/portraits/leadership/` and `public/images/portraits/founders/`. See **How to Replace Portraits** in `docs/MANUAL_EDITING_GUIDE.md`.

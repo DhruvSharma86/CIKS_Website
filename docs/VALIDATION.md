@@ -127,3 +127,15 @@ Branch `feature/ciks-v8-knowledge-book` (on top of `f21563e`).
   - **100% open Index**: clean 11-domain spread (6 left `01–06`, 5 right `07–11` + lotus ornament). Reverse scrolling smoothly closes and reopens the book. Chapter `03` (`Gaṇita`) opens cleanly and `Return to Index` restores the Index.
   - **Removed sections**: `#faculty`, `#staff`, and `#astra` are absent from the DOM. Both `A.S.T.R.Ā` and `Founders` nav links resolve to `#founders` and scroll directly to the 8 founding pawns.
   - **Preserved**: `#leadership` Chessboard, `#founders` 8 pawns (desktop & mobile swipe), Contact, Footer, and zero horizontal document overflow.
+
+## V11 final visual refinements validation
+
+Branch `feature/ciks-v8-knowledge-book` (on top of V10 `a910870`).
+
+- **Static checks & builds**: `npm run check`, `npm run lint`, `npm run build` (production), and `npm run build:review` all passed (exit code `0`). Production `dist/assets/` excludes all seven AI-assisted review studies.
+- **Browser validation (`1280×712` desktop & `390×844` mobile on `vite preview`)**:
+  - **Knowledge Book**: clean warm ivory backdrop, hardcover thickness, stacked gilt paper edges, binding curvature, 11 domains (6 left / 5 right), curved 4-segment page-turn leaf (`03 Gaṇita` -> `Return to Index`), and moving cover cast shadow — **PASS**.
+  - **Leadership (`#leadership`)**: exact V11 King order (`King / Rājā` badge → `Under the Guidance of` → 3:4 antique-gold frame with `"Director's Portrait"` → name → designation → `Parul University` → quote → bio). Queen, Bishop, Knight, and Rook all render with 3:4 portrait frames (`132×176` desktop, `104×138.66` mobile, exact `0.75` aspect ratio) — **PASS**.
+  - **Founders (`#founders`)**: all 8 founding pawns (`Founder 01`–`08`) render with 3:4 portrait frames (`226×301.33`, exact `0.75` aspect ratio) — **PASS**.
+  - **Zero horizontal overflow** on desktop (`1265px`) and mobile (`375px`); `#faculty`, `#staff`, and `#astra` absent (`count = 0`) — **PASS**.
+  - Non-blocking note: headless browser reported `403` on favicon `assets/hero/leaf.svg` (earlier direct HTTP `curl` returned `200 OK`).

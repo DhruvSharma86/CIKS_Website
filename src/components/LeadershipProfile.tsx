@@ -1,10 +1,18 @@
-import { useState } from "react";
 import type { ChessLeaderRecord } from "../data/chess";
 import { ChessPiece } from "./ChessPiece";
+import { PortraitFrame } from "./PortraitFrame";
 
 /**
  * Reusable editorial leadership presentation integrated cleanly into the chessboard composition.
- * Uses transparent dark-warm scrim styling (no opaque white generic card).
+ * Director (King) order:
+ * 1. King / Rājā identification
+ * 2. Under the Guidance of
+ * 3. Director's 3:4 Portrait Frame
+ * 4. Director's name
+ * 5. Official designation
+ * 6. Parul University
+ * 7. Director's quote or message
+ * 8. Biography (if available)
  */
 export function LeadershipProfile({
   leader,
@@ -13,8 +21,6 @@ export function LeadershipProfile({
   leader: ChessLeaderRecord;
   active?: boolean;
 }) {
-  const [failed, setFailed] = useState(false);
-
   return (
     <article
       className={`chess-profile align-${leader.side}${active ? " is-active" : ""}`}
@@ -31,31 +37,26 @@ export function LeadershipProfile({
         </div>
       </div>
 
+      {leader.eyebrow && (
+        <span className="chess-eyebrow">{leader.eyebrow}</span>
+      )}
+
       <div className="chess-profile-body">
-        {leader.portrait && !failed && (
-          <div className="chess-portrait-mount">
-            <img
-              src={import.meta.env.BASE_URL + leader.portrait}
-              alt={`${leader.name}, ${leader.designation}`}
-              loading="lazy"
-              onError={() => setFailed(true)}
-            />
-          </div>
-        )}
+        <PortraitFrame
+          src={leader.portrait}
+          alt={leader.portraitAlt}
+          objectPosition={leader.objectPosition}
+          placeholder={leader.placeholder}
+          className="is-leader"
+        />
 
         <div className="chess-profile-copy">
-          {leader.eyebrow && (
-            <span className="chess-eyebrow">{leader.eyebrow}</span>
-          )}
           <h3>{leader.name}</h3>
           <p className="chess-designation">
             {leader.designation}
             <br />
             <span>{leader.organization}</span>
           </p>
-          {!leader.portrait && (
-            <span className="chess-pending-tag">Portrait pending approval</span>
-          )}
           {leader.message && (
             <blockquote className="chess-quote">{leader.message}</blockquote>
           )}

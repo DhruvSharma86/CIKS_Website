@@ -386,3 +386,287 @@ article.kb-spread-chapter::before {
   content: none;
   display: none;
 }
+
+/* V11 Physical realism: leather bevel, stacked gilt paper edges, binding curvature & curved page turns */
+.kb-shell {
+  position: relative;
+  border-radius: 10px;
+  padding: clamp(10px, 1.3vw, 20px) clamp(12px, 1.6vw, 22px) clamp(14px, 1.6vw, 22px);
+  background:
+    radial-gradient(ellipse at 25% 15%, rgb(138 60 32 / 0.32), transparent 62%),
+    repeating-radial-gradient(
+      circle at 18% 28%,
+      rgb(255 232 190 / 0.03) 0 1px,
+      transparent 1px 4px
+    ),
+    var(--grain),
+    #471a11;
+  box-shadow:
+    inset 0 1px 0 rgb(234 192 118 / 0.35),
+    inset 0 0 0 1px #c69a4655,
+    0 5px 0 #eadab7,
+    0 6px 0 #b89867,
+    0 10px 0 #e2cda1,
+    0 11px 0 #9f7d4b,
+    0 15px 0 #d5bc8d,
+    0 16px 0 #693b1d,
+    0 21px 0 #42170e,
+    0 32px 58px rgb(34 14 6 / 0.42);
+}
+
+.kb-pages-stack {
+  position: absolute;
+  inset: clamp(10px, 1.3vw, 20px) clamp(6px, 0.9vw, 13px) clamp(10px, 1.3vw, 16px);
+  border-radius: 5px;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #d9c49d 0 1px,
+      #f3e6cb 1px 3px
+    );
+  box-shadow:
+    inset 0 0 10px rgb(80 42 16 / 0.24),
+    0 2px 6px rgb(28 11 4 / 0.35);
+  z-index: 0;
+}
+
+.kb-spread {
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle gutter curvature & highlight near the central binding */
+.kb-page:first-child {
+  box-shadow:
+    inset -22px 0 28px -14px rgb(68 36 14 / 0.32),
+    inset -4px 0 10px -4px rgb(255 248 232 / 0.55);
+}
+
+.kb-page:last-child {
+  box-shadow:
+    inset 22px 0 28px -14px rgb(68 36 14 / 0.32),
+    inset 4px 0 10px -4px rgb(255 248 232 / 0.55);
+}
+
+/* Curved 4-segment turning leaf + moving shadow */
+.kb-turn-layer {
+  position: absolute;
+  inset: clamp(10px, 1.3vw, 20px) clamp(12px, 1.6vw, 22px) clamp(14px, 1.6vw, 22px);
+  pointer-events: none;
+  z-index: 6;
+  perspective: 2200px;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.kb-turn-shadow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.kb-turn-layer.is-forward .kb-turn-shadow {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(42 19 8 / 0.32) 48%,
+    rgb(42 19 8 / 0.12) 60%,
+    transparent 100%
+  );
+  animation: kbShadowForward var(--kb-turn-ms, 520ms) cubic-bezier(0.42, 0.02, 0.25, 1) forwards;
+}
+
+.kb-turn-layer.is-back .kb-turn-shadow {
+  background: linear-gradient(
+    270deg,
+    transparent 0%,
+    rgb(42 19 8 / 0.32) 48%,
+    rgb(42 19 8 / 0.12) 60%,
+    transparent 100%
+  );
+  animation: kbShadowBack var(--kb-turn-ms, 520ms) cubic-bezier(0.42, 0.02, 0.25, 1) forwards;
+}
+
+.kb-curl-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+}
+
+.kb-turn-layer.is-forward .kb-curl-leaf {
+  left: 50%;
+  transform-origin: left center;
+  animation: kbLeafFlipForward var(--kb-turn-ms, 520ms) cubic-bezier(0.42, 0.02, 0.25, 1) forwards;
+}
+
+.kb-turn-layer.is-back .kb-curl-leaf {
+  left: 0;
+  transform-origin: right center;
+  animation: kbLeafFlipBack var(--kb-turn-ms, 520ms) cubic-bezier(0.42, 0.02, 0.25, 1) forwards;
+}
+
+.kb-seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  transform-style: preserve-3d;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(255 249 235 / 0.96),
+      rgb(240 225 196 / 0.94) 55%,
+      rgb(220 198 160 / 0.92)
+    );
+  box-shadow: inset 1px 0 0 rgb(255 250 238 / 0.75);
+}
+
+.kb-seg-1 {
+  width: 26%;
+  left: 0;
+  transform-origin: left center;
+}
+.kb-seg-2,
+.kb-seg-3,
+.kb-seg-4 {
+  left: 98%;
+  width: 100%;
+  transform-origin: left center;
+}
+
+.kb-turn-layer.is-back .kb-seg-1 {
+  left: auto;
+  right: 0;
+  transform-origin: right center;
+}
+.kb-turn-layer.is-back .kb-seg-2,
+.kb-turn-layer.is-back .kb-seg-3,
+.kb-turn-layer.is-back .kb-seg-4 {
+  left: auto;
+  right: 98%;
+  transform-origin: right center;
+}
+
+.kb-turn-layer.is-forward .kb-seg-2,
+.kb-turn-layer.is-forward .kb-seg-3,
+.kb-turn-layer.is-forward .kb-seg-4 {
+  animation: kbCurlWaveForward var(--kb-turn-ms, 520ms) cubic-bezier(0.42, 0.02, 0.25, 1) forwards;
+}
+
+.kb-turn-layer.is-back .kb-seg-2,
+.kb-turn-layer.is-back .kb-seg-3,
+.kb-turn-layer.is-back .kb-seg-4 {
+  animation: kbCurlWaveBack var(--kb-turn-ms, 520ms) cubic-bezier(0.42, 0.02, 0.25, 1) forwards;
+}
+
+@keyframes kbLeafFlipForward {
+  0% {
+    transform: rotateY(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.94;
+  }
+  50% {
+    transform: rotateY(-92deg);
+    opacity: 0.98;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: rotateY(-180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes kbLeafFlipBack {
+  0% {
+    transform: rotateY(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.94;
+  }
+  50% {
+    transform: rotateY(92deg);
+    opacity: 0.98;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: rotateY(180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes kbCurlWaveForward {
+  0% {
+    transform: rotateY(0deg);
+  }
+  30% {
+    transform: rotateY(-16deg);
+  }
+  65% {
+    transform: rotateY(12deg);
+  }
+  100% {
+    transform: rotateY(0deg);
+  }
+}
+
+@keyframes kbCurlWaveBack {
+  0% {
+    transform: rotateY(0deg);
+  }
+  30% {
+    transform: rotateY(16deg);
+  }
+  65% {
+    transform: rotateY(-12deg);
+  }
+  100% {
+    transform: rotateY(0deg);
+  }
+}
+
+@keyframes kbShadowForward {
+  0% {
+    opacity: 0;
+    transform: translateX(42%);
+  }
+  45% {
+    opacity: 0.9;
+    transform: translateX(0%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-42%);
+  }
+}
+
+@keyframes kbShadowBack {
+  0% {
+    opacity: 0;
+    transform: translateX(-42%);
+  }
+  45% {
+    opacity: 0.9;
+    transform: translateX(0%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(42%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-turn-layer {
+    display: none;
+  }
+}
