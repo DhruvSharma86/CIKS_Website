@@ -27,3 +27,7 @@ Keep the teaching group registered with the platform. Limit independent environm
 ## V3 — Entering the hall
 
 The approach, opening, threshold and reading position share a centered sightline. Use varied sandstone courses, recessed screens, timber grain, small brass fittings, contrasting sun and shade and a tiled floor. The geometry and relief are an original interpretation of Gujarati palace craft. Neither historical accuracy nor photographic capture is claimed. Keep the exhibit in the hall when motion is off.
+
+## V4 — Turning toward knowledge
+
+Hold both exhibits steady before the right turn. Let a stone column pass between the viewer and adjacent walls. The knowledge corridor leads to exhibits, daylight, leadership and a screened gallery with twelve framed portraits. Keep the restrained phone turn and static reading option. Preserve the finite birds and resting leaves without a visible pause button. The symbolic teacher and twelve seated students remain pending approved art.

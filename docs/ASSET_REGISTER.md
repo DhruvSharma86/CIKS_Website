@@ -37,3 +37,5 @@ The portal and arcade in [Architecture](../src/components/Architecture.tsx), ind
 ## V3 surfaces
 
 The local WebPs in src/materials are original procedural studies created for the walkthrough. They use drawn profiles, seeded texture variation and simulated light. The front elevation has a transparent opening. The pillar, teak, plaster and block textures are reused in the entry, hall, corridor and gallery. They depict an imagined setting. No landmark photograph, commissioned painting or new institutional asset was supplied. Visual approval remains pending.
+
+V4 reuses the V3 pillar for the turning corner and leadership chamber, existing courtyard and masonry for the side wall, and the jali pattern for the gallery. No new art sources or approvals. Official marks, personal photographs and the teacher and students remain pending.

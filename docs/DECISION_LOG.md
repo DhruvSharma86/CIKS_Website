@@ -14,3 +14,5 @@
 The authorized MVP sprint implemented the static stack and motion proposal in [architecture](ARCHITECTURE.md). Missing original marks and unapproved figurative art led to text branding and a replaceable botanical scene. Hosting and release decisions remain open.
 
 V2 supersedes the female guru and director resemblance requirement. The teacher symbolizes mentorship. A finite environmental sequence replaces looping motion and the pause button. Native scroll drives reversible hinged panels with no wheel interception. The gallery replaces founder cards while retaining the twelve structured records. Institutional artwork and content remain pending.
+
+V4 supersedes V3’s separate post-hall corridor trigger and piecewise camera speeds. Use one reversible route with shared velocity at depth knots, a reading interval and two adjoining walls. Local moves support later chapters without additional sticky stages. Native scrolling and the static accessible path remain mandatory. See [animation architecture](ANIMATION_ARCHITECTURE.md).

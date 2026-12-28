@@ -146,7 +146,7 @@ try {
       assert.deepEqual(await positions(), landed);
     }
     for (const fraction of [
-      0, 0.2, 0.35, 0.5, 0.65, 0.85, 1, 0.65, 0.5, 0.35, 0,
+      0, 0.35, 0.5, 0.65, 1.05, 1.4, 1.68, 1.4, 1.05, 0.65, 0.5, 0.35, 0,
     ]) {
       await page.locator(".passage").evaluate((el, f) => {
         const facade = el.firstElementChild;
@@ -155,11 +155,33 @@ try {
             el.getBoundingClientRect().top +
             scrollY -
             parseInt(getComputedStyle(facade).top) +
-            f * (el.offsetHeight - facade.offsetHeight),
+            (f / 1.68) * (el.offsetHeight - facade.offsetHeight),
           behavior: "instant",
         });
       }, fraction);
       await page.waitForFunction((f) => {
+        const wall = document.querySelector(".hall-view");
+        if (f >= 1.05) {
+          const screen = document.querySelector(".colonnade");
+          const angle = new DOMMatrix(getComputedStyle(wall).transform).m11;
+          if (
+            f === 1.4 &&
+            Math.abs(angle - Math.cos((23 * Math.PI) / 180)) > 0.004
+          )
+            return false;
+          if (
+            f === 1.68 &&
+            (wall.style.opacity !== "0" ||
+              Math.abs(screen.getBoundingClientRect().left) > 2)
+          )
+            return false;
+          if (
+            f === 1.05 &&
+            (wall.style.transform !== "none" ||
+              screen.style.visibility !== "hidden")
+          )
+            return false;
+        }
         const portal = document.querySelector(".exterior");
         const stage = document.querySelector(".facade");
         return (
@@ -208,6 +230,11 @@ try {
     await page.waitForFunction(
       () => !document.querySelector(".door").style.transform,
     );
+    assert(
+      await page
+        .locator(".hall-view")
+        .evaluate((el) => !el.style.transform && !el.style.opacity),
+    );
     await page.evaluate(() => scrollTo(0, 0));
   }
   await page.setViewportSize({ width: 390, height: 844 });
@@ -233,6 +260,35 @@ try {
           el.getBoundingClientRect().bottom <= innerHeight,
       ),
   );
+  await page.waitForFunction(
+    () =>
+      document.querySelector(".chamber").getBoundingClientRect().width >=
+      innerWidth - 1,
+  );
+  assert.equal(
+    await page.locator(".hall-view").evaluate((el) => el.style.transform),
+    "none",
+  );
+  for (const id of [
+    "domains",
+    "heritage",
+    "leadership",
+    "astra",
+    "founders",
+    "contact",
+  ]) {
+    await page
+      .locator("#" + id)
+      .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+    await page.waitForFunction(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    );
+    assert(
+      await page
+        .locator("#" + id)
+        .evaluate((el) => el.getBoundingClientRect().top >= 71),
+    );
+  }
   assert.deepEqual(errors, []);
   console.log("Passed Chromium", browser.version());
 } finally {

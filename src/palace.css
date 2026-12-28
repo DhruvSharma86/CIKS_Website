@@ -5,11 +5,11 @@
   --stage: calc(100svh - var(--bar));
 }
 .passage.guided {
-  --travel: clamp(750px, 162svh, 1600px);
+  --travel: clamp(1140px, 222svh, 2300px);
 }
 #vision {
   position: absolute;
-  top: var(--travel);
+  top: calc(var(--travel) * 0.625);
   left: 0;
   pointer-events: none;
 }
@@ -276,7 +276,7 @@
 }
 @media (max-width: 800px) {
   .passage.guided {
-    --travel: 96svh;
+    --travel: 138svh;
   }
   .exhibit {
     width: 74%;
@@ -484,19 +484,19 @@
   }
 }
 /* Continue the floor, side walls and beam ceiling beyond the far wall. */
-.facade {
+.hall-view {
   background:
     linear-gradient(100deg, #291b13a6, #ffdda247 55%, #49250da1),
     url(./materials/blocks.webp) center/480px;
 }
-.facade:before,
-.facade:after {
+.hall-view:before,
+.hall-view:after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
-.facade:before {
+.hall-view:before {
   background:
     repeating-linear-gradient(
       #24160cc7 0 8px,
@@ -506,7 +506,7 @@
     url(./materials/teak.webp) center/260px;
   clip-path: polygon(0 0, 100% 0, 50% 50%);
 }
-.facade:after {
+.hall-view:after {
   background:
     linear-gradient(113deg, #24160e9e, #ffe5bb4d 48%, #38271a77),
     url(./materials/blocks.webp) center/740px;
@@ -601,4 +601,149 @@
   #domains {
     width: 88%;
   }
+}
+.hall-view {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background-color: #ae937b;
+}
+.facade .colonnade {
+  display: none;
+}
+.guided .colonnade {
+  display: block;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  background-size: auto, cover;
+  backface-visibility: hidden;
+}
+.inscription {
+  position: absolute;
+  z-index: 5;
+  bottom: 11%;
+  left: 50%;
+  translate: -50%;
+  width: max-content;
+  max-width: 78%;
+  padding: 1rem 2rem;
+  text-align: center;
+  font: 600 clamp(24px, 3.6vw, 72px)/1 var(--font-serif);
+  background:
+    linear-gradient(#fff4d9ec, #fff4d9e6), url(./materials/plaster.webp);
+  box-shadow: 0 8px 20px #31170a75;
+  outline: 1px solid #986342;
+  outline-offset: -7px;
+  border: 6px ridge #744326;
+}
+.corner,
+.chamber-wings i {
+  position: absolute;
+  inset: -8% auto -7% 50%;
+  width: clamp(90px, 15%, 320px);
+  background: url(./materials/pillar.webp) center/100% 100% no-repeat;
+  filter: drop-shadow(9px 10px 9px #1b0c0677);
+  pointer-events: none;
+}
+.corner {
+  display: none;
+}
+.guided .corner {
+  display: block;
+}
+#leadership {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.chamber-wings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.chamber-wings i {
+  left: -6%;
+  width: 13%;
+}
+.chamber-wings i + i {
+  left: auto;
+  right: -6%;
+}
+#astra .screen {
+  opacity: 0.85;
+  inset: 0 auto 0 0;
+  width: 38%;
+  background:
+    linear-gradient(90deg, #34160066, transparent),
+    url(./jali.svg) center/44px,
+    #432111;
+  mask-image: none;
+  border-right: 10px ridge #71462e;
+  box-shadow: 10px 0 35px #25100199;
+  z-index: 1;
+}
+#astra .wrap {
+  position: relative;
+  z-index: 2;
+}
+#founders {
+  overflow: clip;
+}
+@media (max-width: 800px) {
+  .inscription {
+    padding: 15px 20px;
+  }
+  .guided .bay:nth-child(4) {
+    display: none;
+  }
+  .chamber-wings i {
+    width: 9%;
+  }
+}
+.shade,
+.door i {
+  position: absolute;
+  inset: 0;
+  background: #1f120b;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.moving
+  :is(
+    .chamber,
+    .veranda,
+    .exterior,
+    .hall-view,
+    .colonnade,
+    .inner-frame,
+    .bay
+  ) {
+  will-change: transform;
+}
+.moving .shade,
+.moving .door i {
+  will-change: opacity;
+}
+.guided .facade {
+  contain: paint;
+}
+.guided :is(.veranda, .inner-frame, .bay) i,
+.corner {
+  filter: none;
+}
+.guided .bay:before,
+.guided .inner-frame:before {
+  filter: none;
+  background:
+    linear-gradient(#38230f8a, #29160e44),
+    url(./materials/blocks.webp) center/520px;
+}
+.guided .veranda:before {
+  display: none;
+}
+.guided .hall-view {
+  contain: paint;
 }
