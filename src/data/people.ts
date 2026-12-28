@@ -13,6 +13,17 @@ export const director: Profile & { message?: string } = {
   bio: "Biography pending approval.",
 };
 export const staff: Profile[] = [];
-export const founders: Profile[] = Array.from({ length: 12 }, (_, i) => ({
-  name: "Founding Member " + String(i + 1).padStart(2, "0"),
-}));
+export const founders: Profile[] = [
+  { name: "Founding Member 01", designation: "", portrait: "" },
+  { name: "Founding Member 02", designation: "", portrait: "" },
+  { name: "Founding Member 03", designation: "", portrait: "" },
+  { name: "Founding Member 04", designation: "", portrait: "" },
+  { name: "Founding Member 05", designation: "", portrait: "" },
+  { name: "Founding Member 06", designation: "", portrait: "" },
+  { name: "Founding Member 07", designation: "", portrait: "" },
+  { name: "Founding Member 08", designation: "", portrait: "" },
+  { name: "Founding Member 09", designation: "", portrait: "" },
+  { name: "Founding Member 10", designation: "", portrait: "" },
+  { name: "Founding Member 11", designation: "", portrait: "" },
+  { name: "Founding Member 12", designation: "", portrait: "" },
+];

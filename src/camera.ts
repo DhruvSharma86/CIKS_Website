@@ -1,3 +1,4 @@
+import { camera } from "./data/animation";
 import { gsap } from "gsap";
 
 // Distance is measured from the start to the doors. Hermite tangents are
@@ -9,7 +10,7 @@ const path = [
   [0.55, 0.405, 1.03],
   [0.65, 0.55, 1.97],
   [0.85, 1.02, 1.87],
-  [0.99, 1.2, 0],
+  [camera.read, 1.2, 0],
 ];
 function forward(t: number) {
   for (let i = 1; i < path.length; i++) {
@@ -36,58 +37,30 @@ function plane(el: HTMLElement, distance: number, base = distance) {
   };
 }
 
-function smooth(start: number, end: number, value: number) {
-  const x = gsap.utils.clamp(0, 1, (value - start) / (end - start));
-  return x * x * (3 - 2 * x);
-}
-
 export function walkthrough() {
   const passage = document.querySelector<HTMLElement>(".passage")!;
   const find = (s: string) => passage.querySelector<HTMLElement>(s)!;
   const stage = find(".facade"),
     wall = find(".hall-view"),
-    next = find(".colonnade"),
-    corner = find(".corner");
-  const porch = find(".veranda"),
     front = find(".exterior"),
-    hall = find(".chamber"),
-    frame = find(".inner-frame");
+    porch = find(".veranda");
   const near = plane(porch, 0.76),
-    threshold = plane(front, 1),
-    room = plane(hall, 2.55, 1.35);
+    threshold = plane(front, 1);
+  const book = find(".book-stage");
+  let approach = camera.approach;
   const clock = { time: 0 };
-  let width = 0;
   const paint = () => {
-    const t = clock.time;
-    const z = forward(t);
+    const z = forward(clock.time);
     near(z);
     threshold(z);
-    room(z);
-    frame.style.transform = "scale(" + ((2.55 - z) / (1.95 - z)) * 0.568 + ")";
-    // Only one environment is exposed. The near screen spans 180% of
-    // the viewport and covers both edges around the midpoint of its arc.
-    const progress = (t - 0.99) / (1.68 - 0.99);
-    const entering = progress >= 0.65;
-    const scene = entering ? next : wall;
-    wall.style.opacity = entering ? "0" : "";
-    next.style.visibility = entering ? "" : "hidden";
-    const amount = entering
-      ? 1 - smooth(0.65, 1, progress)
-      : smooth(0.25, 0.65, progress);
-    const yaw = (entering ? -1 : 1) * amount * (width < 801 ? 5 : 10);
-    const scale = 1 + amount * (width < 801 ? 0.14 : 0.22);
-    // Overscan the rotating surface around eye height. Its receding edge
-    // stays outside the stage even before the screen arrives.
-    scene.style.transform =
-      amount === 0
-        ? "none"
-        : `perspective(${width * 1.8}px) translateX(${-yaw * 0.45}%) rotateY(${yaw}deg) scale(${scale})`;
-    const arc = Math.PI * gsap.utils.clamp(0, 1, (progress - 0.33) / 0.64);
-    const offset = Math.cos(arc);
-    corner.style.transform = `translateX(${offset * width * 1.52}px) perspective(${width * 2}px) rotateY(${offset * -9}deg) scale(${0.92 + 0.08 * Math.sin(arc)})`;
+    // The wall, supporting structure and both exhibits form one rigid plane.
+    wall.style.transform =
+      z >= 1.2 ? "none" : `scale(${1 / (1 + (approach - 1) * (1 - z / 1.2))})`;
   };
   const measure = () => {
-    width = stage.clientWidth;
+    approach =
+      stage.clientWidth <= 800 ? camera.mobileApproach : camera.approach;
+    passage.style.setProperty("--bleed", (approach - 1) * 50 + "%");
     paint();
   };
   const warmup = new IntersectionObserver(
@@ -95,6 +68,12 @@ export function walkthrough() {
     { rootMargin: "220px" },
   );
   warmup.observe(passage);
+  passage.style.setProperty("--travel-desktop", camera.travel + "svh");
+  passage.style.setProperty("--travel-mobile", camera.mobileTravel + "svh");
+  passage.style.setProperty(
+    "--reading-point",
+    String(camera.vision / camera.end),
+  );
   passage.classList.add("guided");
   measure();
   const route = gsap.timeline({
@@ -104,7 +83,7 @@ export function walkthrough() {
       trigger: passage,
       start: () => "top " + getComputedStyle(stage).top,
       end: () => "+=" + (passage.offsetHeight - stage.offsetHeight),
-      scrub: 0.38,
+      scrub: camera.scrub,
       onRefresh: measure,
     },
   });
@@ -114,11 +93,11 @@ export function walkthrough() {
     .addLabel("open", 0.35)
     .addLabel("cross", 0.65)
     .addLabel("arrive", 0.85)
-    .addLabel("read", 0.99)
-    .addLabel("turn", 1.1625)
-    .addLabel("occluded", 1.4385)
-    .addLabel("knowledge", 1.68)
-    .to(clock, { time: 1.68, duration: 1.68 }, 0)
+    .addLabel("read", camera.read)
+    .addLabel("manuscript", camera.introduce)
+    .addLabel("close", camera.close)
+    .addLabel("knowledge", camera.end)
+    .to(clock, { time: camera.end, duration: camera.end }, 0)
     .fromTo(
       ".left-door",
       { rotationY: 0 },
@@ -132,15 +111,61 @@ export function walkthrough() {
       "open",
     )
     .fromTo(".door i", { opacity: 0 }, { opacity: 0.52, duration: 0.3 }, "open")
-    .fromTo(".shade", { opacity: 0.32 }, { opacity: 0, duration: 0.26 }, 0.6);
+    .fromTo(".shade", { opacity: 0.32 }, { opacity: 0, duration: 0.26 }, 0.6)
+    // Clear the wall text before the illustrated pages become visible.
+    .fromTo(
+      find(".colonnade"),
+      { opacity: 0 },
+      {
+        opacity: 1,
+        duration: camera.liftBook - camera.introduce,
+        ease: "sine.inOut",
+      },
+      "manuscript",
+    )
+    .fromTo(
+      book,
+      { opacity: 0 },
+      {
+        opacity: 1,
+        duration: camera.openBook - camera.liftBook,
+        ease: "sine.inOut",
+      },
+      camera.liftBook,
+    )
+    .fromTo(
+      find(".book"),
+      { yPercent: 32, rotationX: 26 },
+      {
+        yPercent: 0,
+        rotationX: 0,
+        duration: camera.openBook - camera.liftBook,
+        ease: "sine.out",
+      },
+      camera.liftBook,
+    )
+    .fromTo(
+      find(".turning-page"),
+      { rotationY: 0 },
+      {
+        rotationY: camera.rotation,
+        ease: "sine.inOut",
+        duration: camera.settle - camera.close,
+      },
+      "close",
+    )
+    .fromTo(
+      find(".book-title"),
+      { opacity: 0 },
+      { opacity: 1, duration: (camera.settle - camera.close) / 2 },
+      (camera.close + camera.settle) / 2,
+    );
   return () => {
     warmup.disconnect();
     passage.classList.remove("guided", "moving");
-    for (const node of [porch, front, hall, frame, wall, corner, next]) {
+    for (const node of [porch, front, wall]) {
       node.hidden = false;
       node.style.removeProperty("transform");
-      node.style.removeProperty("visibility");
-      node.style.removeProperty("opacity");
     }
   };
 }
@@ -151,7 +176,7 @@ export function connectRooms() {
   const lintels = gsap.utils.toArray<HTMLElement>(".lintel");
   lintels.forEach((beam) => {
     const room = beam.nextElementSibling!;
-    const backdrop = room.querySelector(".arcade,.chamber-wings,.screen");
+    const backdrop = room.querySelector(".arcade,.screen");
     const timeline = gsap.timeline({
       defaults: { ease: "sine.inOut", duration: 1 },
       scrollTrigger: {

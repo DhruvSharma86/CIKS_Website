@@ -1,13 +1,9 @@
-# Current implementation — V6
+# Current implementation · V7
 
-Branch feature/complete-ciks-website builds on verified V5 commit b098e2217c0298ed0dd6fb5bb5eac73b5367c017. Use git rev-parse HEAD for the current revision. React 19, TypeScript, Vite 7, Tailwind CSS, GSAP ScrollTrigger, Lucide and local Fontsource fonts deliver a static single page.
+Branch feature/complete-ciks-website builds on 23da6bd. Check git rev-parse HEAD for the current revision. The React 19, Vite, TypeScript, Tailwind and GSAP site retains native scrolling.
 
-The hero, draft introduction, double doors, wall-mounted Vision and Mission, right turn into a colonnade, domain grid, Vadodara courtyard, director placeholder, staff empty state, A.S.T.R.Ā, twelve framed founder placeholders and footer are implemented. One [camera timeline](ANIMATION_ARCHITECTURE.md) drives the entrance and turn. A timber partition conceals the switch between full scenes. Stone, timber and painted lintels cover successive chapter boundaries in native scroll. The other chapters do not simulate a continuous 3D building. Reduced motion restores the reading layout.
+Development and local review show a gouache-style AI-assisted lesson with one teacher and twelve students, the palace doors, a shared wall and exhibit camera, a folding manuscript, eleven numbered domains, a scholar’s study, staff, A.S.T.R.Ā, twelve founder frames and a garden. Architectural inspiration is visual only. The landmark directory and V6 timber wipe were removed.
 
-Local development and npm run build:review show five AI-assisted studies. Screenshots confirm one symbolic guru and twelve seated learners on desktop and mobile. The gate, hall, corridor, gallery wall and garden are imagined settings. Seven named Vadodara references appear in Heritage. Independent editorial verification and artwork clearance remain open.
+The production build keeps procedural fallback art pending clearance. The figurative lesson and furnished study are review-only. No approved director photograph, official logos, staff roster or founder identities were available. Director and founder placeholders remain. The owner supplied domain text pending institutional approval. Contact details and publication require review.
 
-The default production build retains the older botanical and procedural fallback, including the old pillars. Available fallback art includes layered courtyard WebPs, sky, leaf, otla, jali and root SVGs and original procedural stone and timber. No approved teacher and student scene, portraits or official marks are integrated. Final institutional statements, people, credits, contact details and hosting decisions await review. See the [register](ASSET_REGISTER.md).
-
-Run npm ci, npm run dev, npm run check, npm run lint and npm run build. Serve dist with npm run preview and run npm run smoke separately. See [README](../README.md) for base paths.
-
-The build, lint, type checks and Chromium 156 smoke suite passed. See [validation](VALIDATION.md). Known limits include higher rendering cost during the turn, simulated perspective and finite viewing angles. Verify mobile performance, assistive technology and other browsers before release. No university deployment has been authorized.
+Use the [manual guide](MANUAL_EDITING_GUIDE.md) for workflow and the [camera reference](ANIMATION_ARCHITECTURE.md) for timing. Check [validation](VALIDATION.md) for tested conditions. The manuscript simulates thickness with CSS and the architecture is layered artwork. Real-device performance, other browser engines and human accessibility review remain open.

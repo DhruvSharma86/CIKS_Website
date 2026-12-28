@@ -1,0 +1,130 @@
+.book-stage {
+  display: none;
+}
+.guided .book-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  background: rgb(36 17 6 / 0.52);
+}
+.book {
+  position: relative;
+  width: min(86vw, 100svh, 990px);
+  aspect-ratio: 1.6;
+  container-type: inline-size;
+  perspective: max(160vw, 160svh);
+  font: 600 1em/1.1 var(--font-serif);
+}
+.turning-page,
+.right-page,
+.book-title {
+  position: absolute;
+  inset: 0 50% 0 0;
+}
+.turning-page {
+  transform-style: preserve-3d;
+  transform-origin: right center;
+  z-index: 1;
+}
+.right-page {
+  inset: 0 0 0 50%;
+}
+.folio,
+.binding {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqw;
+  font-size: 5cqw;
+  color: #63311d;
+  background:
+    linear-gradient(
+      90deg,
+      #4d24054a,
+      transparent 11%,
+      #ffeeca44 90%,
+      #67381933
+    ),
+    var(--paper-texture) center/cover;
+  border-radius: 1% 4% 4% 1%;
+  border: 0.5cqw solid #70301c;
+  outline: 0.17cqw solid currentColor;
+  outline-offset: -2.4cqw;
+  box-shadow:
+    0 0.45cqw #dabe8c,
+    0 0.55cqw #684221,
+    0 0.95cqw #cfaf75,
+    0 1.6cqw #4c1f0d,
+    0 3cqw 4cqw #190b09aa;
+  backface-visibility: hidden;
+}
+.left-page,
+.binding {
+  position: absolute;
+  inset: 0;
+}
+.left-page {
+  border-radius: 4% 1% 1% 4%;
+  box-shadow:
+    inset -2cqw 0 4cqw #65341259,
+    0 1cqw #cfaf75,
+    0 1.6cqw #4c1f0d,
+    0 3cqw 4cqw #190b09aa;
+}
+.binding {
+  transform: rotateY(180deg) translateZ(0.7cqw);
+  color: #f5d697;
+  background: var(--grain), #782f20;
+  box-shadow:
+    inset 1cqw 0 0.5cqw #2d0c08aa,
+    inset 1.4cqw 0 #ae7450,
+    0 1.5cqw 3cqw #1e0b0977;
+  letter-spacing: 0.12em;
+}
+.book svg {
+  width: 19cqw;
+  height: 19cqw;
+  stroke-width: 0.65;
+}
+.book small {
+  color: inherit;
+  font: inherit;
+  font-size: 2cqw;
+  margin: 0;
+  position: absolute;
+  bottom: 5cqw;
+}
+.book-title {
+  display: grid;
+  place-items: center;
+  color: var(--color-ivory);
+  font-size: 7cqw;
+  text-shadow: 0 2px 8px #190805;
+  padding-right: 4cqw;
+}
+@media (max-width: 640px) {
+  .book {
+    width: min(92vw, 100svh);
+    aspect-ratio: 1.23;
+  }
+}
+.folio:before,
+.folio:after {
+  content: "";
+  width: 64%;
+  height: 0.65cqw;
+  border-block: 1px solid #9e663e;
+}
+.folio:before {
+  margin-bottom: 1cqw;
+}
+.binding:before {
+  content: "";
+  position: absolute;
+  inset: 3.5cqw;
+  border: 1px solid currentColor;
+}

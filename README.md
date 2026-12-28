@@ -2,7 +2,9 @@
 
 CIKS Website is an English, single-page departmental website for the **Centre for Indian Knowledge Systems (CIKS)** at Parul University in Vadodara, Gujarat, India. It presents the centre’s academic work and its associated student collective and working lab, A.S.T.R.Ā.
 
-**V4 heritage walkthrough for review.** The single page includes the banyan courtyard, introduction, vision, mission, knowledge domains, Vadodara heritage, director, staff, collective, twelve founders, contact and footer. Artwork, text branding and unconfirmed entries are temporary. University review and production release remain outstanding.
+**V7 manuscript walkthrough for review.** The single page includes the banyan courtyard, introduction, vision, mission, eleven knowledge domains, Vadodara-inspired scenery, director, staff, collective, twelve founders, contact and footer. Artwork, text branding and unconfirmed entries are temporary. University review and production release remain outstanding.
+
+See the [manual editing guide](docs/MANUAL_EDITING_GUIDE.md) for editable data, artwork and the local review build.
 
 ## Local development
 

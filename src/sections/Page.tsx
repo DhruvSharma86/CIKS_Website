@@ -1,27 +1,18 @@
-import { reviewArt } from "../data/assets";
+import { reviewArt, logos } from "../data/assets";
 import { Entrance, Arcade } from "../components/Architecture";
-import {
-  ArrowRight,
-  ArrowUp,
-  BookOpen,
-  Orbit,
-  FlaskConical,
-  Landmark,
-  Palette,
-  Leaf,
-} from "lucide-react";
+import { ArrowRight, ArrowUp } from "lucide-react";
 import {
   centre,
   university,
   location,
   draft,
-  landmarks,
   lab,
-  domains,
+  contact,
 } from "../data/site";
-import { director, staff, founders } from "../data/people";
-import { Portrait, Profiles } from "../components/Profile";
-const icons = [Orbit, FlaskConical, BookOpen, Landmark, Palette, Leaf];
+import { founders } from "../data/people";
+import { Profiles } from "../components/Profile";
+import { Domains } from "./Domains";
+import { Leadership } from "./Leadership";
 function Heading({ label, title }: { label: string; title: string }) {
   return (
     <div data-enter>
@@ -43,86 +34,24 @@ export function Page() {
       <div className="lintel timber" aria-hidden="true" />
       <Entrance />
       <div className="lintel carved" aria-hidden="true" />
-      <div className="corridor">
-        <section className="wrap" id="domains">
-          <Heading
-            label="Illustrative themes"
-            title="Indian Knowledge Domains"
-          />
-          <ul className="domains">
-            {domains.map(([name, desc], i) => {
-              const Icon = icons[i];
-              return (
-                <li data-enter key={name}>
-                  <Icon size={34} strokeWidth={1.35} />
-                  <h3>{name}</h3>
-                  <p>{desc}</p>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      </div>
+      <Domains />
       <div className="lintel timber" aria-hidden="true" />
-      <section id="heritage">
-        <Arcade />
-        <div className="wrap split">
-          <div>
-            <Heading
-              label="Vadodara, Gujarat"
-              title="Where Knowledge Meets Heritage"
-            />
-            <p data-enter>{draft.heritage}</p>
-            <p>
-              These seven places are separate sites. The walk brings their
-              details together in an imagined setting.
-            </p>
-          </div>
-          <dl className="landmarks">
-            {landmarks.map(([place, note]) => (
-              <div key={place}>
-                <dt>{place}</dt>
-                <dd>{note}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-      <div className="lintel carved" aria-hidden="true" />
-      <section id="leadership">
-        <div className="chamber-wings" aria-hidden="true">
-          <i />
-          <i />
-        </div>
-        <div className="wrap split">
-          <div data-enter>
-            <Portrait person={director} />
-            <p className="font-serif text-3xl">{director.name}</p>
-            {director.designation}
-          </div>
-          <div>
-            <Heading label="Director, CIKS" title="Guidance & Leadership" />
-            <p>{director.bio}</p>
-            <h3>Director’s message</h3>
-            <p>{director.message ?? "Official message pending approval."}</p>
-          </div>
-        </div>
-      </section>
-      <div className="lintel stone" aria-hidden="true" />
-      <section className="wrap" id="staff">
-        <h2 data-enter>Faculty &amp; Staff</h2>
-        {staff.length ? (
-          <Profiles people={staff} />
-        ) : (
-          <p>Faculty and staff profiles are awaiting confirmation.</p>
-        )}
-      </section>
+      <Leadership />
       <div className="lintel timber" aria-hidden="true" />
       <section id="astra">
         <div className="screen" aria-hidden="true" />
         <div className="wrap split">
           <div data-enter>
-            <h2>{lab.name}</h2>
+            <h2>
+              {logos.astra ? (
+                <img
+                  src={import.meta.env.BASE_URL + logos.astra}
+                  alt={lab.name}
+                />
+              ) : (
+                lab.name
+              )}
+            </h2>
             <p>{lab.full}</p>
           </div>
           <div data-enter>
@@ -151,7 +80,7 @@ export function Page() {
           <div data-enter>
             <h3>{university}</h3>
             <p>{location}</p>
-            <p>Institutional contact details pending.</p>
+            <p>{contact}</p>
           </div>
         </div>
       </section>
