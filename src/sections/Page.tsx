@@ -24,7 +24,6 @@ export function Page() {
         </div>
       </section>
       <div className="lintel timber" aria-hidden="true" />
-      {/* Continuous Entrance -> Vision & Mission -> Retreat -> Clean Ivory Unified 11-Domain Knowledge Book */}
       <Entrance />
       {/* Seamless handoff to Chessboard Leadership (King -> Rook) & 8 Founding A.S.T.R.Ā Pawns */}
       <Leadership />

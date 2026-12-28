@@ -1,260 +1,225 @@
-import { library } from "./data/animation";
-import type { BookSpreadView } from "./components/KnowledgeBook";
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { library } from "./data/animation";
+import type { createScene } from "./library/scene";
 
-type PassageNode = HTMLElement & { __setSpread?: (v: BookSpreadView) => void };
-
-function smoothstep(edge0: number, edge1: number, x: number) {
-  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
-  return t * t * (3 - 2 * t);
-}
-
-/**
- * Continuous V12 Scroll-Driven Camera Timeline:
- * Heritage Entrance Doors -> Library (study.webp) -> Reading Table Approach
- * -> Persistent Physical CIKS Book -> Rigid Cover Opens -> Vision & Mission Spread
- * -> Flexible 8-Segment Curved Paper Turn -> Real Interactive 11-Domain Index
- * -> Rigid Cover Closes -> Gentle Pullback into Chessboard.
- */
 export function walkthrough() {
-  const passage = document.querySelector<PassageNode>(".passage")!;
-  const find = (s: string) => passage.querySelector<HTMLElement>(s)!;
-  const stage = find(".facade"),
-    world = find(".library-world"),
-    vignette = find(".library-vignette"),
-    front = find(".exterior"),
-    bookStage = find(".book-stage"),
-    bookEl = find(".book"),
-    coverLeaf = find(".front-cover-leaf"),
-    coverShadow = find(".book-cover-shadow"),
-    scrollTurnWrap = find(".scroll-turn-wrapper"),
-    realIndex = find(".book-real-index");
-
-  const frontFace = coverLeaf.querySelector<HTMLElement>(".binding-front");
-  const insideFace = coverLeaf.querySelector<HTMLElement>(".binding-inside");
-  const scrollSheet = scrollTurnWrap.querySelector<HTMLElement>(".cps-sheet");
-  const scrollShadow = scrollTurnWrap.querySelector<HTMLElement>(".cps-shadow");
-  const scrollSegs = Array.from(
-    scrollTurnWrap.querySelectorAll<HTMLElement>(".cps-seg"),
-  );
-
-  let activeSpread: BookSpreadView = "intro";
-  const clock = { time: 0 };
-
-  const setSpread = (next: BookSpreadView) => {
-    if (activeSpread !== next) {
-      activeSpread = next;
-      passage.__setSpread?.(next);
+  const root = document.querySelector<HTMLElement>(".passage")!;
+  const get = (s: string) => root.querySelector<HTMLElement>(s)!;
+  const stage = get(".facade"),
+    door = get(".exterior");
+  const canvas = root.querySelector("canvas")!;
+  let world: Awaited<ReturnType<typeof createScene>> | undefined;
+  let alive = true,
+    visible = false;
+  if (!canvas.getContext("webgl2", { alpha: false, antialias: false })) return;
+  const index = get(".index-actions"),
+    controls = get(".book-actions"),
+    back = get("[data-back]");
+  const dialog = root.querySelector("dialog")!;
+  const clock = { time: 0, chapter: 0 };
+  let selected = 0,
+    chapterFrame = 0;
+  const events = new AbortController(),
+    options = { signal: events.signal };
+  function chapter(target: 0 | 1) {
+    cancelAnimationFrame(chapterFrame);
+    if (target) {
+      index.hidden = true;
+      back.hidden = false;
+      back.focus({ preventScroll: true });
     }
-  };
-
-  const paint = () => {
+    // Use elapsed time so GSAP lag smoothing on a slow GPU cannot extend
+    // an interrupted turn indefinitely. Scroll still owns the route.
+    const from = clock.chapter;
+    const start = performance.now();
+    const ease = gsap.parseEase("sine.inOut");
+    function tick(now: number) {
+      const step = gsap.utils.clamp(
+        0,
+        1,
+        (now - start) / (1000 * library.chapterSeconds),
+      );
+      clock.chapter = from + (target - from) * ease(step);
+      if (step === 1) clock.chapter = target;
+      paint();
+      if (step < 1 && chapterFrame) chapterFrame = requestAnimationFrame(tick);
+      else {
+        chapterFrame = 0;
+        if (
+          !target &&
+          !index.hidden &&
+          document.activeElement === document.body
+        )
+          get('[data-domain="' + selected + '"]').focus({
+            preventScroll: true,
+          });
+      }
+    }
+    chapterFrame = requestAnimationFrame(tick);
+  }
+  root.addEventListener(
+    "click",
+    (e) => {
+      const button = (e.target as HTMLElement).closest("button");
+      if (!button) return;
+      if (button.dataset.domain !== undefined && !index.hidden) {
+        selected = Number(button.dataset.domain);
+        chapter(1);
+      }
+      if (button === back) chapter(0);
+      if (button.hasAttribute("data-reader")) {
+        const source =
+          clock.time < library.turn[0]
+            ? get("#vision")
+            : clock.chapter
+              ? get("#domains li:nth-child(" + (selected + 1) + ")")
+              : get("#domains");
+        dialog.querySelector("div")!.innerHTML = source.innerHTML;
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      }
+    },
+    options,
+  );
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (
+        (e.target as HTMLElement).closest('a[href="#domains"]') &&
+        clock.chapter
+      )
+        chapter(0);
+    },
+    options,
+  );
+  document.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key === "Escape" && !dialog.open && clock.chapter) chapter(0);
+    },
+    options,
+  );
+  root.classList.add("guided");
+  root.style.setProperty("--intro", String(library.vision / library.end));
+  root.style.setProperty("--index", String(library.domains / library.end));
+  function paint() {
     const t = clock.time;
-    const isDesktop = stage.clientWidth > 860;
-    const maxZoom = isDesktop
-      ? library.tableZoomScale
-      : library.mobileTableZoomScale;
-
-    // 1. Entrance door facade clears cleanly as camera moves through doorway into Library
-    const doorClear = smoothstep(library.openDoorsEnd * 0.85, library.enterLibraryEnd, t);
-    const doorScale = 1 + smoothstep(library.approachDoors, library.enterLibraryEnd, t) * 1.45;
-    front.hidden = doorClear >= 0.99;
-    if (!front.hidden) {
-      front.style.transform = `scale(${doorScale})`;
-      front.style.opacity = String(1 - smoothstep(0.68, library.enterLibraryEnd, t));
+    const step = gsap.utils.clamp(
+      0,
+      1,
+      (t - library.enter[0]) / (library.enter[1] - library.enter[0]),
+    );
+    const scale = 1 / (1 - 0.91 * step * step * (3 - 2 * step));
+    door.hidden = !!world && scale > 9;
+    if (!door.hidden)
+      door.style.transform = "scale(" + (world ? scale : 1) + ")";
+    const intro = t >= library.open[1] && t <= library.turn[0];
+    const margin = Math.min(t - library.turn[1], library.close[0] - t);
+    if (margin <= 0 && (chapterFrame || clock.chapter)) {
+      cancelAnimationFrame(chapterFrame);
+      chapterFrame = 0;
+      clock.chapter = 0;
     }
-
-    // 2. Continuous Library camera: enter room -> approach reading table -> subtle pullback on exit
-    const zoomIn = smoothstep(library.openDoorsStart, library.approachTableEnd, t);
-    const pullBack = smoothstep(library.closeBookEnd, library.exitLibraryEnd, t);
-    const camScale =
-      library.enterScale + (maxZoom - library.enterScale) * zoomIn * (1 - pullBack * 0.55);
-    const targetX = library.tableAnchor.x;
-    const targetY = library.tableAnchor.y;
-    const maxShift = Math.max(0, ((camScale - 1) / 2) * 100);
-    const tx = Math.max(-maxShift, Math.min(maxShift, (50 - targetX) * camScale * zoomIn));
-    const ty = Math.max(-maxShift, Math.min(maxShift, (50 - targetY) * camScale * zoomIn));
-    world.style.transform = `translate3d(${tx}%, ${ty}%, 0) scale(${camScale})`;
-
-    // Soft warm vignette deepens around the open book without obscuring the library atmosphere
-    const vigOpen = smoothstep(library.enterLibraryEnd, library.approachTableEnd, t);
-    const vigClose = 1 - smoothstep(library.closeBookEnd, library.exitLibraryEnd, t);
-    vignette.style.opacity = (vigOpen * vigClose * 0.92).toFixed(3);
-
-    // 3. Persistent physical CIKS book rises organically from table perspective into reading angle
-    const tableReveal = smoothstep(library.enterLibraryEnd * 0.94, library.approachTableEnd, t);
-    const bookExitFade = 1 - smoothstep(library.closeBookEnd + 0.08, library.exitLibraryEnd, t);
-    const bookOpacity =
-      smoothstep(library.enterLibraryEnd * 0.94, library.enterLibraryEnd + 0.14, t) *
-      bookExitFade;
-    bookStage.style.opacity = bookOpacity.toFixed(3);
-
-    // Book open/close progress for rigid burgundy hardcover (0 = closed, 1 = open flat)
-    const coverOpen = smoothstep(library.openCoverStart, library.openCoverEnd, t);
-    const coverClose = smoothstep(library.closeBookStart, library.closeBookEnd, t);
-    const openProgress = coverOpen * (1 - coverClose);
-
-    // Switch live interactive spread cleanly between Vision/Mission ("intro") & 11-domain Index ("index")
-    const turnMid = (library.turnToIndexStart + library.turnToIndexEnd) / 2;
-    setSpread(t >= turnMid ? "index" : "intro");
-
-    if (isDesktop) {
-      // Scale book up physically from table size (0.36) to dominant reading size (1.0)
-      const bookSize = 0.36 + 0.64 * tableReveal;
-      const tiltX = (1 - tableReveal) * 22;
-      const shiftX = -25 * (1 - openProgress);
-      const bookY = (1 - tableReveal) * 16;
-      bookEl.style.transform = `translate3d(${shiftX}%, ${bookY}%, 0) scale(${bookSize}) rotateX(${tiltX}deg)`;
-
-      // Rigid hardcover swings smoothly around central spine (0deg -> -180deg)
-      const coverAngle = -180 * openProgress;
-      coverLeaf.style.transform = `rotateY(${coverAngle}deg)`;
-
-      // Strict front/inside face swap at -90deg (50%) -> ZERO mirrored cover text ever
-      const pastHalf = openProgress >= 0.5;
-      if (frontFace) {
-        frontFace.style.visibility = pastHalf ? "hidden" : "visible";
-        frontFace.style.opacity = pastHalf ? "0" : "1";
-      }
-      if (insideFace) {
-        insideFace.style.visibility = pastHalf ? "visible" : "hidden";
-        insideFace.style.opacity = pastHalf ? "1" : "0";
-      }
-      coverLeaf.style.opacity =
-        openProgress > 0.88 ? String(Math.max(0, (1 - openProgress) / 0.12)) : "1";
-
-      // Moving shadow beneath lifting hardcover
-      const shadowStrength =
-        openProgress <= 0 || openProgress >= 0.96
-          ? 0
-          : Math.sin(openProgress * Math.PI) * 0.72;
-      coverShadow.style.opacity = shadowStrength.toFixed(3);
-
-      // Clip left page strictly until hardcover passes -90deg -> ZERO exposed left page when closed
-      const leftReveal =
-        openProgress <= 0.5
-          ? 50.8
-          : Math.max(0, 50.8 * (1 - (openProgress - 0.5) / 0.42));
-      realIndex.style.clipPath = `inset(0 0 0 ${leftReveal}%)`;
-
-      // 4. Scroll-driven flexible 8-segment curved paper sheet for Vision/Mission <-> Index turn
-      const turnP =
-        t > library.turnToIndexStart && t < library.turnToIndexEnd
-          ? smoothstep(library.turnToIndexStart, library.turnToIndexEnd, t)
-          : 0;
-      const showTurn = turnP > 0.02 && turnP < 0.98;
-      scrollTurnWrap.style.opacity = showTurn ? "1" : "0";
-      if (showTurn && scrollSheet && scrollShadow) {
-        const arc = Math.sin(turnP * Math.PI);
-        scrollSheet.style.transform = `rotateY(${-180 * turnP}deg)`;
-        scrollShadow.style.opacity = (arc * 0.7).toFixed(3);
-        scrollShadow.style.transform = `translateX(${(0.5 - turnP) * 65}%)`;
-        scrollSegs.forEach((seg, i) => {
-          const factor = 1 - i / scrollSegs.length;
-          const bend = arc * (i === 0 ? -2 : -7 * factor + 3 * (1 - factor));
-          seg.style.transform = `rotateY(${bend.toFixed(2)}deg)`;
-        });
-      }
-    } else {
-      bookEl.style.transform = `scale(${0.86 + 0.14 * tableReveal})`;
-      realIndex.style.clipPath = "none";
-      scrollTurnWrap.style.opacity = "0";
-    }
-
-    // Enable live clicks whenever the book is open and reading
-    const interactive =
-      (t >= library.visionHoldStart - 0.08 && t <= library.indexHoldEnd + 0.08) ||
-      !isDesktop;
-    realIndex.style.pointerEvents = interactive && bookOpacity > 0.5 ? "auto" : "none";
-    bookStage.style.pointerEvents = interactive && bookOpacity > 0.5 ? "auto" : "none";
-  };
-
-  const warmup = new IntersectionObserver(
-    ([entry]) => passage.classList.toggle("moving", entry.isIntersecting),
-    { rootMargin: "240px" },
+    const fold = gsap.utils.clamp(0, 1, margin / 0.095);
+    controls.hidden = !world || (!intro && margin < 0.095);
+    index.hidden = controls.hidden || intro || clock.chapter > 0;
+    back.hidden = clock.chapter === 0;
+    get('.book-actions a[href="#domains"]').hidden = !intro;
+    get('.book-actions a[href="#vision"]').hidden = intro || !back.hidden;
+    if (visible)
+      world?.draw(t, clock.chapter * fold * fold * (3 - 2 * fold), selected);
+  }
+  function resize() {
+    root.style.setProperty(
+      "--distance",
+      (innerWidth <= 800 ? library.mobileTravel : library.travel) + "svh",
+    );
+    stage.style.setProperty(
+      "--unit",
+      Math.min(stage.clientHeight / 1.05, stage.clientWidth / 1.29) + "px",
+    );
+    world?.resize(stage.clientWidth, stage.clientHeight);
+    paint();
+  }
+  resize();
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) paint();
+    },
+    { rootMargin: "160px" },
   );
-  warmup.observe(passage);
-
-  passage.style.setProperty("--travel-desktop", library.travel + "svh");
-  passage.style.setProperty("--travel-mobile", library.mobileTravel + "svh");
-  passage.style.setProperty(
-    "--vision-point",
-    String(library.visionAnchor / library.end),
-  );
-  passage.style.setProperty(
-    "--domains-point",
-    String(library.domainsAnchor / library.end),
-  );
-  passage.classList.add("guided");
-  paint();
-
+  observer.observe(root);
+  const [start, end] = library.doors;
   const route = gsap.timeline({
-    defaults: { ease: "none" },
     onUpdate: paint,
     scrollTrigger: {
-      trigger: passage,
+      trigger: root,
       start: () => "top " + getComputedStyle(stage).top,
-      end: () => "+=" + (passage.offsetHeight - stage.offsetHeight),
-      scrub: library.scrub,
-      onRefresh: paint,
+      end: () => "+=" + (root.offsetHeight - stage.offsetHeight),
+      scrub: true,
+      onRefreshInit: resize,
     },
   });
-
-  route
-    .to(clock, { time: library.end, duration: library.end }, 0)
-    .fromTo(
-      ".left-door",
+  route.to(
+    clock,
+    { time: library.end, duration: library.end, ease: "none" },
+    0,
+  );
+  for (const [selector, rotationY] of [
+    [".left-door", 91],
+    [".right-door", -91],
+  ] as const)
+    route.fromTo(
+      get(selector),
       { rotationY: 0 },
-      {
-        rotationY: 91,
-        ease: "sine.inOut",
-        duration: library.openDoorsEnd - library.openDoorsStart,
-      },
-      library.openDoorsStart,
-    )
-    .fromTo(
-      ".right-door",
-      { rotationY: 0 },
-      {
-        rotationY: -91,
-        ease: "sine.inOut",
-        duration: library.openDoorsEnd - library.openDoorsStart,
-      },
-      library.openDoorsStart,
-    )
-    .fromTo(
-      ".door i",
-      { opacity: 0 },
-      {
-        opacity: 0.52,
-        duration: library.openDoorsEnd - library.openDoorsStart,
-      },
-      library.openDoorsStart,
+      { rotationY, duration: end - start, ease: "sine.inOut" },
+      start,
     );
-
-  return () => {
-    warmup.disconnect();
-    passage.classList.remove("guided", "moving");
-    for (const node of [
-      world,
-      vignette,
-      front,
-      bookStage,
-      bookEl,
-      coverLeaf,
-      coverShadow,
-      scrollTurnWrap,
-      realIndex,
-    ]) {
-      node.hidden = false;
-      node.style.removeProperty("transform");
-      node.style.removeProperty("clip-path");
-      node.style.removeProperty("opacity");
-      node.style.removeProperty("pointer-events");
-    }
-  };
+  route.fromTo(
+    door.querySelectorAll("i"),
+    { opacity: 0 },
+    { opacity: 0.45, duration: end - start },
+    start,
+  );
+  function cleanup() {
+    alive = false;
+    events.abort();
+    dialog.close();
+    cancelAnimationFrame(chapterFrame);
+    delete root.dataset.ready;
+    observer.disconnect();
+    world?.dispose();
+    world = undefined;
+    root.classList.remove("guided");
+    door.hidden = false;
+    door.style.removeProperty("transform");
+  }
+  function fallback() {
+    if (!alive) return;
+    route.scrollTrigger?.kill();
+    cleanup();
+    ScrollTrigger.refresh();
+    if (["#vision", "#domains"].includes(location.hash))
+      get(location.hash).scrollIntoView({ behavior: "instant" });
+  }
+  canvas.addEventListener("webglcontextlost", fallback, options);
+  void import("./library/scene")
+    .then(async ({ createScene }) => {
+      if (!alive) return;
+      const created = await createScene(canvas);
+      if (!alive) {
+        created.dispose();
+        return;
+      }
+      world = created;
+      resize();
+      root.dataset.ready = "true";
+    })
+    .catch(fallback);
+  return cleanup;
 }
-
 export function connectRooms() {
   const lintels = gsap.utils.toArray<HTMLElement>(".lintel");
   lintels.forEach((beam) => {

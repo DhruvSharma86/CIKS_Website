@@ -96,3 +96,14 @@ All four originals supplied by the project owner are preserved unchanged under `
 | `PU_Logo.webp` | WebP / RGBA (transparent) | 1182×552 | 16,596 | `7331527dea8b2654` | Preserved original stacked variant |
 
 Director details (name, portrait, message, bio) remain intentionally blank placeholders in `src/data/chess.ts` (`piece: "king"`) for the owner to fill in directly when ready.
+
+## V13 spatial library
+
+Two AI-generated studies created for local review with OpenAI image generation. Both are unapproved. Keep the loader in src/library/review.ts behind the inline review gate. The old study.webp remains archival because its open book conflicts with the binding geometry.
+
+| Study | Source PNG in cloud generated_images | WebP |
+| --- | --- | --- |
+| Heritage shelving, textured walls | exec-d87acc23-2eef-4c68-8c38-8779949537c1.png | src/art/library.webp, 620 kB |
+| Clear wood grain, unoccupied table | exec-a8840654-e1ea-4df8-9bde-580038e5ab4a.png | src/art/wood.webp, 341 kB |
+
+The existing logo, stone and plaster are reused. All book print and edge textures are drawn locally. No portrait or institutional mark was generated.

@@ -1,71 +1,35 @@
-# Camera and animation reference · V8
+# Spatial library and Knowledge Book · V13
 
-[Settings](../src/data/animation.ts) own all scroll cues, approach/retreat distances, book timing, page-turn duration, gallery spacing/speed, and ambient speeds. [motion.ts](../src/motion.ts) registers GSAP `matchMedia`. Native scroll owns position.
+## One route
 
-The sticky facade reserves `310svh` clamped to `1600–2900px` (`220svh` on phones), with `0.36s` scrub. Reduced motion and very small windows leave the HTML Vision & Mission exhibit in normal flow, omit the decorative book transition, and keep all twelve Knowledge Book index slots immediately accessible.
+[Motion](../src/motion.ts) registers GSAP and calls [walkthrough](../src/camera.ts) via matchMedia. [LibraryStage](../src/components/LibraryStage.tsx) owns one sticky facade, the existing stone entrance, the canvas, the index hit targets and semantic sections. Native scroll sets clock.time in route units. The GSAP timeline hinges the original doors and drives camera and book together with direct scrub. Doorway perspective zoom is confined to the existing facade. There is no independent scale, opacity or translation track for the book.
 
-## Single entrance, retreat, and CIKS Book timeline
+Edit [library](../src/data/animation.ts) for distances and cues. Travel is 520svh on desktop and 450svh through 800px width, in addition to one stage below the header.
 
-[VisionCamera.tsx](../src/components/VisionCamera.tsx) separates the door assembly from the hall. [camera.ts](../src/camera.ts) samples a continuous Hermite path so the room, ceiling, floor, pillars, and wall-mounted [VisionMission](../src/components/VisionMission.tsx) boards share one rigid transform. Boards never scale independently.
-
-| Scroll coordinate | Effect |
+| Time | Event |
 | --- | --- |
-| `0–0.20` | Establish heritage entrance |
-| `0.20–0.35` | Approach the entrance |
-| `0.35–0.65` | Rotate the two exterior doors to `±91°` about outer hinges |
-| `0.65–0.85` | Cross threshold and enter full Vision & Mission chamber (`scale 1.0`) |
-| `0.85–0.96` | Move smoothly toward wall-mounted boards (`scale 1.15` desktop / `1.08` mobile) |
-| `0.96–1.20` | Stationary reading hold. The `#vision` anchor targets `1.08` |
-| `1.20–1.42` | **Mandatory smooth retreat** back to `scale 1.0`, revealing full surrounding room |
-| `1.42–1.56` | Gently tuck the room (`bookFrameScale`) and reveal it as an open book spread with spine & page edges |
-| `1.58–1.80` | Close the book naturally around the central spine (`0° -> 180°`) |
-| `1.80–1.94` | Briefly hold the closed maroon/gold CIKS cover |
-| `1.94–2.14` | Reopen cover (`180° -> 0°`) revealing the miniature Index preview spread |
-| `2.14–2.20` | Rest before entering the interactive `#domains` Knowledge Book |
+| 0.12–0.55 | Doors open onto the stationary closed volume |
+| 0.36–0.94 | Cross the threshold |
+| 0.62–1.68 | Approach, rise and tilt down |
+| 1.83–2.20 | Open rigid front cover |
+| 2.20–2.77 | Read Vision and Mission, #vision at 2.45 |
+| 2.77–3.22 | Turn Mission, expose both index pages |
+| 3.22–3.95 | Read the index, #domains at 3.56 |
+| 3.95–4.40 | Gather the page and shut the cover |
+| 4.40–5 | Pull back before the native scroll handoff to #leadership |
 
-## Interactive Knowledge Book
+The index buttons are keyboard-accessible, aligned with projected rows in [library.css](../src/components/library.css). Selecting one sets the chapter number, then eases clock.chapter using elapsed animation-frame time so lag smoothing cannot stretch a turn on a slow GPU. The back button, Escape and Domains shortcut reverse the same value. A smooth envelope at either end of the index interval folds the chapter back before scroll can turn another page. Leaving the interval cancels the tween. Anchor links seek scroll only. No timers, queued content swap or per-frame React state.
 
-[KnowledgeBook.tsx](../src/components/KnowledgeBook.tsx) manages chapter selection in local React state completely separate from ScrollTrigger. Selecting a domain triggers a subtle CSS 3D page turn (`book.pageTurnSeconds`, instant under reduced motion), opens only that chapter, focuses the chapter heading, and provides Return to Index plus Previous/Next controls. Visitors may scroll straight past `#domains` without interacting.
+## Room, binding and ink
 
-## Horizontal Faculty & Staff Galleries
+[room.ts](../src/library/room.ts) places stone floor, columns, beams, three shelf walls, a lathed-leg table, brass inlay and blurred contact shadows in a shared Y-up scene. In review the walls carry a generated bookshelf texture. Production draws book spines procedurally and tints existing material textures. The camera moves from Z 7.3 toward 0, raises its eye, adjusts FOV for aspect ratio and looks vertically down with negative Z up. The optical centre shifts from the cover centre to the spine. The table surface surrounds the reading view.
 
-[HorizontalGallery.tsx](../src/components/HorizontalGallery.tsx) uses GSAP `ScrollTrigger` pinning on desktop (`> 800px`, motion allowed) **only when the portrait track overflows the viewport**. Empty lists or lists that fit without overflow introduce zero pinning or empty scroll distance. Mobile and reduced-motion modes provide native horizontal scrolling with accessible Previous/Next buttons.
+[book.ts](../src/library/book.ts) builds the back, striped page block, spine and rigid hinged cover. [print.ts](../src/library/print.ts) draws 900×1200 parchment textures using the existing domain and draft records. The inside cover carries Vision. Sheet one carries Mission and index 1–6. Sheet two carries index 7–11 and the selected title. The description is underneath. Only hidden chapter surfaces are reprinted on selection. Preserve Unicode and check long lines and vertical margins after edits.
 
-## Ambient motion and cleanup
+[sheet.ts](../src/library/sheet.ts) integrates constant-length tangents along an 80×12 grid. A sinusoidal curl varies by width and row. The edge rises first and the sheet settles onto the lower left stack. Each side uses the same geometry with opposing face culling and reversed horizontal UV sampling for verso. Recompute normals and bounds on deformation. Gutter and moving occlusion use vertex shading and material tint. Individual leaves have negligible thickness. The block and boards carry the visible thickness. This is a geometric approximation without collision or cloth simulation.
 
-[CourtyardLife.tsx](../src/components/CourtyardLife.tsx) keeps a fixed pool of broad elliptical banyan leaf paths (4 desktop, 2 mobile) and one staggered bird group. Both respect `prefers-reduced-motion` and pause offscreen. `matchMedia.revert()` cleans up all GSAP timelines on breakpoint/preference changes and unmount.
+## Lifecycle and access
 
-## V9 unified Knowledge Book & Chessboard camera
+[scene.ts](../src/library/scene.ts) loads separately. Pixel ratio is capped at 1.65 and about 2.1 million pixels. Render on pose or size change within the observer margin only. Dispose replaced maps, scene resources, listeners, observer and renderer on teardown. Reduced motion, unsupported WebGL2, context loss, load failure and undersized windows use the in-flow text. Read text opens a native dialog on the current spread or chapter. Small screens benefit from this larger type.
 
-- **Unified Knowledge Book**: `BookTransition` now contains the **single real interactive `KnowledgeBook`** directly underneath its closing/reopening CIKS cover. No dummy preview lines and no duplicate `#domains` section exist. Once the cover reopens (`reopenBookEnd`), `pointer-events` enable immediately so visitors can click any of the **11 domains** (6 left / 5 right + decorative ornament) or scroll onward directly to the chessboard.
-- **Chessboard Camera (`src/components/ChessboardScene.tsx`, `src/data/chess.ts`)**: One coordinated sticky GSAP `ScrollTrigger` timeline (`chessScene.travel = 460svh`, desktop `> 800px`) interpolates a single world container across the chessboard:
-  1. Closed book resting beside the board (`bookOnTable`)
-  2. Smooth retreat to establish the full chessboard (`establish`)
-  3. Sequential piece zoom & transparent profile hold: `King` (Director) → `Queen` → `Bishop` → `Knight` → `Rook`
-  4. Slight retreat toward the founding pawns row (`pawnsOverview`)
-- **Eight Founding Pawns (`src/components/FoundingPawnGallery.tsx`)**: Desktop pins and translates horizontally along all **eight** pawns via native vertical scroll. Mobile and reduced-motion use a swipeable horizontal corridor with accessible Previous/Next controls.
-
-## V10 book geometry & ivory backdrop
-
-- **Timeline (`src/data/animation.ts`, `src/camera.ts`)**: `1.42–1.56` fades smoothly from the retreated Vision room onto the opaque warm ivory book stage; `1.56–1.68` holds the closed book centered (`translate3d(-25%, 0, 0)`); `1.68–2.02` rotates `.front-cover-leaf` from `0deg` to `-180deg` around its left spine edge while rigidly shifting `.book` from `-25%` to `0%` and unveiling the left half of `.book-real-index` strictly after `-90deg`; `2.02–2.24` holds the interactive 11-domain Index; `2.24–2.48` closes smoothly back to `0deg` before handing off to `ChessboardScene`.
-- **Removed timelines**: Standalone Faculty and Staff horizontal gallery ScrollTriggers removed along with those sections.
-
-## V12 Continuous Library Timeline
-
-Replaced the standalone Vision & Mission hall with direct doorway entry into the reused Library (`src/art/study.webp`) via [LibraryStage.tsx](../src/components/LibraryStage.tsx), [library.css](../src/components/library.css), [camera.ts](../src/camera.ts), and [animation.ts](../src/data/animation.ts) (`library` config object):
-
-| Coordinate | Effect |
-| --- | --- |
-| `0.00–0.24` | Establish heritage entrance & approach doors |
-| `0.24–0.56` | Open carved double doors (`±91°`) revealing Library directly through doorway |
-| `0.56–0.86` | Clear doorway, enter full Library (`enterScale: 1.0`) |
-| `0.86–1.24` | Glide camera onto carved reading table (`x: 40%, y: 71%`, `scale: 1.72`); physical burgundy CIKS book rises into reading perspective |
-| `1.24–1.42` | Hold closed burgundy CIKS hardcover |
-| `1.42–1.76` | Rigid hardcover swings `0° → -180°` (moving cast shadow, strict `-90°` face swap) revealing **Vision & Mission spread** |
-| `1.76–2.12` | Reading hold (`#vision` targets `1.90`) |
-| `2.12–2.52` | Flexible **8-segment curved paper sheet** sweeps Vision/Mission → **real interactive 11-domain Index** |
-| `2.52–3.00` | Interactive Index reading hold (`#domains` targets `2.66`) |
-| `3.00–3.34` | Rigid hardcover closes cleanly (`-180° → 0°`) |
-| `3.34–3.56` | Gentle pullback over Library reading table into Chessboard |
-
-Paper deformation uses [CurvedPageSheet.tsx](../src/components/CurvedPageSheet.tsx) (8 nested CSS 3D segments, zero WebGL overhead). Reduced motion displays the Library header, Vision & Mission, and interactive 11-domain Index in normal flow.
+The approved chessboard retains its own scroll trigger, framed leadership slots and founding gallery. Edit targets in [chess.ts](../src/data/chess.ts). A.S.T.R.Ā and Founders both map to #founders. Ambient courtyard motion remains separate.
