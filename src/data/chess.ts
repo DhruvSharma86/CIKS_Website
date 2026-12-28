@@ -67,6 +67,7 @@ export const chessScene = {
  */
 export const chessLeadership: ChessLeaderRecord[] = [
   {
+    // DIRECTOR (King) — edit name, portrait (path under public/), message, and bio here when ready.
     piece: "king",
     pieceLabel: "King",
     sanskritHint: "Rājā · Leadership",

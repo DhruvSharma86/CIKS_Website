@@ -1,4 +1,4 @@
-// V7 studies are for local review until rights and visual approval are recorded.
+// V7/V9 AI-assisted studies are for local review until rights and visual approval are recorded.
 export const reviewArt =
   import.meta.env.DEV || import.meta.env.MODE === "review";
 
@@ -15,5 +15,11 @@ export const layers = {
   foreground: "garden.webp",
 };
 
-// Paths relative to public/. Leave blank to retain the text marks.
-export const logos = { centre: "", university: "", astra: "" };
+// Official brand marks preserved unchanged in public/assets/branding/.
+// Both PU_Logo.webp (stacked) and pu_logo1.webp (horizontal) are preserved;
+// pu_logo1.webp is used for the single-line light sticky header.
+export const logos = {
+  centre: "assets/branding/CIKS.webp",
+  university: "assets/branding/pu_logo1.webp",
+  astra: "assets/branding/ASTRA.webp",
+};

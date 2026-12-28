@@ -231,9 +231,11 @@
 }
 
 .binding-logo {
-  width: 14cqw;
-  height: 14cqw;
-  object-fit: contain;
+  width: 18cqw;
+  height: 18cqw;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.28cqw #cfa252, 0 0.8cqw 2cqw rgb(14 5 2 / 0.55);
 }
 
 .binding-mark {
