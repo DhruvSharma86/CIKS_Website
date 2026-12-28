@@ -33,3 +33,7 @@ Place approved WebPs in `public/assets/hero/` using a shared 9:8 transparent can
 No approved group painting, otla reference, person photographs or brand originals were available. The current scene uses the earlier botanical assets with original sky and rounded otla SVGs replacing morning.webp and steps.webp. The latter two remain archived in place. On the 900 × 800 design grid reserve the left seat around (145, 540) for the teacher and the ground between x 310–680 and y 580–680 for twelve seated learners. Deliver a coordinated set of full-frame layers with contact shadows and identical registration, then inspect the mobile crop. The people slot disables fallback-only tree sizing.
 
 The portal and arcade in [Architecture](../src/components/Architecture.tsx), independent door surfaces in door.svg, CSS alcove, cornices and mounts in journey.css and procedural grain.svg are original design studies. Replace each decorative surface independently while retaining the HTML and door hinges. All founder frames use neutral placeholders until approved photographs arrive.
+
+## V3 surfaces
+
+The local WebPs in src/materials are original procedural studies created for the walkthrough. They use drawn profiles, seeded texture variation and simulated light. The front elevation has a transparent opening. The pillar, teak, plaster and block textures are reused in the entry, hall, corridor and gallery. They depict an imagined setting. No landmark photograph, commissioned painting or new institutional asset was supplied. Visual approval remains pending.

@@ -32,3 +32,5 @@ Apply [permanent requirements](PROJECT_REQUIREMENTS.md). Check contrast for text
 ## V2 architecture
 
 Preserve the ivory split hero and institutional typography. Distinguish the sandstone portal, quiet arched leadership portrait and twelve rectangular wood and brass gallery mounts. Keep the existing grid breakpoints. On phones, simplify the side arches and shorten door travel to 160px. With reduced motion, show the open portal without sticky travel and all portraits immediately.
+
+V3 replaces the short door reveal with a continuous passage into the reading position. The desktop travel is 162svh, constrained to 750–1600px. At 800px and below use 96svh and stack the two exhibits. Keep the exhibit readable without travel in reduced-motion mode.

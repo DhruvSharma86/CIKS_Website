@@ -145,7 +145,9 @@ try {
       await page.waitForTimeout(350);
       assert.deepEqual(await positions(), landed);
     }
-    for (const fraction of [0, 0.5, 1, 0.5, 0]) {
+    for (const fraction of [
+      0, 0.2, 0.35, 0.5, 0.65, 0.85, 1, 0.65, 0.5, 0.35, 0,
+    ]) {
       await page.locator(".passage").evaluate((el, f) => {
         const facade = el.firstElementChild;
         scrollTo({
@@ -157,13 +159,36 @@ try {
           behavior: "instant",
         });
       }, fraction);
+      await page.waitForFunction((f) => {
+        const portal = document.querySelector(".exterior");
+        const stage = document.querySelector(".facade");
+        return (
+          Math.abs(
+            stage.getBoundingClientRect().top -
+              parseFloat(getComputedStyle(stage).top),
+          ) < 2 &&
+          (f >= 0.85 ? portal.hidden : !portal.hidden) &&
+          (f !== 0 || portal.getBoundingClientRect().width <= innerWidth + 3)
+        );
+      }, fraction);
       await page.waitForFunction(
         (f) =>
           [...document.querySelectorAll(".door")].every((el, i) => {
+            if (f >= 0.85)
+              return el.style.transform.includes(
+                i ? "rotateY(-91deg)" : "rotateY(91deg)",
+              );
             const m = new DOMMatrix(getComputedStyle(el).transform);
             return (
               Math.abs(
-                m.m13 - (i ? 1 : -1) * Math.sin((f * 91 * Math.PI) / 180),
+                m.m13 -
+                  (i ? 1 : -1) *
+                    Math.sin(
+                      (Math.min(1, Math.max(0, (f - 0.35) / 0.3)) *
+                        91 *
+                        Math.PI) /
+                        180,
+                    ),
               ) < 0.035
             );
           }),
@@ -194,6 +219,20 @@ try {
     .locator("#founders")
     .evaluate((el) => el.getBoundingClientRect().top);
   assert(Math.abs(offset - 72) < 2, "Cold-load founders offset " + offset);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  deep.hash = "vision";
+  await page.goto("about:blank");
+  await page.goto(deep.href, { waitUntil: "networkidle" });
+  await page.waitForFunction(() => document.querySelector(".exterior").hidden);
+  assert(
+    await page
+      .locator(".exhibit")
+      .evaluate(
+        (el) =>
+          el.getBoundingClientRect().top >= 70 &&
+          el.getBoundingClientRect().bottom <= innerHeight,
+      ),
+  );
   assert.deepEqual(errors, []);
   console.log("Passed Chromium", browser.version());
 } finally {

@@ -38,3 +38,9 @@ TypeScript, ESLint and Vite production builds passed. The [Playwright smoke suit
 TypeScript, ESLint, root and /ciks/ static builds passed. Chromium 156 Playwright runs on both paths passed the six MVP viewport checks, navigation, direct mobile founders load, axe scans, asset and console checks. Verified reduced-motion static layout, two motion preference cycles with cleanup, absent hero pause control, four desktop leaves reaching and holding ground positions, bird exit and matching door angles forward and backward. A mobile midpoint check gave opposing 45.5 degree angles.
 
 Inspected eleven Chromium captures including both hero sizes, closed, halfway and open doors, Vision and Mission, domains corridor, leadership, A.S.T.R.Ā and both full founder galleries. All twelve mounts use placeholders. The figurative scene, real-device and cross-browser review and field metrics remain pending.
+
+## V3 walkthrough
+
+Passed TypeScript, ESLint, Vite production build and Chromium 156 smoke checks. The suite checks responsive layout at 320, 360, 390, 768, 1024 and 1440px, all twelve founders, assets, console errors, anchors, mobile controls, automated axe scans and reduced motion. The enhanced checks cover camera clearance, both opening angles, reverse travel, cleanup and a mobile cold load to #vision.
+
+Reviewed desktop captures at 0%, 20%, 35%, 50%, 65%, 75%, 85% and 100%, plus mobile entry, opening and arrival. Inspected the corridor, domains, heritage, leadership, collective, gallery, contact and reduced-motion hall. These checks do not establish physical device performance or historical authenticity.
