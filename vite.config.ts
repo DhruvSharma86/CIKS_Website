@@ -1,7 +1,8 @@
+import { eventAlbums } from "./eventAlbums";
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwind from "@tailwindcss/vite";
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwind()],
+  plugins: [react(), tailwind(), eventAlbums()],
   base: loadEnv(mode, ".").VITE_BASE || "/",
 }));

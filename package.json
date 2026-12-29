@@ -22,6 +22,7 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^22.20.8",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.180.0",
@@ -31,6 +32,7 @@
     "eslint-plugin-react-hooks": "^7",
     "playwright": "^1.57",
     "prettier": "^3",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4.1.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8",
