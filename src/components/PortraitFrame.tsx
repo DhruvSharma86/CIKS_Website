@@ -32,6 +32,7 @@ export function PortraitFrame({
             src={import.meta.env.BASE_URL + src}
             alt={alt}
             loading="lazy"
+            decoding="async"
             style={{ objectPosition }}
             onError={() => setFailed(true)}
           />

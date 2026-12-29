@@ -1,3 +1,4 @@
+import { portraits } from "./portraits";
 import { library as path } from "./data/animation";
 import { chessLeadership, chessScene, type CameraTarget } from "./data/chess";
 
@@ -10,13 +11,62 @@ function ease(t: number, a: number, b: number) {
 
 const boardSwitch = (path.toBoard[0] + path.toBoard[1]) / 2;
 
-function board(section: HTMLElement) {
+const boardWidth = (w: number, h: number) =>
+  Math.max(w, Math.min((h * 16) / 9, w * 3.4));
+
+function board(section: HTMLElement, signal: AbortSignal) {
   const world = section.querySelector<HTMLElement>(".chess-world")!;
   const intro = section.querySelector<HTMLElement>(".chess-intro-overlay")!;
   const panels = Array.from(
     section.querySelectorAll<HTMLElement>(".chess-profile-slot"),
   );
   const markers = section.querySelectorAll<HTMLElement>(".chess-marker");
+  let selected = -1,
+    selectedAt = 0,
+    time = 0;
+  markers.forEach((marker, i) =>
+    marker.addEventListener(
+      "click",
+      () => {
+        selected = selected === i ? -1 : i;
+        selectedAt = time;
+        showDetails();
+      },
+      { signal },
+    ),
+  );
+  section.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key === "Escape") {
+        selected = -1;
+        showDetails();
+      }
+    },
+    { signal },
+  );
+  function showDetails() {
+    const clock = (time - path.leaders) / path.leaderStep;
+    const direct = selected !== -1;
+    section.classList.toggle("picked", direct);
+    intro.style.opacity = String(
+      direct ? 0 : 1 - ease(time, path.leaders - 0.09, path.leaders + 0.21),
+    );
+    panels.forEach((panel, i) => {
+      const local = clock - i;
+      const show = direct
+        ? Number(i === selected)
+        : ease(local, 0.29, 0.55) * (1 - ease(local, 0.95, 1.2));
+      panel.style.opacity = String(show);
+      panel.style.transform =
+        "translateY(" + (1 - show) * (local < 0.7 ? 14 : -12) + "px)";
+      if (panel.inert !== (show === 0)) panel.inert = show === 0;
+      const pressed = String(i === selected);
+      if (markers[i].getAttribute("aria-pressed") !== pressed)
+        markers[i].setAttribute("aria-pressed", pressed);
+      markers[i].classList.toggle("lit", show > 0.5);
+    });
+  }
   const view = (
     from: CameraTarget,
     to: CameraTarget,
@@ -24,16 +74,29 @@ function board(section: HTMLElement) {
     w: number,
     h: number,
   ) => {
-    const scale = mix(from.scale, to.scale, f) * 1.11;
-    const dx = Math.max(w, (h * 16) / 9) * scale;
-    const dy = Math.max(h, (w * 9) / 16) * scale;
-    const shift = (percent: number, size: number, screen: number) => {
-      const limit = Math.max(0, (size * 0.914 - screen) / 2);
-      return Math.min(limit, Math.max(-limit, (0.5 - percent / 100) * size));
-    };
-    world.style.width = dx / scale + "px";
-    world.style.height = dy / scale + "px";
-    world.style.transform = `translate(-50%, -50%) translate(${shift(mix(from.x, to.x, f), dx, w)}px,${shift(mix(from.y, to.y, f), dy, h)}px) scale(${scale})`;
+    const zoom = mix(from.scale, to.scale, f);
+    const scale = (1 + (zoom - 1) * (w <= 800 ? 0.68 : 0.88)) * 1.11;
+    const width = boardWidth(w, h);
+    const compact = w < 840 || h < 530;
+    const actual = compact ? Math.min(scale, (w * 4.5) / width) : scale;
+    const dx = width * actual,
+      dy = (dx * 9) / 16;
+    // Keep the entire front rank inside the portrait crop at the overview.
+    const focus =
+      mix(from.x, to.x, f) + (compact ? 2 * (1 - ease(zoom, 1.13, 1.8)) : 0);
+    const limit = Math.max(0, (dx * 0.914 - w) / 2);
+    const x = Math.min(limit, Math.max(-limit, (0.5 - focus / 100) * dx));
+    const y =
+      h * (h < 530 ? 0.245 : compact ? 0.32 : 0.4) -
+      dy * (mix(from.y, to.y, f) / 100 + 0.1);
+    world.style.transform =
+      "translate(-50%,0) translate(" +
+      x +
+      "px," +
+      y +
+      "px) scale(" +
+      actual +
+      ")";
   };
   return (t: number, w: number, h: number) => {
     const clock = (t - path.leaders) / path.leaderStep;
@@ -46,7 +109,7 @@ function board(section: HTMLElement) {
         : chessLeadership[Math.min(count, slot) - 1].camera;
     const to =
       slot < 0 ? establish : (chessLeadership[slot]?.camera ?? pawnsOverview);
-    const f = ease(clock - slot, 0, 0.49);
+    const f = ease(clock - slot, 0, w <= 800 ? 0.68 : 0.58);
     if (slot < 0)
       view(
         establish,
@@ -67,18 +130,9 @@ function board(section: HTMLElement) {
           h,
         );
     } else view(from, to, f, w, h);
-    intro.style.opacity = String(
-      1 - ease(t, path.leaders - 0.09, path.leaders + 0.21),
-    );
-    panels.forEach((panel, i) => {
-      const local = clock - i;
-      const show = ease(local, 0.29, 0.55) * (1 - ease(local, 0.95, 1.2));
-      panel.style.opacity = String(show);
-      panel.style.transform = `translateY(${(1 - show) * (local < 0.7 ? 14 : -12)}px)`;
-      if (panel.inert !== (show === 0)) panel.inert = show === 0;
-      markers[i].style.opacity = String(0.45 + show * 0.55);
-      markers[i].style.transform = `scale(${1 + show * 0.25})`;
-    });
+    time = t;
+    if (Math.abs(t - selectedAt) > 0.08) selected = -1;
+    showDetails();
   };
 }
 
@@ -96,54 +150,34 @@ export function rooms(root: HTMLElement) {
     const content = find("#" + id);
     const anchor = document.createElement("div");
     anchor.className = "route-stop";
-    anchor.style.top = `calc(var(--travel) * ${path[id] / path.end})`;
+
     content.removeAttribute("id");
     anchor.id = id;
     root.append(anchor);
     return { content, anchor };
   });
   const drape = find(".drape");
-  const chess = board(sections[1]);
-  const track = find(".carriage");
-  const count = track.querySelectorAll(".mount").length;
+  const controller = new AbortController();
+  const chess = board(sections[1], controller.signal);
+  const world = find(".chess-world");
+  const gallery = portraits(sections[2], controller.signal);
   let width = 0,
     height = 0,
-    spacing = 0,
-    position = 0;
-  // A shared moving support excites equal-length pendulums. Integrate
-  // the damped small-angle equation in seconds with bounded substeps.
-  let angle = 0,
-    omega = 0,
-    last = 0,
-    frame = 0,
-    velocity = 0,
-    delta = 0;
-  function swing(now: number) {
-    const dt = Math.max(0.008, Math.min(0.05, (now - last) / 1000));
-    last = now;
-    const speed = clamp(0.5 + delta / (height * dt * 8)) * 2 - 1;
-    omega += (speed - velocity) * 0.88;
-    velocity = speed;
-    delta = 0;
-    const n = Math.ceil(dt * 120);
-    for (let i = 0; i < n; i++) {
-      omega -= ((42 * angle + 4.2 * omega) * dt) / n;
-      angle += (omega * dt) / n;
-    }
-    frame =
-      Math.abs(angle) + Math.abs(omega) + Math.abs(speed) > 0.001
-        ? requestAnimationFrame(swing)
-        : 0;
-    track.style.setProperty(
-      "--swing",
-      (frame ? 0.12 * Math.tanh(angle / 0.12) : 0) + "rad",
-    );
-  }
+    previous = -1;
   function resize(w: number, h: number) {
+    if (width === w && height === h) return;
+    const end = w <= 800 ? path.mobileEnd : path.end;
+    root.dataset.end = String(end);
+    for (const { anchor } of rail) {
+      const id = anchor.id as "about" | "leadership" | "astra";
+      anchor.style.top = `calc(var(--travel) * ${path[id] / end})`;
+    }
+    root.style.setProperty("--intro", String(path.vision / end));
+    root.style.setProperty("--syllabus", String(path.syllabus / end));
+    world.style.width = boardWidth(w, h) + "px";
     width = w;
     height = h;
-    spacing = Math.min(w * 0.71, h * 0.46, 390);
-    track.style.setProperty("--bay", spacing + "px");
+    gallery.resize(w, h);
   }
   function draw(t: number) {
     const v = ease(t, 0.91, 1.08) * (1 - ease(t, 1.45, 1.65));
@@ -159,28 +193,18 @@ export function rooms(root: HTMLElement) {
       t < boardSwitch ? 0 : t < (path.toWall[0] + path.toWall[1]) / 2 ? 1 : 2;
     const closure = curtain(path.toBoard) + curtain(path.toWall);
     const amount = mix(current === 2 ? 0.17 : 0, 1, closure);
-    drape.hidden = amount === 0;
+    if (drape.hidden !== (amount === 0)) drape.hidden = amount === 0;
     drape.style.setProperty("--gather", String(amount));
     for (const [i, el] of sections.entries()) {
       el.style.visibility = i === current ? "visible" : "hidden";
-      el.inert = i !== current || (i !== 0 && closure > 0.25);
+      const inactive = i !== current || (i !== 0 && closure > 0.25);
+      if (el.inert !== inactive) el.inert = inactive;
     }
+    if (current !== 1 && previous === 1) chess(boardSwitch, width, height);
+    previous = current;
     if (current === 1) chess(t, width, height);
-    const progress = clamp(
-      (t - path.traverse[0]) / (path.traverse[1] - path.traverse[0]),
-    );
-    const next = -spacing * count * progress;
-    if (current === 2) {
-      if (Math.abs(next - position) < spacing * 2) {
-        delta += next - position;
-        if (delta && !frame) {
-          last = performance.now();
-          frame = requestAnimationFrame(swing);
-        }
-      }
-      track.style.transform = `translate3d(${next}px,0,0)`;
-    }
-    position = next;
+    if (current === 2) gallery.draw(t);
+    else gallery.rest();
   }
   function dispose() {
     for (const { content, anchor } of rail) {
@@ -189,8 +213,16 @@ export function rooms(root: HTMLElement) {
     }
     intro.hidden = false;
     intro.style.opacity = "";
-    cancelAnimationFrame(frame);
-    track.removeAttribute("style");
+    controller.abort();
+    gallery.dispose();
+    sections[1].classList.remove("picked");
+    for (const button of root.querySelectorAll(".chess-marker")) {
+      button.removeAttribute("aria-pressed");
+      button.classList.remove("lit");
+    }
+    root
+      .querySelectorAll<HTMLElement>(".chess-profile-slot")
+      .forEach((el) => (el.inert = false));
     for (const el of [
       ...sections,
       ...root.querySelectorAll<HTMLElement>(
@@ -201,5 +233,5 @@ export function rooms(root: HTMLElement) {
       el.inert = false;
     }
   }
-  return { resize, draw, dispose };
+  return { resize, draw, dispose, rest: gallery.rest };
 }

@@ -234,3 +234,30 @@ Compared the six uploaded JPEGs with both their imported files and ordered produ
 Chromium checks compared both statement texts with their source DOM, sampled the roller animation, scrolled to the end of each statement and compared scroll position and painting transform before and after closing. Gallery tests used direct taps, Back, outside clicks and Escape. Date and description remain unconfirmed.
 
 ESLint, TypeScript, production and review builds passed. Both six-width smoke suites passed. The review suite needed one unchanged rerun after a timeout navigating from Contact to Syllabus. Direct gallery taps restored both scroll positions at 1280×800, 390×844 and 844×550.
+
+## Responsive stabilization on ANTIGRAVITY
+
+Chromium 156 with Playwright and SwiftShader. Check the review build with npm run smoke, including reduced motion, keyboard and touch controls, section geometry, the mobile menu, fragment navigation, guide, dialogs, albums, reverse travel, all twelve portraits and disabled WebGL. The geometry matrix covers 320, 360, 390, 412, 430, 768, 1024, 1440 and 1920 px widths. Automated axe checks cover the static path at 390 and 1440 px.
+
+At 390 × 844 the old static About and Vision both began at y=795. After the fix About ends where Vision begins at y=1132, and Syllabus follows at y=3011. Touch emulation verified a height change from 844 to 787, animated roller separation and return, all six gallery decodes, Back, Escape and outside dismissal with scroll restoration. At 320 × 640 the curtain gather reached 0.999996 and 1 at the respective switches, with full visual coverage from the overlapping panels.
+
+### Local review profile
+
+Compare 2733685 to the optimized rendering pass. Use a fresh Chromium context at DPR 1, wait for network idle and the guided ready state plus 800 ms, then sum image resource encodedBodySize entries including repeat requests. Sample CDP Performance metrics across 60 equally spaced instant scroll positions on successive animation frames from passage start to end, then allow 450 ms for settling. Single runs in the cloud vary with software rendering and host load.
+
+| Width | Initial image bytes | Script time | Style recalculations | Layout count | Scroll sample elapsed |
+| --- | --- | --- | --- | --- | --- |
+| 390 | 4,391,066 → 1,880,536 | 1.644 → 0.647 s | 151 → 136 | 10 → 14 | 4.433 → 6.817 s |
+| 1440 | 4,391,066 → 2,149,484 | 4.886 → 2.600 s | 147 → 125 | 10 → 12 | 11.566 → 9.833 s |
+
+The native rail remained 9579 and 9828 px respectively. The mobile elapsed time increased despite lower scripting cost. Recheck frame pacing and address-bar resizing on physical Android Chrome and Safari with hardware acceleration before making an FPS claim.
+
+An isolated 390 px repeat measured 3.650 → 5.383 s elapsed, 1.162 → 0.689 s script time and 155 → 137 style recalculations. The slower wall time reproduced. Production and review Chromium smoke runs passed. After adjusting the guide clearance, a 320 px visual retest confirmed the About panel, board introduction and all five leadership captions clear the arrow.
+
+## Direct interaction checks
+
+Chromium 156 with touch emulation and mouse input. On the review build, tapping each front-rank button at 320, 390 and 768 px showed its own profile. Repeated the check with a mouse at 1024 and 1440 px. At 390 × 844 a native horizontal swipe advanced from member two to three with the page still at 8527 px. A vertical swipe then moved the page to 8742 px while retaining member three. The source order remains Vision followed by twelve members. After resizing between 320 × 540, 390 × 844 and 768 × 1024, verified all five pieces were in view and the last nameplate cleared the controls at each size.
+
+The smoke suite checks immediate piece selection and Escape, arrow travel, mouse drag, the desktop vertical route through all twelve members, stationary heading, reverse scrolling, keyboard navigation, dialogs, albums and the static fallback. Retest native momentum and safe areas on physical Android Chrome and iOS Safari.
+
+Both smoke runs passed. In a 390 × 844 review run using the same 60-position protocol, the rail was 7934 px and initial image entries totaled 1,482,692 bytes. Elapsed time was 4.933 s. The shorter route samples different scenes. Script duration increased to 1.765 s and layout count to 24, so the elapsed result alone cannot establish smoother frame pacing.

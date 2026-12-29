@@ -23,7 +23,13 @@ export function walkthrough() {
     ".scroll-roller-bottom",
   )!;
   const painting = get(".study-painting");
-  const clock = { time: 0 };
+  let routeEnd: number = library.end;
+  const clock = {
+    progress: 0,
+    get time() {
+      return this.progress * routeEnd;
+    },
+  };
   const events = new AbortController(),
     options = { signal: events.signal };
   let pendingVision = location.hash === "#vision";
@@ -34,6 +40,13 @@ export function walkthrough() {
   const scrollState = { p: 0 };
   let scrollTween: gsap.core.Tween | undefined;
   let closing = false;
+  let rollerTravel = 0;
+  function measureRollers() {
+    rollerTravel = Math.max(
+      0,
+      (sheet.offsetHeight - topRoller.offsetHeight) / 2,
+    );
+  }
   const SCROLL_DURATION = 0.72; // 720ms (within 600–800ms target)
 
   const prefersReducedMotion = () =>
@@ -41,11 +54,7 @@ export function walkthrough() {
 
   function applyScrollFrame(p: number) {
     if (!dialog.dataset.statement) return;
-    const sheetH = sheet.offsetHeight || window.innerHeight * 0.92;
-    const rodH = topRoller.offsetHeight || 28;
-    // Maximum travel from open position to flush meeting at vertical centre
-    const maxTravel = Math.max(0, sheetH / 2 - rodH / 2);
-    const closedOffset = (1 - p) * maxTravel;
+    const closedOffset = (1 - p) * rollerTravel;
     sheet.style.clipPath = `inset(${closedOffset.toFixed(2)}px 0)`;
     topRoller.style.transform = `translate3d(0, ${closedOffset.toFixed(2)}px, 0)`;
     bottomRoller.style.transform = `translate3d(0, ${(-closedOffset).toFixed(2)}px, 0)`;
@@ -100,10 +109,13 @@ export function walkthrough() {
   dialog.addEventListener(
     "close",
     () => {
+      if (dialog.open) return;
       scrollTween?.kill();
       closing = false;
       clearScrollStyles();
-      if (!wall || dialog.open) return;
+      copy.replaceChildren();
+      delete dialog.dataset.statement;
+      if (!wall) return;
       const { time, y, height } = wall;
       wall = undefined;
       // Resize-safe restoration of exact scroll position and route camera time without jumping
@@ -111,8 +123,7 @@ export function walkthrough() {
       const top =
         height === root.offsetHeight
           ? y
-          : trigger.start +
-            ((trigger.end - trigger.start) * time) / library.end;
+          : trigger.start + ((trigger.end - trigger.start) * time) / routeEnd;
       if (Math.abs(window.scrollY - top) > 1) {
         window.scrollTo({ top, behavior: "instant" });
       }
@@ -142,6 +153,7 @@ export function walkthrough() {
     dialog.scrollTop = copy.scrollTop = 0;
 
     if (statement) {
+      measureRollers();
       if (prefersReducedMotion()) {
         scrollState.p = 1;
         applyScrollFrame(1);
@@ -175,24 +187,6 @@ export function walkthrough() {
       if (button.hasAttribute("data-reader")) {
         read(get("#syllabus"), "Syllabus");
       }
-    },
-    options,
-  );
-  document.addEventListener(
-    "click",
-    (e) => {
-      const link = (e.target as HTMLElement).closest("a");
-      if (
-        !link ||
-        e.ctrlKey ||
-        e.metaKey ||
-        e.shiftKey ||
-        e.altKey ||
-        e.defaultPrevented
-      )
-        return;
-      pendingVision = link.hash === "#vision";
-      if (pendingVision) requestAnimationFrame(paint);
     },
     options,
   );
@@ -243,8 +237,7 @@ export function walkthrough() {
     },
     options,
   );
-  // Smoothly glide between anchor targets so visitors experience the full
-  // scroll-driven animations at a balanced pace (0.95s–2.4s based on distance).
+  // Smooth anchor navigation shares its destination with the floating guide.
   // Manual scroll input cancels immediately; reduced motion jumps directly.
   document.addEventListener(
     "click",
@@ -268,24 +261,25 @@ export function walkthrough() {
         targetId === "top"
           ? document.documentElement
           : document.getElementById(targetId);
-      if (!target) return;
+      if (!target || targetId === "main") return;
       event.preventDefault();
       cancelNavScroll();
       if (dialog.open) {
         wall = undefined;
         dialog.close();
       }
-      if (location.hash !== hash) history.pushState(null, "", hash);
+      if (!link.dataset.stop && location.hash !== hash)
+        history.pushState(null, "", hash);
       pendingVision = hash === "#vision";
 
-      const barOffset =
-        parseFloat(getComputedStyle(stage).top) || 0;
+      const barOffset = parseFloat(getComputedStyle(stage).top) || 0;
       const maxScroll = Math.max(
         0,
         document.documentElement.scrollHeight - window.innerHeight,
       );
-      const rawTop =
-        targetId === "top"
+      const rawTop = link.dataset.stop
+        ? Number(link.dataset.stop)
+        : targetId === "top"
           ? 0
           : target.getBoundingClientRect().top + window.scrollY - barOffset;
       const destY = Math.max(0, Math.min(maxScroll, rawTop));
@@ -299,13 +293,16 @@ export function walkthrough() {
         return;
       }
 
-      // Sweet-spot duration: ~1.0s for short hops, ~1.8s–2.4s for full journeys
-      const duration = Math.max(0.95, Math.min(2.4, distance / 1850));
+      const mobile = innerWidth <= 800;
+      const duration = Math.min(
+        mobile ? 3 : 2.5,
+        0.4 + Math.sqrt(distance) / (mobile ? 36 : 43),
+      );
       const scrollProxy = { y: startY };
       navTween = gsap.to(scrollProxy, {
         y: destY,
         duration,
-        ease: "power2.inOut",
+        ease: "sine.inOut",
         onUpdate: () => {
           window.scrollTo({ top: scrollProxy.y, behavior: "instant" });
           ScrollTrigger.update();
@@ -321,11 +318,14 @@ export function walkthrough() {
   );
   root.classList.add("guided");
   const journey = rooms(root);
-  root.style.setProperty("--intro", String(library.vision / library.end));
-  root.style.setProperty("--syllabus", String(library.syllabus / library.end));
+
   function paint() {
     if (!alive) return;
     const t = wall?.time ?? resizeTime ?? clock.time;
+    if (t >= library.approach[0] && !root.hasAttribute("data-board"))
+      root.dataset.board = "";
+    if (t >= library.leadership && !root.hasAttribute("data-hall"))
+      root.dataset.hall = "";
     journey.draw(t);
     const step = gsap.utils.clamp(
       0,
@@ -333,17 +333,20 @@ export function walkthrough() {
       (t - library.enter[0]) / (library.enter[1] - library.enter[0]),
     );
     const scale = 1 / (1 - 0.91 * step * step * (3 - 2 * step));
-    door.hidden = !!world && scale > 9;
+    const pastGate = !!world && scale > 9;
+    if (door.hidden !== pastGate) door.hidden = pastGate;
+    if (!door.hidden) doors.time(t);
     if (!door.hidden)
       door.style.transform = "scale(" + (world ? scale : 1) + ")";
     const margin = Math.min(t - library.open[1], library.close[0] - t);
-    controls.hidden = !world || margin < 0.095;
-    if (visible && world) {
+    const hideReader = !world || margin < 0.095;
+    if (controls.hidden !== hideReader) controls.hidden = hideReader;
+    if (visible && world && !document.hidden) {
       if (t <= (library.toBoard[0] + library.toBoard[1]) / 2) {
         const u = gsap.utils.clamp(0, 1, margin / 0.25);
         world.draw(t, u * u * (3 - 2 * u));
       }
-      if (pendingVision && Math.abs(t - library.vision) < 0.015) {
+      if (pendingVision && !navTween && Math.abs(t - library.vision) < 0.015) {
         pendingVision = false;
         readStatement(get('[data-statement="vision"]'));
       }
@@ -351,18 +354,22 @@ export function walkthrough() {
   }
   function resize() {
     if (!alive || !stage.clientWidth || !stage.clientHeight) return;
+    routeEnd = stage.clientWidth <= 800 ? library.mobileEnd : library.end;
     root.style.setProperty(
       "--distance",
-      (innerWidth <= 800 ? library.mobileTravel : library.travel) + "svh",
+      (stage.clientWidth <= 800 ? library.mobileTravel : library.travel) +
+        "svh",
     );
     journey.resize(stage.clientWidth, stage.clientHeight);
     world?.resize(stage.clientWidth, stage.clientHeight);
   }
   resize();
+  document.addEventListener("visibilitychange", paint, options);
   const observer = new IntersectionObserver(
     ([entry]) => {
       visible = entry.isIntersecting;
       if (visible) paint();
+      else journey.rest();
     },
     { rootMargin: "160px" },
   );
@@ -376,63 +383,87 @@ export function walkthrough() {
   });
   painting.querySelectorAll("button").forEach((frame) => frames.observe(frame));
   const [start, end] = library.doors;
+  const doors = gsap.timeline({ paused: true });
+  for (const [selector, rotationY] of [
+    [".left-door", 91],
+    [".right-door", -91],
+  ] as const)
+    doors.fromTo(
+      get(selector),
+      { rotationY: 0 },
+      { rotationY, duration: end - start, ease: "sine.inOut" },
+      start,
+    );
+  doors.fromTo(
+    door.querySelectorAll("i"),
+    { opacity: 0 },
+    { opacity: 0.45, duration: end - start },
+    start,
+  );
   const route = gsap.timeline({
     onUpdate: paint,
     scrollTrigger: {
       trigger: root,
       start: () => "top " + getComputedStyle(stage).top,
       end: () => "+=" + (root.offsetHeight - stage.offsetHeight),
-      scrub: true,
+      scrub: innerWidth <= 800 ? 0.26 : 0.16,
       onRefreshInit: resize,
       // matchMedia temporarily rewinds scrub timelines during measurement.
       // Only paint the restored position, never the transient zero.
       onRefresh: paint,
     },
   });
-  route.to(
-    clock,
-    { time: library.end, duration: library.end, ease: "none" },
-    0,
-  );
-  for (const [selector, rotationY] of [
-    [".left-door", 91],
-    [".right-door", -91],
-  ] as const)
-    route.fromTo(
-      get(selector),
-      { rotationY: 0 },
-      { rotationY, duration: end - start, ease: "sine.inOut" },
-      start,
-    );
-  route.fromTo(
-    door.querySelectorAll("i"),
-    { opacity: 0 },
-    { opacity: 0.45, duration: end - start },
-    start,
-  );
+  route.to(clock, { progress: 1, duration: library.end, ease: "none" }, 0);
   // A new viewport changes both the start of the sticky stage and the
   // length of its scroll range. Preserve progress through that recalculation.
+  let previousWidth = innerWidth;
+  let pendingResize = 0;
   window.addEventListener(
     "resize",
     () => {
-      if (clock.time <= 0 || clock.time >= library.end) return;
-      resizeTime = clock.time;
-      const trigger = route.scrollTrigger!;
-      trigger.refresh();
-      const top =
-        trigger.start +
-        ((trigger.end - trigger.start) * resizeTime) / library.end;
-      window.scrollTo({ top, behavior: "instant" });
-      ScrollTrigger.update();
-      resizeTime = undefined;
-      paint();
+      cancelAnimationFrame(pendingResize);
+      pendingResize = requestAnimationFrame(() => {
+        if (wall) {
+          measureRollers();
+          applyScrollFrame(scrollState.p);
+        }
+        const changedWidth = previousWidth !== innerWidth;
+        previousWidth = innerWidth;
+        // Mobile browser chrome changes the visible stage, not the scroll rail.
+        if (!changedWidth && matchMedia("(pointer:coarse)").matches) {
+          resize();
+          paint();
+          return;
+        }
+        cancelNavScroll();
+        const trigger = route.scrollTrigger!;
+        trigger.getTween()?.duration(innerWidth <= 800 ? 0.26 : 0.16);
+        if (!trigger.isActive) {
+          resize();
+          trigger.refresh();
+          return;
+        }
+        resizeTime = wall?.time ?? trigger.progress * routeEnd;
+        resize();
+        trigger.refresh();
+        resizeTime = Math.min(routeEnd, resizeTime);
+        const top =
+          trigger.start +
+          ((trigger.end - trigger.start) * resizeTime) / routeEnd;
+        window.scrollTo({ top, behavior: "instant" });
+        ScrollTrigger.update();
+        resizeTime = undefined;
+        paint();
+      });
     },
     options,
   );
   function cleanup() {
     alive = false;
+    cancelAnimationFrame(pendingResize);
     cancelNavScroll();
     scrollTween?.kill();
+    doors.revert();
     clearScrollStyles();
     events.abort();
     journey.dispose();
@@ -471,24 +502,4 @@ export function walkthrough() {
     })
     .catch(fallback);
   return cleanup;
-}
-export function connectRooms() {
-  const lintels = gsap.utils.toArray<HTMLElement>(".lintel");
-  lintels.forEach((beam) => {
-    const room = beam.nextElementSibling!;
-    const backdrop = room.querySelector(".arcade,.screen");
-    const timeline = gsap.timeline({
-      defaults: { ease: "sine.inOut", duration: 1 },
-      scrollTrigger: {
-        trigger: beam,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: true,
-      },
-    });
-    timeline.fromTo(beam, { scaleY: 1 }, { scaleY: 1.55, scaleX: 1.06 }, 0);
-    if (backdrop) {
-      timeline.fromTo(backdrop, { scale: 1.12 }, { scale: 1 }, 0);
-    }
-  });
 }

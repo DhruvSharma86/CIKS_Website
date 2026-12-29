@@ -1,6 +1,6 @@
-# Antigravity handoff · V21
+# Antigravity handoff · Responsive stabilization
 
-1. Read [AGENTS.md](../AGENTS.md) and [current state](CURRENT_STATE.md). Check git status and fetch origin. Use the existing CODEX or ANTIGRAVITY branch. Preserve local work. Avoid new branches, main merges and deployment.
+1. Read [AGENTS.md](../AGENTS.md) and [current state](CURRENT_STATE.md). Check git status and fetch origin. For this pass use only the existing ANTIGRAVITY branch. Preserve local work. Avoid new branches, main merges and deployment.
 2. Use Node 22.12+ or 24. Run npm ci and npm run dev. Consult [architecture](ARCHITECTURE.md) and the [camera reference](ANIMATION_ARCHITECTURE.md) before changing motion.
 3. Collect the pending inputs in [content](CONTENT_REGISTER.md). Follow [editing](MANUAL_EDITING_GUIDE.md) and record rights in [assets](ASSET_REGISTER.md). Verify crops, names, photo descriptions and accessible reading views against supplied originals.
 4. Run npm run lint, npm run check, npm run build, npm run preview and npm run smoke in a second terminal. Repeat on the review build using npm run build:review. Follow [validation](VALIDATION.md) for device checks. Request institutional review before publication.
@@ -8,3 +8,5 @@
 6. Give university editors the [editing guide](MANUAL_EDITING_GUIDE.md). Check wall controls during both directions of travel, full spread framing, the final student and two same-month events before handing over updates.
 7. For Events, eventAlbums.ts discovers folders and creates responsive WebP sizes with Sharp at build time. The virtual module provides the Album shape in src/data/events.ts to Closing.tsx. Keep that boundary for any future CMS. Verify changes at the deployment base path.
 8. Confirm the Saptotsav date and description before moving its folder. Follow the [pending metadata instructions](MANUAL_EDITING_GUIDE.md#pending-metadata-and-saptotsav). Test the full-screen statement reader during approach and withdrawal, including the last objective and restoration of camera position.
+9. Verify the scroll guide, active navigation and native fallback at 320–1920 px. Check mobile browser chrome on real devices. Follow [responsive rendering notes](ANIMATION_ARCHITECTURE.md#responsive-route) before adjusting the desk cutout, guide targets or stage height.
+10. Test all five front-rank buttons after replacing the board. Recalibrate the percentage anchors in src/data/chess.ts if the painting changes. Check portrait swipes, mouse dragging, arrows, vertical exit and the last nameplate at phone width. Keep edits to member names and photographs in src/data/students.ts. See [direct exploration](ANIMATION_ARCHITECTURE.md#direct-exploration).

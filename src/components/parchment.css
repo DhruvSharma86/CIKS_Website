@@ -151,11 +151,18 @@
     linear-gradient(#8f411449, #55250844),
     url(../materials/teak.webp) center/350px;
   box-shadow: 0 5px 10px #230e0188;
-  will-change: transform, background-position;
 }
 .facade dialog[data-statement] .scroll-roller-top {
   top: calc(var(--edge) - var(--rod) / 2);
 }
 .facade dialog[data-statement] .scroll-roller-bottom {
   bottom: calc(var(--edge) - var(--rod) / 2);
+}
+
+@media (max-width: 800px), (pointer: coarse) {
+  .facade dialog[data-statement]::backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: #180b05df;
+  }
 }

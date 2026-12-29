@@ -69,9 +69,12 @@ try {
     [320, 640],
     [360, 800],
     [390, 844],
+    [412, 915],
+    [430, 932],
     [768, 1024],
     [1024, 768],
     [1440, 900],
+    [1920, 1080],
   ]) {
     await page.setViewportSize({ width, height });
     const marks = await page.locator(".brand img").evaluateAll((images) =>
@@ -99,6 +102,20 @@ try {
     }));
     console.log(width, metrics);
     assert.equal(metrics.overflow, 0);
+    assert(
+      await page.evaluate(() => {
+        const sections = [
+          ".introduction",
+          "#vision",
+          "#syllabus",
+          "#leadership",
+        ].map((s) => document.querySelector(s).getBoundingClientRect());
+        return sections.every(
+          (r, i) => !i || r.top >= sections[i - 1].bottom - 1,
+        );
+      }),
+      "Static reading sections must remain in normal flow",
+    );
     assert(metrics.cta <= height);
     assert.deepEqual(metrics.clipped, []);
     if (await menu.isVisible()) {
@@ -137,6 +154,24 @@ try {
   }
   assert(await page.evaluate(() => document.getAnimations().length === 0));
   assert.equal(await page.locator(".hero button").count(), 0);
+  const guide = page.locator(".scroll-guide");
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await page.waitForFunction(
+    () => document.querySelector(".scroll-guide").hash === "#about",
+  );
+  await guide.click();
+  await page.waitForURL((url) => url.hash === "#about");
+  await page.evaluate(() =>
+    scrollTo({
+      top: document.documentElement.scrollHeight,
+      behavior: "instant",
+    }),
+  );
+  await page.waitForFunction(
+    () => document.querySelector(".scroll-guide").hash === "#top",
+  );
+  await guide.click();
+  await page.waitForFunction(() => scrollY === 0);
   const base = new URL(page.url());
   base.hash = "vision";
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -147,6 +182,7 @@ try {
   const vision = page.locator('button[data-statement="vision"]');
   const objectives = page.locator('button[data-statement="objectives"]');
   await modal.waitFor({ state: "visible" });
+  assert(await guide.isHidden());
   assert.equal(await modal.locator("h2").innerText(), "Vision");
   assert.equal(
     await modal.locator("p").innerText(),
@@ -184,6 +220,15 @@ try {
   await page.mouse.click(2, 250);
   await modal.waitFor({ state: "hidden" });
   await page.locator('nav a[href="#syllabus"]').click();
+  // The control becomes visible during approach. Wait for the anchor before
+  // sending another pointerdown, which intentionally cancels navigation.
+  await page.waitForFunction(
+    () =>
+      Math.abs(
+        document.querySelector("#syllabus").getBoundingClientRect().top -
+          document.querySelector("header").offsetHeight,
+      ) < 2,
+  );
   const reader = page.locator("[data-reader]");
   await reader.click();
   assert.deepEqual(
@@ -213,6 +258,23 @@ try {
   await page.locator(".introduction").waitFor({ state: "visible" });
   await seek("leadership");
   await page.locator(".chess-world").waitFor({ state: "visible" });
+  const boardY = await page.evaluate(() => scrollY);
+  const pieces = page.locator(".chess-marker");
+  assert.equal(await pieces.count(), 5);
+  for (const piece of await pieces.all()) {
+    await piece.click();
+    assert.equal(await piece.getAttribute("aria-pressed"), "true");
+    const panel = page.locator(
+      "#" + (await piece.getAttribute("aria-controls")),
+    );
+    assert(await panel.evaluate((el) => !el.inert && el.style.opacity === "1"));
+    assert.equal(await page.evaluate(() => scrollY), boardY);
+  }
+  await page.keyboard.press("Escape");
+  assert.equal(
+    await page.locator('.chess-marker[aria-pressed="true"]').count(),
+    0,
+  );
   await seek("astra");
   const heading = page.locator("#students-title");
   assert.equal(await heading.innerText(), "A.S.T.R.Ā");
@@ -220,13 +282,59 @@ try {
   assert(titleBox.y >= 0);
   assert(
     titleBox.y + titleBox.height <
-      (await page.locator(".carriage").boundingBox()).y,
+      (await page.locator(".student-track").boundingBox()).y,
   );
   assert.equal(await page.locator(".student-track .mount").count(), 12);
   assert.equal(
-    await page.locator(".students :is(button, a, dialog, [tabindex])").count(),
+    await page
+      .locator(".student-track :is(button, a, dialog, [tabindex])")
+      .count(),
     0,
   );
+  const strip = page.locator(".portrait-window");
+  const buttons = page.locator(".member-controls button");
+  const progress = page.locator(".member-controls output");
+  const atMember = async (n) =>
+    page.waitForFunction(
+      (n) =>
+        document.querySelector(".member-controls output").textContent ===
+        n + " / 12",
+      n,
+    );
+  await buttons.last().click();
+  await atMember(1);
+  await page.waitForFunction(
+    () =>
+      Math.abs(
+        document.querySelector(".portrait-window").scrollLeft -
+          parseFloat(
+            document.querySelector(".students").style.getPropertyValue("--bay"),
+          ),
+      ) < 1,
+  );
+  const area = await strip.boundingBox();
+  const x = area.x + area.width * 0.7,
+    y = area.y + area.height * 0.45;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 400, y, { steps: 8 });
+  await page.mouse.up();
+  await page.waitForFunction(
+    () =>
+      parseInt(document.querySelector(".member-controls output").textContent) >=
+      2,
+  );
+  while (await buttons.first().isEnabled()) {
+    const before = await progress.textContent();
+    await buttons.first().click();
+    await page.waitForFunction(
+      (text) =>
+        document.querySelector(".member-controls output").textContent !== text,
+      before,
+    );
+    await page.waitForTimeout(500);
+  }
+  assert.equal(await progress.textContent(), "Vision");
   const stop = async (t) =>
     page.evaluate(async (time) => {
       const root = document.querySelector(".passage"),
@@ -246,6 +354,14 @@ try {
     }, t);
   for (let i = 1; i <= 12; i++) {
     await stop(14.32 + (i * (17.05 - 14.32)) / 12);
+    await page.waitForFunction((i) => {
+      const r = document
+        .querySelectorAll(".student-track li")
+        [i - 1].getBoundingClientRect();
+      return (
+        Math.abs(r.left + r.width / 2 - innerWidth / 2) < innerWidth * 0.05
+      );
+    }, i);
     const portrait = await page
       .locator(".student-track .mount")
       .nth(i - 1)
@@ -258,6 +374,9 @@ try {
   }
   for (const time of [5.91, 2.76, 1.26]) {
     await stop(time);
+    await page.waitForFunction(
+      () => !document.querySelector(".reading-room").inert,
+    );
     for (const frame of [vision, objectives]) {
       await frame.click();
       await modal.waitFor({ state: "visible" });
@@ -267,6 +386,19 @@ try {
   }
   await page.mouse.move(0, 0);
   await seek("events");
+  const album = page.locator(".album-stack button").first();
+  if (await album.count()) {
+    await album.click();
+    const gallery = page.locator("#events dialog");
+    await gallery.waitFor();
+    assert(await guide.isHidden());
+    const last = gallery.locator("img").last();
+    await last.scrollIntoViewIfNeeded();
+    await last.evaluate((image) => image.decode());
+    await gallery.locator("button").click();
+    await gallery.waitFor({ state: "hidden" });
+    assert(await guide.isVisible());
+  }
   await seek("contact");
   await page.locator(".contact-room").waitFor({ state: "visible" });
   await seek("syllabus");
@@ -287,8 +419,16 @@ try {
     await page.evaluate(() =>
       document.querySelector("#vision").scrollIntoView({ behavior: "instant" }),
     );
-    await page.waitForFunction(
-      () => document.querySelector(".wall-frame").tabIndex === 0,
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll(".wall-frame")].every((e) => {
+        const r = e.getBoundingClientRect();
+        return (
+          e.tabIndex === 0 &&
+          r.left >= 0 &&
+          r.right <= innerWidth &&
+          r.top >= document.querySelector("header").offsetHeight
+        );
+      }),
     );
     const upper = await vision.boundingBox(),
       lower = await objectives.boundingBox();

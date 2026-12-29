@@ -54,27 +54,27 @@ type Position = Pick<ChessLeaderRecord, "side" | "anchor" | "camera">;
 const positions: Record<ChessPieceKey, Position> = {
   king: {
     side: "right",
-    anchor: { x: 61.5, y: 53 },
+    anchor: { x: 60, y: 59.5 },
     camera: { x: 61.5, y: 53, scale: 2.0 },
   },
   queen: {
     side: "left",
-    anchor: { x: 56.5, y: 54.5 },
+    anchor: { x: 56.25, y: 61.3 },
     camera: { x: 56.5, y: 54.5, scale: 1.92 },
   },
   bishop: {
     side: "right",
-    anchor: { x: 51.8, y: 56.5 },
+    anchor: { x: 52.4, y: 63.6 },
     camera: { x: 51.8, y: 56.5, scale: 1.88 },
   },
   knight: {
     side: "left",
-    anchor: { x: 46.8, y: 58.2 },
+    anchor: { x: 48.3, y: 65.1 },
     camera: { x: 46.8, y: 58.2, scale: 1.88 },
   },
   rook: {
     side: "right",
-    anchor: { x: 41.2, y: 59.5 },
+    anchor: { x: 43.9, y: 67.2 },
     camera: { x: 41.2, y: 59.5, scale: 1.85 },
   },
 };

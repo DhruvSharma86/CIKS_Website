@@ -100,25 +100,72 @@
   background: linear-gradient(#190803ef, #2a1007af 70%, transparent);
 }
 .guided .students {
+  --hall-art: url(../art/portrait-hall.webp);
   background:
     linear-gradient(#26100333, #1d09063d),
-    url(../art/portrait-hall.webp) center/cover;
+    var(--hall-art) center/cover;
+}
+.member-controls {
+  display: none;
+}
+.guided .member-controls {
+  position: absolute;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50%;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  border: 1px solid #cc9e54;
+  border-radius: 40px;
+  background: #2b1009ed;
+  color: #ffe4ae;
+  font: 600 14px/1.15 var(--font-serif);
+  text-align: center;
+  white-space: nowrap;
+}
+.member-controls output {
+  display: block;
+  font: 500 12px var(--font-sans);
+}
+.member-controls button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.member-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.guided .portrait-window {
+  position: absolute;
+  inset: 15% 0 calc(60px + env(safe-area-inset-bottom));
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.portrait-window.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
 }
 .guided .carriage {
-  position: absolute;
-  top: 16%;
-  left: 50%;
+  position: relative;
   width: max-content;
+  height: 100%;
+  padding-inline: calc((100% - var(--bay)) / 2);
   display: flex;
   align-items: center;
-  padding-left: 0;
 }
 .guided .carriage:before {
   content: "";
   position: absolute;
-  top: -6px;
-  left: -200vw;
-  right: -150vw;
+  top: calc(1cqh - 5px);
+  left: 0;
+  right: 0;
   height: 11px;
   border-block: 1px solid #583615;
   background:
@@ -132,9 +179,7 @@
   box-shadow: 1px 4px 6px #22080080;
 }
 .guided .student-intro {
-  position: absolute;
-  translate: -50% 0;
-  width: min(68vw, 1.04 * var(--bay));
+  width: var(--bay);
   margin: 0;
   background: #301508ed;
   padding: 4cqh 2vw;
@@ -151,13 +196,16 @@
 .guided .student-track {
   display: flex;
   gap: 0;
-  margin: 0 0 0 calc(var(--bay) * 0.5);
+  align-self: start;
+  margin: 1cqh 0 0;
   width: max-content;
 }
 .guided .student-track li {
   width: var(--bay);
   padding-top: 14cqh;
-  transform-origin: 50% 0;
+}
+.guided .student-track .mount {
+  transform-origin: 50% -14cqh;
   transform: rotate(var(--swing, 0rad));
 }
 .guided .student-track li:before {
@@ -171,7 +219,7 @@
   background: #492416;
 }
 .guided .mount {
-  width: min(34cqh, 59vw, 84%);
+  width: min(31cqh, 59vw, 84%);
 }
 .cord {
   display: none;
@@ -195,5 +243,78 @@
 @container (max-height:560px) {
   .guided .student-plaque h3 {
     font-size: 14px;
+  }
+}
+
+.guided:not([data-hall]) .students {
+  background: #311609;
+}
+@container (width < 460px) {
+  .guided .student-plaque h3 {
+    font-size: clamp(14px, 4vw, 17px);
+  }
+}
+
+@media (max-width: 800px) {
+  .guided .portrait-window:not(.dragging) {
+    scroll-snap-type: x mandatory;
+  }
+  .guided .student-track li {
+    scroll-snap-align: center;
+    padding-top: 11cqh;
+  }
+  .guided .student-track {
+    margin-top: 17cqh;
+  }
+  .guided .student-track .mount {
+    transform-origin: 50% -11cqh;
+  }
+  .guided .cord {
+    height: 11cqh;
+  }
+  .guided .carriage:before {
+    top: calc(17cqh - 5px);
+  }
+  .guided .student-intro {
+    position: absolute;
+    top: 0;
+    padding: 1cqh 8px;
+    height: 15cqh;
+    display: grid;
+    align-content: center;
+    border-width: 2px;
+    outline-offset: -5px;
+  }
+  .guided .student-intro h3 {
+    font-size: clamp(17px, 3cqh, 24px);
+    margin: 0;
+  }
+  .guided .student-intro p {
+    font-size: 14px;
+    margin: 0;
+  }
+  .guided .student-intro .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.05em;
+    margin: 0;
+    justify-content: center;
+    line-height: 1.1;
+  }
+  .guided .mount {
+    width: min(25cqh, 55vw, 84%, 42cqh - 84px - env(safe-area-inset-bottom));
+  }
+  .guided .student-plaque {
+    padding: 6px;
+    margin-top: 1cqh;
+  }
+  .guided .students {
+    --hall-art: url(../art/portrait-hall-1152.webp);
+  }
+  .guided .student-intro .eyebrow:before {
+    display: none;
+  }
+  .guided .student-intro h3,
+  .guided .student-intro p {
+    line-height: 1.15;
   }
 }
