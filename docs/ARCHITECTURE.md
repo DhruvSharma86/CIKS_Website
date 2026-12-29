@@ -22,29 +22,31 @@ Start with static content and native CSS for simple transitions. Load GSAP and S
 
 Use ESLint for code issues, Prettier for formatting and Playwright for cross-browser flows. GitHub Actions could run frozen installs, type checks, lint, formatting checks, builds and browser checks on reviewed changes. Keep deployment separate. Select versions and a lockfile during initialization.
 
-Create paths only as needed. Only the root documents and documentation directory are part of Phase 00.
+Current repository layout (replacing the earlier Phase 00 proposal):
 
 ```text
 CIKS_Website/
   AGENTS.md
   README.md
+  eventAlbums.ts
   docs/
+  events/
+    pending/saptotsav/
   public/
     assets/
       branding/
       hero/
-      director/
-      staff/
-      founders/
-      heritage/
+    images/
+      portraits/
+        leadership/
+        students/
   src/
+    art/
     components/
-    sections/
-    animations/
     data/
-    hooks/
-    styles/
-    utils/
+    library/
+    materials/
+    sections/
   tests/
   .github/
     workflows/

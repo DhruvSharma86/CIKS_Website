@@ -140,20 +140,6 @@
   align-items: center;
 }
 
-.chess-portrait-mount {
-  width: 120px;
-  flex-shrink: 0;
-  border: 6px ridge #a26731;
-  box-shadow: 0 8px 20px rgb(10 4 2 / 0.55);
-  background: #2f170c;
-}
-
-.chess-portrait-mount img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
 .chess-profile-copy {
   flex: 1;
   min-width: 240px;
@@ -185,16 +171,6 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #ddb571;
-}
-
-.chess-pending-tag {
-  display: inline-block;
-  margin-bottom: 10px;
-  padding: 3px 9px;
-  border: 1px dashed #c89d58;
-  border-radius: 3px;
-  font: 500 12px/1.2 var(--font-sans);
-  color: #f6ddb0;
 }
 
 .chess-quote {
@@ -299,12 +275,6 @@
   padding: 0 6%;
   opacity: 0;
   pointer-events: none;
-}
-
-.guided .chess-profile {
-  width: min(690px, 60vw);
-  max-width: min(690px, 60vw);
-  min-height: min(560px, 78svh);
 }
 
 .guided .chess-profile.align-right {

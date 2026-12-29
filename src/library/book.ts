@@ -134,7 +134,7 @@ export function buildBook(scene: T.Scene, art: Materials) {
   const tint = new T.BufferAttribute(new Float32Array(uv.count * 3), 3);
   left.geometry.setAttribute("color", tint);
   left.material.vertexColors = true;
-  const leaf = sheet(bindingRoot, print(art, "pending"), print(art, "chapter"));
+  const leaf = sheet(bindingRoot, print(art, "detail"), print(art, "title"));
   let lastChapter = -1;
   return (open: number, chapter: number) => {
     front.rotation.z = open * Math.PI;
@@ -156,6 +156,6 @@ export function buildBook(scene: T.Scene, art: Materials) {
     }
     tint.needsUpdate = true;
     detail.material.color.setScalar(1 - 0.3 * Math.sin(Math.PI * chapter));
-    leaf.bend(chapter, 0);
+    leaf.bend(chapter);
   };
 }

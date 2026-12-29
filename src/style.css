@@ -1,13 +1,8 @@
 @import "tailwindcss";
 @theme {
-  --color-saffron: #b64b0d;
   --color-gold: #c69a46;
-  --color-soft: #e5c16c;
   --color-ivory: #fbf3e3;
-  --color-wood: #754317;
   --color-ink: #38251b;
-  --color-banyan: #43563a;
-  --color-paper: #fffcf7;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "DM Sans Variable", sans-serif;
 }
@@ -207,13 +202,9 @@ footer .wrap {
   padding: 24px 0;
 }
 @media (max-width: 740px) {
-  .split,
-  .hero {
+  .split {
     grid-template-columns: 1fr;
     gap: 28px;
-  }
-  .hero {
-    text-align: center;
   }
 }
 .hero {
@@ -232,6 +223,7 @@ footer .wrap {
   width: 110%;
   margin-left: -5%;
   align-self: end;
+  transform-origin: left center;
   mask-image:
     linear-gradient(to right, black 67%, transparent 98%),
     linear-gradient(black 81%, transparent 99%);
@@ -330,19 +322,9 @@ article:before {
   position: absolute;
   inset: 0;
   background: url(./jali.svg) center/90px;
-  opacity: 0.16;
-  mask-image: linear-gradient(
-    110deg,
-    #000,
-    transparent 46%,
-    transparent 80%,
-    #000
-  );
-  z-index: -1;
-}
-article:before {
   mask-image: linear-gradient(230deg, #000, transparent 32%);
   opacity: 0.33;
+  z-index: -1;
 }
 
 @media (max-width: 960px) {
@@ -421,9 +403,6 @@ article:before {
   .hero {
     min-height: 0;
   }
-}
-.scene {
-  transform-origin: left center;
 }
 .scene:not(:has(.people)) .trunk {
   transform: scale(0.88, 0.935);

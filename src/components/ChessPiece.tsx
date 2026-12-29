@@ -1,7 +1,5 @@
 import type { ChessPieceKey } from "../data/chess";
 
-type PieceType = ChessPieceKey | "pawn";
-
 /**
  * Refined heritage-crafted silhouette emblem for rosewood/sandalwood chess pieces.
  * Used as subtle brass piece identifiers and focus indicators (not generic game sprites).
@@ -10,7 +8,7 @@ export function ChessPiece({
   type,
   className = "",
 }: {
-  type: PieceType;
+  type: ChessPieceKey;
   className?: string;
 }) {
   return (
@@ -34,9 +32,6 @@ export function ChessPiece({
       )}
       {type === "rook" && (
         <path d="M13 9h5v6h4V9h4v6h4V9h5v11l-4 3 2 26h4v5H11v-5h4l2-26-4-3V9zm-1 47h24v4H12v-4z" />
-      )}
-      {type === "pawn" && (
-        <path d="M24 12a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm-5 17h10l3 20h4v5H12v-5h4l3-20zm-7 27h24v4H12v-4z" />
       )}
     </svg>
   );

@@ -21,5 +21,4 @@ export const layers = {
 export const logos = {
   centre: "assets/branding/CIKS-512.webp",
   university: "assets/branding/pu_logo1.webp",
-  astra: "assets/branding/ASTRA.webp",
 };

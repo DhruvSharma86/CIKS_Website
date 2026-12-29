@@ -21,7 +21,7 @@ export function texture(c: CanvasRenderingContext2D) {
 }
 export function box(
   parent: T.Object3D,
-  mat: T.Material | T.Material[],
+  mat: T.Material,
   w: number,
   h: number,
   d: number,

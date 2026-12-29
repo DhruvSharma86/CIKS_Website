@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { UserRound } from "lucide-react";
 
-export type PortraitFrameProps = {
+type PortraitFrameProps = {
   /** Path relative to public/, e.g. "images/portraits/leadership/director.webp". */
   src?: string;
   /** Accessible alt text for the portrait photograph. */
@@ -10,7 +10,7 @@ export type PortraitFrameProps = {
   objectPosition?: string;
   /** Text displayed inside the frame when no photograph exists or fails to load. */
   placeholder: string;
-  /** Optional extra CSS class (e.g. "is-compact" or "is-director"). */
+  /** Optional extra CSS class (e.g. "is-leader" or "is-student"). */
   className?: string;
 };
 

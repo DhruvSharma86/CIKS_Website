@@ -178,7 +178,6 @@
 .drape i + i {
   left: auto;
   right: 0;
-  transform-origin: right;
   transform: scaleX(var(--gather)) rotateY(180deg);
   transform-origin: center;
   translate: calc((1 - var(--gather)) * 50%) 0;

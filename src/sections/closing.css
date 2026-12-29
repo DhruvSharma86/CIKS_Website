@@ -58,6 +58,7 @@
   color: #49200d;
   cursor: pointer;
   text-align: left;
+  overflow-wrap: anywhere;
 }
 .album-stack img {
   width: 100%;
@@ -110,6 +111,7 @@ html:has(#events dialog[open]) {
   padding: 10px 0;
   background: #fff3da;
   border-bottom: 1px solid #bf945c;
+  gap: 8px;
 }
 .album-toolbar button {
   display: flex;
@@ -202,12 +204,6 @@ html:has(#events dialog[open]) {
 #contact.contact-room:not(.nearby) .arcade,
 #contact.contact-room:not(.nearby):before {
   background: none;
-}
-.album-stack button {
-  overflow-wrap: anywhere;
-}
-.album-toolbar {
-  gap: 8px;
 }
 .album-toolbar small {
   margin: 0;

@@ -28,11 +28,6 @@ export const objectives = [
   "To develop digital and open-access resources (including online courses, e-libraries, and AI/ IKS tools) to make IKS accessible to a global audience. ",
   "To position Parul University as a national and global destination for IKS scholarship, contributing to India's re-emergence as a Vishwa Guru in the 21st century.",
 ];
-export const lab = {
-  name: "A.S.T.R.Ā",
-  full: "Arts, Science, Tradition, Research and Aesthetics",
-  tagline: "Decoding Ancient Indian Knowledge • Creating Modern Prototypes",
-};
 export const syllabus = {
   title: "Syllabus",
   summary: "Content pending.",

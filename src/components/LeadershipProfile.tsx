@@ -16,14 +16,12 @@ import { PortraitFrame } from "./PortraitFrame";
  */
 export function LeadershipProfile({
   leader,
-  active,
 }: {
   leader: ChessLeaderRecord;
-  active?: boolean;
 }) {
   return (
     <article
-      className={`chess-profile align-${leader.side}${active ? " is-active" : ""}`}
+      className={`chess-profile align-${leader.side}`}
       data-piece={leader.piece}
       aria-label={`${leader.pieceLabel}: ${leader.name}`}
     >
