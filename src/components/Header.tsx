@@ -1,5 +1,4 @@
 import { library } from "../data/animation";
-import { students } from "../data/students";
 import { chessLeadership } from "../data/chess";
 import { logos } from "../data/assets";
 import { useEffect, useRef, useState } from "react";
@@ -24,6 +23,7 @@ export function Header() {
     let lastActive = "",
       lastGuide = "",
       atTop: boolean | undefined,
+      hasAlbums = false,
       limit = 0;
     function measure() {
       const passage = document.querySelector<HTMLElement>(".passage.guided");
@@ -34,7 +34,7 @@ export function Header() {
       const unit = passage
         ? (passage.offsetHeight -
             passage.querySelector<HTMLElement>(".facade")!.offsetHeight) /
-          library.end
+          Number(passage.dataset.end)
         : 0;
       const focus: Record<string, number> = {
         about: 0,
@@ -43,6 +43,7 @@ export function Header() {
         leadership: (library.toBoard[0] + library.toBoard[1]) / 2,
         astra: (library.toWall[0] + library.toWall[1]) / 2,
       };
+      hasAlbums = !!document.querySelector(".album-stack");
       limit = Math.max(0, document.documentElement.scrollHeight - innerHeight);
       stops.length = positions.length = 0;
       for (const [id, label] of Object.entries(nav)) {
@@ -71,20 +72,6 @@ export function Header() {
                 unit * (library.leaders + (i + 0.72) * library.leaderStep),
             }),
           );
-        if (guided && id === "astra")
-          students.forEach((person, i) =>
-            stops.push({
-              id,
-              label: person.name,
-              detail: true,
-              top:
-                start +
-                unit *
-                  (library.traverse[0] +
-                    ((library.traverse[1] - library.traverse[0]) * (i + 1)) /
-                      students.length),
-            }),
-          );
       }
       lastGuide = "";
       update();
@@ -95,7 +82,6 @@ export function Header() {
       if (atTop !== nearTop) {
         atTop = nearTop;
         bar.classList.toggle("raised", !atTop);
-        arrow.classList.toggle("compact", !atTop);
       }
       let current = "";
       for (const position of positions)
@@ -105,16 +91,31 @@ export function Header() {
         setActive(current);
         lastActive = current;
       }
-      const next = stops.find((stop) => stop.top > y + 5);
-      const key = nearTop ? "intro" : next ? next.id + next.top : "top";
+      const hint =
+        current === "leadership"
+          ? "Tap a piece to explore."
+          : current === "events" && hasAlbums
+            ? "Open an album"
+            : current === "contact" ||
+                current === "astra" ||
+                current === "events"
+              ? ""
+              : "Scroll to see the magic";
+      const next =
+        current === "contact"
+          ? undefined
+          : stops.find((stop) => stop.top > y + 5);
+      const key = current + (next ? next.id + next.top : "top");
       if (key === lastGuide) return;
       lastGuide = key;
+      arrow.classList.toggle("compact", !hint);
+      arrow.querySelector("span")!.textContent = hint;
       arrow.setAttribute("href", "#" + (next?.id ?? "top"));
       arrow.classList.toggle("to-top", !next);
       arrow.setAttribute(
         "aria-label",
-        nearTop
-          ? "Scroll to see the magic"
+        hint
+          ? hint + " — Next: " + (next?.label ?? "top")
           : next
             ? "Scroll to " + next.label
             : "Back to top",

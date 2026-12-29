@@ -56,15 +56,6 @@
   min-height: 0;
   overflow: clip;
 }
-.guided .chess-world {
-  left: 50%;
-  top: 50%;
-  right: auto;
-  bottom: auto;
-}
-.chess-marker {
-  display: block;
-}
 .chess-intro-caption {
   text-shadow: 0 2px 6px #2c1204;
 }
@@ -209,4 +200,40 @@
   border-inline: 5px double #5a2818;
   opacity: 0.72;
   box-shadow: 0 0 8px #27030a;
+}
+
+@container (width >= 840px) and (height >= 530px) {
+  .guided .picked .chess-profile-slot {
+    align-items: end;
+    justify-content: center;
+    padding: 0 3% 64px;
+  }
+  .guided .picked .chess-profile {
+    margin: 0;
+    width: min(90%, 740px);
+    padding: 14px 22px;
+  }
+  .guided .picked .chess-profile .is-leader {
+    width: min(14cqh, 120px);
+  }
+  .guided .picked .chess-profile h3 {
+    font-size: 24px;
+    margin: 0;
+  }
+  .guided .picked .chess-profile-badge {
+    margin: 0;
+  }
+}
+@container (height < 620px) {
+  .guided .chess-intro-caption .chess-intro-eyebrow {
+    font-size: 10px;
+    margin-bottom: 4px;
+  }
+  .guided .chess-intro-caption h2 {
+    font-size: 26px;
+    margin-bottom: 6px;
+  }
+  .guided .chess-intro-caption p {
+    line-height: 1.25;
+  }
 }

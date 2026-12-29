@@ -253,3 +253,11 @@ Compare 2733685 to the optimized rendering pass. Use a fresh Chromium context at
 The native rail remained 9579 and 9828 px respectively. The mobile elapsed time increased despite lower scripting cost. Recheck frame pacing and address-bar resizing on physical Android Chrome and Safari with hardware acceleration before making an FPS claim.
 
 An isolated 390 px repeat measured 3.650 → 5.383 s elapsed, 1.162 → 0.689 s script time and 155 → 137 style recalculations. The slower wall time reproduced. Production and review Chromium smoke runs passed. After adjusting the guide clearance, a 320 px visual retest confirmed the About panel, board introduction and all five leadership captions clear the arrow.
+
+## Direct interaction checks
+
+Chromium 156 with touch emulation and mouse input. On the review build, tapping each front-rank button at 320, 390 and 768 px showed its own profile. Repeated the check with a mouse at 1024 and 1440 px. At 390 × 844 a native horizontal swipe advanced from member two to three with the page still at 8527 px. A vertical swipe then moved the page to 8742 px while retaining member three. The source order remains Vision followed by twelve members. After resizing between 320 × 540, 390 × 844 and 768 × 1024, verified all five pieces were in view and the last nameplate cleared the controls at each size.
+
+The smoke suite checks immediate piece selection and Escape, arrow travel, mouse drag, the desktop vertical route through all twelve members, stationary heading, reverse scrolling, keyboard navigation, dialogs, albums and the static fallback. Retest native momentum and safe areas on physical Android Chrome and iOS Safari.
+
+Both smoke runs passed. In a 390 × 844 review run using the same 60-position protocol, the rail was 7934 px and initial image entries totaled 1,482,692 bytes. Elapsed time was 4.933 s. The shorter route samples different scenes. Script duration increased to 1.765 s and layout count to 24, so the elapsed result alone cannot establish smoother frame pacing.

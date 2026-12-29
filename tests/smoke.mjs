@@ -258,6 +258,23 @@ try {
   await page.locator(".introduction").waitFor({ state: "visible" });
   await seek("leadership");
   await page.locator(".chess-world").waitFor({ state: "visible" });
+  const boardY = await page.evaluate(() => scrollY);
+  const pieces = page.locator(".chess-marker");
+  assert.equal(await pieces.count(), 5);
+  for (const piece of await pieces.all()) {
+    await piece.click();
+    assert.equal(await piece.getAttribute("aria-pressed"), "true");
+    const panel = page.locator(
+      "#" + (await piece.getAttribute("aria-controls")),
+    );
+    assert(await panel.evaluate((el) => !el.inert && el.style.opacity === "1"));
+    assert.equal(await page.evaluate(() => scrollY), boardY);
+  }
+  await page.keyboard.press("Escape");
+  assert.equal(
+    await page.locator('.chess-marker[aria-pressed="true"]').count(),
+    0,
+  );
   await seek("astra");
   const heading = page.locator("#students-title");
   assert.equal(await heading.innerText(), "A.S.T.R.Ā");
@@ -265,13 +282,59 @@ try {
   assert(titleBox.y >= 0);
   assert(
     titleBox.y + titleBox.height <
-      (await page.locator(".carriage").boundingBox()).y,
+      (await page.locator(".student-track").boundingBox()).y,
   );
   assert.equal(await page.locator(".student-track .mount").count(), 12);
   assert.equal(
-    await page.locator(".students :is(button, a, dialog, [tabindex])").count(),
+    await page
+      .locator(".student-track :is(button, a, dialog, [tabindex])")
+      .count(),
     0,
   );
+  const strip = page.locator(".portrait-window");
+  const buttons = page.locator(".member-controls button");
+  const progress = page.locator(".member-controls output");
+  const atMember = async (n) =>
+    page.waitForFunction(
+      (n) =>
+        document.querySelector(".member-controls output").textContent ===
+        n + " / 12",
+      n,
+    );
+  await buttons.last().click();
+  await atMember(1);
+  await page.waitForFunction(
+    () =>
+      Math.abs(
+        document.querySelector(".portrait-window").scrollLeft -
+          parseFloat(
+            document.querySelector(".students").style.getPropertyValue("--bay"),
+          ),
+      ) < 1,
+  );
+  const area = await strip.boundingBox();
+  const x = area.x + area.width * 0.7,
+    y = area.y + area.height * 0.45;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 400, y, { steps: 8 });
+  await page.mouse.up();
+  await page.waitForFunction(
+    () =>
+      parseInt(document.querySelector(".member-controls output").textContent) >=
+      2,
+  );
+  while (await buttons.first().isEnabled()) {
+    const before = await progress.textContent();
+    await buttons.first().click();
+    await page.waitForFunction(
+      (text) =>
+        document.querySelector(".member-controls output").textContent !== text,
+      before,
+    );
+    await page.waitForTimeout(500);
+  }
+  assert.equal(await progress.textContent(), "Vision");
   const stop = async (t) =>
     page.evaluate(async (time) => {
       const root = document.querySelector(".passage"),

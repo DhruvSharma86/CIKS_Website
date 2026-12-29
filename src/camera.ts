@@ -23,7 +23,13 @@ export function walkthrough() {
     ".scroll-roller-bottom",
   )!;
   const painting = get(".study-painting");
-  const clock = { time: 0 };
+  let routeEnd: number = library.end;
+  const clock = {
+    progress: 0,
+    get time() {
+      return this.progress * routeEnd;
+    },
+  };
   const events = new AbortController(),
     options = { signal: events.signal };
   let pendingVision = location.hash === "#vision";
@@ -117,8 +123,7 @@ export function walkthrough() {
       const top =
         height === root.offsetHeight
           ? y
-          : trigger.start +
-            ((trigger.end - trigger.start) * time) / library.end;
+          : trigger.start + ((trigger.end - trigger.start) * time) / routeEnd;
       if (Math.abs(window.scrollY - top) > 1) {
         window.scrollTo({ top, behavior: "instant" });
       }
@@ -313,8 +318,7 @@ export function walkthrough() {
   );
   root.classList.add("guided");
   const journey = rooms(root);
-  root.style.setProperty("--intro", String(library.vision / library.end));
-  root.style.setProperty("--syllabus", String(library.syllabus / library.end));
+
   function paint() {
     if (!alive) return;
     const t = wall?.time ?? resizeTime ?? clock.time;
@@ -331,6 +335,7 @@ export function walkthrough() {
     const scale = 1 / (1 - 0.91 * step * step * (3 - 2 * step));
     const pastGate = !!world && scale > 9;
     if (door.hidden !== pastGate) door.hidden = pastGate;
+    if (!door.hidden) doors.time(t);
     if (!door.hidden)
       door.style.transform = "scale(" + (world ? scale : 1) + ")";
     const margin = Math.min(t - library.open[1], library.close[0] - t);
@@ -349,9 +354,11 @@ export function walkthrough() {
   }
   function resize() {
     if (!alive || !stage.clientWidth || !stage.clientHeight) return;
+    routeEnd = stage.clientWidth <= 800 ? library.mobileEnd : library.end;
     root.style.setProperty(
       "--distance",
-      (innerWidth <= 800 ? library.mobileTravel : library.travel) + "svh",
+      (stage.clientWidth <= 800 ? library.mobileTravel : library.travel) +
+        "svh",
     );
     journey.resize(stage.clientWidth, stage.clientHeight);
     world?.resize(stage.clientWidth, stage.clientHeight);
@@ -376,6 +383,23 @@ export function walkthrough() {
   });
   painting.querySelectorAll("button").forEach((frame) => frames.observe(frame));
   const [start, end] = library.doors;
+  const doors = gsap.timeline({ paused: true });
+  for (const [selector, rotationY] of [
+    [".left-door", 91],
+    [".right-door", -91],
+  ] as const)
+    doors.fromTo(
+      get(selector),
+      { rotationY: 0 },
+      { rotationY, duration: end - start, ease: "sine.inOut" },
+      start,
+    );
+  doors.fromTo(
+    door.querySelectorAll("i"),
+    { opacity: 0 },
+    { opacity: 0.45, duration: end - start },
+    start,
+  );
   const route = gsap.timeline({
     onUpdate: paint,
     scrollTrigger: {
@@ -389,27 +413,7 @@ export function walkthrough() {
       onRefresh: paint,
     },
   });
-  route.to(
-    clock,
-    { time: library.end, duration: library.end, ease: "none" },
-    0,
-  );
-  for (const [selector, rotationY] of [
-    [".left-door", 91],
-    [".right-door", -91],
-  ] as const)
-    route.fromTo(
-      get(selector),
-      { rotationY: 0 },
-      { rotationY, duration: end - start, ease: "sine.inOut" },
-      start,
-    );
-  route.fromTo(
-    door.querySelectorAll("i"),
-    { opacity: 0 },
-    { opacity: 0.45, duration: end - start },
-    start,
-  );
+  route.to(clock, { progress: 1, duration: library.end, ease: "none" }, 0);
   // A new viewport changes both the start of the sticky stage and the
   // length of its scroll range. Preserve progress through that recalculation.
   let previousWidth = innerWidth;
@@ -434,12 +438,18 @@ export function walkthrough() {
         cancelNavScroll();
         const trigger = route.scrollTrigger!;
         trigger.getTween()?.duration(innerWidth <= 800 ? 0.26 : 0.16);
-        if (!trigger.isActive) return;
-        resizeTime = wall?.time ?? trigger.progress * library.end;
+        if (!trigger.isActive) {
+          resize();
+          trigger.refresh();
+          return;
+        }
+        resizeTime = wall?.time ?? trigger.progress * routeEnd;
+        resize();
         trigger.refresh();
+        resizeTime = Math.min(routeEnd, resizeTime);
         const top =
           trigger.start +
-          ((trigger.end - trigger.start) * resizeTime) / library.end;
+          ((trigger.end - trigger.start) * resizeTime) / routeEnd;
         window.scrollTo({ top, behavior: "instant" });
         ScrollTrigger.update();
         resizeTime = undefined;
@@ -453,6 +463,7 @@ export function walkthrough() {
     cancelAnimationFrame(pendingResize);
     cancelNavScroll();
     scrollTween?.kill();
+    doors.revert();
     clearScrollStyles();
     events.abort();
     journey.dispose();

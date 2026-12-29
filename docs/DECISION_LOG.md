@@ -46,3 +46,7 @@ Restore the approved illustrated study and retain the V13 physical volume. Regis
 ## Responsive stabilization
 
 Retire the legacy palace overlays that took Vision out of document flow. Keep one native scroll rail with separate mobile and desktop interpolation. Use measured guide destinations, resize-only chess dimensions and bounded WebGL work. Keep source art and derive delivery sizes during asset preparation or the album build.
+
+## Direct interaction
+
+Use the existing chess profile panels for immediate piece selection. Keep the mobile portrait rail horizontal with native inertia and snapping. Remove the vertical member traversal from mobile and keep desktop cinematic travel alongside manual controls. No additional libraries are required.

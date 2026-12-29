@@ -70,14 +70,14 @@
 }
 @media (max-width: 740px) {
   .guided .book-actions {
-    right: calc(64px + env(safe-area-inset-right));
+    left: calc(14px + env(safe-area-inset-left));
     bottom: calc(14px + env(safe-area-inset-bottom));
   }
 }
 .book-actions {
   position: absolute;
   bottom: 1%;
-  right: max(78px, 6%);
+  left: 4%;
   display: flex;
   white-space: nowrap;
   align-items: center;
@@ -377,7 +377,7 @@ html:has(.facade dialog[open]) {
   place-items: center;
 }
 
-.passage ol {
+.passage :is(dialog, .library-text) ol {
   list-style: decimal;
   padding-left: 1.4em;
   line-height: 1.7;

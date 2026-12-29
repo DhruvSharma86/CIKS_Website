@@ -5,17 +5,23 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function startMotion() {
   const media = gsap.matchMedia();
+  const board = document.querySelector<HTMLElement>(".chess-section")!;
   const contact = document.querySelector<HTMLElement>("#contact")!;
-  const garden = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        contact.classList.add("nearby");
-        garden.disconnect();
+  const upcoming = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        if (entry.target === board) {
+          if (board.closest(".guided")) continue;
+          board.closest<HTMLElement>(".passage")!.dataset.board = "";
+        } else contact.classList.add("nearby");
+        upcoming.unobserve(entry.target);
       }
     },
     { rootMargin: "1200px 0px" },
   );
-  garden.observe(contact);
+  upcoming.observe(contact);
+  upcoming.observe(board);
   // Leave the exhibit in flow where a fixed reading stage cannot fit.
   media.add(
     "(prefers-reduced-motion: no-preference) and (min-height: 540px)",
@@ -68,7 +74,7 @@ export function startMotion() {
     },
   );
   return () => {
-    garden.disconnect();
+    upcoming.disconnect();
     media.revert();
   };
 }

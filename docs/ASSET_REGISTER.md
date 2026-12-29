@@ -139,3 +139,5 @@ The owner supplied Pics.zip. The six original 1170×779 JPEGs were copied withou
 ## Responsive derivatives
 
 The header and book use the proportional CIKS-512.webp derivative. The review hero and garden use gurukul-820.webp and garden-1200.webp through 1024 px. Shared textures use plaster-540.webp and walnut-1600.webp. Preserve their full-size sources and walnut normal and roughness maps. Regenerate matching WebP derivatives with Sharp when replacing artwork, keeping aspect ratios and logo transparency. Hero and library resources load immediately. The hall is requested during leadership and garden artwork within 1200 px of contact.
+
+Additional responsive WebP copies use gate-1220.webp through 1024 px in review mode and portrait-hall-1152.webp through 800 px. The originals remain available for wider screens. The board is requested on book approach or when near the static leadership section.

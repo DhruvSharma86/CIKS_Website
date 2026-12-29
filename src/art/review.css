@@ -115,6 +115,7 @@
 @media (max-width: 1024px) {
   :root {
     --gurukul-art: url(./gurukul-820.webp);
+    --gate-art: url(./gate-1220.webp);
     --garden-art: url(./garden-1200.webp);
   }
 }
