@@ -8,8 +8,8 @@ export type Photo = {
 export type Album = {
   id: string;
   title: string;
-  date: string;
-  description: string;
+  date: string | null;
+  description: string | null;
   cover: Photo;
   gallery: Photo[];
 };

@@ -23,26 +23,31 @@ export function walkthrough() {
   let pendingVision = location.hash === "#vision";
   // Keep the wall pose stable through touch momentum and resize. Native
   // dialog handles focus containment, Escape and returning to the opener.
-  let wallTime: number | undefined;
+  const copy = get(".reader-copy");
+  let wall: { time: number; y: number; height: number } | undefined;
   let resizeTime: number | undefined;
+  dialog.addEventListener(
+    "click",
+    (event) => {
+      if (wall && event.target === dialog) dialog.close();
+    },
+    options,
+  );
   dialog.addEventListener(
     "close",
     () => {
-      if (wallTime === undefined || dialog.open) return;
-      const time = wallTime;
-      wallTime = undefined;
-      if (Math.abs(time - clock.time) > 0.001) {
-        const start =
-          root.getBoundingClientRect().top +
-          scrollY -
-          parseFloat(getComputedStyle(stage).top);
-        window.scrollTo({
-          top:
-            start +
-            ((root.offsetHeight - stage.offsetHeight) * time) / library.end,
-          behavior: "instant",
-        });
-      }
+      if (!wall || dialog.open) return;
+      const { time, y, height } = wall;
+      wall = undefined;
+      const trigger = route.scrollTrigger!;
+      const top =
+        height === root.offsetHeight
+          ? y
+          : trigger.start +
+            ((trigger.end - trigger.start) * time) / library.end;
+      window.scrollTo({ top, behavior: "instant" });
+      ScrollTrigger.update();
+      paint();
     },
     options,
   );
@@ -51,15 +56,14 @@ export function walkthrough() {
     dialog.setAttribute("aria-label", label);
     if (statement) {
       dialog.dataset.statement = statement;
-      wallTime = clock.time;
+      wall = { time: clock.time, y: window.scrollY, height: root.offsetHeight };
     } else delete dialog.dataset.statement;
-    dialog
-      .querySelector("div")!
-      .replaceChildren(
-        ...Array.from(source.children, (n) => n.cloneNode(true)),
-      );
+    copy.tabIndex = statement ? 0 : -1;
+    copy.replaceChildren(
+      ...Array.from(source.children, (n) => n.cloneNode(true)),
+    );
     dialog.showModal();
-    dialog.scrollTop = 0;
+    dialog.scrollTop = copy.scrollTop = 0;
   }
   function readStatement(frame: HTMLElement) {
     const id = frame.dataset.statement!;
@@ -104,7 +108,7 @@ export function walkthrough() {
     "hashchange",
     () => {
       if (dialog.open && location.hash !== "#vision") {
-        wallTime = undefined;
+        wall = undefined;
         dialog.close();
       }
       pendingVision = location.hash === "#vision" && !dialog.open;
@@ -154,7 +158,7 @@ export function walkthrough() {
   root.style.setProperty("--syllabus", String(library.syllabus / library.end));
   function paint() {
     if (!alive) return;
-    const t = wallTime ?? resizeTime ?? clock.time;
+    const t = wall?.time ?? resizeTime ?? clock.time;
     journey.draw(t);
     const step = gsap.utils.clamp(
       0,

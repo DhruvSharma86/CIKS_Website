@@ -1,4 +1,4 @@
-# University editing guide · V20
+# University editing guide · V21
 
 Work in the existing repository. Keep a copy of supplied originals and obtain clearance for names and images. Only the content files below and public images need editing. Save text in UTF-8.
 
@@ -25,6 +25,12 @@ Each album lives in its own folder under `events/YYYY/MM/event-name/` at the rep
 3. Use a real date matching the year and month folders. The optional alt entries improve accessibility. They do not control inclusion. All supported photographs appear automatically, cover first, then by filename in numeric order. Albums sort newest first, with folder names breaking date ties.
 4. To update an album, edit its JSON or add, replace, rename or remove images. Keep the cover filename and alt keys current. Move the entire folder if the month changes. To remove an album, delete its entire folder and commit the deletion.
 5. Check the local preview. Scroll the row sideways, open the album, check all pictures, then try Back, Escape and a click outside. Run the production build to check dates, covers and optimized images. Commit the folder changes together. **Every album change requires a rebuild and redeployment**, including replacing an image under the same name. The approved Pages workflow handles both on release. No list, count, UI or animation edits are needed.
+
+### Pending metadata and Saptotsav
+
+If the date is unconfirmed, use `events/pending/event-name/` and set `"date": null`. Set `"description": null` when the description needs confirmation. The site labels these fields and places undated albums after dated ones. Keep the title and cover populated.
+
+Saptotsav uses `events/pending/saptotsav/`. The six JPEGs are named 1.jpg through 6.jpg. Keep `"cover": "1.jpg"`. This shows photo 1 on the stack and again at the start of the gallery without duplicating the file. Add further numbered images directly to this folder. When the date is confirmed, move the folder to `events/YYYY/MM/saptotsav/` and update its date in the same change. Replace the description when approved. Rebuild and redeploy.
 
 ## Profiles and text
 

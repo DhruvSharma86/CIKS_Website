@@ -10,6 +10,14 @@ const dateFormat = new Intl.DateTimeFormat("en-IN", {
   timeZone: "UTC",
 });
 
+function AlbumDate({ date }: { date: Album["date"] }) {
+  return date ? (
+    <time dateTime={date}>{dateFormat.format(new Date(date))}</time>
+  ) : (
+    <small>Date pending confirmation</small>
+  );
+}
+
 function Photograph({
   photo,
   cover = false,
@@ -59,12 +67,10 @@ function Gallery({ album, back }: { album: Album; back: () => void }) {
             <ArrowLeft size={18} aria-hidden />
             Back
           </button>
-          <time dateTime={album.date}>
-            {dateFormat.format(new Date(album.date))}
-          </time>
+          <AlbumDate date={album.date} />
         </div>
         <h3 id="album-title">{album.title}</h3>
-        <p>{album.description}</p>
+        <p>{album.description ?? "Description pending confirmation."}</p>
         {[album.cover, ...album.gallery].map((photo) => (
           <Photograph key={photo.src} photo={photo} />
         ))}
@@ -93,9 +99,7 @@ export function Events() {
                 >
                   <Photograph photo={album.cover} cover />
                   <span>{album.title}</span>
-                  <time dateTime={album.date}>
-                    {dateFormat.format(new Date(album.date))}
-                  </time>
+                  <AlbumDate date={album.date} />
                 </button>
               </li>
             ))}

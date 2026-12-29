@@ -42,6 +42,15 @@ try {
   );
   assert.equal(await page.locator('nav a[href="#astra"]').count(), 1);
   assert.match(await page.innerText("#vision"), /Vishwa Guru/);
+  // The album row is below the fold. Load its lazy covers for the asset check.
+  await page.locator(".album-stack img").evaluateAll((images) =>
+    Promise.all(
+      images.map((image) => {
+        image.loading = "eager";
+        return image.decode();
+      }),
+    ),
+  );
   assert(
     await page.evaluate(
       () =>
@@ -156,6 +165,17 @@ try {
   assert.equal(
     await modal.locator("ol").innerText(),
     await page.innerText('[data-copy="objectives"] ol'),
+  );
+  const paper = modal.locator(".reader-copy");
+  assert(
+    await paper.evaluate((sheet) => {
+      sheet.scrollTop = sheet.scrollHeight;
+      return (
+        sheet.scrollWidth === sheet.clientWidth &&
+        sheet.querySelector("li:last-child").getBoundingClientRect().bottom <=
+          sheet.getBoundingClientRect().bottom + 1
+      );
+    }),
   );
   await modal.locator("button").click();
   await page.locator('nav a[href="#vision"]').click();
