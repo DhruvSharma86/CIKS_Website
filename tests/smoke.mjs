@@ -353,7 +353,9 @@ try {
       );
     }, t);
   for (let i = 1; i <= 12; i++) {
-    await stop(14.32 + (i * (17.05 - 14.32)) / 12);
+    await strip.evaluate((el, i) => {
+      el.scrollLeft = ((el.scrollWidth - el.clientWidth) * i) / 12;
+    }, i);
     await page.waitForFunction((i) => {
       const r = document
         .querySelectorAll(".student-track li")
@@ -372,6 +374,23 @@ try {
     assert(portrait.y + portrait.height <= page.viewportSize().height);
     assert.deepEqual(await heading.boundingBox(), titleBox);
   }
+  // Vertical travel must reveal Events immediately and leave the rope alone.
+  const lastMemberX = await strip.evaluate((el) => el.scrollLeft);
+  await page.mouse.move(x, y);
+  await page.mouse.wheel(0, 240);
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#events").getBoundingClientRect().top <
+      innerHeight - 100,
+  );
+  assert.equal(await strip.evaluate((el) => el.scrollLeft), lastMemberX);
+  await page.mouse.wheel(0, -240);
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#events").getBoundingClientRect().top >=
+      innerHeight - 2,
+  );
+  assert.equal(await strip.evaluate((el) => el.scrollLeft), lastMemberX);
   for (const time of [5.91, 2.76, 1.26]) {
     await stop(time);
     await page.waitForFunction(

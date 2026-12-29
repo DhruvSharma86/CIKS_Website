@@ -4,4 +4,4 @@ Parul University precedes CIKS in the header and leads the Gurukul hero. One wal
 
 The V17 brief supersedes earlier domain, founder and transition specifications. Earlier phase entries are historical. See [content](CONTENT_REGISTER.md) for outstanding approvals, [validation](VALIDATION.md) for limitations and [handoff](AI_HANDOFF.md) for next steps. No release authorized.
 
-The five front-rank chess pieces now open their leadership profiles directly. On phones the Vision panel sits above the first portrait, and swiping or using the arrows moves between members. Desktop also supports mouse dragging and vertical cinematic travel. See [interaction details](ANIMATION_ARCHITECTURE.md#direct-exploration).
+The five front-rank chess pieces now open their leadership profiles directly. On phones the Vision panel sits above the first portrait, and swiping or using the arrows moves between members. Desktop also supports mouse dragging. Vertical scrolling continues straight to Events on all screen sizes. See [interaction details](ANIMATION_ARCHITECTURE.md#direct-exploration).

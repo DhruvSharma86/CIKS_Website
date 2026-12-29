@@ -1,5 +1,3 @@
-import { library } from "./data/animation";
-
 export function portraits(section: HTMLElement, signal: AbortSignal) {
   const viewport = section.querySelector<HTMLElement>(".portrait-window")!;
   const track = section.querySelector<HTMLElement>(".carriage")!;
@@ -11,9 +9,7 @@ export function portraits(section: HTMLElement, signal: AbortSignal) {
     first = 0,
     index = -1,
     position = 0;
-  let lastProgress = 0,
-    manual = false,
-    dragging = false;
+  let dragging = false;
   let origin = 0,
     start = 0,
     speed = 0,
@@ -76,7 +72,6 @@ export function portraits(section: HTMLElement, signal: AbortSignal) {
   const bound = (x: number) =>
     Math.min((count - first) * spacing, Math.max(0, x));
   function go(n: number) {
-    manual = true;
     viewport.scrollTo({
       left: bound((n - first) * spacing),
       behavior: "smooth",
@@ -89,7 +84,6 @@ export function portraits(section: HTMLElement, signal: AbortSignal) {
     "pointerdown",
     (e) => {
       if (!e.isPrimary || e.button !== 0) return;
-      manual = true;
       if (e.pointerType !== "mouse") return; // Native touch panning and momentum.
       dragging = true;
       viewport.setPointerCapture(e.pointerId);
@@ -139,32 +133,10 @@ export function portraits(section: HTMLElement, signal: AbortSignal) {
     position = viewport.scrollLeft;
     update();
   }
-  function draw(t: number) {
-    if (first || dragging) return;
-    const progress = Math.min(
-      1,
-      Math.max(
-        0,
-        (t - library.traverse[0]) / (library.traverse[1] - library.traverse[0]),
-      ),
-    );
-    if (progress === lastProgress) return;
-    // Resume vertical travel from the dragged position without snapping back.
-    if (manual) {
-      const advance = progress > lastProgress;
-      const fraction =
-        (progress - lastProgress) / ((advance ? 1 : 0) - lastProgress);
-      viewport.scrollLeft =
-        viewport.scrollLeft +
-        ((advance ? count * spacing : 0) - viewport.scrollLeft) * fraction;
-      if (progress === 0 || progress === 1) manual = false;
-    } else viewport.scrollLeft = progress * count * spacing;
-    lastProgress = progress;
-  }
   function dispose() {
     rest();
     viewport.classList.remove("dragging");
     viewport.scrollLeft = 0;
   }
-  return { resize, draw, rest, dispose };
+  return { resize, rest, dispose };
 }

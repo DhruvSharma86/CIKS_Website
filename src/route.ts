@@ -166,8 +166,7 @@ export function rooms(root: HTMLElement) {
     previous = -1;
   function resize(w: number, h: number) {
     if (width === w && height === h) return;
-    const end = w <= 800 ? path.mobileEnd : path.end;
-    root.dataset.end = String(end);
+    const end = path.astra;
     for (const { anchor } of rail) {
       const id = anchor.id as "about" | "leadership" | "astra";
       anchor.style.top = `calc(var(--travel) * ${path[id] / end})`;
@@ -203,8 +202,7 @@ export function rooms(root: HTMLElement) {
     if (current !== 1 && previous === 1) chess(boardSwitch, width, height);
     previous = current;
     if (current === 1) chess(t, width, height);
-    if (current === 2) gallery.draw(t);
-    else gallery.rest();
+    if (current !== 2) gallery.rest();
   }
   function dispose() {
     for (const { content, anchor } of rail) {
