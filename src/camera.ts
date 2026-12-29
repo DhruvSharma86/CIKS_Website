@@ -208,16 +208,44 @@ export function walkthrough() {
     },
     options,
   );
+  let navTween: gsap.core.Tween | undefined;
+  const cancelNavScroll = () => {
+    if (navTween) {
+      navTween.kill();
+      navTween = undefined;
+    }
+  };
   for (const event of ["wheel", "touchstart", "pointerdown"])
     window.addEventListener(
       event,
       () => {
         pendingVision = false;
+        cancelNavScroll();
       },
       options,
     );
-  // A distant shortcut seeks one frame directly. Leave ordinary wheel,
-  // keyboard and touch travel under native scroll control.
+  window.addEventListener(
+    "keydown",
+    (e) => {
+      if (
+        [
+          "ArrowUp",
+          "ArrowDown",
+          "PageUp",
+          "PageDown",
+          "Home",
+          "End",
+          " ",
+        ].includes(e.key)
+      ) {
+        cancelNavScroll();
+      }
+    },
+    options,
+  );
+  // Smoothly glide between anchor targets so visitors experience the full
+  // scroll-driven animations at a balanced pace (0.95s–2.4s based on distance).
+  // Manual scroll input cancels immediately; reduced motion jumps directly.
   document.addEventListener(
     "click",
     (event) => {
@@ -234,13 +262,60 @@ export function walkthrough() {
         event.altKey
       )
         return;
-      const target = document.getElementById(link.hash.slice(1));
-      if (!target || !root.contains(target)) return;
+      const hash = link.hash;
+      const targetId = hash.slice(1);
+      const target =
+        targetId === "top"
+          ? document.documentElement
+          : document.getElementById(targetId);
+      if (!target) return;
       event.preventDefault();
-      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
-      target.scrollIntoView({ behavior: "instant" });
-      ScrollTrigger.update();
-      paint();
+      cancelNavScroll();
+      if (dialog.open) {
+        wall = undefined;
+        dialog.close();
+      }
+      if (location.hash !== hash) history.pushState(null, "", hash);
+      pendingVision = hash === "#vision";
+
+      const barOffset =
+        parseFloat(getComputedStyle(stage).top) || 0;
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+      const rawTop =
+        targetId === "top"
+          ? 0
+          : target.getBoundingClientRect().top + window.scrollY - barOffset;
+      const destY = Math.max(0, Math.min(maxScroll, rawTop));
+      const startY = window.scrollY;
+      const distance = Math.abs(destY - startY);
+
+      if (prefersReducedMotion() || distance < 4) {
+        window.scrollTo({ top: destY, behavior: "instant" });
+        ScrollTrigger.update();
+        paint();
+        return;
+      }
+
+      // Sweet-spot duration: ~1.0s for short hops, ~1.8s–2.4s for full journeys
+      const duration = Math.max(0.95, Math.min(2.4, distance / 1850));
+      const scrollProxy = { y: startY };
+      navTween = gsap.to(scrollProxy, {
+        y: destY,
+        duration,
+        ease: "power2.inOut",
+        onUpdate: () => {
+          window.scrollTo({ top: scrollProxy.y, behavior: "instant" });
+          ScrollTrigger.update();
+        },
+        onComplete: () => {
+          navTween = undefined;
+          ScrollTrigger.update();
+          paint();
+        },
+      });
     },
     options,
   );
@@ -356,6 +431,7 @@ export function walkthrough() {
   );
   function cleanup() {
     alive = false;
+    cancelNavScroll();
     scrollTween?.kill();
     clearScrollStyles();
     events.abort();
