@@ -1,6 +1,7 @@
-# Antigravity handoff · V17
+# Antigravity handoff · V18
 
 1. Read [AGENTS.md](../AGENTS.md) and [current state](CURRENT_STATE.md). Check git status and fetch origin. Continue on feature/ciks-v14-library-restoration. Preserve local work. Avoid new branches, main merges and deployment.
 2. Use Node 22.12+ or 24. Run npm ci and npm run dev. Consult [architecture](ARCHITECTURE.md) and the [camera reference](ANIMATION_ARCHITECTURE.md) before changing motion.
 3. Collect the pending inputs in [content](CONTENT_REGISTER.md). Follow [editing](MANUAL_EDITING_GUIDE.md) and record rights in [assets](ASSET_REGISTER.md). Verify crops, names, photo descriptions and accessible reading views against supplied originals.
 4. Run npm run lint, npm run check, npm run build, npm run preview and npm run smoke in a second terminal. Repeat on the review build using npm run build:review. Follow [validation](VALIDATION.md) for device checks. Request institutional review before publication.
+5. For V18 visual review, check the university mark first, reverse through the chess reveal, and inspect the fixed title above all twelve portraits at short landscape heights. Confirm the new hall artwork with the owner before release.

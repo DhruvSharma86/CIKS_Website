@@ -8,10 +8,11 @@ export function Students() {
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <section className="students" id="astra" aria-labelledby="students-title">
+      <h2 id="students-title">A.S.T.R.Ā</h2>
       <div className="carriage">
         <div className="student-intro">
           <span className="eyebrow">Student representatives</span>
-          <h2 id="students-title">A.S.T.R.Ā Vision</h2>
+          <h3>Vision</h3>
           <p>{studentVision}</p>
         </div>
         <ol className="student-track">

@@ -203,3 +203,10 @@ Compared ddf658d with V17 in Chromium 156 using the same viewport and document s
 - Matched the Vision and seven Objectives against the supplied PDF after whitespace normalization. Browser-only fixtures verified event sorting, secondary photo opening, Escape and focus restoration. The shipped event list stays empty.
 - Compared production assets using gzip level 6. Combined JS and CSS fell from 268,913 to 267,284 bytes. Canvas instrumentation counted 24 draws over 800ms in view and zero over 800ms after leaving the garden.
 - These checks used software WebGL. Physical phone performance, Safari, assistive technology testing and final image crops with approved content remain open. Recheck mobile rope alignment, dialog return focus and water motion on hardware before release.
+
+## V18 targeted checks
+
+- The first curtain interval decreased from 2.11 to 1.24 route units (41.2%). Each moving half decreased from 0.971 to 0.62 (36.1%). The scene changes at peak closure without a hold. Later anchors moved earlier by 0.87 units, preserving the full student journey.
+- Chromium with software WebGL at 1280×800, 390×844 and 844×550 verified logo order and aspect ratios, curtain coverage on both sides of 6.66, chess copy during reopening, title clearance throughout all twelve positions and opposite swing directions after reversal. Screenshots confirmed the uninterrupted garden. Desktop and phone scroll distances were 11,348 and 12,484 pixels respectively.
+- ESLint, TypeScript, production and review builds passed. Browser emulation does not establish physical device performance.
+- Both builds passed the Chromium 156 smoke suite at six widths from 320 to 1440px, including the new branding and fixed-title assertions.

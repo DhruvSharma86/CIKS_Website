@@ -1,6 +1,4 @@
 .passage {
-  --study: url(../art/study.webp);
-
   --walnut: url(../materials/walnut.webp);
 }
 :is(#about, #leadership, #astra).route-stop {

@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import { events, type Photo } from "../data/events";
 import { centre, university, location, contact } from "../data/site";
-import { Fountain } from "../components/Fountain";
 import "./closing.css";
 export function Events() {
   const box = useRef<HTMLDialogElement>(null);
@@ -60,7 +59,6 @@ export function Contact() {
   return (
     <section id="contact" className="contact-room">
       <div className="arcade" aria-hidden="true" />
-      <Fountain />
       <div className="wrap">
         <span className="eyebrow">Contact</span>
         <h2>{centre}</h2>

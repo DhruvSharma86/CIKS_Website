@@ -102,20 +102,37 @@
 .student-intro .eyebrow {
   color: #f2c47f;
 }
-.student-intro h2 {
+.student-intro h3 {
   margin: 8px 0;
 }
 .student-plaque h3 {
   font-size: clamp(16px, 2.35vh, 22px);
 }
+#students-title {
+  text-align: center;
+  font-size: clamp(32px, 6vw, 58px);
+  margin: 0 0 18px;
+  color: #ffe5ad;
+  letter-spacing: 0.07em;
+  text-shadow: 0 2px 5px #210a02;
+}
+.guided #students-title {
+  display: grid;
+  place-items: center;
+  height: 15%;
+  margin: 0;
+  font-size: min(7cqh, 11vw, 64px);
+  line-height: 1;
+  background: linear-gradient(#190803ef, #2a1007af 70%, transparent);
+}
 .guided .students {
   background:
-    linear-gradient(#26100352, #1d09067d),
-    var(--study) center/cover;
+    linear-gradient(#26100333, #1d09063d),
+    url(../art/portrait-hall.webp) center/cover;
 }
 .guided .carriage {
   position: absolute;
-  top: 11%;
+  top: 16%;
   left: 50%;
   width: max-content;
   display: flex;
@@ -151,7 +168,7 @@
   outline: 1px solid #c89559;
   outline-offset: -12px;
 }
-.guided .student-intro h2 {
+.guided .student-intro h3 {
   font-size: clamp(26px, 5cqh, 54px);
 }
 .guided .student-intro .eyebrow {

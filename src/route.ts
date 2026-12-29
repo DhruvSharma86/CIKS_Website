@@ -8,6 +8,8 @@ function ease(t: number, a: number, b: number) {
   return u * u * (3 - 2 * u);
 }
 
+const boardSwitch = (path.toBoard[0] + path.toBoard[1]) / 2;
+
 function board(section: HTMLElement) {
   const world = section.querySelector<HTMLElement>(".chess-world")!;
   const intro = section.querySelector<HTMLElement>(".chess-intro-overlay")!;
@@ -46,7 +48,7 @@ function board(section: HTMLElement) {
       slot < 0 ? establish : (chessLeadership[slot]?.camera ?? pawnsOverview);
     const f = ease(clock - slot, 0, 0.49);
     if (slot < 0)
-      view(establish, { ...establish, scale: 1.13 }, ease(t, 7.03, 8.21), w, h);
+      view(establish, { ...establish, scale: 1.13 }, ease(t, boardSwitch, path.toBoard[1] + 0.06), w, h);
     else if (slot >= count) {
       if (clock < count + 0.42)
         view(from, pawnsOverview, ease(clock, count, count + 0.42), w, h);
@@ -59,7 +61,7 @@ function board(section: HTMLElement) {
           h,
         );
     } else view(from, to, f, w, h);
-    intro.style.opacity = String(ease(t, 8, 8.21) * (1 - ease(t, 8.61, 8.91)));
+    intro.style.opacity = String(1 - ease(t, path.leaders - 0.09, path.leaders + 0.21));
     panels.forEach((panel, i) => {
       const local = clock - i;
       const show = ease(local, 0.29, 0.55) * (1 - ease(local, 0.95, 1.2));
@@ -162,10 +164,11 @@ export function rooms(root: HTMLElement, signal: AbortSignal) {
 
     const curtain = (range: readonly [number, number]) => {
       const u = (t - range[0]) / (range[1] - range[0]);
-      return ease(u, 0, 0.46) - ease(u, 0.54, 1);
+      const edge = range === path.toBoard ? 0.5 : 0.46;
+      return ease(u, 0, edge) - ease(u, 1 - edge, 1);
     };
     const current =
-      t < (path.toBoard[0] + path.toBoard[1]) / 2
+      t < boardSwitch
         ? 0
         : t < (path.toWall[0] + path.toWall[1]) / 2
           ? 1

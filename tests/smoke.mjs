@@ -65,6 +65,22 @@ try {
     [1440, 900],
   ]) {
     await page.setViewportSize({ width, height });
+    const marks = await page.locator(".brand img").evaluateAll((images) =>
+      images.map((img) => ({
+        alt: img.alt,
+        left: img.getBoundingClientRect().left,
+        right: img.getBoundingClientRect().right,
+        error: Math.abs(
+          (img.width * img.naturalHeight) / img.naturalWidth - img.height,
+        ),
+      })),
+    );
+    assert.deepEqual(
+      marks.map((mark) => mark.alt),
+      ["Parul University", "CIKS"],
+    );
+    assert(marks[0].right < marks[1].left && marks[1].right <= width);
+    assert(marks.every((mark) => mark.error < 1));
     const metrics = await page.evaluate(() => ({
       overflow: document.documentElement.scrollWidth - innerWidth,
       cta: document.querySelector(".actions").getBoundingClientRect().bottom,
@@ -173,6 +189,14 @@ try {
   await seek("leadership");
   await page.locator(".chess-world").waitFor({ state: "visible" });
   await seek("astra");
+  const heading = page.locator("#students-title");
+  assert.equal(await heading.innerText(), "A.S.T.R.Ā");
+  const titleBox = await heading.boundingBox();
+  assert(titleBox.y >= 0);
+  assert(
+    titleBox.y + titleBox.height <
+      (await page.locator(".carriage").boundingBox()).y,
+  );
   const portraits = page.locator(".student-track button");
   assert.equal(await portraits.count(), 12);
   const profile = page.locator(".students dialog");
@@ -192,6 +216,7 @@ try {
         r.top >= document.querySelector("header").offsetHeight
       );
     }, i);
+    assert.deepEqual(await heading.boundingBox(), titleBox);
     await page.keyboard.press("Enter");
     await profile.waitFor({ state: "visible" });
     assert.equal(
