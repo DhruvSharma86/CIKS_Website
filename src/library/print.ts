@@ -1,6 +1,6 @@
 import { syllabus } from "../data/site";
 import { surface, texture, type Materials } from "./room";
-type Page = "title" | "pending" | "chapter" | "detail";
+type Page = "title" | "detail";
 const pageWidth = 900,
   pageHeight = 1200;
 const ink = "#341c14",
@@ -13,7 +13,7 @@ export function print(art: Materials, kind: Page) {
   c.globalAlpha = 0.19;
   c.drawImage(art.paper.image, 0, 0, 900, 1200);
   c.globalAlpha = 1;
-  const left = ["title", "chapter"].includes(kind);
+  const left = kind === "title";
   const wash = c.createLinearGradient(left ? 900 : 0, 0, left ? 0 : 900, 0);
   wash.addColorStop(0, "#46190764");
   wash.addColorStop(0.065, "#6b341212");
@@ -25,19 +25,11 @@ export function print(art: Materials, kind: Page) {
   c.strokeStyle = "#af7947";
   c.lineWidth = 2;
   for (const d of [27, 35]) c.strokeRect(d, d, 900 - 2 * d, 1200 - 2 * d);
-  function text(
-    s: string,
-    y: number,
-    size: number,
-    colour = ink,
-    x = 450,
-    max = 736,
-    font = serif,
-  ) {
+  function text(s: string, y: number, size: number, colour: string) {
     c.fillStyle = colour;
-    c.textAlign = x === 450 ? "center" : "left";
-    c.font = "600 " + size + "px " + font;
-    c.fillText(s, x, y, max);
+    c.textAlign = "center";
+    c.font = "600 " + size + "px " + serif;
+    c.fillText(s, 450, y, 736);
   }
   if (left) text(syllabus.title, 615, 98, red);
   else text(syllabus.summary, 610, 50, ink);

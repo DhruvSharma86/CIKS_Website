@@ -28,19 +28,16 @@ The project owner supplied the following facts. Publication approval and named i
 
 Record source, named approver, revision and date for each accepted item. Reconfirm changes before release. Track photographs and consent separately in the [asset register](ASSET_REGISTER.md).
 
-## MVP sources
+## Current data files (post-V17 cleanup)
 
-[Site data](../src/data/site.ts) contains draft editorial copy and the navigation order. The [eleven domains](../src/data/domains.ts) reproduce the owner’s V7 reference text pending institutional approval. The standalone landmark list and Heritage navigation are obsolete. [People](../src/data/people.ts) holds director placeholders, the empty staff roster and twelve numbered founder slots. Replace records with approved copy and provide portrait paths relative to the public directory. Institutional contact is in site.ts and the message fallback in [Leadership](../src/sections/Leadership.tsx). No new publication approvals are implied.
+- `src/data/site.ts`: header/hero copy, navigation order, `vision`, seven `objectives`, `syllabus` (`title`, `summary`, empty `paragraphs` slot), and `contact` (blank `email` slot plus supplied Instagram/LinkedIn URLs). The unused `lab` export was removed during code cleanup while preserving the supplied A.S.T.R.Ā name, expansion, and tagline above.
+- `src/data/chess.ts`: five leadership chess pieces (`king` = Director, `queen`, `bishop`, `knight`, `rook`), awaiting approved names, portraits, messages, and bios.
+- `src/data/students.ts`: twelve display-only A.S.T.R.Ā student representative rows and `studentVision`, awaiting approved profiles and photographs.
+- `src/data/domains.ts` and `src/data/people.ts` were removed in V17.
 
-## V8 content status
+## Historical V7–V9 records (superseded)
 
-- **Knowledge Domains**: Preserves all 11 owner-supplied entries verbatim in `src/data/domains.ts`. No authoritative twelfth domain was found in the repository or supplied material; slot 12 is explicitly marked `pending: true` (`Twelfth Domain Pending`). Do not invent an official twelfth domain.
-- **Director**: Hierarchy updated to `UNDER THE GUIDANCE OF` / name / `Director, Centre for Indian Knowledge Systems` / `Parul University` / approved quote or message / optional bio. Actual name, quotation/message, and biography remain pending.
-- **Faculty & Staff**: Separate `faculty` and `staff` arrays in `src/data/people.ts`; both remain empty awaiting approved rosters.
-- **Founding Twelve**: Twelve independent slots preserved in `founders` (`src/data/people.ts`), awaiting confirmed names and roles.
+The entries below are kept solely for decision traceability. Earlier standalone `#domains` (11 domains / 12th pending slot), `DirectorChamber`, Faculty/Staff corridors, and 8-pawn `#founders` specifications were superseded by V17+ (Syllabus book, 5 leadership chess pieces, and 12 A.S.T.R.Ā student representative frames).
 
-## V9 authoritative content updates
-
-- **Knowledge Domains**: Official count is **ELEVEN (11)** (`src/data/domains.ts`), arranged 6 left / 5 right in the unified Knowledge Book. Previous 12th pending placeholder removed.
-- **Leadership Chessboard Mapping (`src/data/chess.ts`)**: `King` = Director of CIKS (`Name pending`, official portrait/quote/bio pending); `Queen`, `Bishop`, `Knight`, `Rook` = leadership representatives awaiting official confirmation.
-- **Founding A.S.T.R.Ā Representatives (`src/data/chess.ts`)**: Official count is **EIGHT (8)** pawns (`Founding Member 01`–`08`), replacing the previous 12-slot founders gallery. Names, designations, and portraits remain pending.
+- V7–V8 recorded eleven owner-supplied knowledge domains in the removed `src/data/domains.ts`, `faculty`/`staff`/`founders` in the removed `src/data/people.ts`, and `UNDER THE GUIDANCE OF` hierarchy for the Director.
+- V9 introduced `src/data/chess.ts` for the five leadership pieces (then paired with eight pawns before V17 replaced the pawn gallery with the twelve-member `#astra` portrait hall).

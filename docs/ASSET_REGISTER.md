@@ -81,17 +81,17 @@ No new images were generated in V8; all six V7 AI-assisted studies (`src/art/*.w
 
 ## V9 review asset addition
 
-- `src/art/chessboard.webp` (1344×756 WebP, quality 84, ~229 KB): AI-assisted gouache study of a carved teak table, sandalwood/rosewood chessboard, closed heritage-maroon book beside the board, and sunlit Gujarati courtyard veranda. **Review-only** (`src/art/review.css`), excluded from default production builds pending visual & rights clearance.
-- Reusable existing `src/art/study.webp` and `src/components/DirectorChamber.tsx` remain preserved in the repository for reference even though V9 replaces them in active rendering.
+- `src/art/chessboard.webp` (1344×756 WebP, quality 84, ~229 KB): AI-assisted gouache study of a carved teak table, sandalwood/rosewood chessboard, closed heritage-maroon book beside the board, and sunlit Gujarati courtyard veranda. Active in both builds since V16 (`src/components/chess.css`); external publication rights remain pending.
+- `src/art/study.webp` remains active as the reading-room background; the former `src/components/DirectorChamber.tsx` was removed in V17.
 
-## Official brand logos received & wired (`public/assets/branding/`)
+## Official brand logos received (`public/assets/branding/`)
 
 All four originals supplied by the project owner are preserved unchanged under `public/assets/branding/`:
 
 | File | Format / Mode | Dimensions | Bytes | SHA-256 (prefix) | Status & placement |
 | --- | --- | --- | --- | --- | --- |
-| `CIKS.webp` | WebP / RGB | 2000×2000 | 218,338 | `06c570e845c67059` | Source for CIKS-512.webp in header and book cover |
-| `ASTRA.webp` | WebP / RGB | 2000×2000 | 141,780 | `4ddc1c94ec02000c` | Wired (`logos.astra`): `#astra` section (circular crop) |
+| `CIKS.webp` | WebP / RGB | 2000×2000 | 218,338 | `06c570e845c67059` | Source for `CIKS-512.webp` in header and book cover |
+| `ASTRA.webp` | WebP / RGB | 2000×2000 | 141,780 | `4ddc1c94ec02000c` | Preserved official original (`logos.astra` unused entry removed from `src/data/assets.ts` during cleanup) |
 | `pu_logo1.webp` | WebP / RGBA (transparent) | 1536×206 | 11,964 | `95d09c6d36d8a300` | Wired (`logos.university`): horizontal lockup on light sticky header |
 | `PU_Logo.webp` | WebP / RGBA (transparent) | 1182×552 | 16,596 | `7331527dea8b2654` | Preserved original stacked variant |
 
@@ -141,3 +141,7 @@ The owner supplied Pics.zip. The six original 1170×779 JPEGs were copied withou
 The header and book use the proportional CIKS-512.webp derivative. The review hero and garden use gurukul-820.webp and garden-1200.webp through 1024 px. Shared textures use plaster-540.webp and walnut-1600.webp. Preserve their full-size sources and walnut normal and roughness maps. Regenerate matching WebP derivatives with Sharp when replacing artwork, keeping aspect ratios and logo transparency. Hero and library resources load immediately. The hall is requested during leadership and garden artwork within 1200 px of contact.
 
 Additional responsive WebP copies use gate-1220.webp through 1024 px in review mode and portrait-hall-1152.webp through 800 px. The originals remain available for wider screens. The board is requested on book approach or when near the static leadership section.
+
+## Code pollution cleanup
+
+Removed six unreferenced legacy image files (`src/art/library.webp`, `src/art/wood.webp`, `src/art/corridor.webp`, `src/art/hall.webp`, `public/assets/hero/morning.webp`, `public/assets/hero/steps.webp`). All official brand originals (`CIKS.webp`, `PU_Logo.webp`, `ASTRA.webp`), `CIKS-512.webp`, `pu_logo1.webp`, full-size source masters (`src/materials/plaster.webp`, `src/materials/walnut.webp`, normal/roughness maps), active hero fallbacks, active review studies, and `events/pending/saptotsav/` remain preserved unchanged.

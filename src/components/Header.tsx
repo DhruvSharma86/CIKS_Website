@@ -135,20 +135,17 @@ export function Header() {
             {open ? <X /> : <Menu />}
           </button>
           <nav id="navigation" aria-label="Main" className={open ? "open" : ""}>
-            {Object.entries(nav).map(([id, label]) => {
-              const target = id;
-              return (
-                <a
-                  key={id}
-                  aria-current={active === target ? "location" : undefined}
-                  onClick={() => setOpen(false)}
-                  href={"#" + target}
-                >
-                  {label}
-                  {id === "contact" && <ArrowUpRight size={16} />}
-                </a>
-              );
-            })}
+            {Object.entries(nav).map(([id, label]) => (
+              <a
+                key={id}
+                aria-current={active === id ? "location" : undefined}
+                onClick={() => setOpen(false)}
+                href={"#" + id}
+              >
+                {label}
+                {id === "contact" && <ArrowUpRight size={16} />}
+              </a>
+            ))}
           </nav>
         </div>
       </header>

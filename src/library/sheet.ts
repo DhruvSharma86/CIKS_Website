@@ -28,7 +28,7 @@ export function sheet(binding: T.Group, front: T.Texture, back: T.Texture) {
   });
   binding.add(new T.Mesh(geo, face), new T.Mesh(geo, reverse));
   const width = paperWidth / n;
-  function bend(progress: number, shade: number) {
+  function bend(progress: number) {
     const lift = Math.sin(progress * Math.PI);
     const angle = progress * Math.PI;
     for (let row = 0; row <= rows; row++) {
@@ -51,12 +51,7 @@ export function sheet(binding: T.Group, front: T.Texture, back: T.Texture) {
           y + (0.001 + 0.004 * lift) * Math.sin(u * Math.PI),
           paperLength * (v - 0.5),
         );
-        const tone =
-          1 -
-          0.27 * Math.exp(-u * 17) -
-          0.31 *
-            Math.exp(-((u - Math.abs(Math.cos(shade * Math.PI))) ** 2) / 0.09) *
-            Math.sin(shade * Math.PI);
+        const tone = 1 - 0.27 * Math.exp(-u * 17);
         colors.setXYZ(i, tone, tone, tone);
       }
     }

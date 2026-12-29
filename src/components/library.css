@@ -8,8 +8,7 @@
 .passage .facade {
   display: contents;
 }
-.reading-room,
-.crossing {
+.reading-room {
   display: none;
 }
 .passage.guided {
@@ -131,10 +130,6 @@
     padding: 4px;
   }
 }
-.passage #vision small,
-.facade dialog small {
-  color: #602014;
-}
 .study-painting {
   position: absolute;
   left: 0;
@@ -193,14 +188,12 @@
     537px 100%
   );
 }
-.wall-frame {
-  pointer-events: auto;
-}
 .library-view {
   position: relative;
   pointer-events: none;
 }
 .wall-frame {
+  pointer-events: auto;
   position: absolute;
   padding: 12px;
   background: linear-gradient(

@@ -1,12 +1,7 @@
 .arcade {
   position: absolute;
   inset: 0;
-  display: flex;
-  gap: 3%;
-  justify-content: center;
   z-index: -1;
-  align-items: end;
-  opacity: 0.16;
 }
 #contact {
   position: relative;

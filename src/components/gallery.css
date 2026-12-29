@@ -61,7 +61,7 @@
   color: #331805;
 }
 .student-plaque h3 {
-  font: 600 clamp(18px, 1.5vw, 25px)/1.1 var(--font-serif);
+  font: 600 clamp(16px, 2.35vh, 22px)/1.1 var(--font-serif);
   margin: 0;
 }
 .student-plaque p {
@@ -78,9 +78,6 @@
 }
 .student-intro h3 {
   margin: 8px 0;
-}
-.student-plaque h3 {
-  font-size: clamp(16px, 2.35vh, 22px);
 }
 #students-title {
   text-align: center;
@@ -217,6 +214,7 @@
   border: 4px ridge #e5b575;
   border-radius: 50%;
   background: #492416;
+  z-index: 1;
 }
 .guided .mount {
   width: min(31cqh, 59vw, 84%);
@@ -232,9 +230,6 @@
   width: 100%;
   height: 14cqh;
   overflow: visible;
-}
-.guided .student-track li:before {
-  z-index: 1;
 }
 .guided .student-plaque {
   margin-top: 1.3cqh;
