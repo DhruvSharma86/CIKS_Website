@@ -33,7 +33,12 @@ export async function createScene(
   const book = buildBook(scene, art);
   let last = "",
     lastCamera = "";
+  let width = 0,
+    height = 0;
   function resize(w: number, h: number) {
+    if (w === width && h === height) return;
+    width = w;
+    height = h;
     last = lastCamera = "";
     camera.aspect = w / h;
     table.resize(camera.aspect);
@@ -41,8 +46,8 @@ export async function createScene(
     renderer.setPixelRatio(
       Math.min(
         devicePixelRatio,
-        library.pixelRatio,
-        Math.sqrt(2100000 / (w * h)),
+        w <= 800 ? 1.35 : library.pixelRatio,
+        Math.sqrt((w <= 800 ? 680000 : 1550000) / (w * h)),
       ),
     );
     renderer.setSize(w, h, false);
@@ -55,8 +60,15 @@ export async function createScene(
     last = key;
     const cameraKey = [view.pan, view.move, view.entry, open].join();
     if (cameraKey !== lastCamera) {
-      positionCamera(camera, painting, view, open);
-      table.render(renderer, camera);
+      const bounds = positionCamera(
+        camera,
+        painting,
+        view,
+        open,
+        width,
+        height,
+      );
+      table.render(renderer, camera, bounds);
       lastCamera = cameraKey;
     }
     book(open, chapter);

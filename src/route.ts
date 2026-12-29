@@ -24,15 +24,15 @@ function board(section: HTMLElement) {
     w: number,
     h: number,
   ) => {
-    const scale = mix(from.scale, to.scale, f) * 1.11;
+    const zoom = mix(from.scale, to.scale, f);
+    const scale = (1 + (zoom - 1) * (w <= 800 ? 0.68 : 0.88)) * 1.11;
     const dx = Math.max(w, (h * 16) / 9) * scale;
     const dy = Math.max(h, (w * 9) / 16) * scale;
     const shift = (percent: number, size: number, screen: number) => {
       const limit = Math.max(0, (size * 0.914 - screen) / 2);
       return Math.min(limit, Math.max(-limit, (0.5 - percent / 100) * size));
     };
-    world.style.width = dx / scale + "px";
-    world.style.height = dy / scale + "px";
+
     world.style.transform = `translate(-50%, -50%) translate(${shift(mix(from.x, to.x, f), dx, w)}px,${shift(mix(from.y, to.y, f), dy, h)}px) scale(${scale})`;
   };
   return (t: number, w: number, h: number) => {
@@ -46,7 +46,7 @@ function board(section: HTMLElement) {
         : chessLeadership[Math.min(count, slot) - 1].camera;
     const to =
       slot < 0 ? establish : (chessLeadership[slot]?.camera ?? pawnsOverview);
-    const f = ease(clock - slot, 0, 0.49);
+    const f = ease(clock - slot, 0, w <= 800 ? 0.68 : 0.58);
     if (slot < 0)
       view(
         establish,
@@ -104,6 +104,7 @@ export function rooms(root: HTMLElement) {
   });
   const drape = find(".drape");
   const chess = board(sections[1]);
+  const world = find(".chess-world");
   const track = find(".carriage");
   const count = track.querySelectorAll(".mount").length;
   let width = 0,
@@ -140,6 +141,8 @@ export function rooms(root: HTMLElement) {
     );
   }
   function resize(w: number, h: number) {
+    world.style.width = Math.max(w, (h * 16) / 9) + "px";
+    world.style.height = Math.max(h, (w * 9) / 16) + "px";
     width = w;
     height = h;
     spacing = Math.min(w * 0.71, h * 0.46, 390);
@@ -159,11 +162,12 @@ export function rooms(root: HTMLElement) {
       t < boardSwitch ? 0 : t < (path.toWall[0] + path.toWall[1]) / 2 ? 1 : 2;
     const closure = curtain(path.toBoard) + curtain(path.toWall);
     const amount = mix(current === 2 ? 0.17 : 0, 1, closure);
-    drape.hidden = amount === 0;
+    if (drape.hidden !== (amount === 0)) drape.hidden = amount === 0;
     drape.style.setProperty("--gather", String(amount));
     for (const [i, el] of sections.entries()) {
       el.style.visibility = i === current ? "visible" : "hidden";
-      el.inert = i !== current || (i !== 0 && closure > 0.25);
+      const inactive = i !== current || (i !== 0 && closure > 0.25);
+      if (el.inert !== inactive) el.inert = inactive;
     }
     if (current === 1) chess(t, width, height);
     const progress = clamp(
@@ -180,7 +184,13 @@ export function rooms(root: HTMLElement) {
       }
       track.style.transform = `translate3d(${next}px,0,0)`;
     }
+    if (current !== 2 && frame) rest();
     position = next;
+  }
+  function rest() {
+    cancelAnimationFrame(frame);
+    frame = omega = angle = velocity = delta = 0;
+    track.style.removeProperty("--swing");
   }
   function dispose() {
     for (const { content, anchor } of rail) {
@@ -201,5 +211,5 @@ export function rooms(root: HTMLElement) {
       el.inert = false;
     }
   }
-  return { resize, draw, dispose };
+  return { resize, draw, dispose, rest };
 }

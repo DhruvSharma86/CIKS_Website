@@ -135,12 +135,15 @@ export function buildBook(scene: T.Scene, art: Materials) {
   left.geometry.setAttribute("color", tint);
   left.material.vertexColors = true;
   const leaf = sheet(bindingRoot, print(art, "pending"), print(art, "chapter"));
+  let lastChapter = -1;
   return (open: number, chapter: number) => {
     front.rotation.z = open * Math.PI;
     const reach = Math.min(0, Math.cos(front.rotation.z));
     movingShadow.position.x = (reach * boardWidth) / 2 + 0.009;
     movingShadow.scale.x = Math.max(0.04, -reach);
     movingShadow.material.opacity = 0.72 * reach * reach;
+    if (chapter === lastChapter) return;
+    lastChapter = chapter;
     const shadowCenter = Math.abs(Math.cos(chapter * Math.PI));
     for (let i = 0; i < uv.count; i++) {
       const u = 1 - uv.getX(i);

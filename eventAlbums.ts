@@ -87,13 +87,25 @@ export function eventAlbums(): Plugin {
             "__PHOTO_" +
             this.emitFile({ type: "asset", name: name + "." + ext, source }) +
             "__";
-          const src = build
-            ? url(readFileSync(full), file.split(".").pop()!)
-            : "/events/" + [...parts, file].map(encodeURIComponent).join("/");
+          let src =
+            "/events/" + [...parts, file].map(encodeURIComponent).join("/");
+          let deliveredWidth = width;
           const sizes = [];
           if (build) {
+            if (width > 1920 || height > 2560) {
+              const result = await input
+                .clone()
+                .autoOrient()
+                .resize(1920, 2560, { fit: "inside" })
+                .webp({ quality: 92 })
+                .toBuffer({ resolveWithObject: true });
+              deliveredWidth = result.info.width;
+              src = url(result.data, "webp");
+            } else {
+              src = url(readFileSync(full), file.split(".").pop()!);
+            }
             for (const w of [480, 960, 1600]) {
-              if (w >= width) break;
+              if (w >= deliveredWidth) break;
               const data = await input
                 .clone()
                 .autoOrient()
@@ -103,7 +115,7 @@ export function eventAlbums(): Plugin {
               sizes.push([url(data, "webp"), w]);
             }
           }
-          sizes.push([src, width]);
+          sizes.push([src, deliveredWidth]);
           photos.push({
             src,
             sizes,

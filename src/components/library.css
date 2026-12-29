@@ -30,7 +30,7 @@
 }
 .passage .library-text section {
   position: static;
-  padding-block: 3rem;
+  padding-block: clamp(24px, 4vw, 48px);
   overflow-wrap: anywhere;
 }
 .passage .library-text h2 {
@@ -53,13 +53,31 @@
 .passage [hidden] {
   display: none !important;
 }
-.passage #vision {
-  pointer-events: auto;
+.passage:not(.guided) .introduction {
+  padding-block: clamp(24px, 5vw, 56px);
+}
+.passage:not(.guided) .introduction .split {
+  gap: 20px;
+}
+.passage:not(.guided) .introduction h2 {
+  font-size: clamp(32px, 5vw, 56px);
+}
+.passage:not(.guided) .library-text {
+  overflow-wrap: anywhere;
+}
+.facade dialog:not([open]) {
+  display: none;
+}
+@media (max-width: 740px) {
+  .guided .book-actions {
+    right: calc(64px + env(safe-area-inset-right));
+    bottom: calc(14px + env(safe-area-inset-bottom));
+  }
 }
 .book-actions {
   position: absolute;
   bottom: 1%;
-  right: 2%;
+  right: max(78px, 6%);
   display: flex;
   white-space: nowrap;
   align-items: center;
@@ -214,7 +232,7 @@
   border: 5px double #ae7130;
   background:
     linear-gradient(110deg, #ffe7a857, #ffdf9a44),
-    url(../materials/plaster.webp) center/cover;
+    url(../materials/plaster-540.webp) center/cover;
   box-shadow: inset 0 2px 14px #4b200e99;
 }
 .wall-frame span:before,
@@ -264,7 +282,7 @@ html:has(.facade dialog[open]) {
   padding: clamp(24px, 4vw, 50px);
   background:
     linear-gradient(#fff0d5df, #fae4bfda),
-    url(../materials/plaster.webp) center/cover;
+    url(../materials/plaster-540.webp) center/cover;
   border: 8px ridge #8c4821;
   outline: 3px double #ad702f;
   outline-offset: -19px;

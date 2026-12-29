@@ -1,9 +1,7 @@
 :root {
   --gurukul-art: url(./gurukul.webp);
   --gate-art: url(./gate.webp);
-  --hall-art: url(./hall.webp);
   --garden-art: url(./garden.webp);
-  --corridor-art: url(./corridor.webp);
 }
 /* One registered scene keeps figures, seating and shadows together. */
 .hero .scene {
@@ -96,44 +94,27 @@
   transform: none;
   background-position: 59.1% 54%;
 }
-.guided .veranda:not([hidden]),
-.inner-frame,
-.backwall,
 .pavement,
 .hall-view:after,
 .arcade i,
 .contact-room:before {
   display: none;
 }
-.exhibit {
-  width: min(72%, 1150px);
-}
-.colonnade {
-  background-image: var(--corridor-art);
-}
-.lintel.timber {
-  background: var(--hall-art) center 5% / 100% auto;
-}
-.lintel.carved {
-  background: var(--hall-art) center 19.5% / 132% auto;
-}
 .lintel.stone {
   background: var(--gate-art) center bottom / 100% auto;
-}
-.contact-room .arcade {
-  background: var(--garden-art) center/cover;
-}
-.contact-room .wrap {
-  width: min(72%, 900px);
-}
-@media (max-width: 800px) {
-  .contact-room .wrap {
-    width: 87%;
-    padding: 7%;
-  }
 }
 @media (min-width: 821px) {
   .hero .copy {
     margin-left: 5%;
+  }
+}
+
+#contact.contact-room .arcade {
+  background: var(--garden-art) center/cover;
+}
+@media (max-width: 1024px) {
+  :root {
+    --gurukul-art: url(./gurukul-820.webp);
+    --garden-art: url(./garden-1200.webp);
   }
 }

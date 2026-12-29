@@ -96,6 +96,9 @@
     rgb(32 15 7 / 0.84),
     rgb(44 21 10 / 0.72)
   );
+  border: 1px solid #c69a4699;
+  outline: 1px solid #c69a4640;
+  outline-offset: -9px;
   border-left: 3px solid #d4a65a;
   padding: clamp(28px, 3.6vw, 52px);
   display: flex;
@@ -217,7 +220,6 @@
   position: absolute;
   inset: 0;
   min-height: 0;
-  will-change: transform;
 }
 
 .guided .chess-markers {
@@ -286,16 +288,6 @@
   margin-left: auto;
 }
 
-/* Neutralize legacy global article pseudo-element on leadership profile cards */
-article.chess-profile {
-  margin: 0;
-  height: auto;
-}
-article.chess-profile::before {
-  content: none;
-  display: none;
-}
-
 /* V11 Reusable 3:4 Heritage Portrait Frame (leadership and students) */
 .portrait-frame-3x4 {
   width: 100%;
@@ -352,4 +344,8 @@ article.chess-profile::before {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #f3d69d;
+}
+
+.guided:not([data-board]) .chess-backdrop {
+  background-image: none;
 }

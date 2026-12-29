@@ -6,7 +6,7 @@ Work in the existing repository. Keep a copy of supplied originals and obtain cl
 
 Each album lives in its own folder under `events/YYYY/MM/event-name/` at the repository root. Use a two-digit month and a distinct lowercase folder name with hyphens. For example, the folder for December 2026 would start with `events/2026/12/`. Keep the root .gitkeep file.
 
-1. Create the folder. Put only approved public images directly inside it. Use WebP, JPEG, PNG or AVIF. Name the cover `cover.webp` or specify its exact filename below. Number the remaining photos in viewing order, such as `photo-01.webp` and `photo-02.webp`. Remove private metadata before upload because the original files are delivered too.
+1. Create the folder. Put only approved public images directly inside it. Use WebP, JPEG, PNG or AVIF. Name the cover `cover.webp` or specify its exact filename below. Number the remaining photos in viewing order, such as `photo-01.webp` and `photo-02.webp`. Remove private metadata before upload. The build keeps smaller originals as the largest candidate and fits oversized photographs inside 1920 × 2560 as WebP. It generates 480, 960 and 1600 px WebP widths where smaller than the delivery file. Source files stay untouched. Verify the built site because development serves the sources.
 2. Save `event.json` in that same folder. Replace the template values with approved text. Use double quotes and no trailing commas.
 
 ```json

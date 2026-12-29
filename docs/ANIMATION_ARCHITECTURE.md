@@ -1,4 +1,4 @@
-# V21 motion reference
+# Motion reference
 
 Native scrolling drives one sticky stage. src/motion.ts enables the guided route at heights of 540px or more when motion is allowed. src/camera.ts binds GSAP ScrollTrigger to the route clock, wall dialogs and WebGL scene. Reduced motion, small heights or missing WebGL2 leave readable sections in flow. Preserve keyboard access and fragment alignment on resize.
 
@@ -29,3 +29,13 @@ The native dialog in [LibraryStage.tsx](../src/components/LibraryStage.tsx) uses
 - Consistent dismissal via close button (`submit`), `Escape` (`cancel`), and outside click (`event.target === dialog`), reversing smoothly from the current position even mid-opening and regardless of internal `reader-copy.scrollTop`.
 - `camera.ts` captures route time, page scroll position, and container height (`wall`) before opening, restoring exact scroll position (or equivalent route time after resizing) without jumping.
 - Keeps keyboard `tabIndex`, the compact syllabus layout, and instant reduced-motion open/close intact.
+
+## Responsive route
+
+The sticky stage follows 100dvh minus the header. The travel spacer uses svh so mobile browser controls can change height independently. The route follows native scroll with 0.16 s interpolation on desktop and 0.26 s through 800 px. Hero movement is local to its own height and capped at 8 px on desktop or 2 px on mobile. Scroll input cancels scripted link travel.
+
+Only guided mode positions the statement and syllabus anchors absolutely. The fallback orders About, statements, syllabus and leadership in flow. Closed readers clear cloned text. Roller travel is measured at open and resize. Coarse pointers use a tinted backdrop without blur.
+
+Header.tsx measures fragment positions on resize and inserts guide stops for each leader and student using the same timing data as route.ts. The header updates React state only when the active section changes. Menus and open dialogs hide the guide. At the end it targets #top.
+
+The renderer caps backing pixels at 680k on mobile and 1.55M on desktop. The desk pass shades the visible cutout before tilt, then the full tabletop. Keep its bounds in room.ts aligned with .study-rear and .study-apron. Identical chapter positions reuse the sheet geometry. Suspend WebGL draws outside the passage and stop the pendulum outside the portrait scene.

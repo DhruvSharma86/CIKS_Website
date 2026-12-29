@@ -70,7 +70,7 @@ export async function materials() {
   }
   const [logo, paper] = await Promise.all([
     load(import.meta.env.BASE_URL + logos.centre),
-    load(new URL("../materials/plaster.webp", import.meta.url).href),
+    load(new URL("../materials/plaster-540.webp", import.meta.url).href),
   ]);
   return { logo, paper };
 }
@@ -99,10 +99,10 @@ export function positionCamera(
   painting: HTMLElement,
   view: ReturnType<typeof pose>,
   open: number,
+  w: number,
+  h: number,
 ) {
   const { pan, move, entry } = view;
-  const w = painting.parentElement!.clientWidth,
-    h = painting.parentElement!.clientHeight;
   const { width, height, deskX, deskY, frameX } = study;
   const base = Math.max(w / width, h / height);
   const halfW = w / (2 * base),
@@ -171,4 +171,13 @@ export function positionCamera(
   camera.rotation.x = -pitch;
   camera.fov = (2 * Math.atan(h / (2 * distance * pixels)) * 180) / Math.PI;
   camera.setViewOffset(w, h, w / 2 - x - lateral * pixels, h / 2 - y, w, h);
+  // Before tilt the desk shows only through the cutout in .study-rear.
+  // Include the painted seam, converting CSS coordinates to WebGL bottom-left.
+  if (!rise) {
+    const left = Math.max(0, Math.floor(x + (530 - deskX) * zoom));
+    const right = Math.min(w, Math.ceil(x + (924 - deskX) * zoom));
+    const bottom = Math.max(0, Math.floor(h - y - (714 - deskY) * zoom));
+    const top = Math.min(h, Math.ceil(h - y - (640 - deskY) * zoom));
+    return new T.Vector4(left, bottom, right - left, top - bottom);
+  }
 }

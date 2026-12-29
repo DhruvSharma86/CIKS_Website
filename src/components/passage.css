@@ -1,5 +1,5 @@
 .passage {
-  --walnut: url(../materials/walnut.webp);
+  --walnut: url(../materials/walnut-1600.webp);
 }
 :is(#about, #leadership, #astra).route-stop {
   clip-path: inset(50%);
@@ -93,8 +93,11 @@
   margin-bottom: 2cqh;
 }
 @container (width < 840px) or (height < 530px) {
+  .guided .introduction {
+    bottom: max(6%, 60px + env(safe-area-inset-bottom));
+  }
   .guided .chess-profile-slot {
-    padding: 3%;
+    padding: 3% 3% calc(62px + env(safe-area-inset-bottom));
     align-items: end;
   }
   .guided .chess-profile {
@@ -136,7 +139,7 @@
     padding-left: 7px;
   }
   .guided .chess-intro-overlay {
-    padding-bottom: 4cqh;
+    padding-bottom: max(4cqh, 60px + env(safe-area-inset-bottom));
   }
   .guided .chess-intro-caption h2 {
     font-size: 32px;

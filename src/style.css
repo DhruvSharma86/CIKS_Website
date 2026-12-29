@@ -81,8 +81,12 @@ nav a {
 nav a:hover,
 nav a[aria-current] {
   color: #a83c06;
-  text-decoration: underline;
-  text-underline-offset: 7px;
+}
+nav a[aria-current]:not(:last-child) {
+  box-shadow: inset 0 -2px #b64b0d;
+}
+nav a:last-child[aria-current] {
+  background: #f9e7c7;
 }
 nav a:last-child {
   border: 1px solid #b64b0d;
@@ -176,7 +180,7 @@ small {
   width: 19px;
 }
 .action:hover {
-  text-decoration: underline;
+  filter: brightness(0.94);
 }
 .hero {
   display: grid;
@@ -189,69 +193,9 @@ small {
 #about p {
   font-size: clamp(19px, 1.6vw, 25px);
 }
-#vision {
-  gap: 32px;
-  padding-bottom: 0;
-}
-article {
-  border: 1px solid #c69a4699;
-  padding: 9%;
-  height: 100%;
-  outline: 1px solid #c69a4640;
-  outline-offset: -9px;
-}
 small {
   margin: 14px 0 0;
   font-size: 11px;
-}
-.profiles {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  margin-top: 48px;
-}
-#contact .eyebrow {
-  color: var(--color-soft);
-}
-.portrait {
-  width: 76%;
-  aspect-ratio: 5/6;
-  margin: auto;
-  display: grid;
-  place-items: center;
-  border-radius: 50% 50% 2px 2px;
-  background: #f3e6cd;
-  overflow: hidden;
-  border: 1px solid #dcc191;
-}
-.portrait svg {
-  width: 35%;
-  height: auto;
-  color: #926838;
-}
-.portrait img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  min-height: 0;
-}
-
-#leadership .portrait {
-  max-width: 330px;
-}
-
-.profiles {
-  grid-template-columns: repeat(4, 1fr);
-}
-.profiles li {
-  text-align: center;
-  padding: 9% 5%;
-  background: #fdf8ee;
-  border: 1px solid #eadabd;
-  overflow-wrap: anywhere;
-}
-.profiles h3 {
-  font-size: clamp(20px, 1.7vw, 30px);
 }
 #contact,
 footer {
@@ -262,28 +206,14 @@ footer .wrap {
   border-top: 1px solid #c69a4680;
   padding: 24px 0;
 }
-@media (max-width: 960px) {
-  .profiles {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
 @media (max-width: 740px) {
   .split,
   .hero {
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .profiles {
-    gap: 12px;
-  }
-
   .hero {
     text-align: center;
-  }
-}
-@media (max-width: 349px) {
-  .profiles {
-    grid-template-columns: 1fr;
   }
 }
 .hero {
@@ -451,7 +381,7 @@ article:before {
     mask-composite: intersect;
   }
   .copy {
-    padding: 0 8px 52px;
+    padding: 0 8px clamp(20px, 4svh, 36px);
     margin: -3% 0 0;
   }
   .copy .eyebrow {
@@ -490,11 +420,6 @@ article:before {
   }
   .hero {
     min-height: 0;
-  }
-}
-@media (min-width: 961px) and (max-width: 1100px) {
-  .profiles {
-    grid-template-columns: repeat(3, 1fr);
   }
 }
 .scene {
@@ -698,5 +623,77 @@ article:before {
   .brand span {
     margin-left: 10px;
     padding-left: 10px;
+  }
+}
+
+.scroll-guide {
+  position: fixed;
+  right: calc(14px + env(safe-area-inset-right));
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 11px;
+  border: 1px solid #b18139;
+  border-radius: 32px;
+  color: #65360e;
+  background: #fff6e2f5;
+  box-shadow:
+    inset 0 0 0 3px #efd9ac,
+    0 3px 12px #29100033;
+  font: 600 14px var(--font-serif);
+  z-index: 6;
+}
+.scroll-guide span {
+  white-space: nowrap;
+  padding-inline: 6px;
+  transform-origin: right;
+}
+.scroll-guide.compact span {
+  position: absolute;
+  right: 32px;
+  opacity: 0;
+  pointer-events: none;
+  transform: scaleX(0.7);
+}
+.scroll-guide.to-top svg {
+  transform: rotate(180deg);
+}
+.scroll-guide[hidden],
+body:has(dialog[open]) .scroll-guide {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-guide span {
+    transition:
+      transform 0.24s ease,
+      opacity 0.18s;
+  }
+  .scroll-guide:not(.to-top) svg {
+    animation: guide-down 2s ease-in-out infinite;
+  }
+  @keyframes guide-down {
+    50% {
+      translate: 0 3px;
+    }
+  }
+}
+@media (max-width: 740px) {
+  .scroll-guide {
+    right: calc(10px + env(safe-area-inset-right));
+    bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+  footer .wrap {
+    padding-right: 54px;
+  }
+}
+@media (max-height: 700px) and (max-width: 740px) {
+  .hero .scene {
+    max-width: 40svh;
+  }
+  .copy p {
+    margin-block: 10px 16px;
   }
 }

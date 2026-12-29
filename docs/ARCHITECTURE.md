@@ -55,3 +55,7 @@ CIKS_Website/
 src/sections/Page.tsx composes the walkthrough with normal-flow Events and Contact. See the [motion reference](ANIMATION_ARCHITECTURE.md) for rendering and lifecycle details.
 
 Keep the facade opening centered and align the door pair with the cutout. The visible opening occupies x 1200–1600 and y 120–820 in a 2800 × 1000 elevation. Match any replacement to those coordinates. Verify desktop and phone views, including reverse scrolling, before changing the camera or artwork.
+
+## Responsive navigation and reading
+
+Use Header.tsx for menu disclosure, active link and floating guidance. ResizeObserver refreshes the section positions outside the scroll handler. Follow [the camera reference](ANIMATION_ARCHITECTURE.md#responsive-route) for sticky layout and the static fallback. Keep editable content in src/data and events. [The editing guide](MANUAL_EDITING_GUIDE.md#event-albums) describes the build-time photo limits.

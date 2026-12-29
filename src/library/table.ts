@@ -8,7 +8,9 @@ export async function createTable(canvas: HTMLCanvasElement) {
   const context = canvas.getContext("2d")!;
   const loader = new T.TextureLoader();
   const maps = await Promise.all([
-    loader.loadAsync(new URL("../materials/walnut.webp", import.meta.url).href),
+    loader.loadAsync(
+      new URL("../materials/walnut-1600.webp", import.meta.url).href,
+    ),
     loader.loadAsync(
       new URL("../materials/walnut-normal.webp", import.meta.url).href,
     ),
@@ -46,13 +48,23 @@ export async function createTable(canvas: HTMLCanvasElement) {
       t.offset.set((1 - t.repeat.x) / 2, (1 - t.repeat.y) / 2);
     }
   }
-  function render(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
+  function render(
+    renderer: T.WebGLRenderer,
+    camera: T.PerspectiveCamera,
+    bounds?: T.Vector4,
+  ) {
     const src = renderer.domElement;
     if (canvas.width !== src.width || canvas.height !== src.height) {
       canvas.width = src.width;
       canvas.height = src.height;
     }
+    if (bounds) {
+      if (bounds.z <= 0 || bounds.w <= 0) return;
+      renderer.setScissor(bounds);
+      renderer.setScissorTest(true);
+    }
     renderer.render(scene, camera);
+    if (bounds) renderer.setScissorTest(false);
     context.globalCompositeOperation = "copy";
     context.drawImage(src, 0, 0);
   }

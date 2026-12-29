@@ -42,3 +42,7 @@ Use an isolated dynamic Three.js module for the library and physical book. Flat 
 ## V14 wall statements and direct index
 
 Restore the approved illustrated study and retain the V13 physical volume. Register the perspective camera to the painted desk and split the picture along its carved lip. Use real scene-relative buttons and a native reading dialog for Vision and Mission. Remove the introductory sheet and its scroll interval. Start with the eleven-domain index and reserve the flexible leaf for explicit chapter turns.
+
+## Responsive stabilization
+
+Retire the legacy palace overlays that took Vision out of document flow. Keep one native scroll rail with separate mobile and desktop interpolation. Use measured guide destinations, resize-only chess dimensions and bounded WebGL work. Keep source art and derive delivery sizes during asset preparation or the album build.

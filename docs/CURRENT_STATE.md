@@ -1,4 +1,4 @@
-# V21 review state
+# Responsive review state
 
 Parul University precedes CIKS in the header and leads the Gurukul hero. One walkthrough connects About, two study frames with full-screen parchment readers, the physical Syllabus book, five chess leaders and the A.S.T.R.Ā portrait hall with a fixed title, Vision and twelve display-only portraits. The newest-first horizontal event albums and uninterrupted garden follow in ordinary document flow. Saptotsav has six photos and awaits confirmation of the date and description. Preserve the approved marks, study, chessboard and book geometry. Other review artwork stays behind the mode guard in src/main.tsx.
 

@@ -8,28 +8,6 @@
   align-items: end;
   opacity: 0.16;
 }
-.arcade i {
-  width: 31%;
-  height: 96%;
-  border-radius: 50% 50% 0 0/45% 45% 0 0;
-  box-shadow:
-    0 0 0 4px #d29b4e,
-    0 0 0 10px #6e391b,
-    0 0 0 18px #d29b4e;
-  background: var(--courtyard) center 75% / cover;
-}
-
-.screen {
-  position: absolute;
-  inset: 0 68% 0 0;
-  pointer-events: none;
-  background:
-    url(./jali.svg) center/48px,
-    #492412;
-  z-index: -1;
-  opacity: 0.3;
-  mask-image: linear-gradient(90deg, black, transparent);
-}
 #contact {
   position: relative;
   isolation: isolate;
@@ -50,34 +28,7 @@
   z-index: -1;
   mask-image: linear-gradient(black, transparent 48%);
 }
-@media (max-width: 740px) {
-  .arcade i:not(:first-child) {
-    display: none;
-  }
-  .arcade i {
-    width: 90%;
-  }
-}
 :root {
-  --paper-texture: url(./materials/plaster.webp);
+  --paper-texture: url(./materials/plaster-540.webp);
   --grain: url(./grain.svg);
-  --chapter-space: clamp(30px, 5vw, 88px);
-  --umber: #371b10;
 }
-.colonnade {
-  display: none;
-  opacity: 0;
-  background: var(--courtyard) center/cover;
-}
-.guided .colonnade {
-  display: block;
-  position: absolute;
-  inset: 0;
-}
-.corridor {
-  background:
-    linear-gradient(#fff6dfde, #fcf0d9dd),
-    var(--paper-texture) center/600px,
-    var(--color-ivory);
-}
-/* V9 unified Knowledge Book spans full stage width (src/components/book.css) */

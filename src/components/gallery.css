@@ -197,3 +197,20 @@
     font-size: 14px;
   }
 }
+
+.guided:not([data-hall]) .students {
+  background: #311609;
+}
+@container (width < 460px) {
+  .guided .student-intro {
+    padding: 3cqh 14px;
+    overflow-wrap: anywhere;
+  }
+  .guided .student-intro .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  .guided .student-plaque h3 {
+    font-size: clamp(14px, 4vw, 17px);
+  }
+}

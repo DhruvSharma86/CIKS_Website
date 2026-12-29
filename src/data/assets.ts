@@ -19,7 +19,7 @@ export const layers = {
 // Both PU_Logo.webp (stacked) and pu_logo1.webp (horizontal) are preserved;
 // pu_logo1.webp is used for the single-line light sticky header.
 export const logos = {
-  centre: "assets/branding/CIKS.webp",
+  centre: "assets/branding/CIKS-512.webp",
   university: "assets/branding/pu_logo1.webp",
   astra: "assets/branding/ASTRA.webp",
 };

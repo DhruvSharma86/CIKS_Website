@@ -90,7 +90,7 @@ All four originals supplied by the project owner are preserved unchanged under `
 
 | File | Format / Mode | Dimensions | Bytes | SHA-256 (prefix) | Status & placement |
 | --- | --- | --- | --- | --- | --- |
-| `CIKS.webp` | WebP / RGB | 2000×2000 | 218,338 | `06c570e845c67059` | Wired (`logos.centre`): header & closed CIKS Book cover (circular crop) |
+| `CIKS.webp` | WebP / RGB | 2000×2000 | 218,338 | `06c570e845c67059` | Source for CIKS-512.webp in header and book cover |
 | `ASTRA.webp` | WebP / RGB | 2000×2000 | 141,780 | `4ddc1c94ec02000c` | Wired (`logos.astra`): `#astra` section (circular crop) |
 | `pu_logo1.webp` | WebP / RGBA (transparent) | 1536×206 | 11,964 | `95d09c6d36d8a300` | Wired (`logos.university`): horizontal lockup on light sticky header |
 | `PU_Logo.webp` | WebP / RGBA (transparent) | 1182×552 | 16,596 | `7331527dea8b2654` | Preserved original stacked variant |
@@ -135,3 +135,7 @@ src/art/portrait-hall.webp is a new AI-generated illustration of a sandstone and
 ## V21 Saptotsav and parchment
 
 The owner supplied Pics.zip. The six original 1170×779 JPEGs were copied without re-encoding into events/pending/saptotsav. The build generates 480px and 960px WebP variants. The parchment uses existing plaster and teak textures. No archive is shipped.
+
+## Responsive derivatives
+
+The header and book use the proportional CIKS-512.webp derivative. The review hero and garden use gurukul-820.webp and garden-1200.webp through 1024 px. Shared textures use plaster-540.webp and walnut-1600.webp. Preserve their full-size sources and walnut normal and roughness maps. Regenerate matching WebP derivatives with Sharp when replacing artwork, keeping aspect ratios and logo transparency. Hero and library resources load immediately. The hall is requested during leadership and garden artwork within 1200 px of contact.
