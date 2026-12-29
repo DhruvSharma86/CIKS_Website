@@ -649,14 +649,6 @@ article:before {
 .scroll-guide span {
   white-space: nowrap;
   padding-inline: 6px;
-  transform-origin: right;
-}
-.scroll-guide.compact span {
-  position: absolute;
-  right: 32px;
-  opacity: 0;
-  pointer-events: none;
-  transform: scaleX(0.7);
 }
 .scroll-guide.to-top svg {
   transform: rotate(180deg);
@@ -666,11 +658,6 @@ body:has(dialog[open]) .scroll-guide {
   display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .scroll-guide span {
-    transition:
-      transform 0.24s ease,
-      opacity 0.18s;
-  }
   .scroll-guide:not(.to-top) svg {
     animation: guide-down 2s ease-in-out infinite;
   }

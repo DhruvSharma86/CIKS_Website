@@ -36,7 +36,7 @@ The sticky stage follows 100dvh minus the header. The travel spacer uses svh so 
 
 Only guided mode positions the statement and syllabus anchors absolutely. The fallback orders About, statements, syllabus and leadership in flow. Closed readers clear cloned text. Roller travel is measured at open and resize. Coarse pointers use a tinted backdrop without blur.
 
-Header.tsx measures fragment positions on resize and inserts guide stops for each leader using the same timing data as route.ts. The header updates React state only when the active section changes. Menus and open dialogs hide the guide. At the end it targets #top.
+Header.tsx measures fragment positions on resize. The header updates React state only when the active section changes. Menus and open dialogs hide the guide. At the end it targets #top.
 
 The renderer caps backing pixels at 680k on mobile and 1.55M on desktop. The desk pass shades the visible cutout before tilt, then the full tabletop. Keep its bounds in room.ts aligned with .study-rear and .study-apron. Identical chapter positions reuse the sheet geometry. Suspend WebGL draws outside the passage and stop the pendulum outside the portrait scene.
 
@@ -45,4 +45,4 @@ The renderer caps backing pixels at 680k on mobile and 1.55M on desktop. The des
 - Each chess button shares the painting’s 16:9 coordinate system. Edit anchors as percentages of the original image in src/data/chess.ts. The focused camera coordinates are separate. A selection shows the matching existing profile until another selection, Escape, a second activation or renewed camera travel. Static mode links directly to the readable profile.
 - src/portraits.ts listens to native horizontal scroll. Touch uses browser momentum and mobile CSS snapping. Mouse dragging captures only the mouse pointer and projects release velocity to a bounded destination. Arrows use the same spacing. The swing is driven by actual horizontal displacement. Vertical movement never calls preventDefault.
 - Only horizontal gestures and the member arrows move the rope. Vertical scrolling reveals Events immediately from the hall at every width. The arrows, counter and swipe prompt stay outside the moving carriage. Keep member nodes non-interactive. Reduced motion retains the static gallery and readable profiles.
-- Header.tsx switches between the general hint, piece guidance, album guidance and back-to-top. In the hall, horizontal controls provide the prompt and the compact downward arrow exits to Events.
+- Header.tsx renders the floating guide only for A.S.T.R.Ā, Events and Contact. The chess pieces remain directly selectable. In the hall, horizontal controls provide the prompt and the compact downward arrow exits to Events.

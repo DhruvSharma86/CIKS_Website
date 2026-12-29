@@ -263,8 +263,7 @@ export function walkthrough() {
         wall = undefined;
         dialog.close();
       }
-      if (!link.dataset.stop && location.hash !== hash)
-        history.pushState(null, "", hash);
+      if (location.hash !== hash) history.pushState(null, "", hash);
       pendingVision = hash === "#vision";
 
       const barOffset = parseFloat(getComputedStyle(stage).top) || 0;
@@ -272,9 +271,8 @@ export function walkthrough() {
         0,
         document.documentElement.scrollHeight - window.innerHeight,
       );
-      const rawTop = link.dataset.stop
-        ? Number(link.dataset.stop)
-        : targetId === "top"
+      const rawTop =
+        targetId === "top"
           ? 0
           : target.getBoundingClientRect().top + window.scrollY - barOffset;
       const destY = Math.max(0, Math.min(maxScroll, rawTop));
