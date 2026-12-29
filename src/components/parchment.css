@@ -22,13 +22,11 @@
   box-shadow: none;
   background: transparent;
 }
-
 .facade dialog[data-statement]::backdrop {
   background: radial-gradient(ellipse, #3619049e, #170801ec);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
 }
-
 [data-statement] .reader-sheet {
   position: absolute;
   inset: var(--edge) 0;
@@ -55,7 +53,6 @@
   outline-offset: calc(-1 * clamp(8px, 1.6vw, 18px));
   will-change: clip-path;
 }
-
 .facade dialog[data-statement] form {
   position: static;
   padding: calc(var(--rod) * 0.55 + 8px) 6px 4px;
@@ -63,20 +60,17 @@
   align-items: center;
   gap: 12px;
 }
-
 [data-statement] form:before {
   content: "";
   flex: 1;
   height: 5px;
   border-block: 1px solid #93542599;
 }
-
 .facade dialog[data-statement] button {
   min-height: 44px;
   border-radius: 3px;
   box-shadow: 0 2px 4px #57220440;
 }
-
 [data-statement] .reader-copy {
   overflow: auto;
   overscroll-behavior: contain;
@@ -89,17 +83,14 @@
     serif;
   overflow-wrap: anywhere;
 }
-
 [data-statement] .reader-copy:focus-visible {
   outline-offset: -3px;
 }
-
 .facade dialog[data-statement] h2 {
   text-align: center;
   font: 600 clamp(2.25rem, 5vw, 4rem)/1.08 var(--font-serif);
   margin: 0.1em 0 0.45em;
 }
-
 [data-statement] .reader-copy h2:after {
   content: "❧";
   display: block;
@@ -109,22 +100,19 @@
     1.65rem/1 Georgia,
     serif;
 }
-
 .facade dialog[data-statement] p {
   font: inherit;
 }
-
 [data-statement] .reader-copy li::marker {
   color: #7b2a12;
   font-weight: bold;
 }
-
 .facade dialog[data-statement] li {
   margin: 0 0 1em;
 }
 
 /* Real DOM wooden rollers animated synchronously with the parchment sheet clip-path.
-   Using real elements instead of ::before/::after guarantees both rollers always move. */
+   Supersedes ::before/::after pseudo-element animations so both rollers always move. */
 .facade dialog[data-statement] .scroll-roller {
   display: block;
   position: absolute;
@@ -165,11 +153,9 @@
   box-shadow: 0 5px 10px #230e0188;
   will-change: transform, background-position;
 }
-
 .facade dialog[data-statement] .scroll-roller-top {
   top: calc(var(--edge) - var(--rod) / 2);
 }
-
 .facade dialog[data-statement] .scroll-roller-bottom {
   bottom: calc(var(--edge) - var(--rod) / 2);
 }

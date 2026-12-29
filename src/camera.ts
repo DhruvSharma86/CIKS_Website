@@ -29,7 +29,7 @@ export function walkthrough() {
   let pendingVision = location.hash === "#vision";
   // Keep the wall pose stable through touch momentum and resize. Native
   // dialog handles focus containment, Escape and returning to the opener.
-  let wall: { time: number; y: number } | undefined;
+  let wall: { time: number; y: number; height: number } | undefined;
   let resizeTime: number | undefined;
   const scrollState = { p: 0 };
   let scrollTween: gsap.core.Tween | undefined;
@@ -64,8 +64,7 @@ export function walkthrough() {
   }
 
   function closeScroll(event?: Event) {
-    if (!dialog.open) return;
-    if (!dialog.dataset.statement) return;
+    if (!dialog.open || !dialog.dataset.statement) return;
     event?.preventDefault();
     if (closing) return;
     scrollTween?.kill();
@@ -105,17 +104,20 @@ export function walkthrough() {
       closing = false;
       clearScrollStyles();
       if (!wall || dialog.open) return;
-      const saved = wall;
+      const { time, y, height } = wall;
       wall = undefined;
-      // Restore original website scroll & camera position cleanly without jumping
-      if (Math.abs(window.scrollY - saved.y) > 1) {
-        window.scrollTo({ top: saved.y, behavior: "instant" });
+      // Resize-safe restoration of exact scroll position and route camera time without jumping
+      const trigger = route.scrollTrigger!;
+      const top =
+        height === root.offsetHeight
+          ? y
+          : trigger.start +
+            ((trigger.end - trigger.start) * time) / library.end;
+      if (Math.abs(window.scrollY - top) > 1) {
+        window.scrollTo({ top, behavior: "instant" });
       }
-      if (Math.abs(saved.time - clock.time) > 0.001) {
-        clock.time = saved.time;
-        ScrollTrigger.update();
-        paint();
-      }
+      ScrollTrigger.update();
+      paint();
     },
     options,
   );
@@ -127,16 +129,17 @@ export function walkthrough() {
     dialog.setAttribute("aria-label", label);
     if (statement) {
       dialog.dataset.statement = statement;
-      wall = { time: clock.time, y: window.scrollY };
+      wall = { time: clock.time, y: window.scrollY, height: root.offsetHeight };
     } else {
       delete dialog.dataset.statement;
       clearScrollStyles();
     }
+    copy.tabIndex = statement ? 0 : -1;
     copy.replaceChildren(
       ...Array.from(source.children, (n) => n.cloneNode(true)),
     );
     dialog.showModal();
-    copy.scrollTop = 0;
+    dialog.scrollTop = copy.scrollTop = 0;
 
     if (statement) {
       if (prefersReducedMotion()) {

@@ -131,3 +131,7 @@ Removed unused Architecture, DirectorChamber, DirectorPortrait, FoundingPawnGall
 ## V18 portrait hall and garden
 
 src/art/portrait-hall.webp is a new AI-generated illustration of a sandstone and teak hall, encoded as WebP for the guided student background. It depicts an imagined space. Institutional review is pending. The library retains study.webp. Both header marks are the original files. Removed Fountain.tsx, its canvas loop and styles. No dedicated water image files existed. The garden retains its existing review and production layers.
+
+## V21 Saptotsav and parchment
+
+The owner supplied Pics.zip. The six original 1170×779 JPEGs were copied without re-encoding into events/pending/saptotsav. The build generates 480px and 960px WebP variants. The parchment uses existing plaster and teak textures. No archive is shipped.
