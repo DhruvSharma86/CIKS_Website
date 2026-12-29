@@ -2,7 +2,7 @@
 
 CIKS Website is an English, single-page departmental website for the **Centre for Indian Knowledge Systems (CIKS)** at Parul University in Vadodara, Gujarat, India. It presents the centre’s academic work and its associated student collective and working lab, A.S.T.R.Ā.
 
-**V7 manuscript walkthrough for review.** The single page includes the banyan courtyard, introduction, vision, mission, eleven knowledge domains, Vadodara-inspired scenery, director, staff, collective, twelve founders, contact and footer. Artwork, text branding and unconfirmed entries are temporary. University review and production release remain outstanding.
+**V17 walkthrough for review.** See the [current state](docs/CURRENT_STATE.md) and [Antigravity handoff](docs/AI_HANDOFF.md) for the latest scope.
 
 See the [manual editing guide](docs/MANUAL_EDITING_GUIDE.md) for editable data, artwork and the local review build.
 
@@ -34,4 +34,4 @@ Start with the [AI handoff](docs/AI_HANDOFF.md), [project context](docs/PROJECT_
 
 Confirm the assigned phase, fetch the latest default branch and work on a dedicated feature branch. Update the relevant records, run phase checks, review the diff and commit only intended files. Keep review, merge and deployment subject to authorization.
 
-Pending inputs include original logos and brand guidance, approved institutional copy, profiles and photo permissions, contact details, named reviewers and university hosting requirements.
+See the [content register](docs/CONTENT_REGISTER.md) for pending material.

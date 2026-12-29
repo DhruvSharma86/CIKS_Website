@@ -204,7 +204,6 @@ small {
   margin: 14px 0 0;
   font-size: 11px;
 }
-.domains,
 .profiles {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -236,23 +235,11 @@ small {
   object-fit: cover;
   min-height: 0;
 }
-#astra .split > div:first-child {
-  text-align: center;
-}
+
 #leadership .portrait {
   max-width: 330px;
 }
-#astra {
-  background: #762f14;
-  color: #fffaf0;
-}
-#astra h2 {
-  font-size: clamp(48px, 7vw, 130px);
-  color: #ffe5ab;
-}
-#astra .action {
-  margin-top: 20px;
-}
+
 .profiles {
   grid-template-columns: repeat(4, 1fr);
 }
@@ -276,24 +263,20 @@ footer .wrap {
   padding: 24px 0;
 }
 @media (max-width: 960px) {
-  .profiles,
-  .domains {
+  .profiles {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 @media (max-width: 740px) {
   .split,
-  .hero,
-  .domains {
+  .hero {
     grid-template-columns: 1fr;
     gap: 28px;
   }
   .profiles {
     gap: 12px;
   }
-  .domains li {
-    padding: 16px 0;
-  }
+
   .hero {
     text-align: center;
   }
@@ -407,13 +390,11 @@ em {
   background: url(./roots.svg) left bottom/auto 100% no-repeat;
   z-index: -1;
 }
-#astra,
 article {
   position: relative;
   isolation: isolate;
   overflow: hidden;
 }
-#astra:before,
 article:before {
   content: "";
   position: absolute;
@@ -433,13 +414,7 @@ article:before {
   mask-image: linear-gradient(230deg, #000, transparent 32%);
   opacity: 0.33;
 }
-#astra .split > div:first-child {
-  padding: 17% 6% 11%;
-  border: 1px solid #d7b982a8;
-  border-radius: 50% 50% 0 0;
-  outline: 1px solid #d6a95f80;
-  outline-offset: 9px;
-}
+
 @media (max-width: 960px) {
   .actions {
     gap: 10px;
@@ -705,10 +680,7 @@ article:before {
   max-width: 22vw;
   max-height: 42px;
 }
-#astra h2 img {
-  max-height: 160px;
-  margin: auto;
-}
+
 .drift1 {
   --start: -560%;
 }
@@ -741,14 +713,4 @@ article:before {
   .brand span img {
     height: 16px;
   }
-}
-#astra h2 img {
-  width: clamp(160px, 22vw, 240px);
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 3px #c69a4688,
-    0 12px 28px rgb(12 5 2 / 0.5);
 }

@@ -2,7 +2,7 @@ import { library } from "../data/animation";
 import { logos } from "../data/assets";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { nav, navTargets, university } from "../data/site";
+import { nav, university } from "../data/site";
 export function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -12,13 +12,11 @@ export function Header() {
     let sections: (HTMLElement | null)[] = [];
     let positions: number[] = [];
     function measure() {
-      sections = Object.keys(nav).map((id) =>
-        document.getElementById(navTargets[id as keyof typeof nav] ?? id),
-      );
+      sections = Object.keys(nav).map((id) => document.getElementById(id));
       positions = sections.map((el) => {
         if (!el) return Infinity;
         const position = el.getBoundingClientRect().top + scrollY;
-        // #domains jumps to the settled index. Highlight it earlier,
+        // #syllabus jumps to the settled index. Highlight it earlier,
         // when the desk takes over from the statement wall.
         const passage = el.closest<HTMLElement>(".passage.guided");
         if (!passage) return position;
@@ -27,10 +25,9 @@ export function Header() {
         const focus = {
           about: 0,
           vision: library.wall[0],
-          domains: (library.approach[0] + library.approach[1]) / 2,
+          syllabus: (library.approach[0] + library.approach[1]) / 2,
           leadership: library.toBoard[0] + 0.55,
-          founders: library.toWall[0] + 0.55,
-          contact: library.toContact[0] + 0.55,
+          astra: library.toWall[0] + 0.55,
         }[el.id];
         if (focus === undefined) return position;
         return (
@@ -110,7 +107,7 @@ export function Header() {
         </button>
         <nav id="navigation" aria-label="Main" className={open ? "open" : ""}>
           {Object.entries(nav).map(([id, label]) => {
-            const target = navTargets[id as keyof typeof nav] ?? id;
+            const target = id;
             return (
               <a
                 key={id}

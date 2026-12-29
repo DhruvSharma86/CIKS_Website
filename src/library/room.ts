@@ -88,9 +88,7 @@ export function illuminate(scene: T.Scene) {
 }
 const mix = T.MathUtils.lerp;
 export function pose(t: number) {
-  const pan =
-    ease(library.wall, t) * (1 - ease(library.leaveWall, t)) +
-    ease([library.withdraw[1] - 0.15, library.toBoard[0] + 0.59], t);
+  const pan = ease(library.wall, t) * (1 - ease(library.leaveWall, t));
   const move = ease(library.approach, t) * (1 - ease(library.withdraw, t));
   return { pan, move, entry: ease(library.enter, t) };
 }

@@ -121,3 +121,9 @@ Three original, procedurally generated WebP maps in `src/materials/` replace the
 The brief identifies the existing chessboard scene as approved. This supersedes its earlier visual review status for this implementation. Both builds now use the original AI-assisted `src/art/chessboard.webp` alongside the approved `src/art/study.webp`. The other review illustrations retain the existing build gate. Visual approval alone does not establish external publication rights.
 
 The new architectural elements use a hand-traced SVG arch aperture and layered CSS samples of the two existing illustrations and walnut. The carved timber, stone, jali, cornice and gallery windows reference the existing files directly. No new raster art, portraits, text records or stock imagery were added.
+
+## V17 inventory changes
+
+Reused the approved study and chessboard across both builds. Preserved source artwork, the Gurukul, university and centre marks, and review-only garden art. Curtains and rope use CSS and SVG. The fountain is drawn in canvas. No proposal, photographs or external media added. Moved the empty portrait directory marker to public/images/portraits/students/.
+
+Removed unused Architecture, DirectorChamber, DirectorPortrait, FoundingPawnGallery, Passage and Profile components and obsolete domains.ts and people.ts data after checking references. No dependency changes.

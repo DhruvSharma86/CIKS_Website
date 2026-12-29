@@ -1,9 +1,6 @@
-# Start here · V16
+# Antigravity handoff · V17
 
-Read [AGENTS.md](../AGENTS.md), [current state](CURRENT_STATE.md) and [animation architecture](ANIMATION_ARCHITECTURE.md). Verify DhruvSharma86/CIKS_Website and the branch before editing. Preserve the Gurukul, marks, chessboard and thirteen portrait slots.
-
-- Run Node 22.12+ or 24, npm ci, npm run dev. Use [validation](VALIDATION.md) for release and review checks.
-- Follow [manual editing](MANUAL_EDITING_GUIDE.md) for institutional copy, chapters, exact portrait locations and camera settings.
-- Both builds use the approved study.webp and chessboard.webp. Preserve the separate src/main.tsx gate for other review illustrations. See [asset register](ASSET_REGISTER.md).
-- Start with src/components/LibraryStage.tsx and src/camera.ts for interactions, src/route.ts for passages, chess and gallery, then src/library for 3D work. Keep the hinge, paper and projected row targets in sync with src/library/layout.ts. Verify reverse travel and resize with selected chapters. Keep semantic reading available independently of the canvas.
-- Preserve #vision (wall and Vision dialog), #domains (direct eleven-entry index), #leadership and the shared #founders target. Leave standalone staff, faculty, Director room and collective promotion removed.
+1. Read [AGENTS.md](../AGENTS.md) and [current state](CURRENT_STATE.md). Check git status and fetch origin. Continue on feature/ciks-v14-library-restoration. Preserve local work. Avoid new branches, main merges and deployment.
+2. Use Node 22.12+ or 24. Run npm ci and npm run dev. Consult [architecture](ARCHITECTURE.md) and the [camera reference](ANIMATION_ARCHITECTURE.md) before changing motion.
+3. Collect the pending inputs in [content](CONTENT_REGISTER.md). Follow [editing](MANUAL_EDITING_GUIDE.md) and record rights in [assets](ASSET_REGISTER.md). Verify crops, names, photo descriptions and accessible reading views against supplied originals.
+4. Run npm run lint, npm run check, npm run build, npm run preview and npm run smoke in a second terminal. Repeat on the review build using npm run build:review. Follow [validation](VALIDATION.md) for device checks. Request institutional review before publication.

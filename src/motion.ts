@@ -19,23 +19,6 @@ export function startMotion() {
       ease: "power2.out",
       clearProps: "transform,opacity",
     });
-    // Use a fresh group for each grid row so deep links never wait for earlier entries.
-    const groups = new Map<number, HTMLElement[]>();
-    document.querySelectorAll<HTMLElement>("[data-enter]").forEach((el) => {
-      if (el.closest("#founders li,.domains")) return;
-      const row = Math.round(el.getBoundingClientRect().top);
-      groups.set(row, [...(groups.get(row) ?? []), el]);
-    });
-    groups.forEach((els) => {
-      gsap.from(els, {
-        y: 16,
-        opacity: 0.78,
-        duration: 0.72,
-        stagger: 0.08,
-        clearProps: "opacity,transform",
-        scrollTrigger: { trigger: els[0], start: "top 95%", once: true },
-      });
-    });
     connectRooms();
     gsap.to(".foreground", {
       xPercent: () => (innerWidth < 741 ? -0.5 : -2),

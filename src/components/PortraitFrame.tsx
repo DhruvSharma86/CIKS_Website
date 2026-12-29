@@ -14,11 +14,6 @@ export type PortraitFrameProps = {
   className?: string;
 };
 
-/**
- * Reusable vertical 3:4 heritage portrait frame used across all 13 profiles:
- * King (Director), Queen, Bishop, Knight, Rook, and all 8 Founding A.S.T.R.Ā Pawns.
- * Automatically displays an elegant antique-gold placeholder when src is blank or fails to load.
- */
 export function PortraitFrame({
   src,
   alt,
@@ -41,7 +36,11 @@ export function PortraitFrame({
             onError={() => setFailed(true)}
           />
         ) : (
-          <div className="portrait-frame-empty" role="img" aria-label={placeholder}>
+          <div
+            className="portrait-frame-empty"
+            role="img"
+            aria-label={placeholder}
+          >
             <UserRound size={30} strokeWidth={1.15} aria-hidden="true" />
             <span>{placeholder}</span>
           </div>

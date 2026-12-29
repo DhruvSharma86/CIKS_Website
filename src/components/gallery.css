@@ -1,30 +1,8 @@
-/* One wall, one continuous floor and a common hanging rail. The static
-   version wraps the portraits in reading order without a scroll trap. */
-.pawn-gallery-section {
+.students {
   color: #ffedc4;
   background: #311609 var(--walnut) center/cover;
 }
-.pawn-gallery-section .pawn-head {
-  text-align: center;
-  max-width: 780px;
-  margin: 0 auto 32px;
-  padding: 0 5%;
-  color: #fff6e6;
-  text-shadow: 1px 2px 5px #160502;
-}
-.pawn-head .eyebrow {
-  color: #f4cc83;
-}
-.pawn-head h2 {
-  font: 600 clamp(29px, 3.2vw, 48px)/1.08 var(--font-serif);
-  margin: 5px 0 10px;
-}
-.pawn-lead {
-  font-size: 15px;
-  line-height: 1.4;
-  color: #fff3d8;
-}
-.pawn-track {
+.student-track {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
   gap: 38px 10px;
@@ -33,7 +11,7 @@
   margin: auto;
   list-style: none;
 }
-.pawn-track li {
+.student-track li {
   position: relative;
   display: grid;
   place-items: center;
@@ -42,21 +20,6 @@
   position: relative;
   text-align: center;
   width: min(78%, 248px);
-}
-.pawn-number {
-  height: 35px;
-  margin: 0 auto 9px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font: 600 20px/1 var(--font-serif);
-  color: #ffe1a1;
-  text-shadow: 1px 2px 4px #170500;
-}
-.pawn-number svg.chess-piece-emblem {
-  width: 20px;
-  height: 26px;
 }
 .mount .portrait-frame-3x4 {
   padding: 6%;
@@ -88,7 +51,7 @@
   height: auto;
   stroke-width: 0.65;
 }
-.pawn-plaque {
+.student-plaque {
   margin: 15px auto 0;
   padding: 9px 4px;
   background: linear-gradient(117deg, #c3914c, #f7dfa2 40%, #d39e57);
@@ -98,11 +61,11 @@
   box-shadow: 3px 5px 8px #12090391;
   color: #331805;
 }
-.pawn-plaque h3 {
+.student-plaque h3 {
   font: 600 clamp(18px, 1.5vw, 25px)/1.1 var(--font-serif);
   margin: 0;
 }
-.pawn-plaque button {
+.student-plaque button {
   cursor: pointer;
   background: none;
   color: inherit;
@@ -110,7 +73,7 @@
   font: inherit;
   padding: 0;
 }
-.pawn-plaque button:after {
+.student-plaque button:after {
   content: "";
   position: absolute;
   inset: 0;
@@ -123,216 +86,126 @@
   outline: 3px solid #ffdf9c;
   outline-offset: 8px;
 }
-.pawn-plaque p {
+.student-plaque p {
   margin: 4px 0 0;
   font-size: 12px;
 }
-.pawn-gallery-section dialog {
+.students dialog {
   color: #432614;
 }
-.member-note {
-  margin-top: 1.25em;
-}
-.guided .gallery-wall {
-  width: max-content;
-  min-width: 100%;
-  height: 100%;
-  background:
-    linear-gradient(
-      112deg,
-      #efaf4645,
-      transparent 20%,
-      #260c0263 46%,
-      #d795352b 66%,
-      transparent 90%
-    ),
-    var(--walnut) center/cover;
 
-  position: relative;
+.student-intro {
+  text-align: center;
+  margin: 0 auto 32px;
+  color: #fff2d5;
 }
-.guided .gallery-wall:before,
-.guided .gallery-wall:after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  pointer-events: none;
+.student-intro .eyebrow {
+  color: #f2c47f;
 }
-.guided .gallery-wall:before {
-  top: 0;
-  height: 10%;
-  background: var(--walnut) center/cover;
-  box-shadow: 0 7px 16px #150701a8;
+.student-intro h2 {
+  margin: 8px 0;
 }
-.guided .gallery-wall:after {
-  bottom: 0;
-  height: 12%;
-  border-top: 9px ridge #66351c;
+.student-plaque h3 {
+  font-size: clamp(16px, 2.35vh, 22px);
+}
+.guided .students {
   background:
-    linear-gradient(169deg, #311304a3, transparent 68%),
-    var(--walnut) center / 235cqh auto;
-  box-shadow: inset 0 14px 23px #1f0908ac;
+    linear-gradient(#26100352, #1d09067d),
+    var(--study) center/cover;
 }
-.guided .pawn-gallery-section .pawn-head {
+.guided .carriage {
   position: absolute;
-  z-index: 1;
-  width: min(84vw, calc(0.89 * var(--bay)));
-  left: 50vw;
   top: 11%;
-  padding: 0;
-  translate: -50% 0;
-}
-.guided .pawn-head h2 {
-  font-size: clamp(20px, 3.44cqh, 38px);
-  margin: 2px auto;
-}
-.guided .pawn-head .eyebrow {
-  font-size: clamp(10px, 1.6cqh, 15px);
-}
-.guided .pawn-head .eyebrow:before {
-  display: none;
-}
-.guided .pawn-lead {
-  position: absolute;
-  clip-path: inset(50%);
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-.guided .pawn-track:before,
-.guided .pawn-track:after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: var(--margin);
-  background:
-    linear-gradient(90deg, transparent, #44160335),
-    var(--study) 0% 0% / 575% 115%;
-}
-.guided .pawn-track:after {
-  left: auto;
-  right: 0;
-  transform: scaleX(-1);
-}
-.guided .pawn-track {
-  position: relative;
-  display: flex;
+  left: 50%;
   width: max-content;
-  height: 100%;
-  gap: 0;
-  padding: 0 var(--margin);
+  display: flex;
+  align-items: center;
+  padding-left: 0;
 }
-.guided .pawn-track li {
-  width: var(--bay);
-  padding: 0;
-  height: 100%;
+.guided .carriage:before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -200vw;
+  right: -150vw;
+  height: 11px;
+  border-block: 1px solid #583615;
   background:
-    linear-gradient(115deg, #e7b25525, transparent 50%, #16060182),
-    var(--study) 97.7% 0/340% 109%;
+    linear-gradient(#f9d49580, transparent 50%, #301505aa),
+    repeating-linear-gradient(
+      55deg,
+      #b77c38 0 3px,
+      #f0c686 4px 6px,
+      #663912 7px 9px
+    );
+  box-shadow: 1px 4px 6px #22080080;
 }
-.guided .pawn-track li:before {
-  content: "";
+.guided .student-intro {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 9%;
-  background: var(--study) 40.2% 17%/299% 1190%;
-  box-shadow: 0 6px 12px #230a08c7;
-  border-bottom: 5px ridge #754021;
-}
-.guided .pawn-track li:after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 9% 0;
-  width: 7%;
   translate: -50% 0;
-  background: var(--study) 57.9% 23%/3520% 121%;
-  box-shadow: 4px 3px 9px #1d0506af;
+  width: min(68vw, 1.12 * var(--bay));
+  margin: 0;
+  background: #301508ed;
+  padding: 4cqh 2vw;
+  border: 5px ridge #c89559;
+  outline: 1px solid #c89559;
+  outline-offset: -12px;
+}
+.guided .student-intro h2 {
+  font-size: clamp(26px, 5cqh, 54px);
+}
+.guided .student-intro .eyebrow {
+  font-size: 11px;
+}
+.guided .student-track {
+  display: flex;
+  gap: 0;
+  margin: 0 0 0 calc(var(--bay) * 0.5);
+  width: max-content;
+}
+.guided .student-track li {
+  width: var(--bay);
+  padding-top: 14cqh;
+  transform-origin: 50% 0;
+  transform: rotate(var(--swing, 0rad));
+}
+.guided .student-track li:before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 18px;
+  height: 18px;
+  border: 4px ridge #e5b575;
+  border-radius: 50%;
+  background: #492416;
 }
 .guided .mount {
-  width: min(30cqh, 74%);
-  margin-top: 12cqh;
+  width: min(34cqh, 59vw, 74%);
 }
-.guided .pawn-plaque {
-  margin-top: 1.6cqh;
-  padding: 1.05cqh 4px;
+.cord {
+  display: none;
 }
-.guided .pawn-plaque h3 {
-  font-size: clamp(15px, 2.42cqh, 24px);
-}
-.guided .pawn-number {
-  height: 3cqh;
-  margin-bottom: 1cqh;
-  font-size: clamp(16px, 2.6cqh, 24px);
-}
-.guided .pawn-number svg.chess-piece-emblem {
-  height: 100%;
-}
-@container (max-height: 600px) {
-  .guided .mount {
-    width: min(25cqh, 73%);
-  }
-  .guided .pawn-lead {
-    position: absolute;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-  .guided .pawn-plaque p {
-    font-size: 11px;
-  }
-  .guided .pawn-plaque {
-    width: max(100%, 158px);
-    position: relative;
-    left: 50%;
-    translate: -50% 0;
-  }
-  .guided .pawn-plaque button:after {
-    inset: -42cqh 0 0;
-  }
-}
-@container (max-width: 650px) {
-  .guided .pawn-gallery-section .pawn-head {
-    left: 50vw;
-    translate: -50% 0;
-    text-align: center;
-    top: 11%;
-  }
-  .guided .pawn-head h2 {
-    font-size: clamp(20px, 3.2cqh, 32px);
-  }
-  .guided .pawn-lead {
-    font-size: clamp(12px, 1.66cqh, 15px);
-  }
-  .guided .mount {
-    width: min(29cqh, 76%);
-    margin-top: 11cqh;
-  }
-}
-
-.guided .pawn-track li:not(:first-child) .mount:before {
-  content: "";
+.guided .cord {
+  display: block;
   position: absolute;
-  top: -12cqh;
-  left: 50%;
-  height: 10.8cqh;
-  width: 1px;
-  background: #b18751;
-  box-shadow: 1px 0 #140905;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: 14cqh;
+  overflow: visible;
 }
-.guided .gallery-view:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    117deg,
-    #ffdc8025 0%,
-    transparent 28%,
-    #1b08031a 65%,
-    #fdb44819
-  );
-  box-shadow: inset 0 0 9cqh #1305019c;
+.guided .student-track li:before {
+  z-index: 1;
+}
+.guided .student-plaque {
+  margin-top: 1.3cqh;
+  padding: 8px;
+}
+.guided .students .mount:hover .portrait-frame-3x4 {
+  filter: brightness(1.15);
+}
+@container (max-height:560px) {
+  .guided .student-plaque h3 {
+    font-size: 14px;
+  }
 }

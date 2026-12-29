@@ -15,14 +15,10 @@ export function walkthrough() {
   let alive = true,
     visible = false;
   if (!canvas.getContext("webgl2", { alpha: true, antialias: false })) return;
-  const index = get(".index-actions"),
-    controls = get(".book-actions"),
-    back = get("[data-back]");
+  const controls = get(".book-actions");
   const dialog = root.querySelector<HTMLDialogElement>(".facade > dialog")!;
   const painting = get(".study-painting");
-  const clock = { time: 0, chapter: 0 };
-  let selected = 0,
-    chapterFrame = 0;
+  const clock = { time: 0 };
   const events = new AbortController(),
     options = { signal: events.signal };
   let pendingVision = location.hash === "#vision";
@@ -75,58 +71,14 @@ export function walkthrough() {
       id,
     );
   }
-  function chapter(target: 0 | 1) {
-    cancelAnimationFrame(chapterFrame);
-    if (target) {
-      index.hidden = true;
-      back.hidden = false;
-      back.focus({ preventScroll: true });
-    }
-    // Use elapsed time so GSAP lag smoothing on a slow GPU cannot extend
-    // an interrupted turn indefinitely. Scroll still owns the route.
-    const from = clock.chapter;
-    const start = performance.now();
-    const ease = gsap.parseEase("sine.inOut");
-    function tick(now: number) {
-      const step = gsap.utils.clamp(
-        0,
-        1,
-        (now - start) / (1000 * library.chapterSeconds),
-      );
-      clock.chapter = from + (target - from) * ease(step);
-      if (step === 1) clock.chapter = target;
-      paint();
-      if (step < 1 && chapterFrame) chapterFrame = requestAnimationFrame(tick);
-      else {
-        chapterFrame = 0;
-        if (
-          !target &&
-          !index.hidden &&
-          document.activeElement === document.body
-        )
-          get('[data-domain="' + selected + '"]').focus({
-            preventScroll: true,
-          });
-      }
-    }
-    chapterFrame = requestAnimationFrame(tick);
-  }
   root.addEventListener(
     "click",
     (e) => {
       const button = (e.target as HTMLElement).closest("button");
       if (!button) return;
-      if (button.dataset.domain !== undefined && !index.hidden) {
-        selected = Number(button.dataset.domain);
-        chapter(1);
-      }
-      if (button === back) chapter(0);
       if (button.dataset.statement) readStatement(button);
       if (button.hasAttribute("data-reader")) {
-        const source = clock.chapter
-          ? get("#domains li:nth-child(" + (selected + 1) + ")")
-          : get("#domains");
-        read(source, "Knowledge Book");
+        read(get("#syllabus"), "Syllabus");
       }
     },
     options,
@@ -146,7 +98,6 @@ export function walkthrough() {
         return;
       pendingVision = link.hash === "#vision";
       if (pendingVision) requestAnimationFrame(paint);
-      if (link.hash === "#domains" && clock.chapter) chapter(0);
     },
     options,
   );
@@ -158,7 +109,6 @@ export function walkthrough() {
         dialog.close();
       }
       pendingVision = location.hash === "#vision" && !dialog.open;
-      if (location.hash === "#domains" && clock.chapter) chapter(0);
       paint();
     },
     options,
@@ -171,13 +121,6 @@ export function walkthrough() {
       },
       options,
     );
-  document.addEventListener(
-    "keydown",
-    (e) => {
-      if (e.key === "Escape" && !dialog.open && clock.chapter) chapter(0);
-    },
-    options,
-  );
   // A distant shortcut seeks one frame directly. Leave ordinary wheel,
   // keyboard and touch travel under native scroll control.
   document.addEventListener(
@@ -209,7 +152,7 @@ export function walkthrough() {
   root.classList.add("guided");
   const journey = rooms(root, events.signal);
   root.style.setProperty("--intro", String(library.vision / library.end));
-  root.style.setProperty("--index", String(library.domains / library.end));
+  root.style.setProperty("--syllabus", String(library.syllabus / library.end));
   function paint() {
     if (!alive) return;
     const t = wallTime ?? resizeTime ?? clock.time;
@@ -225,18 +168,12 @@ export function walkthrough() {
       door.style.transform = "scale(" + (world ? scale : 1) + ")";
     painting.inert = !world || t < library.enter[1] || t > library.approach[0];
     const margin = Math.min(t - library.open[1], library.close[0] - t);
-    if (margin <= 0 && (chapterFrame || clock.chapter)) {
-      cancelAnimationFrame(chapterFrame);
-      chapterFrame = 0;
-      clock.chapter = 0;
-    }
-    const fold = gsap.utils.clamp(0, 1, margin / 0.095);
     controls.hidden = !world || margin < 0.095;
-    index.hidden = controls.hidden || clock.chapter > 0;
-    back.hidden = clock.chapter === 0;
     if (visible && world) {
-      if (t <= library.toBoard[1])
-        world.draw(t, clock.chapter * fold * fold * (3 - 2 * fold), selected);
+      if (t <= (library.toBoard[0] + library.toBoard[1]) / 2) {
+        const u = gsap.utils.clamp(0, 1, margin / 0.25);
+        world.draw(t, u * u * (3 - 2 * u));
+      }
       if (pendingVision && Math.abs(t - library.vision) < 0.015) {
         pendingVision = false;
         readStatement(get('[data-statement="vision"]'));
@@ -326,7 +263,6 @@ export function walkthrough() {
     events.abort();
     journey.dispose();
     dialog.close();
-    cancelAnimationFrame(chapterFrame);
     delete root.dataset.ready;
     observer.disconnect();
     world?.dispose();

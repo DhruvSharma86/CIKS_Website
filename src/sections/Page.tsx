@@ -1,5 +1,6 @@
 import { reviewArt } from "../data/assets";
-import { Entrance } from "../components/Architecture";
+import { LibraryStage } from "../components/LibraryStage";
+import { Events, Contact } from "./Closing";
 import { ArrowUp } from "lucide-react";
 import { university } from "../data/site";
 
@@ -7,7 +8,9 @@ export function Page() {
   return (
     <>
       <div className="lintel stone" aria-hidden="true" />
-      <Entrance />
+      <LibraryStage />
+      <Events />
+      <Contact />
     </>
   );
 }

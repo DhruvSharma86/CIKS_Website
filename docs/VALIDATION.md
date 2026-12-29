@@ -193,3 +193,13 @@ For the visual sweep use the time table in [animation architecture](ANIMATION_AR
 V16 verification used Chromium 156 with software WebGL. TypeScript, ESLint, release and review builds and both smoke runs passed. Six static widths from 320 to 1440 passed reflow checks. A separate cold #founders load and touch test at 390×844 opened all eight profiles. Resizing through 1260×800, 768×1024 and 390×844 at 6.91, 14.39, 17.24 and 19.32 retained the same visible rooms with less than 0.002 unit of timing drift. Rapid direction changes returned the board to the same transform.
 
 The final production Contact background uses the existing courtyard, canopy and garden layers. A targeted desktop and phone pass after that adjustment checked Leadership, Founders, the exit and Contact. The browser issued no additional requests on this part of the route after Leadership had settled. The review garden remains separate. The fixed-rate capture shows scroll positions, and cannot establish hardware frame rate. Test physical touch devices and Safari before release.
+
+## V17 walkthrough
+
+Compared ddf658d with V17 in Chromium 156 using the same viewport and document scrollHeight minus innerHeight after guided setup. The 1280×800 route fell from 17,286 to 11,788 pixels (31.8%). At 390×844 it fell from 19,296 to 12,965 pixels (32.8%). Measurements include all twelve student positions.
+
+- ESLint, TypeScript, production and review builds passed. Chromium smoke checks covered 320, 360, 390, 768, 1024 and 1440px widths, fragment navigation, dialogs, keyboard access, reduced motion, missing WebGL2, axe checks, overflow, console errors and failed responses.
+- Additional browser checks sampled forward and rapid reverse travel. Both curtains covered the stage at 7.10 and 14.15. Rope rotation changed sign on reversal. All twelve profiles opened by keyboard. At phone width all twelve also opened using direct touchscreen coordinates. Locator-based tapping timed out on a moving target, so the phone pass tapped the visible frame centres.
+- Matched the Vision and seven Objectives against the supplied PDF after whitespace normalization. Browser-only fixtures verified event sorting, secondary photo opening, Escape and focus restoration. The shipped event list stays empty.
+- Compared production assets using gzip level 6. Combined JS and CSS fell from 268,913 to 267,284 bytes. Canvas instrumentation counted 24 draws over 800ms in view and zero over 800ms after leaving the garden.
+- These checks used software WebGL. Physical phone performance, Safari, assistive technology testing and final image crops with approved content remain open. Recheck mobile rope alignment, dialog return focus and water motion on hardware before release.

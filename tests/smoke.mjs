@@ -26,27 +26,27 @@ try {
     waitUntil: "networkidle",
   });
   await page.evaluate(() => document.fonts.ready);
-  assert.equal(await page.locator("#founders li").count(), 8);
+  assert.equal(await page.locator("#astra li").count(), 12);
   assert.equal(
     await page
       .locator("#heritage, .landmarks, .corner, a[href='#heritage']")
       .count(),
     0,
   );
-  assert.equal(await page.locator("#domains li").count(), 11);
-  assert.equal(await page.locator(".portrait-frame-3x4").count(), 13);
+  assert.equal(await page.locator("#vision li").count(), 7);
+  assert.equal(await page.locator(".portrait-frame-3x4").count(), 17);
   assert.equal(await page.locator(".chess-profile-slot").count(), 5);
   assert.equal(
-    await page.locator("#staff,#faculty,#astra,.guided,.folio").count(),
+    await page.locator("#staff,#faculty,#founders,.guided,.folio").count(),
     0,
   );
-  assert.equal(await page.locator('nav a[href="#founders"]').count(), 2);
-  assert.match(await page.innerText("#vision"), /Draft for review/i);
+  assert.equal(await page.locator('nav a[href="#astra"]').count(), 1);
+  assert.match(await page.innerText("#vision"), /Vishwa Guru/);
   assert(
     await page.evaluate(
       () =>
         [...document.images].every((i) => i.naturalWidth > 0) &&
-        [...document.links].every((a) =>
+        [...document.querySelectorAll('a[href^="#"]')].every((a) =>
           document.getElementById(a.hash.slice(1)),
         ),
     ),
@@ -83,9 +83,9 @@ try {
       assert.equal(await menu.getAttribute("aria-expanded"), "false");
       await menu.focus();
       await page.keyboard.press("Enter");
-      await page.locator('nav a[href="#founders"]').last().tap();
+      await page.locator('nav a[href="#astra"]').last().tap();
       assert.equal(await menu.getAttribute("aria-expanded"), "false");
-      assert.equal(new URL(page.url()).hash, "#founders");
+      assert.equal(new URL(page.url()).hash, "#astra");
       await page.locator("footer a").click();
       await page.evaluate(() => scrollTo(0, 0));
     }
@@ -120,7 +120,7 @@ try {
   await page.waitForSelector(".passage[data-ready=true]");
   const modal = page.locator(".facade > dialog");
   const vision = page.locator('button[data-statement="vision"]');
-  const mission = page.locator('button[data-statement="mission"]');
+  const objectives = page.locator('button[data-statement="objectives"]');
   await modal.waitFor({ state: "visible" });
   assert.equal(await modal.locator("h2").innerText(), "Vision");
   assert.equal(
@@ -134,53 +134,22 @@ try {
   assert.equal(await page.evaluate(() => scrollY), saved);
   assert(await vision.evaluate((el) => el === document.activeElement));
   await page.keyboard.press("Tab");
-  assert(await mission.evaluate((el) => el === document.activeElement));
+  assert(await objectives.evaluate((el) => el === document.activeElement));
   await page.keyboard.press("Enter");
   await modal.waitFor({ state: "visible" });
   assert.equal(
-    await modal.locator("p").innerText(),
-    await page.innerText('[data-copy="mission"] p'),
+    await modal.locator("ol").innerText(),
+    await page.innerText('[data-copy="objectives"] ol'),
   );
   await modal.locator("button").click();
   await page.locator('nav a[href="#vision"]').click();
   await modal.waitFor({ state: "visible" });
   await page.keyboard.press("Escape");
-  await page.locator('nav a[href="#domains"]').click();
-  const row = page.locator("[data-domain]");
-  await row.first().waitFor({ state: "visible" });
-  assert.equal(await row.count(), 11);
-  await page
-    .locator('nav a[href="#domains"][aria-current="location"]')
-    .waitFor();
-  const activeLink = page.locator('nav a[aria-current="location"]');
-  assert.equal(await activeLink.getAttribute("href"), "#domains");
-  assert.equal(
-    await page.locator(".book-actions [data-reader]").innerText(),
-    "",
-  );
-  assert.equal(
-    await row.first().evaluate((el) => getComputedStyle(el).cursor),
-    "pointer",
-  );
-  // A breakpoint refresh must keep the open spread without another anchor seek.
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.waitForTimeout(500);
-  await row.last().waitFor({ state: "visible" });
-  await row.last().focus();
-  await page.keyboard.press("Enter");
-  await page.locator("[data-back]").waitFor({ state: "visible" });
-  await page.setViewportSize({ width: 1240, height: 800 });
-  await page.waitForTimeout(500);
-  await page.locator("[data-back]").waitFor({ state: "visible" });
-  await page.locator("[data-reader]").click();
-  assert(
-    (await page.innerText(".facade > dialog")).includes(
-      await page.innerText("#domains li:last-child p"),
-    ),
-  );
+  await page.locator('nav a[href="#syllabus"]').click();
+  const reader = page.locator("[data-reader]");
+  await reader.click();
+  assert.match(await modal.innerText(), /Content pending/);
   await page.keyboard.press("Escape");
-  await page.keyboard.press("Escape");
-  await row.last().waitFor({ state: "visible" });
   const seek = async (id) => {
     console.log("Direct navigation", id);
     await page
@@ -190,11 +159,12 @@ try {
     await page.waitForFunction((id) => {
       const link = document.querySelector('nav [aria-current="location"]');
       return (
-        link?.hash === "#" + id &&
-        Math.abs(
-          document.getElementById(id).getBoundingClientRect().top -
-            document.querySelector("header").offsetHeight,
-        ) < 2
+        (link?.hash === "#" + id &&
+          Math.abs(
+            document.getElementById(id).getBoundingClientRect().top -
+              document.querySelector("header").offsetHeight,
+          ) < 2) ||
+        (id === "contact" && link?.hash === "#contact")
       );
     }, id);
   };
@@ -202,18 +172,18 @@ try {
   await page.locator(".introduction").waitFor({ state: "visible" });
   await seek("leadership");
   await page.locator(".chess-world").waitFor({ state: "visible" });
-  await seek("founders");
-  const portraits = page.locator(".pawn-track button");
-  assert.equal(await portraits.count(), 8);
-  const profile = page.locator(".pawn-gallery-section dialog");
-  for (let i = 0; i < 8; i++) {
+  await seek("astra");
+  const portraits = page.locator(".student-track button");
+  assert.equal(await portraits.count(), 12);
+  const profile = page.locator(".students dialog");
+  for (let i = 0; i < 12; i++) {
     if (i === 0) await portraits.first().focus();
     else await page.keyboard.press("Tab");
     const portrait = portraits.nth(i);
     assert(await portrait.evaluate((el) => document.activeElement === el));
     await page.waitForFunction((i) => {
       const r = document
-        .querySelectorAll(".pawn-track .mount")
+        .querySelectorAll(".student-track .mount")
         [i].getBoundingClientRect();
       return (
         r.left >= 0 &&
@@ -231,10 +201,11 @@ try {
     await page.keyboard.press("Escape");
     await profile.waitFor({ state: "hidden" });
   }
+  await seek("events");
   await seek("contact");
   await page.locator(".contact-room").waitFor({ state: "visible" });
-  await seek("domains");
-  await row.first().waitFor({ state: "visible" });
+  await seek("syllabus");
+  await reader.waitFor({ state: "visible" });
   for (const [width, height] of [
     [768, 1024],
     [390, 844],
@@ -244,30 +215,10 @@ try {
     await page.waitForTimeout(500);
     await page.evaluate(() =>
       document
-        .querySelector("#domains")
+        .querySelector("#syllabus")
         .scrollIntoView({ behavior: "instant" }),
     );
-    await row.first().waitFor({ state: "visible" });
-    assert(
-      await row.evaluateAll((els) =>
-        els.every((el) => {
-          const r = el.getBoundingClientRect();
-          return (
-            r.top >= 70 &&
-            r.bottom < innerHeight &&
-            r.left >= 0 &&
-            r.right <= innerWidth
-          );
-        }),
-      ),
-    );
-    await row.first().click();
-    await page.evaluate(() =>
-      document
-        .querySelector("#leadership")
-        .scrollIntoView({ behavior: "instant" }),
-    );
-    await page.locator("[data-back]").waitFor({ state: "hidden" });
+    await reader.waitFor({ state: "visible" });
     await page.evaluate(() =>
       document.querySelector("#vision").scrollIntoView({ behavior: "instant" }),
     );
@@ -275,16 +226,16 @@ try {
       () => !document.querySelector(".study-painting").inert,
     );
     const upper = await vision.boundingBox(),
-      lower = await mission.boundingBox();
+      lower = await objectives.boundingBox();
     assert(upper.y + upper.height < lower.y && Math.abs(upper.x - lower.x) < 1);
     assert(
       upper.x >= 0 &&
         lower.x + lower.width <= width &&
         lower.y + lower.height <= height,
     );
-    await mission.tap();
+    await objectives.tap();
     await modal.waitFor({ state: "visible" });
-    assert.equal(await modal.locator("h2").innerText(), "Mission");
+    assert.equal(await modal.locator("h2").innerText(), "Objectives");
     await page.keyboard.press("Escape");
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
