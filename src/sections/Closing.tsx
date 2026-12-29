@@ -1,54 +1,107 @@
-import { useRef, useState } from "react";
-import { events, type Photo } from "../data/events";
 import { centre, university, location, contact } from "../data/site";
 import "./closing.css";
-export function Events() {
-  const box = useRef<HTMLDialogElement>(null);
-  const [photo, show] = useState<Photo>();
+import { useLayoutEffect, useRef, useState } from "react";
+import { ArrowLeft } from "lucide-react";
+import albums from "virtual:event-albums";
+import type { Album, Photo } from "../data/events";
+
+const dateFormat = new Intl.DateTimeFormat("en-IN", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+
+function Photograph({
+  photo,
+  cover = false,
+}: {
+  photo: Photo;
+  cover?: boolean;
+}) {
   return (
-    <section id="events">
+    <img
+      src={photo.src}
+      srcSet={photo.srcSet}
+      sizes={cover ? "min(70vw, 270px)" : "min(82vw, 960px)"}
+      alt={photo.alt}
+      width={photo.width}
+      height={photo.height}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
+
+function Gallery({ album, back }: { album: Album; back: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useLayoutEffect(() => {
+    const box = ref.current!;
+    const opener = document.activeElement;
+    const y = window.scrollY;
+    box.showModal();
+    return () => {
+      box.close();
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
+      window.scrollTo({ top: y, behavior: "instant" });
+    };
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby="album-title"
+      onCancel={back}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) back();
+      }}
+    >
+      <div className="album-pages">
+        <div className="album-toolbar">
+          <button type="button" autoFocus onClick={back}>
+            <ArrowLeft size={18} aria-hidden />
+            Back
+          </button>
+          <time dateTime={album.date}>
+            {dateFormat.format(new Date(album.date))}
+          </time>
+        </div>
+        <h3 id="album-title">{album.title}</h3>
+        <p>{album.description}</p>
+        {[album.cover, ...album.gallery].map((photo) => (
+          <Photograph key={photo.src} photo={photo} />
+        ))}
+      </div>
+    </dialog>
+  );
+}
+
+export function Events() {
+  const [active, setActive] = useState<Album>();
+  return (
+    <section id="events" aria-labelledby="events-title">
       <div className="wrap">
         <span className="eyebrow">CIKS</span>
-        <h2>Events</h2>
-        {!events.length ? (
+        <h2 id="events-title">Events</h2>
+        {!albums.length ? (
           <p>Events will be listed here.</p>
         ) : (
-          <ol>
-            {events.map((e) => (
-              <li key={e.date + e.title}>
-                <time dateTime={e.date}>{e.date}</time>
-                <h3>{e.title}</h3>
-                <p>{e.description}</p>
-                <div className="photos">
-                  {[e.cover, ...e.gallery].map((pic) => (
-                    <button
-                      key={pic.src}
-                      aria-haspopup="dialog"
-                      onClick={() => {
-                        show(pic);
-                        box.current?.showModal();
-                      }}
-                    >
-                      <img
-                        src={import.meta.env.BASE_URL + pic.src}
-                        alt={pic.alt}
-                        loading="lazy"
-                      />
-                    </button>
-                  ))}
-                </div>
+          <ol className="album-stack">
+            {albums.map((album) => (
+              <li key={album.id}>
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={() => setActive(album)}
+                >
+                  <Photograph photo={album.cover} cover />
+                  <span>{album.title}</span>
+                  <time dateTime={album.date}>
+                    {dateFormat.format(new Date(album.date))}
+                  </time>
+                </button>
               </li>
             ))}
           </ol>
         )}
-        <dialog ref={box} aria-label="Event photograph">
-          <form method="dialog">
-            <button autoFocus>Close ×</button>
-          </form>
-          {photo && (
-            <img src={import.meta.env.BASE_URL + photo.src} alt={photo.alt} />
-          )}
-        </dialog>
+        {active && <Gallery album={active} back={() => setActive(undefined)} />}
       </div>
     </section>
   );

@@ -218,3 +218,11 @@ The A.S.T.R.Ā anchor to stage exit decreased from 5.09 to 3.16 units (37.9%). T
 Chromium 156 with software WebGL at 1280×800, 390×844 and 844×550 verified hit targets during approach and reverse travel, touch dialogs, full open spreads and page turns, pendulum reversal and the last portrait. Three browser-only event records across two years, including two in the same month, verified descending order, derived image paths and opening a secondary photograph with Enter. No test records ship. Real event photographs and physical device performance remain unverified.
 
 The smoke suite checks the frame centres and separation because hover and focus change their outer edges. It traverses all twelve display-only portraits and verifies the fixed heading. ESLint, TypeScript, both builds and both smoke runs passed at six widths from 320 to 1440px.
+
+## V20 event albums
+
+The repository has no approved event folders. The empty state remains in place. Use the [editing guide](MANUAL_EDITING_GUIDE.md) for folder maintenance.
+
+A separate production build at /CIKS_Website/ used eight temporary folders across two months with solid colour test images. Chromium 156 at 390px and 1280px verified newest-first order, horizontal scrolling without page overflow, keyboard and touch opening, vertical scrolling, image aspect ratios and numeric photo order. Back, outside click and Escape restored both scroll positions. Background scrolling was locked. The phone test used reduced motion. The build emitted original files and smaller WebP variants. Removing a photo or event updated discovery and a missing cover raised a validation error. No fixtures ship.
+
+ESLint, TypeScript, production and review builds, and both six-width smoke runs passed.

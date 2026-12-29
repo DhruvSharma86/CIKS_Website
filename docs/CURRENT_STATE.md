@@ -1,5 +1,5 @@
-# V19 review state
+# V20 review state
 
-Parul University precedes CIKS in the header and leads the Gurukul hero. One walkthrough connects About, the two study frames, the physical Syllabus book, five chess leaders and the A.S.T.R.Ā portrait hall with a fixed title, Vision and twelve display-only portraits. The newest-first event timeline and uninterrupted garden follow in ordinary document flow. Preserve the approved marks, study, chessboard and book geometry. Other review artwork stays behind the mode guard in src/main.tsx.
+Parul University precedes CIKS in the header and leads the Gurukul hero. One walkthrough connects About, the two study frames, the physical Syllabus book, five chess leaders and the A.S.T.R.Ā portrait hall with a fixed title, Vision and twelve display-only portraits. The newest-first horizontal event albums and uninterrupted garden follow in ordinary document flow. Preserve the approved marks, study, chessboard and book geometry. Other review artwork stays behind the mode guard in src/main.tsx.
 
 The V17 brief supersedes earlier domain, founder and transition specifications. Earlier phase entries are historical. See [content](CONTENT_REGISTER.md) for outstanding approvals, [validation](VALIDATION.md) for limitations and [handoff](AI_HANDOFF.md) for next steps. No release authorized.
