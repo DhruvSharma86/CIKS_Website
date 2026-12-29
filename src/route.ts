@@ -8,42 +8,6 @@ function ease(t: number, a: number, b: number) {
   return u * u * (3 - 2 * u);
 }
 
-// Project a pair of adjoining walls around their shared vertical edge.
-// The nearer lintel leaves the field of view before the stone arcade.
-function passage(root: HTMLElement) {
-  const shell = root.querySelector<HTMLElement>(".crossing")!;
-  const wood = shell.querySelector<HTMLElement>(".timber-plane")!;
-  const stone = shell.querySelector<HTMLElement>(".arc-plane")!;
-  return (
-    out: HTMLElement,
-    into: HTMLElement,
-    progress: number,
-    width: number,
-    index: number,
-  ) => {
-    const yaw = ease(progress, 0, 0.52);
-    const depth = ease(progress, 0.32, 1);
-    const edge = (1 - yaw) * width;
-    const lens = Math.max(width * 1.18, 700);
-    const turn = (x: number, angle: number) =>
-      `translate3d(${x}px,0,0) perspective(${lens}px) rotateY(${angle}deg)`;
-    out.style.transformOrigin = "right center";
-    out.style.transform = turn(edge - width, yaw * 32);
-    into.style.transformOrigin = "left center";
-    shell.style.transform = into.style.transform = turn(
-      edge - 1 + depth,
-      -32 * (1 - yaw),
-    );
-    shell.dataset.crossing = String(index);
-    const near = 1 / Math.max(0.36, 1 - depth * 1.43);
-    const far = 1 / Math.max(0.19, 1 - depth * 0.81);
-    wood.hidden = near > 2.12;
-    stone.hidden = far > 4.5;
-    wood.style.transform = `scale(${near})`;
-    stone.style.transform = `scale(${far})`;
-  };
-}
-
 function board(section: HTMLElement) {
   const world = section.querySelector<HTMLElement>(".chess-world")!;
   const intro = section.querySelector<HTMLElement>(".chess-intro-overlay")!;
@@ -115,43 +79,61 @@ export function rooms(root: HTMLElement, signal: AbortSignal) {
   const sections = [
     find(".reading-room"),
     find(".chess-section"),
-    find(".pawn-gallery-section"),
-    find(".contact-room"),
+    find(".students"),
   ];
   const intro = find(".introduction");
-  const rail = (["about", "leadership", "founders", "contact"] as const).map(
-    (id) => {
-      const content = find("#" + id);
-      const anchor = document.createElement("div");
-      anchor.className = "route-stop";
-      anchor.style.top = `calc(var(--travel) * ${path[id] / path.end})`;
-      content.removeAttribute("id");
-      anchor.id = id;
-      root.append(anchor);
-      return { content, anchor };
-    },
-  );
-  const crossing = find(".crossing");
-  const cross = passage(root);
+  const rail = (["about", "leadership", "astra"] as const).map((id) => {
+    const content = find("#" + id);
+    const anchor = document.createElement("div");
+    anchor.className = "route-stop";
+    anchor.style.top = `calc(var(--travel) * ${path[id] / path.end})`;
+    content.removeAttribute("id");
+    anchor.id = id;
+    root.append(anchor);
+    return { content, anchor };
+  });
+  const drape = find(".drape");
   const chess = board(sections[1]);
-  const contact = find(".contact-room .wrap");
-  const wall = find(".gallery-wall");
-  const track = find(".pawn-track");
-  const entrances = [path.toBoard, path.toWall, path.toContact];
+  const track = find(".carriage");
   const pictures = Array.from(track.querySelectorAll("button"));
   let width = 0,
     height = 0,
-    range = 0;
+    spacing = 0,
+    position = 0;
+  // A shared moving support excites equal-length pendulums. Integrate
+  // the damped small-angle equation in seconds with bounded substeps.
+  let angle = 0,
+    omega = 0,
+    last = 0,
+    frame = 0,
+    velocity = 0,
+    delta = 0;
+  function swing(now: number) {
+    const dt = Math.max(0.008, Math.min(0.05, (now - last) / 1000));
+    last = now;
+    const speed = clamp(0.5 + delta / (height * dt * 8)) * 2 - 1;
+    omega += (speed - velocity) * 0.88;
+    velocity = speed;
+    delta = 0;
+    const n = Math.ceil(dt * 120);
+    for (let i = 0; i < n; i++) {
+      omega -= ((42 * angle + 4.2 * omega) * dt) / n;
+      angle += (omega * dt) / n;
+    }
+    frame =
+      Math.abs(angle) + Math.abs(omega) + Math.abs(speed) > 0.001
+        ? requestAnimationFrame(swing)
+        : 0;
+    track.style.setProperty(
+      "--swing",
+      (frame ? 0.12 * Math.tanh(angle / 0.12) : 0) + "rad",
+    );
+  }
   function resize(w: number, h: number) {
     width = w;
     height = h;
-    const bay = Math.min(h * 0.54, w * 0.85, 470);
-    const offset = w * 0.5;
-    // Even the end portraits have room to sit inside the viewport.
-    const base = offset - bay / 2;
-    range = (pictures.length - 1) * bay;
-    wall.style.setProperty("--bay", bay + "px");
-    wall.style.setProperty("--margin", base + "px");
+    spacing = Math.min(w * 0.8, h * 0.55, 450);
+    track.style.setProperty("--bay", spacing + "px");
   }
   track.addEventListener(
     "focusin",
@@ -159,8 +141,8 @@ export function rooms(root: HTMLElement, signal: AbortSignal) {
       const i = pictures.indexOf(event.target as HTMLButtonElement);
       if (i === -1) return;
       const r = pictures[i].closest(".mount")!.getBoundingClientRect();
-      if (r.left >= 0 && r.right <= width) return;
-      const t = mix(...path.traverse, i / (pictures.length - 1));
+      if (r.left >= width * 0.1 && r.right <= width * 0.9) return;
+      const t = mix(...path.traverse, (i + 1) / pictures.length);
       const stage = find(".facade");
       const start =
         root.getBoundingClientRect().top +
@@ -177,54 +159,56 @@ export function rooms(root: HTMLElement, signal: AbortSignal) {
     const v = ease(t, 0.91, 1.08) * (1 - ease(t, 1.45, 1.65));
     if (intro.hidden !== (v === 0)) intro.hidden = v === 0;
     intro.style.opacity = String(v);
-    const active = entrances.findIndex(([, end]) => t < end);
-    const current = active < 0 ? sections.length - 1 : active;
-    const passing = active >= 0 && t >= entrances[active][0];
-    if (crossing.hidden !== !passing) crossing.hidden = !passing;
+
+    const curtain = (range: readonly [number, number]) => {
+      const u = (t - range[0]) / (range[1] - range[0]);
+      return ease(u, 0, 0.46) - ease(u, 0.54, 1);
+    };
+    const current =
+      t < (path.toBoard[0] + path.toBoard[1]) / 2
+        ? 0
+        : t < (path.toWall[0] + path.toWall[1]) / 2
+          ? 1
+          : 2;
+    const closure = curtain(path.toBoard) + curtain(path.toWall);
+    const amount = mix(current === 2 ? 0.17 : 0, 1, closure);
+    drape.hidden = amount === 0;
+    drape.style.setProperty("--gather", String(amount));
     for (const [i, el] of sections.entries()) {
-      const visible = i === current || (passing && i === current + 1);
-      const visibility = visible ? "visible" : "hidden";
-      if (el.style.visibility !== visibility) el.style.visibility = visibility;
-      if (el.inert !== (!visible || passing)) el.inert = !visible || passing;
-      if (!visible) continue;
-      if (!passing) el.style.transform = "";
+      el.style.visibility = i === current ? "visible" : "hidden";
+      el.inert = i !== current || closure > 0.25;
     }
-    if (current === 1 || (current === 0 && passing)) chess(t, width, height);
-    if (current >= 2) {
-      contact.style.transform = `translateY(${(1 - ease(t, 19.61, 19.97)) * 95}vh)`;
+    if (current === 1) chess(t, width, height);
+    const progress = clamp(
+      (t - path.traverse[0]) / (path.traverse[1] - path.traverse[0]),
+    );
+    const next = -spacing * pictures.length * progress;
+    if (current === 2) {
+      if (Math.abs(next - position) < spacing * 2) {
+        delta += next - position;
+        if (delta && !frame) {
+          last = performance.now();
+          frame = requestAnimationFrame(swing);
+        }
+      }
+      track.style.transform = `translate3d(${next}px,0,0)`;
     }
-    if (current === 2 || (current === 1 && passing)) {
-      const x = clamp(
-        (t - path.traverse[0]) / (path.traverse[1] - path.traverse[0]),
-      );
-      wall.style.transform = `translate3d(${-x * range}px,0,0)`;
-    }
-    if (passing) {
-      const [start, end] = entrances[current];
-      cross(
-        sections[current],
-        sections[current + 1],
-        (t - start) / (end - start),
-        width,
-        current,
-      );
-    }
+    position = next;
   }
   function dispose() {
-    root
-      .querySelector<HTMLDialogElement>(".pawn-gallery-section dialog")
-      ?.close();
+    root.querySelector<HTMLDialogElement>(".students dialog")?.close();
     for (const { content, anchor } of rail) {
       content.id = anchor.id;
       anchor.remove();
     }
     intro.hidden = false;
     intro.style.opacity = "";
-    contact.style.transform = "";
+    cancelAnimationFrame(frame);
+    track.removeAttribute("style");
     for (const el of [
       ...sections,
       ...root.querySelectorAll<HTMLElement>(
-        ".chess-section [style]:not(.chess-marker),.gallery-wall",
+        ".chess-section [style]:not(.chess-marker)",
       ),
     ]) {
       el.removeAttribute("style");

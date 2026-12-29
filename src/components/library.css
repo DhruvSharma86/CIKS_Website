@@ -47,33 +47,14 @@
 .guided #vision {
   top: calc(var(--travel) * var(--intro));
 }
-.guided #domains {
-  top: calc(var(--travel) * var(--index));
+.guided #syllabus {
+  top: calc(var(--travel) * var(--syllabus));
 }
 .passage [hidden] {
   display: none !important;
 }
 .passage #vision {
   pointer-events: auto;
-}
-.guided .index-actions button {
-  position: absolute;
-  top: calc(
-    50% + var(--unit) * 0.688 * ((183 + var(--row) * 151) / 1200 - 0.5)
-  );
-  left: calc(50% + var(--unit) * (var(--side) * 0.258 - 0.218));
-  width: calc(var(--unit) * 0.436);
-  height: calc(var(--unit) * 0.0865);
-  cursor: pointer;
-  background: none;
-  border: none;
-}
-.index-actions button:hover {
-  background: #a05d171c;
-}
-.index-actions button:focus-visible {
-  outline: 2px solid #9b5328;
-  outline-offset: -2px;
 }
 .book-actions {
   position: absolute;
@@ -257,7 +238,7 @@
 }
 .wall-frame b {
   font:
-    600 62px/1 "Cormorant Garamond",
+    600 45px/1 "Cormorant Garamond",
     serif;
 }
 .wall-frame em {
@@ -384,4 +365,24 @@ html:has(.facade dialog[open]) {
   min-height: 44px;
   display: grid;
   place-items: center;
+}
+
+.passage ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+  line-height: 1.7;
+}
+.facade dialog {
+  max-height: 85svh;
+  overflow: auto;
+}
+.copy .eyebrow {
+  font: 600 clamp(18px, 2.3vw, 38px)/1.1 var(--font-serif);
+  letter-spacing: 0.045em;
+}
+.copy h1 small {
+  display: inline;
+  font-size: 0.43em;
+  letter-spacing: 0;
+  color: #753511;
 }

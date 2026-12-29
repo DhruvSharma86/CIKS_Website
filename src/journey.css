@@ -18,11 +18,7 @@
     0 0 0 18px #d29b4e;
   background: var(--courtyard) center 75% / cover;
 }
-#astra {
-  background:
-    radial-gradient(ellipse at 25% 40%, #9b4821, transparent 60%), #4b2113;
-  border-block: 14px ridge #97612e;
-}
+
 .screen {
   position: absolute;
   inset: 0 68% 0 0;
@@ -34,7 +30,6 @@
   opacity: 0.3;
   mask-image: linear-gradient(90deg, black, transparent);
 }
-/* V9 FoundingPawnGallery styles live in src/components/chess.css */
 #contact {
   position: relative;
   isolation: isolate;
@@ -62,9 +57,6 @@
   .arcade i {
     width: 90%;
   }
-  .domains {
-    gap: 36px;
-  }
 }
 :root {
   --paper-texture: url(./materials/plaster.webp);
@@ -89,70 +81,3 @@
     var(--color-ivory);
 }
 /* V9 unified Knowledge Book spans full stage width (src/components/book.css) */
-.domains {
-  gap: var(--chapter-space) 4%;
-}
-.domains li {
-  position: relative;
-  border-top: 1px solid #b89967;
-  padding-top: 25px;
-  overflow-wrap: anywhere;
-}
-.domains h3 {
-  font-size: clamp(28px, 2.45vw, 40px);
-  margin: 12px 0;
-}
-.domains strong {
-  font-size: 15px;
-  color: #793711;
-  font-weight: 600;
-}
-.folio-number {
-  font: 600 26px/1 var(--font-serif);
-  color: #883210;
-}
-.study {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--grain) center/100% 100% no-repeat;
-}
-.director {
-  margin-inline: 61% 5%;
-  text-shadow: 0 2px 4px #210c02;
-}
-.director .eyebrow {
-  color: #f9ce90;
-}
-.director h2 {
-  font-size: clamp(36px, 4vw, 72px);
-}
-.director h3 {
-  color: #f3d69d;
-  margin-bottom: 0;
-}
-.director p {
-  margin-top: 0.4em;
-}
-.director-name {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-}
-.director-name .portrait {
-  width: 25%;
-  margin: 14px 0 0;
-  background: transparent;
-  border: 0;
-}
-@media (max-width: 800px) {
-  .study {
-    height: 84vw;
-    background-size: 150% 100%;
-    background-position: left;
-    mask-image: linear-gradient(black 80%, transparent);
-  }
-  .director {
-    margin: 0;
-  }
-}

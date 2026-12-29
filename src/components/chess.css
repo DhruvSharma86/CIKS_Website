@@ -1,4 +1,4 @@
-/* V9 Chaturaṅga-inspired Chessboard Leadership & Eight Founding Pawns */
+/* Chessboard leadership */
 
 .chess-section {
   position: relative;
@@ -296,7 +296,7 @@ article.chess-profile::before {
   display: none;
 }
 
-/* V11 Reusable 3:4 Heritage Portrait Frame (all 5 leadership pieces + 8 founding pawns) */
+/* V11 Reusable 3:4 Heritage Portrait Frame (leadership and students) */
 .portrait-frame-3x4 {
   width: 100%;
   aspect-ratio: 3 / 4;
@@ -313,7 +313,7 @@ article.chess-profile::before {
   width: clamp(140px, 15.5vw, 198px);
 }
 
-.portrait-frame-3x4.is-pawn {
+.portrait-frame-3x4.is-student {
   width: 100%;
 }
 

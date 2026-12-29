@@ -1,10 +1,10 @@
 import { ZoomIn } from "lucide-react";
-import type { CSSProperties } from "react";
+
 import { library, study } from "../data/animation";
-import { domains } from "../data/domains";
+
 import { Leadership } from "../sections/Leadership";
-import { Passage } from "./Passage";
-import { centre, university, location, draft, contact } from "../data/site";
+
+import { vision, objectives, draft } from "../data/site";
 import "./library.css";
 import "./passage.css";
 
@@ -15,23 +15,22 @@ export function LibraryStage() {
         <section id="vision">
           {study.frames.map(({ id, title }) => (
             <div key={id} data-copy={id}>
-              <small>Draft for review</small>
               <h2>{title}</h2>
-              <p>{draft[id]}</p>
+              {id === "vision" ? (
+                <p>{vision}</p>
+              ) : (
+                <ol>
+                  {objectives.map((o) => (
+                    <li key={o}>{o}</li>
+                  ))}
+                </ol>
+              )}
             </div>
           ))}
         </section>
-        <section id="domains">
-          <h2>Indian Knowledge Domains</h2>
-          <ol>
-            {domains.map((d) => (
-              <li key={d.name}>
-                <h3>{d.name}</h3>
-                <strong>{d.field}</strong>
-                <p>{d.description}</p>
-              </li>
-            ))}
-          </ol>
+        <section id="syllabus">
+          <h2>Syllabus</h2>
+          <p>Content pending.</p>
         </section>
       </div>
       <div className="facade">
@@ -88,18 +87,6 @@ export function LibraryStage() {
             </div>
             <div className="masonry" />
           </div>
-          <div className="index-actions" hidden>
-            {domains.map((d, i) => (
-              <button
-                key={d.name}
-                data-domain={i}
-                aria-label={d.name + " — " + d.field}
-                style={
-                  { "--row": i % 6, "--side": i < 6 ? -1 : 1 } as CSSProperties
-                }
-              />
-            ))}
-          </div>
           <div className="book-actions" hidden>
             <button
               data-reader
@@ -108,7 +95,6 @@ export function LibraryStage() {
             >
               <ZoomIn size={20} aria-hidden="true" />
             </button>
-            <button data-back>← Index</button>
           </div>
         </div>
         <dialog aria-label="Knowledge Book">
@@ -118,27 +104,10 @@ export function LibraryStage() {
           <div />
         </dialog>
         <Leadership />
-        <section id="contact" className="contact-room">
-          <div className="contact-view">
-            <div className="arcade" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className="wrap split">
-              <div>
-                <span className="eyebrow">Contact</span>
-                <h2>{centre}</h2>
-              </div>
-              <div>
-                <h3>{university}</h3>
-                <p>{location}</p>
-                <p>{contact}</p>
-              </div>
-            </div>
-          </div>
-        </section>
-        <Passage />
+        <div className="drape" aria-hidden="true">
+          <i />
+          <i />
+        </div>
       </div>
     </div>
   );

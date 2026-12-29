@@ -120,8 +120,7 @@
 .lintel.stone {
   background: var(--gate-art) center bottom / 100% auto;
 }
-.contact-room .arcade,
-.guided .contact-room .contact-view .arcade {
+.contact-room .arcade {
   background: var(--garden-art) center/cover;
 }
 .contact-room .wrap {

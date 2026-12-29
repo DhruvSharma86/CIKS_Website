@@ -47,17 +47,10 @@ export async function createScene(
     );
     renderer.setSize(w, h, false);
   }
-  function draw(t: number, chapter: number, selected: number) {
+  function draw(t: number, chapter: number) {
     const open = ease(library.open, t) * (1 - ease(library.close, t));
     const view = pose(t);
-    const key = [
-      view.pan,
-      view.move,
-      view.entry,
-      open,
-      chapter,
-      selected,
-    ].join();
+    const key = [view.pan, view.move, view.entry, open, chapter].join();
     if (key === last) return;
     last = key;
     const cameraKey = [view.pan, view.move, view.entry, open].join();
@@ -66,7 +59,7 @@ export async function createScene(
       table.render(renderer, camera);
       lastCamera = cameraKey;
     }
-    book(open, chapter, selected);
+    book(open, chapter);
     renderer.render(scene, camera);
   }
   function dispose() {

@@ -348,16 +348,7 @@
   border: 1px solid #aa8860;
   width: min(79%, 1130px);
 }
-#astra {
-  background:
-    linear-gradient(112deg, #291209cf, #53240b99),
-    url(./materials/teak.webp) center/300px;
-}
-#astra .wrap {
-  background: #361e12e8;
-  padding: 4%;
-  border: 6px ridge #99643c;
-}
+
 @media (max-width: 740px) {
   #contact .wrap {
     width: 87%;
@@ -365,9 +356,6 @@
   }
   #contact h2 {
     font-size: 36px;
-  }
-  #astra .wrap {
-    padding: 10% 6%;
   }
 }
 /* Continue the floor, side walls and beam ceiling beyond the far wall. */
@@ -437,11 +425,7 @@
     top: 0;
   }
 }
-#astra {
-  background:
-    linear-gradient(110deg, #2a1308aa, #512713cc),
-    url(./materials/teak.webp) left 24%/660px auto;
-}
+
 #staff {
   border-top: 1px solid #bb9870;
 }
@@ -450,26 +434,7 @@
   isolation: isolate;
   background-color: #ae937b;
 }
-#astra .screen {
-  opacity: 0.85;
-  inset: 0 auto 0 0;
-  width: 38%;
-  background:
-    linear-gradient(90deg, #34160066, transparent),
-    url(./jali.svg) center/44px,
-    #432111;
-  mask-image: none;
-  border-right: 10px ridge #71462e;
-  box-shadow: 10px 0 35px #25100199;
-  z-index: 1;
-}
-#astra .wrap {
-  position: relative;
-  z-index: 2;
-}
-#founders {
-  overflow: clip;
-}
+
 .shade,
 .door i {
   position: absolute;

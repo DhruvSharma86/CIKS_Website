@@ -1,6 +1,6 @@
 # Frontend architecture
 
-The MVP uses React 19, TypeScript, Vite 7, Tailwind CSS 4, Lucide React, GSAP ScrollTrigger and native CSS. See the [README](../README.md) for commands. The static entry uses client rendering with a minimal noscript identity. Prerendering and CI remain proposals. The server must serve the built directory at the configured base with appropriate static MIME types. No routing rewrites or runtime API are required.
+The MVP uses React 19, TypeScript, Vite 7, Tailwind CSS 4, Lucide React, Three.js, GSAP ScrollTrigger and native CSS. See the [README](../README.md) for commands. The static entry uses client rendering with a minimal noscript identity. The repository includes a Pages workflow for main. The server must serve the built directory at the configured base with appropriate static MIME types. No routing rewrites or runtime API are required.
 
 The header owns scroll tracking and disclosure state. Page sections share typed data, headings and profile rendering. CSS handles finite ambient motion with offscreen suspension and reduced-motion support. GSAP matchMedia reverts scroll effects on cleanup and preference changes. The following design rationale and directory plan date from Phase 00.
 
@@ -52,6 +52,6 @@ CIKS_Website/
 
 ## Walkthrough
 
-The About section leads to a single sticky stage. A GSAP timeline drives the approach, two outer hinges, crossing and arrival from native scroll. Each depth plane projects relative to one camera position. Planes drop out when they pass the viewer. The same HTML exhibit remains mounted throughout. The Vision fragment targets the stationary reading interval. Without motion enhancement the exhibit sits directly in normal flow. The column bays share the hall timeline during the turn. See [camera reference](ANIMATION_ARCHITECTURE.md).
+src/sections/Page.tsx composes the walkthrough with normal-flow Events and Contact. See the [motion reference](ANIMATION_ARCHITECTURE.md) for rendering and lifecycle details.
 
 Keep the facade opening centered and align the door pair with the cutout. The visible opening occupies x 1200–1600 and y 120–820 in a 2800 × 1000 elevation. Match any replacement to those coordinates. Verify desktop and phone views, including reverse scrolling, before changing the camera or artwork.

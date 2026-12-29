@@ -45,23 +45,6 @@ export type ChessLeaderRecord = {
   camera: CameraTarget;
 };
 
-export type FoundingPawnRecord = {
-  id: string;
-  slot: number;
-  name: string;
-  designation: string;
-  /**
-   * Portrait path relative to public/.
-   * Example: "images/portraits/founders/founder-01.webp"
-   */
-  portrait: string;
-  portraitAlt: string;
-  objectPosition: string;
-  placeholder: string;
-  quote?: string;
-  bio?: string;
-};
-
 export const chessScene = {
   establish: { x: 50, y: 52, scale: 1.0 } satisfies CameraTarget,
   pawnsOverview: { x: 50, y: 58, scale: 1.12 } satisfies CameraTarget,
@@ -160,19 +143,4 @@ export const chessLeadership: ChessLeaderRecord[] = [
     anchor: { x: 41.2, y: 59.5 },
     camera: { x: 41.2, y: 59.5, scale: 1.85 },
   },
-];
-
-/**
- * Official count: EXACTLY EIGHT founding A.S.T.R.Ā representatives.
- * Drop approved images at public/images/portraits/founders/founder-01.webp .. founder-08.webp
- */
-export const foundingPawns: FoundingPawnRecord[] = [
-  { id: "pawn-01", slot: 1, name: "Founding Member 01", designation: "A.S.T.R.Ā · Pending", portrait: "", portraitAlt: "Founding Member 01", objectPosition: "50% 20%", placeholder: "Founder 01" },
-  { id: "pawn-02", slot: 2, name: "Founding Member 02", designation: "A.S.T.R.Ā · Pending", portrait: "", portraitAlt: "Founding Member 02", objectPosition: "50% 20%", placeholder: "Founder 02" },
-  { id: "pawn-03", slot: 3, name: "Founding Member 03", designation: "A.S.T.R.Ā · Pending", portrait: "", portraitAlt: "Founding Member 03", objectPosition: "50% 20%", placeholder: "Founder 03" },
-  { id: "pawn-04", slot: 4, name: "Founding Member 04", designation: "A.S.T.R.Ā · Pending", portrait: "", portraitAlt: "Founding Member 04", objectPosition: "50% 20%", placeholder: "Founder 04" },
-  { id: "pawn-05", slot: 5, name: "Founding Member 05", designation: "A.S.T.R.Ā · Pending", portrait: "", portraitAlt: "Founding Member 05", objectPosition: "50% 20%", placeholder: "Founder 05" },
-  { id: "pawn-06", slot: 6, name: "Founding Member 06", designation: "A.S.T.R.Ā · Pending", portrait: "", portraitAlt: "Founding Member 06", objectPosition: "50% 20%", placeholder: "Founder 06" },
-  { id: "pawn-07", slot: 7, name: "Founding Member 07", designation: "A.S.T.R.Ā · Pending", portrait: "", portraitAlt: "Founding Member 07", objectPosition: "50% 20%", placeholder: "Founder 07" },
-  { id: "pawn-08", slot: 8, name: "Founding Member 08", designation: "A.S.T.R.Ā · Pending", portrait: "", portraitAlt: "Founding Member 08", objectPosition: "50% 20%", placeholder: "Founder 08" },
 ];

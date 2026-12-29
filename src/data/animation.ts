@@ -1,7 +1,7 @@
 // Native scroll route, in route units except for explicit seconds.
 export const library = {
-  travel: 2070,
-  mobileTravel: 2180,
+  travel: 1270,
+  mobileTravel: 1320,
   end: 20,
   about: 1.24,
   doors: [0.12, 0.55],
@@ -11,19 +11,16 @@ export const library = {
   leaveWall: [2.57, 2.96],
   approach: [2.67, 3.59],
   open: [3.69, 4.07],
-  domains: 4.46,
+  syllabus: 4.46,
   close: [4.86, 5.23],
   withdraw: [5.23, 6.04],
-  toBoard: [6.16, 8.15],
+  toBoard: [6.04, 8.15],
   leadership: 8.38,
   leaders: 8.7,
   leaderStep: 0.92,
-  toWall: [13.65, 15.42],
-  founders: 15.56,
-  traverse: [15.72, 18.42],
-  toContact: [18.62, 19.95],
-  contact: 20,
-  chapterSeconds: 0.78,
+  toWall: [13.65, 14.66],
+  astra: 14.91,
+  traverse: [15.35, 19.94],
   subdivisions: 80,
   pixelRatio: 1.65,
 } as const;
@@ -38,7 +35,7 @@ export const study = {
   frameHeight: 159,
   frames: [
     { id: "vision", title: "Vision", y: 237 },
-    { id: "mission", title: "Mission", y: 439 },
+    { id: "objectives", title: "Objectives", y: 439 },
   ],
 } as const;
 export const environment = {

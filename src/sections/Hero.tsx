@@ -54,7 +54,7 @@ export function Hero() {
           <br />
           {titleLines[1]}
           <br />
-          <em>{titleLines[2]}</em>
+          <em>{titleLines[2]}</em> <small>(CIKS)</small>
         </h1>
         <p>{motto}</p>
         <div className="actions">

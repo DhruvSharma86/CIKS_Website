@@ -1,5 +1,13 @@
 # Content register
 
+## V17 sources and outstanding inputs
+
+- The owner supplied IKS Proposal.docx.pdf, pages 2–3. Only the Vision and seven Objectives are transcribed into src/data/site.ts. Retain original wording including PCIKS. Keep the proposal private.
+- The owner supplied Instagram and LinkedIn destinations in the V17 brief. No verified public CIKS email was identified.
+- Pending university review and input include the introduction, syllabus, leadership details and portraits, A.S.T.R.Ā Vision, twelve representative profiles and photographs, event records, image permissions and official email. Preserve verified fields. Use [editing instructions](MANUAL_EDITING_GUIDE.md) when material arrives.
+
+## Historical intake and review notes
+
 The project owner supplied the following facts. Publication approval and named institutional reviewers remain pending. Review roles below are proposals.
 
 - Centre for Indian Knowledge Systems (CIKS), Parul University, Vadodara, Gujarat, India.

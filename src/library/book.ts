@@ -117,7 +117,7 @@ export function buildBook(scene: T.Scene, art: Materials) {
     parent.add(face);
     return face;
   }
-  const left = section(front, 1, print(art, "indexLeft"));
+  const left = section(front, 1, print(art, "title"));
   const detail = section(bindingRoot, -1, print(art, "detail"));
   const cover = new T.Mesh(
     new T.PlaneGeometry(boardWidth, 0.72),
@@ -129,28 +129,13 @@ export function buildBook(scene: T.Scene, art: Materials) {
   shadow(scene, 0.56, 0.755, 0.285, 0.0007, 0.012);
   const movingShadow = shadow(scene, 0.55, 0.755, 0, 0.0009, 0.012);
   // Carry the turning sheet's moving shadow onto the inside board now
-  // that the left index is printed here instead of on a second leaf.
+  // that the left title is printed here instead of on a second leaf.
   const uv = left.geometry.getAttribute("uv");
   const tint = new T.BufferAttribute(new Float32Array(uv.count * 3), 3);
   left.geometry.setAttribute("color", tint);
   left.material.vertexColors = true;
-  const leaf = sheet(
-    bindingRoot,
-    print(art, "indexRight"),
-    print(art, "chapter"),
-  );
-  let printed = 0;
-  return (open: number, chapter: number, selected: number) => {
-    if (printed !== selected) {
-      printed = selected;
-      const back = print(art, "chapter", selected);
-      back.repeat.x = -1;
-      back.offset.x = 1;
-      leaf.reverse.map?.dispose();
-      leaf.reverse.map = back;
-      detail.material.map?.dispose();
-      detail.material.map = print(art, "detail", selected);
-    }
+  const leaf = sheet(bindingRoot, print(art, "pending"), print(art, "chapter"));
+  return (open: number, chapter: number) => {
     front.rotation.z = open * Math.PI;
     const reach = Math.min(0, Math.cos(front.rotation.z));
     movingShadow.position.x = (reach * boardWidth) / 2 + 0.009;
