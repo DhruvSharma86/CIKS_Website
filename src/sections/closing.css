@@ -60,9 +60,8 @@
   min-height: 82svh;
   display: flex;
   align-items: center;
-  justify-content: space-evenly;
+  justify-content: flex-end;
   padding: 6svh 5%;
-  gap: 3vw;
 }
 #contact.contact-room .arcade {
   background:
@@ -84,10 +83,6 @@
   line-height: 1.02;
   margin: 12px 0 24px;
 }
-.fountain {
-  width: min(48%, 70svh);
-  align-self: end;
-}
 .social {
   display: flex;
   gap: 18px;
@@ -102,15 +97,10 @@
 }
 @media (max-width: 740px) {
   #contact.contact-room {
-    flex-direction: column-reverse;
-    padding: 4svh 4% 0;
-    gap: 0;
+    align-items: flex-start;
+    padding: 4svh 4%;
   }
   #contact.contact-room .wrap {
     width: 100%;
-  }
-  .fountain {
-    width: min(80%, 42vh);
-    align-self: center;
   }
 }

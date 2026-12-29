@@ -127,3 +127,7 @@ The new architectural elements use a hand-traced SVG arch aperture and layered C
 Reused the approved study and chessboard across both builds. Preserved source artwork, the Gurukul, university and centre marks, and review-only garden art. Curtains and rope use CSS and SVG. The fountain is drawn in canvas. No proposal, photographs or external media added. Moved the empty portrait directory marker to public/images/portraits/students/.
 
 Removed unused Architecture, DirectorChamber, DirectorPortrait, FoundingPawnGallery, Passage and Profile components and obsolete domains.ts and people.ts data after checking references. No dependency changes.
+
+## V18 portrait hall and garden
+
+src/art/portrait-hall.webp is a new AI-generated illustration of a sandstone and teak hall, encoded as WebP for the guided student background. It depicts an imagined space. Institutional review is pending. The library retains study.webp. Both header marks are the original files. Removed Fountain.tsx, its canvas loop and styles. No dedicated water image files existed. The garden retains its existing review and production layers.

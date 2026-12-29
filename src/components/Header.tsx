@@ -26,7 +26,7 @@ export function Header() {
           about: 0,
           vision: library.wall[0],
           syllabus: (library.approach[0] + library.approach[1]) / 2,
-          leadership: library.toBoard[0] + 0.55,
+          leadership: (library.toBoard[0] + library.toBoard[1]) / 2,
           astra: library.toWall[0] + 0.55,
         }[el.id];
         if (focus === undefined) return position;
@@ -80,19 +80,19 @@ export function Header() {
     >
       <div className="wrap flex items-center justify-between">
         <a href="#top" className="brand" onClick={() => setOpen(false)}>
-          {logos.centre ? (
-            <img src={import.meta.env.BASE_URL + logos.centre} alt="CIKS" />
+          {logos.university ? (
+            <img
+              src={import.meta.env.BASE_URL + logos.university}
+              alt={university}
+            />
           ) : (
-            <strong>CIKS</strong>
+            university
           )}
           <span>
-            {logos.university ? (
-              <img
-                src={import.meta.env.BASE_URL + logos.university}
-                alt={university}
-              />
+            {logos.centre ? (
+              <img src={import.meta.env.BASE_URL + logos.centre} alt="CIKS" />
             ) : (
-              university
+              <strong>CIKS</strong>
             )}
           </span>
         </a>
