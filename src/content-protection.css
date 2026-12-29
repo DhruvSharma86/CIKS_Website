@@ -1,0 +1,59 @@
+/* Client-side content protection utility.
+ * Blocks casual text selection, image dragging, and mobile long-press save callouts
+ * while keeping form inputs and editable regions fully usable.
+ */
+
+html,
+body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Explicitly preserve selection and context actions inside form controls */
+input,
+textarea,
+select,
+[contenteditable="true"],
+[contenteditable=""] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+/* Disable image/media dragging and mobile long-press save prompts */
+img,
+picture,
+svg,
+canvas {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Prevent direct pointer long-press on images while keeping parent links/buttons clickable */
+img {
+  pointer-events: none;
+}
+
+/* Protective wrapper for standalone images where direct interaction is undesirable */
+.protected-media {
+  position: relative;
+  display: inline-block;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.protected-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+}
