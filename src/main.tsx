@@ -1,6 +1,7 @@
 import { heroAsset, layers } from "./data/assets";
+import { startContentProtection } from "./contentProtection";
 import { startMotion } from "./motion";
-import { StrictMode, useLayoutEffect } from "react";
+import { StrictMode, useEffect, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/dm-sans/wght.css";
 import "@fontsource/cormorant-garamond/latin-600.css";
@@ -9,6 +10,7 @@ import "@fontsource/cormorant-garamond/latin-500-italic.css";
 import "./style.css";
 import "./journey.css";
 import "./palace.css";
+import "./content-protection.css";
 import { Header } from "./components/Header";
 import { Hero } from "./sections/Hero";
 import { Page, Footer } from "./sections/Page";
@@ -22,6 +24,7 @@ for (const [token, file] of Object.entries({
     "url(" + heroAsset(file) + ")",
   );
 function App() {
+  useEffect(startContentProtection, []);
   useLayoutEffect(startMotion, []);
   // The browser may resolve a URL fragment before the SPA creates its target.
   useLayoutEffect(() => {
