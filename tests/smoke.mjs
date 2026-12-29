@@ -156,11 +156,7 @@ try {
   assert.equal(await page.locator(".hero button").count(), 0);
   const guide = page.locator(".scroll-guide");
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-  await page.waitForFunction(
-    () => document.querySelector(".scroll-guide").hash === "#about",
-  );
-  await guide.click();
-  await page.waitForURL((url) => url.hash === "#about");
+  await page.waitForFunction(() => !document.querySelector(".scroll-guide"));
   await page.evaluate(() =>
     scrollTo({
       top: document.documentElement.scrollHeight,
@@ -168,7 +164,7 @@ try {
     }),
   );
   await page.waitForFunction(
-    () => document.querySelector(".scroll-guide").hash === "#top",
+    () => document.querySelector(".scroll-guide")?.hash === "#top",
   );
   await guide.click();
   await page.waitForFunction(() => scrollY === 0);
@@ -258,6 +254,7 @@ try {
   await page.locator(".introduction").waitFor({ state: "visible" });
   await seek("leadership");
   await page.locator(".chess-world").waitFor({ state: "visible" });
+  assert.equal(await guide.count(), 0);
   const boardY = await page.evaluate(() => scrollY);
   const pieces = page.locator(".chess-marker");
   assert.equal(await pieces.count(), 5);
@@ -276,6 +273,7 @@ try {
     0,
   );
   await seek("astra");
+  assert.equal(await guide.getAttribute("href"), "#events");
   const heading = page.locator("#students-title");
   assert.equal(await heading.innerText(), "A.S.T.R.Ā");
   const titleBox = await heading.boundingBox();

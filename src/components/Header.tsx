@@ -1,5 +1,5 @@
 import { library } from "../data/animation";
-import { chessLeadership } from "../data/chess";
+import albums from "virtual:event-albums";
 import { logos } from "../data/assets";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Menu, X } from "lucide-react";
@@ -9,21 +9,20 @@ export function Header() {
   const [active, setActive] = useState("");
   const button = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
-  const guide = useRef<HTMLAnchorElement>(null);
+  const destination =
+    active === "astra"
+      ? "events"
+      : active === "events"
+        ? "contact"
+        : active === "contact"
+          ? "top"
+          : null;
+  const albumHint = active === "events" && albums.length > 0;
   useEffect(() => {
-    const arrow = guide.current!;
     const bar = header.current!;
-    const stops: {
-      id: string;
-      label: string;
-      top: number;
-      detail?: boolean;
-    }[] = [];
     const positions: { id: string; top: number }[] = [];
     let lastActive = "",
-      lastGuide = "",
       atTop: boolean | undefined,
-      hasAlbums = false,
       limit = 0;
     function measure() {
       const passage = document.querySelector<HTMLElement>(".passage.guided");
@@ -43,10 +42,9 @@ export function Header() {
         leadership: (library.toBoard[0] + library.toBoard[1]) / 2,
         astra: (library.toWall[0] + library.toWall[1]) / 2,
       };
-      hasAlbums = !!document.querySelector(".album-stack");
       limit = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-      stops.length = positions.length = 0;
-      for (const [id, label] of Object.entries(nav)) {
+      positions.length = 0;
+      for (const id of Object.keys(nav)) {
         const target = document.getElementById(id);
         if (!target) continue;
         const top = Math.min(
@@ -60,20 +58,7 @@ export function Header() {
             ? start + unit * focus[id]
             : Math.min(limit, top - innerHeight * 0.16),
         });
-        stops.push({ id, label, top });
-        if (guided && id === "leadership")
-          chessLeadership.forEach((leader, i) =>
-            stops.push({
-              id,
-              label: leader.pieceLabel,
-              detail: true,
-              top:
-                start +
-                unit * (library.leaders + (i + 0.72) * library.leaderStep),
-            }),
-          );
       }
-      lastGuide = "";
       update();
     }
     function update() {
@@ -91,37 +76,6 @@ export function Header() {
         setActive(current);
         lastActive = current;
       }
-      const hint =
-        current === "leadership"
-          ? "Tap a piece to explore."
-          : current === "events" && hasAlbums
-            ? "Open an album"
-            : current === "contact" ||
-                current === "astra" ||
-                current === "events"
-              ? ""
-              : "Scroll to see the magic";
-      const next =
-        current === "contact"
-          ? undefined
-          : stops.find((stop) => stop.top > y + 5);
-      const key = current + (next ? next.id + next.top : "top");
-      if (key === lastGuide) return;
-      lastGuide = key;
-      arrow.classList.toggle("compact", !hint);
-      arrow.querySelector("span")!.textContent = hint;
-      arrow.setAttribute("href", "#" + (next?.id ?? "top"));
-      arrow.classList.toggle("to-top", !next);
-      arrow.setAttribute(
-        "aria-label",
-        hint
-          ? hint + " — Next: " + (next?.label ?? "top")
-          : next
-            ? "Scroll to " + next.label
-            : "Back to top",
-      );
-      if (next?.detail) arrow.dataset.stop = String(next.top);
-      else delete arrow.dataset.stop;
     }
     function close(e: Event) {
       if (!header.current?.contains(e.target as Node)) setOpen(false);
@@ -198,16 +152,25 @@ export function Header() {
           </nav>
         </div>
       </header>
-      <a
-        ref={guide}
-        className="scroll-guide"
-        href="#about"
-        aria-label="Scroll to see the magic"
-        hidden={open}
-      >
-        <span>Scroll to see the magic</span>
-        <ArrowDown size={20} aria-hidden="true" />
-      </a>
+      {destination && (
+        <a
+          className={`scroll-guide${destination === "top" ? " to-top" : ""}`}
+          href={"#" + destination}
+          aria-label={
+            destination === "top"
+              ? "Back to top"
+              : destination === "events"
+                ? "Scroll to Events"
+                : albumHint
+                  ? "Open an album — Next: Contact"
+                  : "Scroll to Contact"
+          }
+          hidden={open}
+        >
+          {albumHint && <span>Open an album</span>}
+          <ArrowDown size={20} aria-hidden="true" />
+        </a>
+      )}
     </>
   );
 }
