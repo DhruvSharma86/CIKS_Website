@@ -31,10 +31,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build production site
+      - name: Build review site
         env:
           VITE_BASE: /CIKS_Website/
-        run: npm run build
+        run: npm run build:review
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
