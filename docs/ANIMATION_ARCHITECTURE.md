@@ -20,4 +20,12 @@ src/library/room.ts pans horizontally at a fixed height before approaching the d
 
 ## Statement reader
 
-The native dialog in LibraryStage uses parchment.css only for statements. The rollers and paper reveal share a 780 ms easing curve. Close, Escape and outside clicks reverse all three animations from their current positions at 1.5× speed (520 ms for a fully open sheet). The native dialog stays open until the last animation finishes. The text stays full size and scrolls independently. camera.ts captures route time and page position before opening. Closing restores the saved position or the equivalent route time after resizing. Keep the compact syllabus layout and static reduced-motion text intact.
+The native dialog in [LibraryStage.tsx](../src/components/LibraryStage.tsx) uses [parchment.css](../src/components/parchment.css) only for Vision and Objectives statements. Real DOM `.scroll-roller-top` and `.scroll-roller-bottom` wooden rollers replace `::before`/`::after` pseudo-elements so both rollers always move reliably across browsers. One synchronized GSAP timeline (`scrollState.p`, `0 ↔ 1`, `720ms`, `power3.inOut`) in [camera.ts](../src/camera.ts) drives:
+
+- Upper roller downward and lower roller upward simultaneously to meet flush at the vertical centre.
+- Parchment `clip-path: inset(closedOffset 0)` connected to both rollers (text stays full size, never squashes, and scrolls independently inside `.reader-copy`).
+- Opposite wood-grain shifts on both rollers for realistic rolling motion.
+- Background blur (`::backdrop`) stays active until the rollers finish closing and `dialog.close()` executes.
+- Consistent dismissal via close button (`submit`), `Escape` (`cancel`), and outside click (`event.target === dialog`), reversing smoothly from the current position even mid-opening and regardless of internal `reader-copy.scrollTop`.
+- `camera.ts` captures route time, page scroll position, and container height (`wall`) before opening, restoring exact scroll position (or equivalent route time after resizing) without jumping.
+- Keeps keyboard `tabIndex`, the compact syllabus layout, and instant reduced-motion open/close intact.

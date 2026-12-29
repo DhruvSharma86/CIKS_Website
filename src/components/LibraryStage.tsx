@@ -102,12 +102,17 @@ export function LibraryStage() {
           </div>
         </div>
         <dialog aria-label="Knowledge Book">
+          <div className="scroll-roller scroll-roller-top" aria-hidden="true" />
           <div className="reader-sheet">
             <form method="dialog">
               <button autoFocus>Close ×</button>
             </form>
-            <div className="reader-copy" />
+            <div className="reader-copy" tabIndex={-1} />
           </div>
+          <div
+            className="scroll-roller scroll-roller-bottom"
+            aria-hidden="true"
+          />
         </dialog>
         <Leadership />
         <div className="drape" aria-hidden="true">

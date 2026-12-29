@@ -16,6 +16,12 @@ export function walkthrough() {
   if (!canvas.getContext("webgl2", { alpha: true, antialias: false })) return;
   const controls = get(".book-actions");
   const dialog = root.querySelector<HTMLDialogElement>(".facade > dialog")!;
+  const sheet = dialog.querySelector<HTMLElement>(".reader-sheet")!;
+  const copy = dialog.querySelector<HTMLElement>(".reader-copy")!;
+  const topRoller = dialog.querySelector<HTMLElement>(".scroll-roller-top")!;
+  const bottomRoller = dialog.querySelector<HTMLElement>(
+    ".scroll-roller-bottom",
+  )!;
   const painting = get(".study-painting");
   const clock = { time: 0 };
   const events = new AbortController(),
@@ -23,79 +29,133 @@ export function walkthrough() {
   let pendingVision = location.hash === "#vision";
   // Keep the wall pose stable through touch momentum and resize. Native
   // dialog handles focus containment, Escape and returning to the opener.
-  const copy = get(".reader-copy");
   let wall: { time: number; y: number; height: number } | undefined;
   let resizeTime: number | undefined;
-  let rollingUp = false;
-  function rollUp(event: Event) {
-    if (!wall) return;
-    event.preventDefault();
-    if (rollingUp) return;
-    // Reverse the sheet and both rollers from their current positions, even
-    // when dismissal interrupts the opening. Reduced motion has no animations.
-    const motion = dialog
-      .getAnimations({ subtree: true })
-      .filter(
-        (a) =>
-          a instanceof CSSAnimation &&
-          (a.animationName === "unroll" || a.animationName === "roll-out") &&
-          Number(a.currentTime) > 0,
-      );
-    if (!motion.length) {
+  const scrollState = { p: 0 };
+  let scrollTween: gsap.core.Tween | undefined;
+  let closing = false;
+  const SCROLL_DURATION = 0.72; // 720ms (within 600–800ms target)
+
+  const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function applyScrollFrame(p: number) {
+    if (!dialog.dataset.statement) return;
+    const sheetH = sheet.offsetHeight || window.innerHeight * 0.92;
+    const rodH = topRoller.offsetHeight || 28;
+    // Maximum travel from open position to flush meeting at vertical centre
+    const maxTravel = Math.max(0, sheetH / 2 - rodH / 2);
+    const closedOffset = (1 - p) * maxTravel;
+    sheet.style.clipPath = `inset(${closedOffset.toFixed(2)}px 0)`;
+    topRoller.style.transform = `translate3d(0, ${closedOffset.toFixed(2)}px, 0)`;
+    bottomRoller.style.transform = `translate3d(0, ${(-closedOffset).toFixed(2)}px, 0)`;
+    // Realistic opposite rolling wood-grain movement
+    const grainShift = p * 60;
+    topRoller.style.backgroundPositionY = `0, 0, 0, ${grainShift.toFixed(1)}%`;
+    bottomRoller.style.backgroundPositionY = `0, 0, 0, ${(-grainShift).toFixed(1)}%`;
+  }
+
+  function clearScrollStyles() {
+    sheet.style.removeProperty("clip-path");
+    topRoller.style.removeProperty("transform");
+    topRoller.style.removeProperty("background-position-y");
+    bottomRoller.style.removeProperty("transform");
+    bottomRoller.style.removeProperty("background-position-y");
+  }
+
+  function closeScroll(event?: Event) {
+    if (!dialog.open || !dialog.dataset.statement) return;
+    event?.preventDefault();
+    if (closing) return;
+    scrollTween?.kill();
+    if (prefersReducedMotion() || scrollState.p <= 0.001) {
+      scrollState.p = 0;
       dialog.close();
       return;
     }
-    rollingUp = true;
-    const current = wall;
-    for (const animation of motion) {
-      animation.playbackRate = -1.5;
-      animation.play();
-    }
-    void Promise.allSettled(motion.map((a) => a.finished)).then(() => {
-      rollingUp = false;
-      if (alive && wall === current) dialog.close();
+    closing = true;
+    const duration = Math.max(0.18, SCROLL_DURATION * scrollState.p);
+    scrollTween = gsap.to(scrollState, {
+      p: 0,
+      duration,
+      ease: "power3.inOut",
+      onUpdate: () => applyScrollFrame(scrollState.p),
+      onComplete: () => {
+        closing = false;
+        // Close dialog (removing backdrop blur) ONLY after both rollers meet at centre
+        if (alive && dialog.open) dialog.close();
+      },
     });
   }
-  dialog.addEventListener("cancel", rollUp, options);
-  dialog.addEventListener("submit", rollUp, options);
+
+  dialog.addEventListener("cancel", closeScroll, options);
+  dialog.addEventListener("submit", closeScroll, options);
   dialog.addEventListener(
     "click",
     (event) => {
-      if (event.target === dialog) rollUp(event);
+      if (event.target === dialog) closeScroll(event);
     },
     options,
   );
   dialog.addEventListener(
     "close",
     () => {
+      scrollTween?.kill();
+      closing = false;
+      clearScrollStyles();
       if (!wall || dialog.open) return;
       const { time, y, height } = wall;
       wall = undefined;
+      // Resize-safe restoration of exact scroll position and route camera time without jumping
       const trigger = route.scrollTrigger!;
       const top =
         height === root.offsetHeight
           ? y
           : trigger.start +
             ((trigger.end - trigger.start) * time) / library.end;
-      window.scrollTo({ top, behavior: "instant" });
+      if (Math.abs(window.scrollY - top) > 1) {
+        window.scrollTo({ top, behavior: "instant" });
+      }
       ScrollTrigger.update();
       paint();
     },
     options,
   );
+
   function read(source: HTMLElement, label: string, statement?: string) {
     if (dialog.open) return;
+    scrollTween?.kill();
+    closing = false;
     dialog.setAttribute("aria-label", label);
     if (statement) {
       dialog.dataset.statement = statement;
       wall = { time: clock.time, y: window.scrollY, height: root.offsetHeight };
-    } else delete dialog.dataset.statement;
+    } else {
+      delete dialog.dataset.statement;
+      clearScrollStyles();
+    }
     copy.tabIndex = statement ? 0 : -1;
     copy.replaceChildren(
       ...Array.from(source.children, (n) => n.cloneNode(true)),
     );
     dialog.showModal();
     dialog.scrollTop = copy.scrollTop = 0;
+
+    if (statement) {
+      if (prefersReducedMotion()) {
+        scrollState.p = 1;
+        applyScrollFrame(1);
+      } else {
+        scrollState.p = 0;
+        applyScrollFrame(0);
+        scrollTween = gsap.to(scrollState, {
+          p: 1,
+          duration: SCROLL_DURATION,
+          ease: "power3.inOut",
+          onUpdate: () => applyScrollFrame(scrollState.p),
+        });
+      }
+    }
   }
   function readStatement(frame: HTMLElement) {
     const id = frame.dataset.statement!;
@@ -296,6 +356,8 @@ export function walkthrough() {
   );
   function cleanup() {
     alive = false;
+    scrollTween?.kill();
+    clearScrollStyles();
     events.abort();
     journey.dispose();
     dialog.close();
