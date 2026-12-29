@@ -1,3 +1,4 @@
+import { readingHeight } from "./library/layout";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { library } from "./data/animation";
@@ -8,7 +9,7 @@ export function walkthrough() {
   const get = (s: string) => root.querySelector<HTMLElement>(s)!;
   const stage = get(".facade"),
     door = get(".exterior");
-  const canvas = root.querySelector("canvas")!;
+  const canvas = root.querySelector<HTMLCanvasElement>(".library-view")!;
   let world: Awaited<ReturnType<typeof createScene>> | undefined;
   let alive = true,
     visible = false;
@@ -27,6 +28,7 @@ export function walkthrough() {
   // Keep the wall pose stable through touch momentum and resize. Native
   // dialog handles focus containment, Escape and returning to the opener.
   let wallTime: number | undefined;
+  let resizeTime: number | undefined;
   dialog.addEventListener(
     "close",
     () => {
@@ -180,7 +182,7 @@ export function walkthrough() {
   root.style.setProperty("--index", String(library.domains / library.end));
   function paint() {
     if (!alive) return;
-    const t = wallTime ?? clock.time;
+    const t = wallTime ?? resizeTime ?? clock.time;
     const step = gsap.utils.clamp(
       0,
       1,
@@ -210,16 +212,18 @@ export function walkthrough() {
     }
   }
   function resize() {
+    if (!alive || !stage.clientWidth || !stage.clientHeight) return;
     root.style.setProperty(
       "--distance",
       (innerWidth <= 800 ? library.mobileTravel : library.travel) + "svh",
     );
     stage.style.setProperty(
       "--unit",
-      Math.min(stage.clientHeight / 1.05, stage.clientWidth / 1.29) + "px",
+      stage.clientHeight /
+        readingHeight(stage.clientWidth / stage.clientHeight) +
+        "px",
     );
     world?.resize(stage.clientWidth, stage.clientHeight);
-    paint();
   }
   resize();
   const observer = new IntersectionObserver(
@@ -239,6 +243,9 @@ export function walkthrough() {
       end: () => "+=" + (root.offsetHeight - stage.offsetHeight),
       scrub: true,
       onRefreshInit: resize,
+      // matchMedia temporarily rewinds scrub timelines during measurement.
+      // Only paint the restored position, never the transient zero.
+      onRefresh: paint,
     },
   });
   route.to(
@@ -261,6 +268,25 @@ export function walkthrough() {
     { opacity: 0 },
     { opacity: 0.45, duration: end - start },
     start,
+  );
+  // A new viewport changes both the start of the sticky stage and the
+  // length of its scroll range. Preserve progress through that recalculation.
+  window.addEventListener(
+    "resize",
+    () => {
+      if (clock.time < library.approach[0] || clock.time >= library.end) return;
+      resizeTime = clock.time;
+      const trigger = route.scrollTrigger!;
+      trigger.refresh();
+      const top =
+        trigger.start +
+        ((trigger.end - trigger.start) * resizeTime) / library.end;
+      window.scrollTo({ top, behavior: "instant" });
+      ScrollTrigger.update();
+      resizeTime = undefined;
+      paint();
+    },
+    options,
   );
   function cleanup() {
     alive = false;
@@ -294,6 +320,7 @@ export function walkthrough() {
       }
       world = created;
       resize();
+      paint();
       root.dataset.ready = "true";
     })
     .catch(fallback);

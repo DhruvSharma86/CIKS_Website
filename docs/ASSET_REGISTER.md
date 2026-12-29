@@ -111,3 +111,7 @@ The existing logo, stone and plaster are reused. All book print and edge texture
 ## V14 illustrated study restoration
 
 The owner selected `src/art/study.webp` (1672×941) as the approved environment for this revision. Both builds use the original bytes. CSS in src/components/library.css reconstructs the painted folio area using the vacant wood panel, adjacent book spines and shading. The wall text is live HTML. The existing plaster texture supplies parchment. No new raster assets were added. The V13 shelf and wood studies remain archived and their loader was removed. Other review artwork remains gated.
+
+## V15 tabletop
+
+Three original, procedurally generated WebP maps in `src/materials/` replace the enlarged wall sample. The sRGB colour map `walnut.webp` (2560×1600) uses warped grain, pores and fine rays. The same grain field supplies tangent normals in `walnut-normal.webp` (1280×800) and gloss variation in `walnut-roughness.webp` (1024×640). Both data maps use linear values. The surface has no displacement. No external photographs or artwork were used to make these maps. The approved illustration and logos remain unchanged.

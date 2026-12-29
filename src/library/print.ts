@@ -80,13 +80,9 @@ export function print(art: Materials, kind: Page, chapter = 0) {
       c.fillStyle = "#ae783d";
       c.fillRect(76, y, 748, 1.6);
       text(String(start + i + 1).padStart(2, "0"), y + 73, 39, red, 79, 58);
-      text(domain.name, y + 59, 44, ink, 157, 654);
-      text(domain.field, y + 110, 32, red, 157, 654, "Georgia,serif");
+      text(domain.name, y + 59, 48, ink, 157, 654);
+      text(domain.field, y + 110, 36, red, 157, 654, "Georgia,serif");
     });
-    if (!left) {
-      flower(450, 1008, 50);
-      text("Select a chapter to read", 1090, 32, red);
-    }
   } else if (kind === "chapter") {
     text("Chapter " + String(chapter + 1).padStart(2, "0"), 299, 43, red);
     flower(450, 465, 94);

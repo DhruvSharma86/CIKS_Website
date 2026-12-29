@@ -149,8 +149,25 @@ try {
   const row = page.locator("[data-domain]");
   await row.first().waitFor({ state: "visible" });
   assert.equal(await row.count(), 11);
+  const activeLink = page.locator('nav a[aria-current="location"]');
+  assert.equal(await activeLink.getAttribute("href"), "#domains");
+  assert.equal(
+    await page.locator(".book-actions [data-reader]").innerText(),
+    "",
+  );
+  assert.equal(
+    await row.first().evaluate((el) => getComputedStyle(el).cursor),
+    "pointer",
+  );
+  // A breakpoint refresh must keep the open spread without another anchor seek.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(500);
+  await row.last().waitFor({ state: "visible" });
   await row.last().focus();
   await page.keyboard.press("Enter");
+  await page.locator("[data-back]").waitFor({ state: "visible" });
+  await page.setViewportSize({ width: 1240, height: 800 });
+  await page.waitForTimeout(500);
   await page.locator("[data-back]").waitFor({ state: "visible" });
   await page.locator("[data-reader]").click();
   assert(

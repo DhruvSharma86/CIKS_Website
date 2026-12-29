@@ -1,3 +1,9 @@
+import {
+  halfDepth,
+  readingDistance,
+  readingHeight,
+  boardWidth,
+} from "./layout";
 import * as T from "three";
 import { logos } from "../data/assets";
 import { library, study } from "../data/animation";
@@ -121,7 +127,7 @@ export function positionCamera(
   );
   const approach = ease([0, 0.85], move);
   const tilt = ease([0.31, 1], move);
-  const fit = Math.max(1.05, 1.29 / camera.aspect);
+  const fit = readingHeight(camera.aspect);
   const pixels = mix(base * 150 * (0.97 + 0.03 * entry), h / fit, move ** 1.45);
   const zoom = mix(
     base * (1 + move ** 1.6 * 3),
@@ -154,16 +160,15 @@ export function positionCamera(
     ")";
   // A low oblique view matches the perspective of the reading table.
   const pitch = mix(Math.asin(0.269), Math.PI / 2, tilt);
-  const distance = mix(6.6, 2.35, move);
+  const distance = mix(6.6, readingDistance, move);
   const lateral = distance * 0.216 * (1 - tilt);
-  const cx = 0.27 * (1 - open);
+  const cx = (boardWidth / 2) * (1 - ease([0.25, 1], open));
   camera.position.set(
     cx + lateral,
-    0.09 * tilt + distance * Math.sin(pitch),
+    halfDepth * tilt + distance * Math.sin(pitch),
     distance * Math.cos(pitch),
   );
   camera.rotation.x = -pitch;
   camera.fov = (2 * Math.atan(h / (2 * distance * pixels)) * 180) / Math.PI;
   camera.setViewOffset(w, h, w / 2 - x - lateral * pixels, h / 2 - y, w, h);
-  painting.parentElement!.style.setProperty("--grain", String(1 + move * 0.28));
 }
