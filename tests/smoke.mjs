@@ -178,9 +178,11 @@ try {
     }),
   );
   await modal.locator("button").click();
+  await modal.waitFor({ state: "hidden" });
   await page.locator('nav a[href="#vision"]').click();
   await modal.waitFor({ state: "visible" });
-  await page.keyboard.press("Escape");
+  await page.mouse.click(2, 250);
+  await modal.waitFor({ state: "hidden" });
   await page.locator('nav a[href="#syllabus"]').click();
   const reader = page.locator("[data-reader]");
   await reader.click();
@@ -260,6 +262,7 @@ try {
       await frame.click();
       await modal.waitFor({ state: "visible" });
       await page.keyboard.press("Escape");
+      await modal.waitFor({ state: "hidden" });
     }
   }
   await page.mouse.move(0, 0);
@@ -301,6 +304,7 @@ try {
     await modal.waitFor({ state: "visible" });
     assert.equal(await modal.locator("h2").innerText(), "Objectives");
     await page.keyboard.press("Escape");
+    await modal.waitFor({ state: "hidden" });
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.waitForSelector(".guided", { state: "detached" });

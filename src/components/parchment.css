@@ -152,11 +152,11 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   dialog[data-statement][open] .reader-sheet {
-    animation: unroll 0.78s cubic-bezier(0.29, 0.03, 0.18, 1);
+    animation: unroll 0.78s cubic-bezier(0.29, 0.03, 0.18, 1) both;
   }
   .facade dialog[data-statement][open]:before,
   .facade dialog[data-statement][open]:after {
-    animation: roll-out 0.78s cubic-bezier(0.29, 0.03, 0.18, 1);
+    animation: roll-out 0.78s cubic-bezier(0.29, 0.03, 0.18, 1) both;
   }
   .facade dialog[data-statement][open]:after {
     --direction: -1;

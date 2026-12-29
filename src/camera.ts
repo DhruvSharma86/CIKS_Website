@@ -26,10 +26,42 @@ export function walkthrough() {
   const copy = get(".reader-copy");
   let wall: { time: number; y: number; height: number } | undefined;
   let resizeTime: number | undefined;
+  let rollingUp = false;
+  function rollUp(event: Event) {
+    if (!wall) return;
+    event.preventDefault();
+    if (rollingUp) return;
+    // Reverse the sheet and both rollers from their current positions, even
+    // when dismissal interrupts the opening. Reduced motion has no animations.
+    const motion = dialog
+      .getAnimations({ subtree: true })
+      .filter(
+        (a) =>
+          a instanceof CSSAnimation &&
+          (a.animationName === "unroll" || a.animationName === "roll-out") &&
+          Number(a.currentTime) > 0,
+      );
+    if (!motion.length) {
+      dialog.close();
+      return;
+    }
+    rollingUp = true;
+    const current = wall;
+    for (const animation of motion) {
+      animation.playbackRate = -1.5;
+      animation.play();
+    }
+    void Promise.allSettled(motion.map((a) => a.finished)).then(() => {
+      rollingUp = false;
+      if (alive && wall === current) dialog.close();
+    });
+  }
+  dialog.addEventListener("cancel", rollUp, options);
+  dialog.addEventListener("submit", rollUp, options);
   dialog.addEventListener(
     "click",
     (event) => {
-      if (wall && event.target === dialog) dialog.close();
+      if (event.target === dialog) rollUp(event);
     },
     options,
   );
