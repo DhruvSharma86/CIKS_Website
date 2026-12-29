@@ -16,6 +16,12 @@ export function walkthrough() {
   if (!canvas.getContext("webgl2", { alpha: true, antialias: false })) return;
   const controls = get(".book-actions");
   const dialog = root.querySelector<HTMLDialogElement>(".facade > dialog")!;
+  const sheet = dialog.querySelector<HTMLElement>(".reader-sheet")!;
+  const copy = dialog.querySelector<HTMLElement>(".reader-copy")!;
+  const topRoller = dialog.querySelector<HTMLElement>(".scroll-roller-top")!;
+  const bottomRoller = dialog.querySelector<HTMLElement>(
+    ".scroll-roller-bottom",
+  )!;
   const painting = get(".study-painting");
   const clock = { time: 0 };
   const events = new AbortController(),
@@ -23,43 +29,130 @@ export function walkthrough() {
   let pendingVision = location.hash === "#vision";
   // Keep the wall pose stable through touch momentum and resize. Native
   // dialog handles focus containment, Escape and returning to the opener.
-  let wallTime: number | undefined;
+  let wall: { time: number; y: number } | undefined;
   let resizeTime: number | undefined;
+  const scrollState = { p: 0 };
+  let scrollTween: gsap.core.Tween | undefined;
+  let closing = false;
+  const SCROLL_DURATION = 0.72; // 720ms (within 600–800ms target)
+
+  const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function applyScrollFrame(p: number) {
+    if (!dialog.dataset.statement) return;
+    const sheetH = sheet.offsetHeight || window.innerHeight * 0.92;
+    const rodH = topRoller.offsetHeight || 28;
+    // Maximum travel from open position to flush meeting at vertical centre
+    const maxTravel = Math.max(0, sheetH / 2 - rodH / 2);
+    const closedOffset = (1 - p) * maxTravel;
+    sheet.style.clipPath = `inset(${closedOffset.toFixed(2)}px 0)`;
+    topRoller.style.transform = `translate3d(0, ${closedOffset.toFixed(2)}px, 0)`;
+    bottomRoller.style.transform = `translate3d(0, ${(-closedOffset).toFixed(2)}px, 0)`;
+    // Realistic opposite rolling wood-grain movement
+    const grainShift = p * 60;
+    topRoller.style.backgroundPositionY = `0, 0, 0, ${grainShift.toFixed(1)}%`;
+    bottomRoller.style.backgroundPositionY = `0, 0, 0, ${(-grainShift).toFixed(1)}%`;
+  }
+
+  function clearScrollStyles() {
+    sheet.style.removeProperty("clip-path");
+    topRoller.style.removeProperty("transform");
+    topRoller.style.removeProperty("background-position-y");
+    bottomRoller.style.removeProperty("transform");
+    bottomRoller.style.removeProperty("background-position-y");
+  }
+
+  function closeScroll(event?: Event) {
+    if (!dialog.open) return;
+    if (!dialog.dataset.statement) return;
+    event?.preventDefault();
+    if (closing) return;
+    scrollTween?.kill();
+    if (prefersReducedMotion() || scrollState.p <= 0.001) {
+      scrollState.p = 0;
+      dialog.close();
+      return;
+    }
+    closing = true;
+    const duration = Math.max(0.18, SCROLL_DURATION * scrollState.p);
+    scrollTween = gsap.to(scrollState, {
+      p: 0,
+      duration,
+      ease: "power3.inOut",
+      onUpdate: () => applyScrollFrame(scrollState.p),
+      onComplete: () => {
+        closing = false;
+        // Close dialog (removing backdrop blur) ONLY after both rollers meet at centre
+        if (alive && dialog.open) dialog.close();
+      },
+    });
+  }
+
+  dialog.addEventListener("cancel", closeScroll, options);
+  dialog.addEventListener("submit", closeScroll, options);
+  dialog.addEventListener(
+    "click",
+    (event) => {
+      if (event.target === dialog) closeScroll(event);
+    },
+    options,
+  );
   dialog.addEventListener(
     "close",
     () => {
-      if (wallTime === undefined || dialog.open) return;
-      const time = wallTime;
-      wallTime = undefined;
-      if (Math.abs(time - clock.time) > 0.001) {
-        const start =
-          root.getBoundingClientRect().top +
-          scrollY -
-          parseFloat(getComputedStyle(stage).top);
-        window.scrollTo({
-          top:
-            start +
-            ((root.offsetHeight - stage.offsetHeight) * time) / library.end,
-          behavior: "instant",
-        });
+      scrollTween?.kill();
+      closing = false;
+      clearScrollStyles();
+      if (!wall || dialog.open) return;
+      const saved = wall;
+      wall = undefined;
+      // Restore original website scroll & camera position cleanly without jumping
+      if (Math.abs(window.scrollY - saved.y) > 1) {
+        window.scrollTo({ top: saved.y, behavior: "instant" });
+      }
+      if (Math.abs(saved.time - clock.time) > 0.001) {
+        clock.time = saved.time;
+        ScrollTrigger.update();
+        paint();
       }
     },
     options,
   );
+
   function read(source: HTMLElement, label: string, statement?: string) {
     if (dialog.open) return;
+    scrollTween?.kill();
+    closing = false;
     dialog.setAttribute("aria-label", label);
     if (statement) {
       dialog.dataset.statement = statement;
-      wallTime = clock.time;
-    } else delete dialog.dataset.statement;
-    dialog
-      .querySelector("div")!
-      .replaceChildren(
-        ...Array.from(source.children, (n) => n.cloneNode(true)),
-      );
+      wall = { time: clock.time, y: window.scrollY };
+    } else {
+      delete dialog.dataset.statement;
+      clearScrollStyles();
+    }
+    copy.replaceChildren(
+      ...Array.from(source.children, (n) => n.cloneNode(true)),
+    );
     dialog.showModal();
-    dialog.scrollTop = 0;
+    copy.scrollTop = 0;
+
+    if (statement) {
+      if (prefersReducedMotion()) {
+        scrollState.p = 1;
+        applyScrollFrame(1);
+      } else {
+        scrollState.p = 0;
+        applyScrollFrame(0);
+        scrollTween = gsap.to(scrollState, {
+          p: 1,
+          duration: SCROLL_DURATION,
+          ease: "power3.inOut",
+          onUpdate: () => applyScrollFrame(scrollState.p),
+        });
+      }
+    }
   }
   function readStatement(frame: HTMLElement) {
     const id = frame.dataset.statement!;
@@ -104,7 +197,7 @@ export function walkthrough() {
     "hashchange",
     () => {
       if (dialog.open && location.hash !== "#vision") {
-        wallTime = undefined;
+        wall = undefined;
         dialog.close();
       }
       pendingVision = location.hash === "#vision" && !dialog.open;
@@ -154,7 +247,7 @@ export function walkthrough() {
   root.style.setProperty("--syllabus", String(library.syllabus / library.end));
   function paint() {
     if (!alive) return;
-    const t = wallTime ?? resizeTime ?? clock.time;
+    const t = wall?.time ?? resizeTime ?? clock.time;
     journey.draw(t);
     const step = gsap.utils.clamp(
       0,
@@ -260,6 +353,8 @@ export function walkthrough() {
   );
   function cleanup() {
     alive = false;
+    scrollTween?.kill();
+    clearScrollStyles();
     events.abort();
     journey.dispose();
     dialog.close();

@@ -17,3 +17,16 @@ Use src/data/animation.ts for timing and original study coordinates. Desktop tra
 src/route.ts places anchors outside transformed layers, disables obscured controls and uses the same timing in reverse. The first curtain has no closed hold. The second retains its middle 8% cover. The portrait hall, camera and A.S.T.R.Ā title stay fixed outside the carriage. One translated carriage carries the rope, pivots and frames. Changes in support velocity excite a damped pendulum with integration steps no longer than 1/120 second. Large jumps skip the impulse. Portraits have no controls. The last frame settles before the stage releases.
 
 src/library/room.ts pans horizontally at a fixed height before approaching the desk directly. Frame buttons share the painting transform. IntersectionObserver adjusts Tab order only. Keep hit testing independent of route time. layout.ts fits the open spread against both dimensions, with a 960 CSS pixel per unit limit in room.ts. scene.ts coordinates book.ts, sheet.ts and print.ts. Preserve the hinge, desk anchor, double-sided paper and semantic reader.
+
+## Vision & Objectives Parchment Scroll Fix (`ANTIGRAVITY`)
+
+- **Real DOM wooden rollers** ([LibraryStage.tsx](../src/components/LibraryStage.tsx), [parchment.css](../src/components/parchment.css)): `.scroll-roller-top` and `.scroll-roller-bottom` replace `::before`/`::after` pseudo-elements so both rollers are always animated reliably across all browsers (never left stationary when closing).
+- **Single synchronized GSAP timeline** ([camera.ts](../src/camera.ts)): scalar `scrollState.p` (`0 ↔ 1`, `720ms`, `power3.inOut`) drives:
+  - Upper roller downward / lower roller upward simultaneously to meet flush at the vertical centre.
+  - Parchment `clip-path: inset(closedOffset 0)` connected directly to both rollers (text never squashes).
+  - Opposite rolling wood-grain shift on each roller.
+  - Background blur (`::backdrop`) stays active until the rollers finish closing and `dialog.close()` executes.
+  - Opening is the exact reverse of closing (including mid-animation interruption).
+  - Consistent dismissal via close button (`submit`), `Escape` (`cancel`), and outside click (`event.target === dialog`), regardless of internal `reader-copy.scrollTop`.
+  - Original scroll position and camera time (`wall`) restored without jumping.
+  - Respects `prefers-reduced-motion` (instant open/close).
