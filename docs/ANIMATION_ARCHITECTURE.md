@@ -20,4 +20,4 @@ src/library/room.ts pans horizontally at a fixed height before approaching the d
 
 ## Statement reader
 
-The native dialog in LibraryStage uses parchment.css only for statements. The rollers and paper reveal share a 780 ms easing curve. The text stays full size and scrolls independently. camera.ts captures route time and page position before opening. Closing restores the saved position or the equivalent route time after resizing. Keep the compact syllabus layout and static reduced-motion text intact.
+The native dialog in LibraryStage uses parchment.css only for statements. The rollers and paper reveal share a 780 ms easing curve. Close, Escape and outside clicks reverse all three animations from their current positions at 1.5× speed (520 ms for a fully open sheet). The native dialog stays open until the last animation finishes. The text stays full size and scrolls independently. camera.ts captures route time and page position before opening. Closing restores the saved position or the equivalent route time after resizing. Keep the compact syllabus layout and static reduced-motion text intact.
