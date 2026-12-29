@@ -389,7 +389,7 @@ try {
       innerHeight - 2,
   );
   assert.equal(await strip.evaluate((el) => el.scrollLeft), lastMemberX);
-  for (const time of [5.91, 2.76, 1.26]) {
+  for (const time of [5.18, 2.24, 1.26]) {
     await stop(time);
     await page.waitForFunction(
       () => !document.querySelector(".reading-room").inert,

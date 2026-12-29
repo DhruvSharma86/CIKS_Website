@@ -179,7 +179,7 @@ export function rooms(root: HTMLElement) {
     gallery.resize(w, h);
   }
   function draw(t: number) {
-    const v = ease(t, 0.91, 1.08) * (1 - ease(t, 1.45, 1.65));
+    const v = ease(t, 0.91, 1.08) * (1 - ease(t, 1.34, 1.5));
     if (intro.hidden !== (v === 0)) intro.hidden = v === 0;
     intro.style.opacity = String(v);
 
