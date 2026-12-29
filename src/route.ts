@@ -48,7 +48,13 @@ function board(section: HTMLElement) {
       slot < 0 ? establish : (chessLeadership[slot]?.camera ?? pawnsOverview);
     const f = ease(clock - slot, 0, 0.49);
     if (slot < 0)
-      view(establish, { ...establish, scale: 1.13 }, ease(t, boardSwitch, path.toBoard[1] + 0.06), w, h);
+      view(
+        establish,
+        { ...establish, scale: 1.13 },
+        ease(t, boardSwitch, path.toBoard[1] + 0.06),
+        w,
+        h,
+      );
     else if (slot >= count) {
       if (clock < count + 0.42)
         view(from, pawnsOverview, ease(clock, count, count + 0.42), w, h);
@@ -61,7 +67,9 @@ function board(section: HTMLElement) {
           h,
         );
     } else view(from, to, f, w, h);
-    intro.style.opacity = String(1 - ease(t, path.leaders - 0.09, path.leaders + 0.21));
+    intro.style.opacity = String(
+      1 - ease(t, path.leaders - 0.09, path.leaders + 0.21),
+    );
     panels.forEach((panel, i) => {
       const local = clock - i;
       const show = ease(local, 0.29, 0.55) * (1 - ease(local, 0.95, 1.2));
@@ -76,7 +84,7 @@ function board(section: HTMLElement) {
 
 // Native fragment targets live on the scroll rail, outside the transformed
 // stage. Restore their IDs to the static content on teardown.
-export function rooms(root: HTMLElement, signal: AbortSignal) {
+export function rooms(root: HTMLElement) {
   const find = (s: string) => root.querySelector<HTMLElement>(s)!;
   const sections = [
     find(".reading-room"),
@@ -97,7 +105,7 @@ export function rooms(root: HTMLElement, signal: AbortSignal) {
   const drape = find(".drape");
   const chess = board(sections[1]);
   const track = find(".carriage");
-  const pictures = Array.from(track.querySelectorAll("button"));
+  const count = track.querySelectorAll(".mount").length;
   let width = 0,
     height = 0,
     spacing = 0,
@@ -134,29 +142,9 @@ export function rooms(root: HTMLElement, signal: AbortSignal) {
   function resize(w: number, h: number) {
     width = w;
     height = h;
-    spacing = Math.min(w * 0.8, h * 0.55, 450);
+    spacing = Math.min(w * 0.71, h * 0.46, 390);
     track.style.setProperty("--bay", spacing + "px");
   }
-  track.addEventListener(
-    "focusin",
-    (event) => {
-      const i = pictures.indexOf(event.target as HTMLButtonElement);
-      if (i === -1) return;
-      const r = pictures[i].closest(".mount")!.getBoundingClientRect();
-      if (r.left >= width * 0.1 && r.right <= width * 0.9) return;
-      const t = mix(...path.traverse, (i + 1) / pictures.length);
-      const stage = find(".facade");
-      const start =
-        root.getBoundingClientRect().top +
-        scrollY -
-        parseFloat(getComputedStyle(stage).top);
-      window.scrollTo({
-        top: start + ((root.offsetHeight - stage.offsetHeight) * t) / path.end,
-        behavior: "instant",
-      });
-    },
-    { signal },
-  );
   function draw(t: number) {
     const v = ease(t, 0.91, 1.08) * (1 - ease(t, 1.45, 1.65));
     if (intro.hidden !== (v === 0)) intro.hidden = v === 0;
@@ -168,24 +156,20 @@ export function rooms(root: HTMLElement, signal: AbortSignal) {
       return ease(u, 0, edge) - ease(u, 1 - edge, 1);
     };
     const current =
-      t < boardSwitch
-        ? 0
-        : t < (path.toWall[0] + path.toWall[1]) / 2
-          ? 1
-          : 2;
+      t < boardSwitch ? 0 : t < (path.toWall[0] + path.toWall[1]) / 2 ? 1 : 2;
     const closure = curtain(path.toBoard) + curtain(path.toWall);
     const amount = mix(current === 2 ? 0.17 : 0, 1, closure);
     drape.hidden = amount === 0;
     drape.style.setProperty("--gather", String(amount));
     for (const [i, el] of sections.entries()) {
       el.style.visibility = i === current ? "visible" : "hidden";
-      el.inert = i !== current || closure > 0.25;
+      el.inert = i !== current || (i !== 0 && closure > 0.25);
     }
     if (current === 1) chess(t, width, height);
     const progress = clamp(
       (t - path.traverse[0]) / (path.traverse[1] - path.traverse[0]),
     );
-    const next = -spacing * pictures.length * progress;
+    const next = -spacing * count * progress;
     if (current === 2) {
       if (Math.abs(next - position) < spacing * 2) {
         delta += next - position;
@@ -199,7 +183,6 @@ export function rooms(root: HTMLElement, signal: AbortSignal) {
     position = next;
   }
   function dispose() {
-    root.querySelector<HTMLDialogElement>(".students dialog")?.close();
     for (const { content, anchor } of rail) {
       content.id = anchor.id;
       anchor.remove();

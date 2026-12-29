@@ -88,7 +88,7 @@ export function illuminate(scene: T.Scene) {
 }
 const mix = T.MathUtils.lerp;
 export function pose(t: number) {
-  const pan = ease(library.wall, t) * (1 - ease(library.leaveWall, t));
+  const pan = ease(library.wall, t) * (1 - ease(library.withdraw, t));
   const move = ease(library.approach, t) * (1 - ease(library.withdraw, t));
   return { pan, move, entry: ease(library.enter, t) };
 }
@@ -120,15 +120,15 @@ export function positionCamera(
   );
   const startX = clamp(785, halfW, width - halfW);
   const centerX = mix(startX, wallX, pan);
-  const centerY = mix(
-    clamp(Math.max(510, 746 - halfH), halfH, height - halfH),
-    wallY,
-    pan,
-  );
+  const centerY = wallY;
   const approach = ease([0, 0.85], move);
   const tilt = ease([0.31, 1], move);
   const fit = readingHeight(camera.aspect);
-  const pixels = mix(base * 150 * (0.97 + 0.03 * entry), h / fit, move ** 1.45);
+  const pixels = mix(
+    base * 150 * (0.97 + 0.03 * entry),
+    Math.min(960, h / fit),
+    move ** 1.45,
+  );
   const zoom = mix(
     base * (1 + move ** 1.6 * 3),
     Math.max(w / 240, h / 320),

@@ -210,3 +210,11 @@ Compared ddf658d with V17 in Chromium 156 using the same viewport and document s
 - Chromium with software WebGL at 1280×800, 390×844 and 844×550 verified logo order and aspect ratios, curtain coverage on both sides of 6.66, chess copy during reopening, title clearance throughout all twelve positions and opposite swing directions after reversal. Screenshots confirmed the uninterrupted garden. Desktop and phone scroll distances were 11,348 and 12,484 pixels respectively.
 - ESLint, TypeScript, production and review builds passed. Browser emulation does not establish physical device performance.
 - Both builds passed the Chromium 156 smoke suite at six widths from 320 to 1440px, including the new branding and fixed-title assertions.
+
+## V19 targeted checks
+
+The A.S.T.R.Ā anchor to stage exit decreased from 5.09 to 3.16 units (37.9%). The moving rope interval decreased from 4.59 to 2.73 units (40.5%). The final position holds for 0.15 units. Earlier sections retain their scroll rate within rounding.
+
+Chromium 156 with software WebGL at 1280×800, 390×844 and 844×550 verified hit targets during approach and reverse travel, touch dialogs, full open spreads and page turns, pendulum reversal and the last portrait. Three browser-only event records across two years, including two in the same month, verified descending order, derived image paths and opening a secondary photograph with Enter. No test records ship. Real event photographs and physical device performance remain unverified.
+
+The smoke suite checks the frame centres and separation because hover and focus change their outer edges. It traverses all twelve display-only portraits and verifies the fixed heading. ESLint, TypeScript, both builds and both smoke runs passed at six widths from 320 to 1440px.

@@ -19,17 +19,17 @@
   color: #803419;
 }
 .photos {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
   gap: 12px;
   margin-top: 1em;
 }
 .photos button {
-  width: min(29%, 210px);
+  min-width: 0;
   cursor: zoom-in;
 }
 .photos button:first-child {
-  width: 100%;
+  grid-column: 1 / -1;
 }
 .photos img {
   aspect-ratio: 1;

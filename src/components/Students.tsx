@@ -1,11 +1,8 @@
-import { useRef, useState } from "react";
-import { students, studentVision, type Student } from "../data/students";
+import { students, studentVision } from "../data/students";
 import { PortraitFrame } from "./PortraitFrame";
 import "./gallery.css";
 
 export function Students() {
-  const [active, set] = useState<Student>();
-  const dialog = useRef<HTMLDialogElement>(null);
   return (
     <section className="students" id="astra" aria-labelledby="students-title">
       <h2 id="students-title">A.S.T.R.Ā</h2>
@@ -48,18 +45,7 @@ export function Students() {
                   placeholder={String(i + 1).padStart(2, "0")}
                 />
                 <div className="student-plaque">
-                  <h3>
-                    <button
-                      aria-haspopup="dialog"
-                      onClick={(e) => {
-                        e.currentTarget.focus({ preventScroll: true });
-                        set(person);
-                        dialog.current?.showModal();
-                      }}
-                    >
-                      {person.name}
-                    </button>
-                  </h3>
+                  <h3>{person.name}</h3>
                   {person.designation && <p>{person.designation}</p>}
                 </div>
               </div>
@@ -67,14 +53,6 @@ export function Students() {
           ))}
         </ol>
       </div>
-      <dialog ref={dialog} aria-labelledby="student-name">
-        <form method="dialog">
-          <button autoFocus>Close ×</button>
-        </form>
-        <h2 id="student-name">{active?.name}</h2>
-        <p>{active?.designation}</p>
-        <p>{active?.bio ?? "Profile pending."}</p>
-      </dialog>
     </section>
   );
 }

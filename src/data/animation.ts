@@ -1,15 +1,14 @@
 // Native scroll route, in route units except for explicit seconds.
 export const library = {
-  travel: 1215,
-  mobileTravel: 1263,
-  end: 19.13,
+  travel: 1092,
+  mobileTravel: 1135,
+  end: 17.2,
   about: 1.24,
   doors: [0.12, 0.55],
   enter: [0.36, 0.94],
   wall: [1.49, 1.96],
   vision: 2.25,
-  leaveWall: [2.57, 2.96],
-  approach: [2.67, 3.59],
+  approach: [2.57, 3.59],
   open: [3.69, 4.07],
   syllabus: 4.46,
   close: [4.86, 5.23],
@@ -20,7 +19,7 @@ export const library = {
   leaderStep: 0.92,
   toWall: [12.78, 13.79],
   astra: 14.04,
-  traverse: [14.48, 19.07],
+  traverse: [14.32, 17.05],
   subdivisions: 80,
   pixelRatio: 1.65,
 } as const;

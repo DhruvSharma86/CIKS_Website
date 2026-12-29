@@ -1,14 +1,39 @@
-# Editing the CIKS site · V17
+# University editing guide · V19
 
-Use the [README](../README.md) for commands. Paths in image records are relative to public/ without a leading slash. Test under the deployment base. Preserve the review guard in src/main.tsx.
+Work in the existing repository. Keep a copy of supplied originals and obtain clearance for names and images. Only the content files below and public images need editing. Save text in UTF-8.
 
-## Content
+## Monthly event update
 
-- Edit navigation, draft introduction and contact status in src/data/site.ts. Preserve the sourced Vision and ordered Objectives. Frame positions use original study pixels in src/data/animation.ts. For a confirmed email, replace the status with a mailto link in src/sections/Closing.tsx.
-- When syllabus material arrives, share the approved text between the semantic reader in src/components/LibraryStage.tsx and printed textures in src/library/print.ts. Check both sides of the leaf, the magnifier and the static layout.
-- Set studentVision in src/data/students.ts. Replace the generated students list with twelve Student records in display order. Supply name, designation, bio, portrait and optional objectPosition. Example path is images/portraits/students/01.webp. Omit missing portraits. Names double as image descriptions. Check all twelve focus targets.
-- Append CentreEvent records in src/data/events.ts. Give each a title, ISO YYYY-MM-DD date, description, cover and photos array. Each image needs a unique src and descriptive alt. Use licensed files under public/images/events/. The timeline sorts earliest first. Test cover and additional photos with Enter and Escape.
-- Edit chessLeadership in src/data/chess.ts. Keep each piece, anchor and camera paired. Supply approved name, designation, organization, message, bio, portrait and portraitAlt. Use objectPosition for face cropping. Keep missing images blank.
+1. Put approved, compressed WebP or JPEG files in `public/images/events/YYYY/MM/`. Create missing folders. Use the event year and two-digit month. Choose distinct filenames for each event in the same month.
+2. Open `src/data/events.json`. Insert one object for each event inside the outer square brackets. Separate objects with commas. The following template uses placeholders. Replace every value before saving.
+
+```json
+[
+  {
+    "title": "Approved title",
+    "date": "YYYY-MM-DD",
+    "description": "Approved description",
+    "cover": { "src": "event-cover.webp", "alt": "Describe the cover" },
+    "gallery": [
+      { "src": "event-01.webp", "alt": "Describe the first photo" },
+      { "src": "event-02.webp", "alt": "Describe the second photo" }
+    ]
+  }
+]
+```
+
+3. Use a real ISO date and filenames only, including exact capitalization. The date supplies the folder path. Move images if the month changes. Give events held on the same day distinct titles. Add or remove gallery objects as needed. Use `[]` for a cover alone. Keep the cover out of the gallery.
+4. Verify newest-first order, every thumbnail, the lightbox and Escape. An empty manifest is `[]`. No timeline or animation edits are required.
+
+## Profiles and text
+
+- For a student, place a portrait under `public/images/portraits/students/`. In `src/data/students.ts` edit the corresponding row, e.g. `{ name: "Approved name", portrait: "images/portraits/students/01.webp", designation: "Approved role", objectPosition: "50% 20%" }`. Use a 3:4 crop and adjust the second percentage to frame the face. Leave portrait empty if missing. Keep twelve rows in display order. Edit studentVision above them. Profiles are display-only.
+- In `src/data/chess.ts` edit the leaders list only. Set name, designation, organization, message, bio, portrait, portraitAlt and objectPosition. Leave the piece keys and positions unchanged.
+- In `src/data/site.ts` edit draft.intro, vision and the ordered objectives list only from approved sources. Keep one quoted item per objective. Edit syllabus.title and syllabus.summary for the printed spread. Keep the summary short. Add full text as quoted strings in syllabus.paragraphs for the magnifier and static reader. Set contact.email to a verified address without a mailto prefix, or leave blank. Use full HTTPS URLs for contact.instagram and contact.linkedin.
+
+## Preview and publish
+
+Run `npm ci` after checkout and `npm run dev` to preview. Follow the [handoff checks](AI_HANDOFF.md). All edits to src/data, including the JSON manifest, require a new production build and redeployment. Public images must also reach the host. A same-path image replacement alone needs only a file upload if the host supports it, plus cache invalidation. For this repository's Pages workflow, commit both images and content together and use the authorized release process to rebuild and deploy. Documentation alone requires no website rebuild. Never edit generated dist files.
 
 ## Leadership portrait paths
 
