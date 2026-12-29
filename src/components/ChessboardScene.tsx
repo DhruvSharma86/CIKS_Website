@@ -41,9 +41,7 @@ export function ChessboardScene() {
                   left: leader.anchor.x + "%",
                   top: leader.anchor.y + "%",
                 }}
-              >
-                <span className="chess-marker-ring" />
-              </button>
+              />
             ))}
           </div>
         </div>
