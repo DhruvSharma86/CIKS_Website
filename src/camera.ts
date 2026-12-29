@@ -23,13 +23,7 @@ export function walkthrough() {
     ".scroll-roller-bottom",
   )!;
   const painting = get(".study-painting");
-  let routeEnd: number = library.end;
-  const clock = {
-    progress: 0,
-    get time() {
-      return this.progress * routeEnd;
-    },
-  };
+  const clock = { time: 0 };
   const events = new AbortController(),
     options = { signal: events.signal };
   let pendingVision = location.hash === "#vision";
@@ -123,7 +117,8 @@ export function walkthrough() {
       const top =
         height === root.offsetHeight
           ? y
-          : trigger.start + ((trigger.end - trigger.start) * time) / routeEnd;
+          : trigger.start +
+            ((trigger.end - trigger.start) * time) / library.astra;
       if (Math.abs(window.scrollY - top) > 1) {
         window.scrollTo({ top, behavior: "instant" });
       }
@@ -354,7 +349,6 @@ export function walkthrough() {
   }
   function resize() {
     if (!alive || !stage.clientWidth || !stage.clientHeight) return;
-    routeEnd = stage.clientWidth <= 800 ? library.mobileEnd : library.end;
     root.style.setProperty(
       "--distance",
       (stage.clientWidth <= 800 ? library.mobileTravel : library.travel) +
@@ -413,7 +407,11 @@ export function walkthrough() {
       onRefresh: paint,
     },
   });
-  route.to(clock, { progress: 1, duration: library.end, ease: "none" }, 0);
+  route.to(
+    clock,
+    { time: library.astra, duration: library.astra, ease: "none" },
+    0,
+  );
   // A new viewport changes both the start of the sticky stage and the
   // length of its scroll range. Preserve progress through that recalculation.
   let previousWidth = innerWidth;
@@ -443,13 +441,12 @@ export function walkthrough() {
           trigger.refresh();
           return;
         }
-        resizeTime = wall?.time ?? trigger.progress * routeEnd;
+        resizeTime = wall?.time ?? trigger.progress * library.astra;
         resize();
         trigger.refresh();
-        resizeTime = Math.min(routeEnd, resizeTime);
         const top =
           trigger.start +
-          ((trigger.end - trigger.start) * resizeTime) / routeEnd;
+          ((trigger.end - trigger.start) * resizeTime) / library.astra;
         window.scrollTo({ top, behavior: "instant" });
         ScrollTrigger.update();
         resizeTime = undefined;

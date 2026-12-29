@@ -11,7 +11,7 @@ import "./passage.css";
 
 export function LibraryStage() {
   return (
-    <div className="passage" data-end={library.end}>
+    <div className="passage" data-end={library.astra}>
       <div className="library-text wrap">
         <section id="vision">
           {study.frames.map(({ id, title }) => (

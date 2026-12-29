@@ -1,9 +1,7 @@
 // Native scroll route, in route units except for explicit seconds.
 export const library = {
-  travel: 1092,
-  mobileTravel: 940,
-  mobileEnd: 14.24,
-  end: 17.2,
+  travel: 891.4,
+  mobileTravel: 926.8,
   about: 1.24,
   doors: [0.12, 0.55],
   enter: [0.36, 0.94],
@@ -20,7 +18,6 @@ export const library = {
   leaderStep: 0.92,
   toWall: [12.78, 13.79],
   astra: 14.04,
-  traverse: [14.32, 17.05],
   subdivisions: 80,
   pixelRatio: 1.65,
 } as const;
