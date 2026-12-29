@@ -48,19 +48,24 @@ export function eventAlbums(): Plugin {
           cover,
           alt = {},
         } = JSON.parse(readFileSync(resolve(root, path), "utf8"));
+        const dated =
+          typeof date === "string" &&
+          /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+          Number.isFinite(Date.parse(date)) &&
+          new Date(date).toISOString().slice(0, 10) === date &&
+          parts.length === 3 &&
+          date.slice(0, 7) === parts.slice(0, 2).join("-");
+        const pending =
+          date === null && parts.length === 2 && parts[0] === "pending";
         if (
-          ![title, date, description, cover].every(
-            (v) => typeof v === "string" && v.trim(),
-          ) ||
-          !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
-          !Number.isFinite(Date.parse(date)) ||
-          new Date(date).toISOString().slice(0, 10) !== date ||
-          parts.length !== 3 ||
-          date.slice(0, 7) !== parts.slice(0, 2).join("-")
+          (!dated && !pending) ||
+          ![title, cover].every((v) => typeof v === "string" && v.trim()) ||
+          (description !== null &&
+            !(typeof description === "string" && description.trim()))
         )
           throw Error(
             path +
-              ": check title, date (YYYY-MM-DD), description, cover and year/month folder",
+              ": check title, date, description, cover and folder. Use pending/name for an unconfirmed date.",
           );
         const dir = resolve(root, folder);
         const files = readdirSync(dir, { withFileTypes: true })
@@ -118,7 +123,9 @@ export function eventAlbums(): Plugin {
         });
       }
       albums.sort(
-        (a, b) => b.date.localeCompare(a.date) || collator.compare(a.id, b.id),
+        (a, b) =>
+          (b.date ?? "").localeCompare(a.date ?? "") ||
+          collator.compare(a.id, b.id),
       );
       const data = JSON.stringify(albums).replace(
         /"__PHOTO_([\w$-]+)__"/g,

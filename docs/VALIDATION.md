@@ -226,3 +226,11 @@ The repository has no approved event folders. The empty state remains in place. 
 A separate production build at /CIKS_Website/ used eight temporary folders across two months with solid colour test images. Chromium 156 at 390px and 1280px verified newest-first order, horizontal scrolling without page overflow, keyboard and touch opening, vertical scrolling, image aspect ratios and numeric photo order. Back, outside click and Escape restored both scroll positions. Background scrolling was locked. The phone test used reduced motion. The build emitted original files and smaller WebP variants. Removing a photo or event updated discovery and a missing cover raised a validation error. No fixtures ship.
 
 ESLint, TypeScript, production and review builds, and both six-width smoke runs passed.
+
+## V21 parchment and Saptotsav
+
+Compared the six uploaded JPEGs with both their imported files and ordered production originals byte for byte. Photo 1 is the album cover and the first of six gallery images. The production build at /CIKS_Website/ emitted two additional WebP sizes per photo. Smoke tests now decode lazy album covers before checking assets and verify the final objective fits inside the scrolled reader.
+
+Chromium checks compared both statement texts with their source DOM, sampled the roller animation, scrolled to the end of each statement and compared scroll position and painting transform before and after closing. Gallery tests used direct taps, Back, outside clicks and Escape. Date and description remain unconfirmed.
+
+ESLint, TypeScript, production and review builds passed. Both six-width smoke suites passed. The review suite needed one unchanged rerun after a timeout navigating from Contact to Syllabus. Direct gallery taps restored both scroll positions at 1280×800, 390×844 and 844×550.
