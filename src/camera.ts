@@ -1,5 +1,4 @@
 import { rooms } from "./route";
-import { readingHeight } from "./library/layout";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { library } from "./data/animation";
@@ -150,7 +149,7 @@ export function walkthrough() {
     options,
   );
   root.classList.add("guided");
-  const journey = rooms(root, events.signal);
+  const journey = rooms(root);
   root.style.setProperty("--intro", String(library.vision / library.end));
   root.style.setProperty("--syllabus", String(library.syllabus / library.end));
   function paint() {
@@ -166,7 +165,6 @@ export function walkthrough() {
     door.hidden = !!world && scale > 9;
     if (!door.hidden)
       door.style.transform = "scale(" + (world ? scale : 1) + ")";
-    painting.inert = !world || t < library.enter[1] || t > library.approach[0];
     const margin = Math.min(t - library.open[1], library.close[0] - t);
     controls.hidden = !world || margin < 0.095;
     if (visible && world) {
@@ -186,12 +184,6 @@ export function walkthrough() {
       "--distance",
       (innerWidth <= 800 ? library.mobileTravel : library.travel) + "svh",
     );
-    stage.style.setProperty(
-      "--unit",
-      stage.clientHeight /
-        readingHeight(stage.clientWidth / stage.clientHeight) +
-        "px",
-    );
     journey.resize(stage.clientWidth, stage.clientHeight);
     world?.resize(stage.clientWidth, stage.clientHeight);
   }
@@ -204,6 +196,14 @@ export function walkthrough() {
     { rootMargin: "160px" },
   );
   observer.observe(root);
+  // Keep offscreen controls out of Tab order without disabling pointer input.
+  const frames = new IntersectionObserver((entries) => {
+    for (const entry of entries)
+      (entry.target as HTMLButtonElement).tabIndex = entry.isIntersecting
+        ? 0
+        : -1;
+  });
+  painting.querySelectorAll("button").forEach((frame) => frames.observe(frame));
   const [start, end] = library.doors;
   const route = gsap.timeline({
     onUpdate: paint,
@@ -264,6 +264,7 @@ export function walkthrough() {
     journey.dispose();
     dialog.close();
     delete root.dataset.ready;
+    frames.disconnect();
     observer.disconnect();
     world?.dispose();
     world = undefined;

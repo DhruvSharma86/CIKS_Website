@@ -1,3 +1,4 @@
+import { syllabus } from "../data/site";
 import { surface, texture, type Materials } from "./room";
 type Page = "title" | "pending" | "chapter" | "detail";
 const pageWidth = 900,
@@ -38,7 +39,7 @@ export function print(art: Materials, kind: Page) {
     c.font = "600 " + size + "px " + font;
     c.fillText(s, x, y, max);
   }
-  if (left) text("Syllabus", 615, 98, red);
-  else text("Content pending.", 610, 50, ink);
+  if (left) text(syllabus.title, 615, 98, red);
+  else text(syllabus.summary, 610, 50, ink);
   return texture(c);
 }

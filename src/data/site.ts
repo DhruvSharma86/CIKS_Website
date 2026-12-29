@@ -33,4 +33,14 @@ export const lab = {
   full: "Arts, Science, Tradition, Research and Aesthetics",
   tagline: "Decoding Ancient Indian Knowledge • Creating Modern Prototypes",
 };
-export const contact = "Email pending.";
+export const syllabus = {
+  title: "Syllabus",
+  summary: "Content pending.",
+  paragraphs: [] as string[],
+};
+export const contact = {
+  email: "",
+  instagram: "https://www.instagram.com/ciks_pu/",
+  linkedin:
+    "https://www.linkedin.com/in/centre-for-indian-knowledge-systems-ciks-parul-university-1a533043b/",
+};

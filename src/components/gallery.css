@@ -33,7 +33,6 @@
     inset 0 0 0 3px #d49d51,
     6px 11px 12px #1f0a03a8,
     1px 2px 4px #210e03;
-  transition: filter 0.22s;
 }
 .mount .portrait-frame-mat {
   outline: 4px double #d9a557;
@@ -65,35 +64,10 @@
   font: 600 clamp(18px, 1.5vw, 25px)/1.1 var(--font-serif);
   margin: 0;
 }
-.student-plaque button {
-  cursor: pointer;
-  background: none;
-  color: inherit;
-  border: none;
-  font: inherit;
-  padding: 0;
-}
-.student-plaque button:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.mount:hover .portrait-frame-3x4,
-.mount:focus-within .portrait-frame-3x4 {
-  filter: brightness(1.16);
-}
-.mount:has(:focus-visible) {
-  outline: 3px solid #ffdf9c;
-  outline-offset: 8px;
-}
 .student-plaque p {
   margin: 4px 0 0;
   font-size: 12px;
 }
-.students dialog {
-  color: #432614;
-}
-
 .student-intro {
   text-align: center;
   margin: 0 auto 32px;
@@ -160,7 +134,7 @@
 .guided .student-intro {
   position: absolute;
   translate: -50% 0;
-  width: min(68vw, 1.12 * var(--bay));
+  width: min(68vw, 1.04 * var(--bay));
   margin: 0;
   background: #301508ed;
   padding: 4cqh 2vw;
@@ -197,7 +171,7 @@
   background: #492416;
 }
 .guided .mount {
-  width: min(34cqh, 59vw, 74%);
+  width: min(34cqh, 59vw, 84%);
 }
 .cord {
   display: none;
@@ -217,9 +191,6 @@
 .guided .student-plaque {
   margin-top: 1.3cqh;
   padding: 8px;
-}
-.guided .students .mount:hover .portrait-frame-3x4 {
-  filter: brightness(1.15);
 }
 @container (max-height:560px) {
   .guided .student-plaque h3 {

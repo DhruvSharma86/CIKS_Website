@@ -4,7 +4,7 @@ import { library, study } from "../data/animation";
 
 import { Leadership } from "../sections/Leadership";
 
-import { vision, objectives, draft } from "../data/site";
+import { vision, objectives, draft, syllabus } from "../data/site";
 import "./library.css";
 import "./passage.css";
 
@@ -29,8 +29,11 @@ export function LibraryStage() {
           ))}
         </section>
         <section id="syllabus">
-          <h2>Syllabus</h2>
-          <p>Content pending.</p>
+          <h2>{syllabus.title}</h2>
+          <p>{syllabus.summary}</p>
+          {syllabus.paragraphs.map((text, i) => (
+            <p key={i}>{text}</p>
+          ))}
         </section>
       </div>
       <div className="facade">

@@ -178,9 +178,6 @@
 .wall-frame {
   pointer-events: auto;
 }
-.study-painting[inert] .wall-frame {
-  pointer-events: none;
-}
 .library-view {
   position: relative;
   pointer-events: none;

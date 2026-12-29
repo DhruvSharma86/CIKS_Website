@@ -164,7 +164,10 @@ try {
   await page.locator('nav a[href="#syllabus"]').click();
   const reader = page.locator("[data-reader]");
   await reader.click();
-  assert.match(await modal.innerText(), /Content pending/);
+  assert.deepEqual(
+    await modal.locator("p").allTextContents(),
+    await page.locator("#syllabus p").allTextContents(),
+  );
   await page.keyboard.press("Escape");
   const seek = async (id) => {
     console.log("Direct navigation", id);
@@ -197,35 +200,49 @@ try {
     titleBox.y + titleBox.height <
       (await page.locator(".carriage").boundingBox()).y,
   );
-  const portraits = page.locator(".student-track button");
-  assert.equal(await portraits.count(), 12);
-  const profile = page.locator(".students dialog");
-  for (let i = 0; i < 12; i++) {
-    if (i === 0) await portraits.first().focus();
-    else await page.keyboard.press("Tab");
-    const portrait = portraits.nth(i);
-    assert(await portrait.evaluate((el) => document.activeElement === el));
-    await page.waitForFunction((i) => {
-      const r = document
-        .querySelectorAll(".student-track .mount")
-        [i].getBoundingClientRect();
-      return (
-        r.left >= 0 &&
-        r.right <= innerWidth &&
-        r.bottom <= innerHeight &&
-        r.top >= document.querySelector("header").offsetHeight
+  assert.equal(await page.locator(".student-track .mount").count(), 12);
+  assert.equal(
+    await page.locator(".students :is(button, a, dialog, [tabindex])").count(),
+    0,
+  );
+  const stop = async (t) =>
+    page.evaluate(async (time) => {
+      const root = document.querySelector(".passage"),
+        stage = root.querySelector(".facade");
+      scrollTo({
+        top:
+          scrollY +
+          root.getBoundingClientRect().top -
+          parseFloat(getComputedStyle(stage).top) +
+          (time / Number(root.dataset.end)) *
+            (root.offsetHeight - stage.offsetHeight),
+        behavior: "instant",
+      });
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
       );
-    }, i);
-    assert.deepEqual(await heading.boundingBox(), titleBox);
-    await page.keyboard.press("Enter");
-    await profile.waitFor({ state: "visible" });
-    assert.equal(
-      await profile.locator("h2").innerText(),
-      await portrait.innerText(),
+    }, t);
+  for (let i = 1; i <= 12; i++) {
+    await stop(14.32 + (i * (17.05 - 14.32)) / 12);
+    const portrait = await page
+      .locator(".student-track .mount")
+      .nth(i - 1)
+      .boundingBox();
+    assert(
+      portrait.x > 0 && portrait.x + portrait.width < page.viewportSize().width,
     );
-    await page.keyboard.press("Escape");
-    await profile.waitFor({ state: "hidden" });
+    assert(portrait.y + portrait.height <= page.viewportSize().height);
+    assert.deepEqual(await heading.boundingBox(), titleBox);
   }
+  for (const time of [5.91, 2.76, 1.26]) {
+    await stop(time);
+    for (const frame of [vision, objectives]) {
+      await frame.click();
+      await modal.waitFor({ state: "visible" });
+      await page.keyboard.press("Escape");
+    }
+  }
+  await page.mouse.move(0, 0);
   await seek("events");
   await seek("contact");
   await page.locator(".contact-room").waitFor({ state: "visible" });
@@ -248,11 +265,13 @@ try {
       document.querySelector("#vision").scrollIntoView({ behavior: "instant" }),
     );
     await page.waitForFunction(
-      () => !document.querySelector(".study-painting").inert,
+      () => document.querySelector(".wall-frame").tabIndex === 0,
     );
     const upper = await vision.boundingBox(),
       lower = await objectives.boundingBox();
-    assert(upper.y + upper.height < lower.y && Math.abs(upper.x - lower.x) < 1);
+    // The hovered or focused frame scales around its centre.
+    assert(upper.y + upper.height < lower.y);
+    assert(Math.abs(upper.x + upper.width / 2 - lower.x - lower.width / 2) < 1);
     assert(
       upper.x >= 0 &&
         lower.x + lower.width <= width &&

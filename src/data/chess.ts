@@ -50,12 +50,41 @@ export const chessScene = {
   pawnsOverview: { x: 50, y: 58, scale: 1.12 } satisfies CameraTarget,
 };
 
+type Position = Pick<ChessLeaderRecord, "side" | "anchor" | "camera">;
+const positions: Record<ChessPieceKey, Position> = {
+  king: {
+    side: "right",
+    anchor: { x: 61.5, y: 53 },
+    camera: { x: 61.5, y: 53, scale: 2.0 },
+  },
+  queen: {
+    side: "left",
+    anchor: { x: 56.5, y: 54.5 },
+    camera: { x: 56.5, y: 54.5, scale: 1.92 },
+  },
+  bishop: {
+    side: "right",
+    anchor: { x: 51.8, y: 56.5 },
+    camera: { x: 51.8, y: 56.5, scale: 1.88 },
+  },
+  knight: {
+    side: "left",
+    anchor: { x: 46.8, y: 58.2 },
+    camera: { x: 46.8, y: 58.2, scale: 1.88 },
+  },
+  rook: {
+    side: "right",
+    anchor: { x: 41.2, y: 59.5 },
+    camera: { x: 41.2, y: 59.5, scale: 1.85 },
+  },
+};
+
 /**
  * Editable mapping from the five leadership chess pieces to institutional leaders.
  * To add a portrait: place the file under public/images/portraits/leadership/
  * and set `portrait` below (e.g. "images/portraits/leadership/director.webp").
  */
-export const chessLeadership: ChessLeaderRecord[] = [
+const leaders: Omit<ChessLeaderRecord, keyof Position>[] = [
   {
     // DIRECTOR (King) — replace name, portrait, message, and bio here when ready.
     piece: "king",
@@ -71,9 +100,6 @@ export const chessLeadership: ChessLeaderRecord[] = [
     portraitAlt: "Director, Centre for Indian Knowledge Systems",
     objectPosition: "50% 20%",
     placeholder: "Director's Portrait",
-    side: "right",
-    anchor: { x: 61.5, y: 53 },
-    camera: { x: 61.5, y: 53, scale: 2.0 },
   },
   {
     // QUEEN — drop approved image at public/images/portraits/leadership/queen.webp
@@ -88,9 +114,6 @@ export const chessLeadership: ChessLeaderRecord[] = [
     portraitAlt: "Queen leadership representative",
     objectPosition: "50% 20%",
     placeholder: "Queen's Portrait",
-    side: "left",
-    anchor: { x: 56.5, y: 54.5 },
-    camera: { x: 56.5, y: 54.5, scale: 1.92 },
   },
   {
     // BISHOP — drop approved image at public/images/portraits/leadership/bishop.webp
@@ -105,9 +128,6 @@ export const chessLeadership: ChessLeaderRecord[] = [
     portraitAlt: "Bishop leadership representative",
     objectPosition: "50% 20%",
     placeholder: "Bishop's Portrait",
-    side: "right",
-    anchor: { x: 51.8, y: 56.5 },
-    camera: { x: 51.8, y: 56.5, scale: 1.88 },
   },
   {
     // KNIGHT — drop approved image at public/images/portraits/leadership/knight.webp
@@ -122,9 +142,6 @@ export const chessLeadership: ChessLeaderRecord[] = [
     portraitAlt: "Knight leadership representative",
     objectPosition: "50% 20%",
     placeholder: "Knight's Portrait",
-    side: "left",
-    anchor: { x: 46.8, y: 58.2 },
-    camera: { x: 46.8, y: 58.2, scale: 1.88 },
   },
   {
     // ROOK — drop approved image at public/images/portraits/leadership/rook.webp
@@ -139,8 +156,10 @@ export const chessLeadership: ChessLeaderRecord[] = [
     portraitAlt: "Rook leadership representative",
     objectPosition: "50% 20%",
     placeholder: "Rook's Portrait",
-    side: "right",
-    anchor: { x: 41.2, y: 59.5 },
-    camera: { x: 41.2, y: 59.5, scale: 1.85 },
   },
 ];
+
+export const chessLeadership = leaders.map((leader) => ({
+  ...leader,
+  ...positions[leader.piece],
+}));

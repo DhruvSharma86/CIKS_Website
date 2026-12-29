@@ -5,5 +5,5 @@ export const paperWidth = 0.516;
 export const paperLength = 0.688;
 export const readingDistance = 4.8;
 export function readingHeight(aspect: number) {
-  return Math.max(0.915, 1.18 / aspect);
+  return Math.max(1.07, 1.32 / aspect);
 }
