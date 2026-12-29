@@ -1,4 +1,4 @@
-# Editing the CIKS site (V14)
+# Editing the CIKS site (V15)
 
 ## Run and check
 
@@ -22,7 +22,7 @@ Validate with `npm run check`, `npm run lint`, `npm run build` (production fallb
 
 Edit the two paragraphs in `draft.vision` and `draft.mission` in [site.ts](../src/data/site.ts). Preserve draft status in LibraryStage until approval. Edit the frame titles, centres and dimensions in `study` in [animation.ts](../src/data/animation.ts). Coordinates are pixels of the original 1672×941 study. Keep Vision above Mission. The controls inherit the wall transform. If the composition changes, recalibrate the desk anchor and masks in [library.css](../src/components/library.css) and check the approach in both directions.
 
-The closed book opens straight to the 6+5 index. Keep the domain ordering in domains.ts. Check row targets against the print layout and verify longer subtitles and paragraphs fit. The book contains no institutional statements.
+The closed book opens straight to the 6+5 index. Keep the domain ordering in domains.ts. Check row targets against the print layout and verify longer subtitles and paragraphs fit. Use [layout.ts](../src/library/layout.ts) for physical dimensions and camera fit. Keep the printed grid in print.ts aligned with the button positions in library.css. Use the magnifier to check the large-text reading view.
 
 ## How to Replace Portraits
 

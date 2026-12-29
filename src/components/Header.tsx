@@ -1,3 +1,4 @@
+import { library } from "../data/animation";
 import { logos } from "../data/assets";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -13,9 +14,19 @@ export function Header() {
     );
     let positions: number[] = [];
     function measure() {
-      positions = sections.map((el) =>
-        el ? el.getBoundingClientRect().top + scrollY : Infinity,
-      );
+      positions = sections.map((el) => {
+        if (!el) return Infinity;
+        const position = el.getBoundingClientRect().top + scrollY;
+        // #domains jumps to the settled index. Highlight it earlier,
+        // when the desk takes over from the statement wall.
+        const passage =
+          el.id === "domains" && el.closest<HTMLElement>(".passage.guided");
+        if (!passage) return position;
+        const stage = passage.querySelector<HTMLElement>(".facade")!;
+        const travel = passage.offsetHeight - stage.offsetHeight;
+        const focus = (library.approach[0] + library.approach[1]) / 2;
+        return position - ((library.domains - focus) * travel) / library.end;
+      });
       update();
     }
     function update() {

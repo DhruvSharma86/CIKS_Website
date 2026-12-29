@@ -175,3 +175,11 @@ Run npm run check, npm run lint, npm run build and npm run build:review. Preview
 Inspect the door at 0.34, 0.54 and 0.72, wall at 1.45, approach at 2.18 through 2.8, hinge at 2.98 through 3.16, index at 3.66, withdrawal through 5 and handoff one stage later. Test both wall buttons, dialog close and re-entry. Inspect the desk lip, brass lamp, adjacent book spines and former painted folio area in close-up. Sample the chapter turn at 0%, 10%, 25%, 50%, 75%, 90% and 100% in both directions. The review uses Chromium software WebGL with 1200×790, 768×1024 and 390×844 CSS pixel viewports. Repeat on physical mobile devices before release.
 
 V14 handoff results — lint, TypeScript and both builds passed. Chromium 156 smoke passed on the development server and production preview. All six reflow sizes from 320 to 1440 CSS pixels passed. At the three visual test sizes both frames grew by approximately 4.16% on hover. The study file in each build matched the repository SHA-256. The original deformation module and profile data are unchanged.
+
+## V15 book and tabletop
+
+TypeScript, ESLint, production and review builds passed. Chromium 156 smoke passed on the production preview, including six reflow widths, Domains highlighting, pointer feedback, keyboard chapter access and resizing across the mobile breakpoint with the index and a chapter open.
+
+Additional browser checks covered incremental and rapid scrolling, reversing within opening and closing, interrupted chapter turns, the Domains shortcut and repeated index returns. Opened each of the eleven entries and matched the enlarged paragraph to its source. Inspected the illustrated desk approach, 0%, 25%, 50%, 75% and 100% of opening and closing, and seven samples in each direction of the chapter turn. Checked 390×844 and 768×1024 layouts alongside desktop.
+
+A separate browser geometry check sampled 101 cover angles followed by 100 sheet positions. The bound vertices on both printed stacks and the shared leaf stayed within 0.000001 scene units of the hinge. Both open boards touched the desk and extended equally from the spine. These checks used software WebGL. Physical phones, Safari and sustained GPU performance remain unverified.

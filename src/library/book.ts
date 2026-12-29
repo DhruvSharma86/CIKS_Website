@@ -1,3 +1,4 @@
+import { boardWidth, halfDepth, paperLength, paperWidth } from "./layout";
 import { sheet } from "./sheet";
 import { print } from "./print";
 import * as T from "three";
@@ -46,36 +47,98 @@ export function buildBook(scene: T.Scene, art: Materials) {
   edges.fillStyle = "#ac865a";
   for (let i = 1; i < 100; i += 4) edges.fillRect(0, i, 512, 1);
   const pages = new T.MeshStandardMaterial({ map: texture(edges) });
-  shadow(scene, 0.555, 0.744, 0.275, 0.003, 0.015);
-  const leftShadow = shadow(scene, 0.55, 0.74, -0.265, 0.003, 0.01);
-  box(scene, leather, 0.54, 0.018, 0.72, 0.27, 0.013, 0);
-  box(scene, leather, 0.019, 0.092, 0.72, -0.004, 0.056, 0);
-  box(scene, pages, 0.511, 0.069, 0.69, 0.263, 0.0565, 0);
-  const hinge = new T.Group();
-  scene.add(hinge);
-  hinge.position.y = 0.061;
-  box(hinge, leather, 0.54, 0.017, 0.72, 0.27, 0.05, 0);
-  function page(parent: T.Object3D, map: T.Texture, h: number, inner = false) {
-    const g = new T.PlaneGeometry(inner ? 0.518 : 0.511, 0.69, inner ? 48 : 1);
-    if (inner) g.rotateY(Math.PI);
+  // Closed, the two equal sections sandwich the turning sheet. The
+  // front section (board, block and endpaper) rotates as one about its
+  // bound edge. Reflecting the lower section puts both boards on the desk
+  // at full extension, without translating the hinge.
+  const bindingRoot = new T.Group();
+  bindingRoot.position.y = halfDepth;
+  scene.add(bindingRoot);
+  const seam = new T.Mesh(
+    new T.CylinderGeometry(0.0025, 0.0025, 0.72, 12),
+    leather,
+  );
+  seam.rotation.x = Math.PI / 2;
+  bindingRoot.add(seam);
+  const front = new T.Group();
+  bindingRoot.add(front);
+  const boardThickness = 0.016;
+  const stackDepth = halfDepth - boardThickness - 0.004;
+  function section(parent: T.Group, side: 1 | -1, ink: T.Texture) {
+    box(
+      parent,
+      leather,
+      boardWidth,
+      boardThickness,
+      0.72,
+      boardWidth / 2,
+      side * (halfDepth - boardThickness / 2),
+      0,
+    );
+    box(
+      parent,
+      leather,
+      0.011,
+      stackDepth + 0.002,
+      0.72,
+      0.0055,
+      (side * (halfDepth - boardThickness + 0.002)) / 2,
+      0,
+    );
+    box(
+      parent,
+      pages,
+      paperWidth - 0.011,
+      stackDepth,
+      paperLength,
+      (paperWidth + 0.011) / 2,
+      side * (stackDepth / 2 + 0.004),
+      0,
+    );
+    const g = new T.PlaneGeometry(paperWidth, paperLength, 48, 1);
+    if (side === 1) g.rotateY(Math.PI);
     g.rotateX(-Math.PI / 2);
-    const face = new T.Mesh(g, new T.MeshBasicMaterial({ map }));
-    face.position.set(0.264, h, 0);
+    g.translate(paperWidth / 2, 0, 0);
+    const points = g.getAttribute("position");
+    for (let i = 0; i < points.count; i++) {
+      const u = points.getX(i) / paperWidth;
+      points.setY(
+        i,
+        side *
+          (0.003 - 0.001 * Math.sin(Math.PI * u)) *
+          (1 - Math.exp(-u * 38)),
+      );
+    }
+    g.computeVertexNormals();
+    const face = new T.Mesh(
+      g,
+      new T.MeshStandardMaterial({ map: ink, roughness: 1 }),
+    );
     parent.add(face);
     return face;
   }
-  const cover = page(hinge, binding(art), 0.059);
-  cover.scale.set(1.052, 1, 1.04);
-  cover.position.x = 0.27;
-  const left = page(hinge, print(art, "indexLeft"), 0.041, true);
+  const left = section(front, 1, print(art, "indexLeft"));
+  const detail = section(bindingRoot, -1, print(art, "detail"));
+  const cover = new T.Mesh(
+    new T.PlaneGeometry(boardWidth, 0.72),
+    new T.MeshBasicMaterial({ map: binding(art) }),
+  );
+  cover.rotation.x = -Math.PI / 2;
+  cover.position.set(boardWidth / 2, halfDepth + 0.00025, 0);
+  front.add(cover);
+  shadow(scene, 0.56, 0.755, 0.285, 0.0007, 0.012);
+  const movingShadow = shadow(scene, 0.55, 0.755, 0, 0.0009, 0.012);
   // Carry the turning sheet's moving shadow onto the inside board now
   // that the left index is printed here instead of on a second leaf.
   const uv = left.geometry.getAttribute("uv");
   const tint = new T.BufferAttribute(new Float32Array(uv.count * 3), 3);
   left.geometry.setAttribute("color", tint);
   left.material.vertexColors = true;
-  const leaf = sheet(scene, print(art, "indexRight"), print(art, "chapter"), 1);
-  const detail = page(scene, print(art, "detail"), 0.0915);
+  const leaf = sheet(
+    bindingRoot,
+    print(art, "indexRight"),
+    print(art, "chapter"),
+  );
   let printed = 0;
   return (open: number, chapter: number, selected: number) => {
     if (printed !== selected) {
@@ -88,8 +151,11 @@ export function buildBook(scene: T.Scene, art: Materials) {
       detail.material.map?.dispose();
       detail.material.map = print(art, "detail", selected);
     }
-    hinge.rotation.z = open * Math.PI;
-    leftShadow.material.opacity = 0.74 * Math.max(0, open * 3 - 2);
+    front.rotation.z = open * Math.PI;
+    const reach = Math.min(0, Math.cos(front.rotation.z));
+    movingShadow.position.x = (reach * boardWidth) / 2 + 0.009;
+    movingShadow.scale.x = Math.max(0.04, -reach);
+    movingShadow.material.opacity = 0.72 * reach * reach;
     const shadowCenter = Math.abs(Math.cos(chapter * Math.PI));
     for (let i = 0; i < uv.count; i++) {
       const u = 1 - uv.getX(i);

@@ -1,3 +1,4 @@
+import { createTable } from "./table";
 import * as T from "three";
 import { library } from "../data/animation";
 import { materials, illuminate, positionCamera, ease, pose } from "./room";
@@ -9,8 +10,13 @@ export async function createScene(
 ) {
   const study = new Image();
   study.src = new URL("../art/study.webp", import.meta.url).href;
-  const [art] = await Promise.all([
+  const [art, table] = await Promise.all([
     materials(),
+    createTable(
+      painting.parentElement!.querySelector<HTMLCanvasElement>(
+        ".table-surface",
+      )!,
+    ),
     study.decode(),
     document.fonts.load("600 44px Cormorant Garamond", "Vijñāna"),
   ]);
@@ -25,10 +31,12 @@ export async function createScene(
 
   illuminate(scene);
   const book = buildBook(scene, art);
-  let last = "";
+  let last = "",
+    lastCamera = "";
   function resize(w: number, h: number) {
-    last = "";
+    last = lastCamera = "";
     camera.aspect = w / h;
+    table.resize(camera.aspect);
 
     renderer.setPixelRatio(
       Math.min(
@@ -52,7 +60,12 @@ export async function createScene(
     ].join();
     if (key === last) return;
     last = key;
-    positionCamera(camera, painting, view, open);
+    const cameraKey = [view.pan, view.move, view.entry, open].join();
+    if (cameraKey !== lastCamera) {
+      positionCamera(camera, painting, view, open);
+      table.render(renderer, camera);
+      lastCamera = cameraKey;
+    }
     book(open, chapter, selected);
     renderer.render(scene, camera);
   }
@@ -68,6 +81,7 @@ export async function createScene(
     });
     for (const item of Object.values(art))
       if (item instanceof T.Texture) item.dispose();
+    table.dispose();
     renderer.dispose();
   }
   return { resize, draw, dispose };

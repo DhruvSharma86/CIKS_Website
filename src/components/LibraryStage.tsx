@@ -1,3 +1,4 @@
+import { ZoomIn } from "lucide-react";
 import type { CSSProperties } from "react";
 import { library, study } from "../data/animation";
 import { domains } from "../data/domains";
@@ -8,6 +9,7 @@ export function LibraryStage() {
   return (
     <div className="passage" data-end={library.end}>
       <div className="facade">
+        <canvas className="table-surface" aria-hidden="true" />
         <div
           className="study-painting"
           style={{ width: study.width, height: study.height }}
@@ -63,7 +65,9 @@ export function LibraryStage() {
           ))}
         </div>
         <div className="book-actions" hidden>
-          <button data-reader>Read text</button>
+          <button data-reader aria-label="Enlarge page" aria-haspopup="dialog">
+            <ZoomIn size={20} aria-hidden="true" />
+          </button>
           <button data-back>← Index</button>
         </div>
         <dialog aria-label="Knowledge Book">
