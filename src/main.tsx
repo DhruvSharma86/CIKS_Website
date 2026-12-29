@@ -15,6 +15,7 @@ import { Page, Footer } from "./sections/Page";
 for (const [token, file] of Object.entries({
   courtyard: layers.architecture,
   boughs: layers.canopy,
+  gardenBed: layers.foreground,
 }))
   document.documentElement.style.setProperty(
     "--" + token,

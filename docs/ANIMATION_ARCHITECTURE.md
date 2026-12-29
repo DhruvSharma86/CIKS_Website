@@ -1,23 +1,30 @@
-# Spatial library and Knowledge Book · V15
+# Continuous architectural journey · V16
 
 ## One route
 
 [Motion](../src/motion.ts) registers GSAP and calls [walkthrough](../src/camera.ts) via matchMedia. [LibraryStage](../src/components/LibraryStage.tsx) owns one sticky facade, the existing stone entrance, the canvas, the index hit targets and semantic sections. Native scroll sets clock.time in route units. The GSAP timeline hinges the original doors and drives camera and book together with direct scrub. Doorway perspective zoom is confined to the existing facade. There is no independent scale, opacity or translation track for the book.
 
-Edit [library](../src/data/animation.ts) for distances and cues. Travel is 540svh on desktop and 500svh through 800px width, in addition to one stage below the header.
+Edit [library](../src/data/animation.ts) for distances and cues. Travel is 2070svh on desktop and 2180svh through 800px width, in addition to one stage below the header.
 
 | Time | Event |
 | --- | --- |
 | 0.12–0.55 | Doors open onto the stationary closed volume |
 | 0.36–0.94 | Cross the threshold |
-| 0.78–1.16 | Pan to the right wall where needed |
-| 1.16–1.77 | Hold the frames, #vision at 1.45 |
-| 1.77–2.16 | Recenter on the reading table |
-| 1.87–2.79 | Approach and tilt to the overhead view |
-| 2.89–3.27 | Open the hardcover onto the index |
-| 3.27–4.06 | Eleven domains with optional chapters, #domains at 3.66 |
-| 4.06–4.43 | Shut the cover |
-| 4.43–5 | Withdraw before native scroll into #leadership |
+| 0.91–1.65 | About text in the library, #about at 1.24 |
+| 1.49–1.96 | Pan to the right wall where needed |
+| 1.96–2.57 | Hold the frames, #vision at 2.25 |
+| 2.57–2.96 | Recenter on the reading table |
+| 2.67–3.59 | Approach and tilt to the overhead view |
+| 3.69–4.07 | Open the hardcover onto the index |
+| 4.07–4.86 | Eleven domains with optional chapters, #domains at 4.46 |
+| 4.86–5.23 | Shut the cover |
+| 5.23–6.04 | Withdraw to the study |
+| 6.16–8.15 | Turn right past timber and stone, approach the courtyard |
+| 8.15–8.70 | Chessboard introduction, #leadership at 8.38 |
+| 8.70–13.65 | Five leadership views followed by withdrawal |
+| 13.65–15.42 | Turn and approach the first portrait |
+| 15.56–18.62 | #founders at 15.56, track from 15.72 to 18.42 |
+| 18.62–20 | Exit to the garden, #contact at 20 |
 
 The Vision shortcut waits for a visible, ready scene at the wall anchor, then opens the upper statement. Ordinary scroll leaves both frames available. Mouse, keyboard and touch operate native buttons. A modal dialog clones just the chosen draft from the semantic reading content. The document locks scrolling and the camera holds the wall time until Escape or Close returns focus. Changing the destination cancels pending navigation. In reduced motion or without WebGL2, the anchors lead to readable in-flow text.
 
@@ -39,4 +46,12 @@ The WebGL canvas has a clear background. Its book is opaque. The perspective cam
 
 Domains becomes current halfway through the approach. Its link still lands on the settled index. On resize at the desk, camera.ts retains the route time while refreshing the ScrollTrigger geometry and moves the native scroll position to that same fraction of the new range. Repaint after the refresh to skip the temporary timeline reset.
 
-The approved chessboard retains its own scroll trigger, framed leadership slots and founding gallery. Edit targets in [chess.ts](../src/data/chess.ts). A.S.T.R.Ā and Founders both map to #founders. Ambient courtyard motion remains separate.
+## Beyond the book
+
+[route.ts](../src/route.ts) samples the same clock as the book. The outgoing and incoming views pivot around their common vertical edge. Two independently projected foreground planes cover the incoming view. The open timber frame leaves the viewport first, then the scalloped stone arch. The courtyard, gallery and garden remain visible through the actual openings. Only fully obscured or offscreen rooms stop painting. The camera uses layered illustrations with fixed sightlines.
+
+[Passage.tsx](../src/components/Passage.tsx) traces the aperture in a 510×564 reference rectangle. [passage.css](../src/components/passage.css) registers those coordinates against the chessboard artwork and samples timber from the study. Check the floor, arch and opening on tall phones as well as wide screens after any change. For leadership moves keep the five targets in [chess.ts](../src/data/chess.ts) in original painting coordinates.
+
+The gallery moves a single wall with the floor, cornice, lighting, plaques and eight portraits. The scroll travel across the wall is seven bay widths. Half a viewport of clearance to the centre of each end portrait ensures equal access. Focusing a portrait outside the view seeks its position on the native route. The buttons open native dialogs with the existing records. A.S.T.R.Ā and Founders share #founders.
+
+While guided, About, Leadership, Founders and Contact use fragment targets outside the transformed planes. Teardown returns their IDs to the in-flow sections. Vision and Domains keep their semantic anchors. The header measures active section thresholds independently of the settled shortcuts. Reduced motion, screens under 540px tall and unavailable WebGL use normal document flow, including a wrapping founder list.

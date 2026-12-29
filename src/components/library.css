@@ -1,4 +1,15 @@
+.passage:not(.guided) {
+  display: flex;
+  flex-direction: column;
+}
+.passage:not(.guided) .introduction {
+  order: -1;
+}
 .passage .facade {
+  display: contents;
+}
+.reading-room,
+.crossing {
   display: none;
 }
 .passage.guided {

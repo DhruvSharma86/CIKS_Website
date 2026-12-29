@@ -1,3 +1,4 @@
+import { rooms } from "./route";
 import { readingHeight } from "./library/layout";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -17,7 +18,7 @@ export function walkthrough() {
   const index = get(".index-actions"),
     controls = get(".book-actions"),
     back = get("[data-back]");
-  const dialog = root.querySelector("dialog")!;
+  const dialog = root.querySelector<HTMLDialogElement>(".facade > dialog")!;
   const painting = get(".study-painting");
   const clock = { time: 0, chapter: 0 };
   let selected = 0,
@@ -177,12 +178,42 @@ export function walkthrough() {
     },
     options,
   );
+  // A distant shortcut seeks one frame directly. Leave ordinary wheel,
+  // keyboard and touch travel under native scroll control.
+  document.addEventListener(
+    "click",
+    (event) => {
+      const link = (event.target as Element).closest<HTMLAnchorElement>(
+        'a[href^="#"]',
+      );
+      if (
+        !link ||
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target || !root.contains(target)) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+      target.scrollIntoView({ behavior: "instant" });
+      ScrollTrigger.update();
+      paint();
+    },
+    options,
+  );
   root.classList.add("guided");
+  const journey = rooms(root, events.signal);
   root.style.setProperty("--intro", String(library.vision / library.end));
   root.style.setProperty("--index", String(library.domains / library.end));
   function paint() {
     if (!alive) return;
     const t = wallTime ?? resizeTime ?? clock.time;
+    journey.draw(t);
     const step = gsap.utils.clamp(
       0,
       1,
@@ -204,7 +235,8 @@ export function walkthrough() {
     index.hidden = controls.hidden || clock.chapter > 0;
     back.hidden = clock.chapter === 0;
     if (visible && world) {
-      world.draw(t, clock.chapter * fold * fold * (3 - 2 * fold), selected);
+      if (t <= library.toBoard[1])
+        world.draw(t, clock.chapter * fold * fold * (3 - 2 * fold), selected);
       if (pendingVision && Math.abs(t - library.vision) < 0.015) {
         pendingVision = false;
         readStatement(get('[data-statement="vision"]'));
@@ -223,6 +255,7 @@ export function walkthrough() {
         readingHeight(stage.clientWidth / stage.clientHeight) +
         "px",
     );
+    journey.resize(stage.clientWidth, stage.clientHeight);
     world?.resize(stage.clientWidth, stage.clientHeight);
   }
   resize();
@@ -274,7 +307,7 @@ export function walkthrough() {
   window.addEventListener(
     "resize",
     () => {
-      if (clock.time < library.approach[0] || clock.time >= library.end) return;
+      if (clock.time <= 0 || clock.time >= library.end) return;
       resizeTime = clock.time;
       const trigger = route.scrollTrigger!;
       trigger.refresh();
@@ -291,6 +324,7 @@ export function walkthrough() {
   function cleanup() {
     alive = false;
     events.abort();
+    journey.dispose();
     dialog.close();
     cancelAnimationFrame(chapterFrame);
     delete root.dataset.ready;
@@ -306,8 +340,9 @@ export function walkthrough() {
     route.scrollTrigger?.kill();
     cleanup();
     ScrollTrigger.refresh();
-    if (["#vision", "#domains"].includes(location.hash))
-      get(location.hash).scrollIntoView({ behavior: "instant" });
+    document
+      .getElementById(location.hash.slice(1))
+      ?.scrollIntoView({ behavior: "instant" });
   }
   canvas.addEventListener("webglcontextlost", fallback, options);
   void import("./library/scene")

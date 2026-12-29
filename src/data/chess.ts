@@ -63,15 +63,8 @@ export type FoundingPawnRecord = {
 };
 
 export const chessScene = {
-  travel: 460,
-  mobileTravel: 280,
-  scrub: 0.35,
-  bookOnTable: { x: 24, y: 66, scale: 1.38 } satisfies CameraTarget,
   establish: { x: 50, y: 52, scale: 1.0 } satisfies CameraTarget,
   pawnsOverview: { x: 50, y: 58, scale: 1.12 } satisfies CameraTarget,
-  pawnGap: 32,
-  pawnCardWidth: 256,
-  pawnMobileWidth: 224,
 };
 
 /**

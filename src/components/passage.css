@@ -1,0 +1,333 @@
+/* The camera sees the two registered illustrations through open, nested
+   apertures. All the joinery below samples the same study and courtyard. */
+.passage {
+  --study: url(../art/study.webp);
+  --court: url(../art/chessboard.webp);
+  --walnut: url(../materials/walnut.webp);
+}
+:is(#about, #leadership, #founders, #contact).route-stop {
+  clip-path: inset(50%);
+  position: absolute;
+  height: 1px;
+  width: 1px;
+  pointer-events: none;
+}
+.guided .facade {
+  container-type: size;
+}
+.guided
+  :is(
+    .reading-room,
+    .chess-section,
+    .pawn-gallery-section,
+    .contact-room,
+    .crossing
+  ) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  padding: 0;
+  isolation: isolate;
+}
+.guided .reading-room {
+  background: #572716;
+}
+.guided .introduction {
+  position: absolute;
+  inset: auto 5% 6%;
+  margin: auto;
+  z-index: 3;
+  padding: clamp(18px, 3vh, 42px) 3%;
+  width: min(90%, 960px);
+  color: #45230f;
+  border: 4px ridge #a46d39;
+  outline: 1px solid #b98441;
+  outline-offset: -10px;
+  background:
+    linear-gradient(90deg, #fff2d9da, #fff9e8ec), var(--paper-texture);
+  box-shadow: 0 10px 28px #19080180;
+  pointer-events: none;
+}
+.guided .introduction .wrap {
+  width: 95%;
+  gap: 4%;
+}
+.guided .introduction p {
+  font-size: clamp(14px, 2.2cqh, 20px);
+  line-height: 1.48;
+}
+.guided .introduction h2 {
+  font-size: clamp(26px, 5cqh, 46px);
+  margin: 6px 0;
+}
+.guided .chess-stage,
+.guided .gallery-view,
+.guided .contact-view {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  overflow: clip;
+}
+.guided .chess-world {
+  left: 50%;
+  top: 50%;
+  right: auto;
+  bottom: auto;
+}
+.chess-marker {
+  display: block;
+}
+.chess-intro-caption {
+  text-shadow: 0 2px 6px #2c1204;
+}
+.guided .chess-intro-overlay {
+  background: linear-gradient(transparent 54%, #240e03bd);
+}
+.guided .chess-profile {
+  width: min(620px, 52vw);
+  min-height: 0;
+  padding: clamp(18px, 4cqh, 40px);
+}
+.guided .chess-profile-body {
+  flex-wrap: nowrap;
+  gap: 4%;
+}
+.guided .chess-profile-copy {
+  min-width: 0;
+}
+.guided .chess-profile h3 {
+  font-size: clamp(26px, 3.2vw, 48px);
+}
+.guided .chess-profile .is-leader {
+  width: min(36%, 20cqh);
+}
+.guided .chess-profile-badge {
+  margin-bottom: 2cqh;
+}
+@container (width < 840px) or (height < 530px) {
+  .guided .chess-profile-slot {
+    padding: 3%;
+    align-items: end;
+  }
+  .guided .chess-profile {
+    width: 100%;
+    max-width: 560px;
+    margin: auto auto 0;
+    background: #271309ed;
+    padding: 14px;
+  }
+  .guided .chess-profile-body {
+    gap: 14px;
+  }
+  .guided .chess-profile .is-leader {
+    width: min(28%, 19cqh);
+  }
+  .guided .chess-profile .chess-profile-badge {
+    margin-bottom: 8px;
+    gap: 9px;
+  }
+  .guided .chess-piece-emblem {
+    width: 24px;
+    height: 32px;
+  }
+  .guided .chess-profile h3 {
+    font-size: 23px;
+    margin-bottom: 5px;
+  }
+  .guided .chess-eyebrow,
+  .guided .chess-designation,
+  .guided .chess-bio,
+  .guided .chess-piece-hint {
+    font-size: 13px;
+    margin: 0;
+  }
+  .guided .chess-quote {
+    font-size: 16px;
+    line-height: 1.17;
+    margin: 5px 0;
+    padding-left: 7px;
+  }
+  .guided .chess-intro-overlay {
+    padding-bottom: 4cqh;
+  }
+  .guided .chess-intro-caption h2 {
+    font-size: 32px;
+  }
+  .guided .chess-intro-caption p {
+    font-size: 14px;
+  }
+}
+.guided .contact-room {
+  color: #38251b;
+  background: var(--paper-texture);
+}
+.guided .contact-view {
+  display: grid;
+  align-items: center;
+  isolation: isolate;
+}
+.guided .contact-view .arcade {
+  opacity: 1;
+  background:
+    var(--gardenBed) left bottom/cover no-repeat,
+    var(--boughs) top center/100% 84% no-repeat,
+    var(--courtyard) 68% 70%/cover no-repeat,
+    linear-gradient(#f3cf8e82, #fff2ccdd),
+    var(--paper-texture);
+}
+.guided .contact-view .arcade i {
+  display: none;
+}
+.guided .contact-view .wrap {
+  width: min(86%, 940px);
+  padding: clamp(22px, 5%, 66px);
+  border: 4px ridge #a96934;
+  outline: 1px solid #be904d;
+  outline-offset: -10px;
+  color: #38251b;
+  box-shadow: 0 12px 34px #2d130680;
+  background: linear-gradient(#fff8e9ed, #fceed4ed), var(--paper-texture);
+}
+.contact-room .eyebrow {
+  color: #983908;
+}
+.guided .contact-room h2 {
+  font-size: clamp(28px, 5cqh, 56px);
+}
+.guided .contact-room h3 {
+  font-size: clamp(22px, 3.7cqh, 38px);
+}
+.guided .contact-room p {
+  font-size: clamp(15px, 2.4cqh, 21px);
+}
+.guided .crossing {
+  pointer-events: none;
+  transform-origin: left center;
+  z-index: 2;
+}
+.crossing :is(.arc-plane, .timber-plane) {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: max(100%, 145cqh);
+  height: max(100%, 53cqw);
+  left: 50%;
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  translate: -50% -50%;
+}
+.crossing :is(.arc-plane, .timber-plane) > div {
+  position: absolute;
+}
+.crossing .left {
+  left: 0;
+}
+.crossing .right {
+  right: 0;
+  transform: scaleX(-1);
+}
+.crossing .panel {
+  inset-block: 0;
+  width: 21.8%;
+  background:
+    linear-gradient(90deg, #1c0905aa, transparent 70%, #18070399),
+    var(--study) 98% 50%/340% 100%;
+}
+.crossing .sill {
+  left: 20%;
+  width: 60%;
+  bottom: 0;
+  height: 10%;
+  background:
+    linear-gradient(#2c0d0199, transparent),
+    var(--walnut) center 50% / cover;
+  border-top: 4px ridge #9f6831;
+}
+.crossing .beam {
+  top: 0;
+  left: 20%;
+  width: 60%;
+  height: 14%;
+  background: var(--study) 40% 0/279% 515%;
+  box-shadow: 0 6px 8px #34140955;
+}
+.crossing .post {
+  top: 0;
+  bottom: 6%;
+  width: 4.5%;
+  background: var(--study) 57.8% 22%/3660% 127%;
+  box-shadow: 0 0 12px #190701b3;
+}
+.crossing .post.left {
+  left: 19%;
+}
+.crossing .post.right {
+  right: 19%;
+}
+.crossing .post:before {
+  content: "";
+  position: absolute;
+  top: 7%;
+  left: 0;
+  width: 265%;
+  height: 18%;
+  background: var(--study) 20.1% 10.1%/1130% 600%;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 21%,
+    88% 27%,
+    67% 29%,
+    54% 37%,
+    45% 54%,
+    34% 65%,
+    29% 87%,
+    0 100%
+  );
+}
+.crossing .post:after {
+  content: "";
+  position: absolute;
+  bottom: -2%;
+  left: -10%;
+  width: 120%;
+  height: 9%;
+  background: var(--study) 57.8% 40%/2920% 810%;
+  border-block: 4px ridge #99562d;
+}
+/* Scallop follows the left courtyard arch. Sides are screens from the
+   neighbouring bay, cropped before the first chess piece. */
+.crossing .arch {
+  width: 42%;
+  height: 85%;
+  left: 29%;
+  top: 0;
+  background: var(--court) 16.53% 5.17%/439.22% 223.4%;
+  clip-path: url(#courtyard-arch);
+}
+.crossing .jali {
+  top: 0;
+  bottom: 15%;
+  width: 29.2%;
+  background:
+    linear-gradient(90deg, #30130676, transparent),
+    var(--court) 39% 5.3%/522% 237%;
+}
+.crossing .threshold {
+  inset: auto 0 0;
+  height: 15.5%;
+  background:
+    linear-gradient(175deg, #30100040, transparent 68%),
+    var(--court) 6% 52.6%/650% 2400%;
+  box-shadow: inset 0 9px 14px #471c0d36;
+}
+.crossing[data-crossing="1"] .panel {
+  background:
+    linear-gradient(90deg, #47240870, transparent),
+    var(--court) 39% 5.3%/522% 232%;
+}
+.crossing[data-crossing="2"] .jali {
+  background: var(--study) 97% 0/340% 120%;
+}

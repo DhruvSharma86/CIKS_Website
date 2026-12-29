@@ -115,3 +115,9 @@ The owner selected `src/art/study.webp` (1672×941) as the approved environment 
 ## V15 tabletop
 
 Three original, procedurally generated WebP maps in `src/materials/` replace the enlarged wall sample. The sRGB colour map `walnut.webp` (2560×1600) uses warped grain, pores and fine rays. The same grain field supplies tangent normals in `walnut-normal.webp` (1280×800) and gloss variation in `walnut-roughness.webp` (1024×640). Both data maps use linear values. The surface has no displacement. No external photographs or artwork were used to make these maps. The approved illustration and logos remain unchanged.
+
+## V16 continuous route
+
+The brief identifies the existing chessboard scene as approved. This supersedes its earlier visual review status for this implementation. Both builds now use the original AI-assisted `src/art/chessboard.webp` alongside the approved `src/art/study.webp`. The other review illustrations retain the existing build gate. Visual approval alone does not establish external publication rights.
+
+The new architectural elements use a hand-traced SVG arch aperture and layered CSS samples of the two existing illustrations and walnut. The carved timber, stone, jali, cornice and gallery windows reference the existing files directly. No new raster art, portraits, text records or stock imagery were added.

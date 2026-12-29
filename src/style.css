@@ -183,8 +183,7 @@ small {
   grid-template-columns: 52% 48%;
   align-items: center;
 }
-#about,
-#leadership {
+#about {
   background: var(--color-ivory);
 }
 #about p {
@@ -749,5 +748,7 @@ article:before {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 50%;
-  box-shadow: 0 0 0 3px #c69a4688, 0 12px 28px rgb(12 5 2 / 0.5);
+  box-shadow:
+    0 0 0 3px #c69a4688,
+    0 12px 28px rgb(12 5 2 / 0.5);
 }
