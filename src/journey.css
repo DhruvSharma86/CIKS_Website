@@ -85,7 +85,8 @@
 .corridor {
   background:
     linear-gradient(#fff6dfde, #fcf0d9dd),
-    var(--paper-texture) center/600px, var(--color-ivory);
+    var(--paper-texture) center/600px,
+    var(--color-ivory);
 }
 /* V9 unified Knowledge Book spans full stage width (src/components/book.css) */
 .domains {
@@ -109,16 +110,6 @@
 .folio-number {
   font: 600 26px/1 var(--font-serif);
   color: #883210;
-}
-#leadership {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  color: var(--color-ivory);
-  background: var(--umber);
-  min-height: 54vw;
-  display: grid;
-  align-items: center;
 }
 .study {
   position: absolute;
@@ -155,9 +146,6 @@
   border: 0;
 }
 @media (max-width: 800px) {
-  #leadership {
-    padding: 78vw 7% 12%;
-  }
   .study {
     height: 84vw;
     background-size: 150% 100%;

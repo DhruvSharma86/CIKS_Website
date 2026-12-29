@@ -9,23 +9,37 @@ export function Header() {
   const button = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   useEffect(() => {
-    const sections = Object.keys(nav).map((id) =>
-      document.getElementById(navTargets[id as keyof typeof nav] ?? id),
-    );
+    let sections: (HTMLElement | null)[] = [];
     let positions: number[] = [];
     function measure() {
+      sections = Object.keys(nav).map((id) =>
+        document.getElementById(navTargets[id as keyof typeof nav] ?? id),
+      );
       positions = sections.map((el) => {
         if (!el) return Infinity;
         const position = el.getBoundingClientRect().top + scrollY;
         // #domains jumps to the settled index. Highlight it earlier,
         // when the desk takes over from the statement wall.
-        const passage =
-          el.id === "domains" && el.closest<HTMLElement>(".passage.guided");
+        const passage = el.closest<HTMLElement>(".passage.guided");
         if (!passage) return position;
         const stage = passage.querySelector<HTMLElement>(".facade")!;
         const travel = passage.offsetHeight - stage.offsetHeight;
-        const focus = (library.approach[0] + library.approach[1]) / 2;
-        return position - ((library.domains - focus) * travel) / library.end;
+        const focus = {
+          about: 0,
+          vision: library.wall[0],
+          domains: (library.approach[0] + library.approach[1]) / 2,
+          leadership: library.toBoard[0] + 0.55,
+          founders: library.toWall[0] + 0.55,
+          contact: library.toContact[0] + 0.55,
+        }[el.id];
+        if (focus === undefined) return position;
+        return (
+          passage.getBoundingClientRect().top +
+          scrollY +
+          (focus * travel) / library.end +
+          innerHeight * 0.35 -
+          parseFloat(getComputedStyle(stage).top)
+        );
       });
       update();
     }

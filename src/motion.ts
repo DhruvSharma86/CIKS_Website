@@ -7,7 +7,7 @@ export function startMotion() {
   const media = gsap.matchMedia();
   // Leave the exhibit in flow where a fixed reading stage cannot fit.
   media.add(
-    "(prefers-reduced-motion: no-preference) and (min-height: 540px), (prefers-reduced-motion: no-preference) and (min-width: 540px) and (min-height: 320px)",
+    "(prefers-reduced-motion: no-preference) and (min-height: 540px)",
     walkthrough,
   );
   media.add("(prefers-reduced-motion: no-preference)", () => {

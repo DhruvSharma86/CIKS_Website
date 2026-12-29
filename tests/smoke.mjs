@@ -118,7 +118,7 @@ try {
   await page.goto("about:blank");
   await page.goto(base.href, { waitUntil: "networkidle" });
   await page.waitForSelector(".passage[data-ready=true]");
-  const modal = page.locator(".facade dialog");
+  const modal = page.locator(".facade > dialog");
   const vision = page.locator('button[data-statement="vision"]');
   const mission = page.locator('button[data-statement="mission"]');
   await modal.waitFor({ state: "visible" });
@@ -149,6 +149,9 @@ try {
   const row = page.locator("[data-domain]");
   await row.first().waitFor({ state: "visible" });
   assert.equal(await row.count(), 11);
+  await page
+    .locator('nav a[href="#domains"][aria-current="location"]')
+    .waitFor();
   const activeLink = page.locator('nav a[aria-current="location"]');
   assert.equal(await activeLink.getAttribute("href"), "#domains");
   assert.equal(
@@ -171,13 +174,67 @@ try {
   await page.locator("[data-back]").waitFor({ state: "visible" });
   await page.locator("[data-reader]").click();
   assert(
-    (await page.innerText("dialog")).includes(
+    (await page.innerText(".facade > dialog")).includes(
       await page.innerText("#domains li:last-child p"),
     ),
   );
   await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");
   await row.last().waitFor({ state: "visible" });
+  const seek = async (id) => {
+    console.log("Direct navigation", id);
+    await page
+      .locator('nav a[href="#' + id + '"]')
+      .last()
+      .click();
+    await page.waitForFunction((id) => {
+      const link = document.querySelector('nav [aria-current="location"]');
+      return (
+        link?.hash === "#" + id &&
+        Math.abs(
+          document.getElementById(id).getBoundingClientRect().top -
+            document.querySelector("header").offsetHeight,
+        ) < 2
+      );
+    }, id);
+  };
+  await seek("about");
+  await page.locator(".introduction").waitFor({ state: "visible" });
+  await seek("leadership");
+  await page.locator(".chess-world").waitFor({ state: "visible" });
+  await seek("founders");
+  const portraits = page.locator(".pawn-track button");
+  assert.equal(await portraits.count(), 8);
+  const profile = page.locator(".pawn-gallery-section dialog");
+  for (let i = 0; i < 8; i++) {
+    if (i === 0) await portraits.first().focus();
+    else await page.keyboard.press("Tab");
+    const portrait = portraits.nth(i);
+    assert(await portrait.evaluate((el) => document.activeElement === el));
+    await page.waitForFunction((i) => {
+      const r = document
+        .querySelectorAll(".pawn-track .mount")
+        [i].getBoundingClientRect();
+      return (
+        r.left >= 0 &&
+        r.right <= innerWidth &&
+        r.bottom <= innerHeight &&
+        r.top >= document.querySelector("header").offsetHeight
+      );
+    }, i);
+    await page.keyboard.press("Enter");
+    await profile.waitFor({ state: "visible" });
+    assert.equal(
+      await profile.locator("h2").innerText(),
+      await portrait.innerText(),
+    );
+    await page.keyboard.press("Escape");
+    await profile.waitFor({ state: "hidden" });
+  }
+  await seek("contact");
+  await page.locator(".contact-room").waitFor({ state: "visible" });
+  await seek("domains");
+  await row.first().waitFor({ state: "visible" });
   for (const [width, height] of [
     [768, 1024],
     [390, 844],

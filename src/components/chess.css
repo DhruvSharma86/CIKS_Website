@@ -21,28 +21,22 @@
   transform-origin: 50% 50%;
 }
 
-/* Fallback procedural teak/sandstone table surface for production builds without unapproved AI art */
 .chess-backdrop {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse at 50% 35%, rgb(255 224 166 / 0.14), transparent 65%),
-    repeating-conic-gradient(
-      from 0deg at 50% 50%,
-      #3f2112 0deg 90deg,
-      #8b6036 90deg 180deg
-    ) center / 90px 90px,
-    #2f170c;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background: url(../art/chessboard.webp) center / cover;
 }
 
 .chess-atmosphere {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgb(24 11 5 / 0.45), transparent 28%, rgb(24 11 5 / 0.72)),
+    linear-gradient(
+      180deg,
+      rgb(24 11 5 / 0.45),
+      transparent 28%,
+      rgb(24 11 5 / 0.72)
+    ),
     radial-gradient(ellipse at center, transparent 40%, rgb(16 7 3 / 0.52));
   pointer-events: none;
 }
@@ -219,26 +213,14 @@
 }
 
 /* Guided desktop cinematic sticky camera mode */
-.chess-guided:after {
-  content: "";
-  display: block;
-  height: var(--chess-travel, 460svh);
-}
-
-.chess-guided .chess-stage {
-  position: sticky;
-  top: var(--bar);
-  height: calc(100svh - var(--bar));
-}
-
-.chess-guided .chess-world {
+.guided .chess-world {
   position: absolute;
   inset: 0;
   min-height: 0;
   will-change: transform;
 }
 
-.chess-guided .chess-markers {
+.guided .chess-markers {
   display: block;
   position: absolute;
   inset: 0;
@@ -266,7 +248,7 @@
   box-shadow: 0 0 18px rgb(244 207 130 / 0.65);
 }
 
-.chess-guided .chess-intro-overlay {
+.guided .chess-intro-overlay {
   position: absolute;
   inset: 0;
   display: grid;
@@ -275,7 +257,7 @@
   pointer-events: none;
 }
 
-.chess-guided .chess-profiles-layer {
+.guided .chess-profiles-layer {
   position: absolute;
   inset: 0;
   max-width: none;
@@ -284,7 +266,7 @@
   pointer-events: none;
 }
 
-.chess-guided .chess-profile-slot {
+.guided .chess-profile-slot {
   position: absolute;
   inset: 0;
   display: flex;
@@ -294,170 +276,14 @@
   pointer-events: none;
 }
 
-.chess-guided .chess-profile {
+.guided .chess-profile {
   width: min(690px, 60vw);
   max-width: min(690px, 60vw);
   min-height: min(560px, 78svh);
 }
 
-.chess-guided .chess-profile.align-right {
+.guided .chess-profile.align-right {
   margin-left: auto;
-}
-
-/* Founding Pawns Horizontal Gallery — EXACTLY 8 founding A.S.T.R.Ā representatives */
-.pawn-gallery-section {
-  position: relative;
-  padding: clamp(32px, 4vw, 56px) 0 clamp(36px, 4.5vw, 60px);
-  overflow: clip;
-  background:
-    linear-gradient(180deg, #2b160c 0%, #3a1e11 100%),
-    var(--grain);
-  color: var(--color-ivory);
-  border-top: 2px solid #8a5b2c;
-}
-
-.pawn-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: clamp(18px, 2.2vw, 28px);
-}
-
-.pawn-head h2 {
-  font: 600 clamp(30px, 3.2vw, 48px)/1.06 var(--font-serif);
-  color: #fff6e6;
-  margin: 4px 0 6px;
-}
-
-.pawn-lead {
-  max-width: 58ch;
-  font: 400 14px/1.5 var(--font-sans);
-  color: rgb(251 243 227 / 0.88);
-  margin: 0;
-}
-
-.pawn-controls {
-  display: none;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.pawn-viewport {
-  width: 100%;
-  overflow: clip;
-  padding: 8px max(5.5%, calc((100% - 1380px) / 2)) 18px;
-}
-
-.pawn-track {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  gap: var(--pawn-gap, 32px);
-  width: max-content;
-}
-
-.pawn-card {
-  width: var(--pawn-w, 256px);
-  min-width: var(--pawn-w, 256px);
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  padding: 14px;
-  background: linear-gradient(180deg, #4b2817, #32190e);
-  border: 1px solid #966533;
-  box-shadow:
-    inset 0 0 0 1px rgb(245 212 146 / 0.25),
-    0 12px 28px rgb(10 4 2 / 0.45);
-}
-
-.pawn-figure {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.pawn-figure .chess-piece-emblem {
-  width: 24px;
-  height: 32px;
-}
-
-.pawn-slot {
-  font: 600 18px/1 var(--font-serif);
-  color: #e9c27a;
-}
-
-.pawn-portrait-frame {
-  width: 100%;
-  aspect-ratio: 4 / 4.2;
-  border: 7px ridge #9b642e;
-  background: radial-gradient(ellipse at 50% 35%, #694225, #2b160c);
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-}
-
-.pawn-portrait-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.pawn-placeholder .chess-piece-emblem {
-  width: 68px;
-  height: 90px;
-  color: rgb(238 199 124 / 0.48);
-}
-
-.pawn-plaque {
-  margin-top: 14px;
-  padding: 10px 12px;
-  text-align: center;
-  border: 2px ridge #ad7328;
-  background: linear-gradient(110deg, #c89447, #ffe5a5 44%, #dcad62 84%);
-  color: #321b08;
-}
-
-.pawn-plaque h3 {
-  font: 600 18px/1.2 var(--font-serif);
-  margin: 0;
-}
-
-.pawn-plaque p {
-  font: 500 12px/1.3 var(--font-sans);
-  margin: 4px 0 0;
-  color: #4b2810;
-}
-
-@media (max-width: 800px) {
-  .pawn-controls {
-    display: flex;
-  }
-  .pawn-viewport {
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-  }
-  .pawn-card {
-    width: var(--pawn-w-mobile, 224px);
-    scroll-snap-align: start;
-  }
-  .pawn-head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pawn-controls {
-    display: flex;
-  }
-  .pawn-viewport {
-    overflow-x: auto;
-  }
 }
 
 /* Neutralize legacy global article pseudo-element on leadership profile cards */
@@ -496,8 +322,7 @@ article.chess-profile::before {
   height: 100%;
   overflow: hidden;
   border: 2px solid #3c1e0e;
-  background:
-    radial-gradient(ellipse at 50% 30%, #4b2b18, #24120a 85%);
+  background: radial-gradient(ellipse at 50% 30%, #4b2b18, #24120a 85%);
   display: grid;
   place-items: center;
 }
@@ -527,11 +352,4 @@ article.chess-profile::before {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #f3d69d;
-}
-
-.pawn-quote {
-  display: block;
-  margin-top: 3px;
-  font: italic 500 11px/1.25 var(--font-serif);
-  color: #4b2810;
 }

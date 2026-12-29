@@ -4,7 +4,6 @@
   --hall-art: url(./hall.webp);
   --garden-art: url(./garden.webp);
   --corridor-art: url(./corridor.webp);
-  --chessboard-art: url(./chessboard.webp);
 }
 /* One registered scene keeps figures, seating and shadows together. */
 .hero .scene {
@@ -103,7 +102,7 @@
 .pavement,
 .hall-view:after,
 .arcade i,
-#contact:before {
+.contact-room:before {
   display: none;
 }
 .exhibit {
@@ -121,14 +120,15 @@
 .lintel.stone {
   background: var(--gate-art) center bottom / 100% auto;
 }
-#contact .arcade {
+.contact-room .arcade,
+.guided .contact-room .contact-view .arcade {
   background: var(--garden-art) center/cover;
 }
-#contact .wrap {
+.contact-room .wrap {
   width: min(72%, 900px);
 }
 @media (max-width: 800px) {
-  #contact .wrap {
+  .contact-room .wrap {
     width: 87%;
     padding: 7%;
   }
@@ -137,9 +137,4 @@
   .hero .copy {
     margin-left: 5%;
   }
-}
-
-/* V9 chessboard study — strictly review-only until approved */
-.chess-backdrop {
-  background-image: var(--chessboard-art);
 }

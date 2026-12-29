@@ -1,167 +1,82 @@
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { chessScene, foundingPawns, type FoundingPawnRecord } from "../data/chess";
+import { useRef, useState } from "react";
+import { foundingPawns, type FoundingPawnRecord } from "../data/chess";
 import { lab } from "../data/site";
 import { ChessPiece } from "./ChessPiece";
 import { PortraitFrame } from "./PortraitFrame";
+import "./gallery.css";
 
-gsap.registerPlugin(ScrollTrigger);
-
-function PawnCard({ member }: { member: FoundingPawnRecord }) {
-  const slot = String(member.slot).padStart(2, "0");
-
-  return (
-    <li className="pawn-card">
-      <div className="pawn-figure" aria-hidden="true">
-        <ChessPiece type="pawn" />
-        <span className="pawn-slot">{slot}</span>
-      </div>
-      <PortraitFrame
-        src={member.portrait}
-        alt={member.portraitAlt}
-        objectPosition={member.objectPosition}
-        placeholder={member.placeholder}
-        className="is-pawn"
-      />
-      <div className="pawn-plaque">
-        <h3>{member.name}</h3>
-        <p>{member.designation}</p>
-        {member.quote && <small className="pawn-quote">{member.quote}</small>}
-      </div>
-    </li>
-  );
-}
-
-/**
- * Horizontal camera journey along the row of EXACTLY EIGHT founding A.S.T.R.Ā pawns.
- * - Desktop (> 800px, motion allowed): native vertical scrolling drives smooth horizontal camera pan.
- * - Mobile or reduced motion: swipeable horizontal corridor with accessible Prev/Next buttons.
- * Emphasizes collective strength and foundational equality of all eight members.
- */
 export function FoundingPawnGallery() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLUListElement>(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const viewport = viewportRef.current;
-    const track = trackRef.current;
-    if (!section || !viewport || !track) return;
-
-    const media = gsap.matchMedia();
-    media.add(
-      "(min-width: 801px) and (prefers-reduced-motion: no-preference)",
-      () => {
-        const getOverflow = () =>
-          Math.max(0, track.scrollWidth - viewport.clientWidth);
-
-        if (getOverflow() <= 4) {
-          gsap.set(track, { clearProps: "x" });
-          return;
-        }
-
-        const tween = gsap.to(track, {
-          x: () => -getOverflow(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: () =>
-              "top " +
-              (parseFloat(
-                getComputedStyle(document.documentElement).getPropertyValue("--bar"),
-              ) || 86),
-            end: () => "+=" + Math.round(getOverflow() * 1.15),
-            pin: true,
-            scrub: 0.4,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        return () => {
-          tween.scrollTrigger?.kill();
-          tween.kill();
-          gsap.set(track, { clearProps: "x" });
-        };
-      },
-    );
-
-    return () => media.revert();
-  }, []);
-
-  const step = (dir: -1 | 1) => {
-    const vp = viewportRef.current;
-    if (!vp) return;
-    vp.scrollBy({
-      left: dir * (chessScene.pawnCardWidth + chessScene.pawnGap),
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-    });
-  };
-
+  const [member, select] = useState<FoundingPawnRecord>();
+  const details = useRef<HTMLDialogElement>(null);
   return (
     <section
-      ref={sectionRef}
       id="founders"
       className="pawn-gallery-section"
       aria-labelledby="founders-heading"
     >
-      <div className="wrap pawn-head">
-        <div>
-          <span className="eyebrow">{lab.name} · Foundation Row</span>
-          <h2 id="founders-heading">The Eight Founding Representatives</h2>
-          <p className="pawn-lead">
-            Each pawn represents one founding member of A.S.T.R.Ā — together
-            forming the foundation and collective strength of CIKS. Names and
-            portraits pending confirmation.
-          </p>
-        </div>
-        <div className="pawn-controls" aria-label="Founding pawns navigation">
-          <button
-            type="button"
-            className="gallery-arrow"
-            onClick={() => step(-1)}
-            aria-label="Scroll founding members left"
-          >
-            <ChevronLeft size={20} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="gallery-arrow"
-            onClick={() => step(1)}
-            aria-label="Scroll founding members right"
-          >
-            <ChevronRight size={20} aria-hidden="true" />
-          </button>
+      <div className="gallery-view">
+        <div className="gallery-wall">
+          <div className="pawn-head">
+            <span className="eyebrow">{lab.name} · Foundation Row</span>
+            <h2 id="founders-heading">The Eight Founding Representatives</h2>
+            <p className="pawn-lead">
+              Each pawn represents one founding member of A.S.T.R.Ā — together
+              forming the foundation and collective strength of CIKS. Names and
+              portraits pending confirmation.
+            </p>
+          </div>
+          <ul className="pawn-track">
+            {foundingPawns.map((person) => (
+              <li key={person.id}>
+                <div className="mount">
+                  <span className="pawn-number" aria-hidden="true">
+                    <ChessPiece type="pawn" />{" "}
+                    {String(person.slot).padStart(2, "0")}
+                  </span>
+                  <PortraitFrame
+                    src={person.portrait}
+                    alt={person.portraitAlt}
+                    objectPosition={person.objectPosition}
+                    placeholder={person.placeholder}
+                    className="is-pawn"
+                  />
+                  <div className="pawn-plaque">
+                    <h3>
+                      <button
+                        type="button"
+                        aria-haspopup="dialog"
+                        onClick={(event) => {
+                          event.currentTarget.focus({ preventScroll: true });
+                          select(person);
+                          details.current?.showModal();
+                        }}
+                      >
+                        {person.name}
+                      </button>
+                    </h3>
+                    <p>{person.designation}</p>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-
-      <div
-        ref={viewportRef}
-        className="pawn-viewport"
-        tabIndex={0}
-        role="region"
-        aria-label="Eight founding A.S.T.R.Ā representatives"
-      >
-        <ul
-          ref={trackRef}
-          className="pawn-track"
-          style={
-            {
-              "--pawn-gap": `${chessScene.pawnGap}px`,
-              "--pawn-w": `${chessScene.pawnCardWidth}px`,
-              "--pawn-w-mobile": `${chessScene.pawnMobileWidth}px`,
-            } as React.CSSProperties
-          }
-        >
-          {foundingPawns.map((member) => (
-            <PawnCard key={member.id} member={member} />
-          ))}
-        </ul>
-      </div>
+      <dialog ref={details} aria-labelledby="member-title">
+        <form method="dialog">
+          <button autoFocus>Close ×</button>
+        </form>
+        <small>{lab.name} · Foundation Row</small>
+        <h2 id="member-title">{member?.name}</h2>
+        <p>{member?.designation}</p>
+        {member?.quote && <blockquote>{member.quote}</blockquote>}
+        {member?.bio && <p>{member.bio}</p>}
+        <p className="member-note">
+          Each pawn represents one founding member of A.S.T.R.Ā — together
+          forming the foundation and collective strength of CIKS. Names and
+          portraits pending confirmation.
+        </p>
+      </dialog>
     </section>
   );
 }
