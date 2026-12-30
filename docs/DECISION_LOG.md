@@ -58,3 +58,7 @@ Separate upcoming announcements from the existing photo archive so expired works
 ## CODEX · Integrated garden
 
 The garden now contains both panels. The previous chest dialog and zoom timeline were removed. The lid and front use independent CSS hinges controlled by one button. Event viewers retain native dialogs. Approved HTTPS links share the existing PDF manifest. The sample link is explicitly marked as a demo.
+
+## Organized Events only and directional scroll smoothness
+
+Per owner direction on `ANTIGRAVITY`, remove the Upcoming Events entry, queue logic, `src/data/upcoming-events.json`, and `battlefield-*.webp` illustrations so `#events` presents only Organized Events. Keep scrolling 100% native while introducing `scrollTiming` in `src/data/animation.ts` so downward travel is slower/scenic and upward travel is brisker for both ScrollTrigger scrub lag and scripted anchor glides. Add explicit passive listeners, `ignoreMobileResize`, `translate3d` transforms, cached DOM writes in `route.ts`/`room.ts`, and mobile/light-quality `backdrop-filter` fallback on `.chess-profile`.

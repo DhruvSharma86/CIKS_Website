@@ -416,13 +416,16 @@ try {
   await page.mouse.move(0, 0);
   await seek("events");
   const entries = page.locator(".event-entries button");
+  assert.equal(await entries.count(), 1);
+  assert.equal(await entries.first().innerText(), "Organized Events");
+  assert.equal(await page.locator(".queue").count(), 0);
   await entries.first().tap();
   const events = page.locator("#events dialog").first();
   await events.waitFor();
   assert(await guide.isHidden());
   await page.keyboard.press("Escape");
   await events.waitFor({ state: "hidden" });
-  await entries.last().click();
+  await entries.first().click();
   await events.waitFor();
   await events.locator(".album-stack, p:not([role])").first().waitFor();
   const album = page.locator(".album-stack button").first();

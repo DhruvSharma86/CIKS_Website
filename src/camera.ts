@@ -1,7 +1,7 @@
 import { rooms } from "./route";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { library } from "./data/animation";
+import { library, scrollTiming } from "./data/animation";
 import type { createScene } from "./library/scene";
 
 export function walkthrough() {
@@ -119,7 +119,7 @@ export function walkthrough() {
       const { time, y, height } = wall;
       wall = undefined;
       // Resize-safe restoration of exact scroll position and route camera time without jumping
-      const trigger = route.scrollTrigger!;
+      const trigger = routeRef.trigger!;
       const top =
         height === root.offsetHeight
           ? y
@@ -204,10 +204,24 @@ export function walkthrough() {
     options,
   );
   let navTween: gsap.core.Tween | undefined;
+  const routeRef: { trigger?: ScrollTrigger } = {};
+  let lastScrollY = window.scrollY;
+  let scrollingDown = true;
+  const scrubFor = (down: boolean) => {
+    const mobile = innerWidth <= 800;
+    return down
+      ? mobile
+        ? scrollTiming.downMobileScrub
+        : scrollTiming.downScrub
+      : mobile
+        ? scrollTiming.upMobileScrub
+        : scrollTiming.upScrub;
+  };
   const cancelNavScroll = () => {
     if (navTween) {
       navTween.kill();
       navTween = undefined;
+      routeRef.trigger?.getTween()?.duration(scrubFor(scrollingDown));
     }
   };
   for (const event of ["wheel", "touchstart", "pointerdown"])
@@ -217,8 +231,23 @@ export function walkthrough() {
         pendingVision = false;
         cancelNavScroll();
       },
-      options,
+      { signal: events.signal, passive: true },
     );
+  window.addEventListener(
+    "scroll",
+    () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastScrollY) < 1) return;
+      const down = y > lastScrollY;
+      lastScrollY = y;
+      if (down === scrollingDown) return;
+      scrollingDown = down;
+      if (!navTween) {
+        routeRef.trigger?.getTween()?.duration(scrubFor(down));
+      }
+    },
+    { signal: events.signal, passive: true },
+  );
   window.addEventListener(
     "keydown",
     (e) => {
@@ -239,6 +268,7 @@ export function walkthrough() {
     options,
   );
   // Smooth anchor navigation shares its destination with the floating guide.
+  // Downward travel is slower and scenic; upward travel is brisk.
   // Manual scroll input cancels immediately; reduced motion jumps directly.
   document.addEventListener(
     "click",
@@ -293,21 +323,38 @@ export function walkthrough() {
       }
 
       const mobile = innerWidth <= 800;
-      const duration = Math.min(
-        mobile ? 3 : 2.5,
-        0.4 + Math.sqrt(distance) / (mobile ? 36 : 43),
-      );
+      const goingDown = destY > startY;
+      const duration = goingDown
+        ? Math.min(
+            mobile ? scrollTiming.downMobileMax : scrollTiming.downMax,
+            scrollTiming.downBase +
+              Math.sqrt(distance) /
+                (mobile
+                  ? scrollTiming.downMobileDivisor
+                  : scrollTiming.downDivisor),
+          )
+        : Math.min(
+            mobile ? scrollTiming.upMobileMax : scrollTiming.upMax,
+            scrollTiming.upBase +
+              Math.sqrt(distance) /
+                (mobile
+                  ? scrollTiming.upMobileDivisor
+                  : scrollTiming.upDivisor),
+          );
+      scrollingDown = goingDown;
+      routeRef.trigger?.getTween()?.duration(scrollTiming.navScrub);
       const scrollProxy = { y: startY };
       navTween = gsap.to(scrollProxy, {
         y: destY,
         duration,
-        ease: "sine.inOut",
+        ease: goingDown ? "sine.inOut" : "power2.out",
         onUpdate: () => {
           window.scrollTo({ top: scrollProxy.y, behavior: "instant" });
           ScrollTrigger.update();
         },
         onComplete: () => {
           navTween = undefined;
+          routeRef.trigger?.getTween()?.duration(scrubFor(scrollingDown));
           ScrollTrigger.update();
           paint();
         },
@@ -336,7 +383,7 @@ export function walkthrough() {
     if (door.hidden !== pastGate) door.hidden = pastGate;
     if (!door.hidden) doors.time(t);
     if (!door.hidden)
-      door.style.transform = "scale(" + (world ? scale : 1) + ")";
+      door.style.transform = "translate3d(0,0,0) scale(" + (world ? scale : 1) + ")";
     const margin = Math.min(t - library.open[1], library.close[0] - t);
     const hideReader = !world || margin < 0.095;
     if (controls.hidden !== hideReader) controls.hidden = hideReader;
@@ -404,13 +451,14 @@ export function walkthrough() {
       trigger: root,
       start: () => "top " + getComputedStyle(stage).top,
       end: () => "+=" + (root.offsetHeight - stage.offsetHeight),
-      scrub: innerWidth <= 800 ? 0.26 : 0.16,
+      scrub: scrubFor(scrollingDown),
       onRefreshInit: resize,
       // matchMedia temporarily rewinds scrub timelines during measurement.
       // Only paint the restored position, never the transient zero.
       onRefresh: paint,
     },
   });
+  routeRef.trigger = route.scrollTrigger;
   route.to(
     clock,
     { time: library.astra, duration: library.astra, ease: "none" },
@@ -439,7 +487,7 @@ export function walkthrough() {
         }
         cancelNavScroll();
         const trigger = route.scrollTrigger!;
-        trigger.getTween()?.duration(innerWidth <= 800 ? 0.26 : 0.16);
+        trigger.getTween()?.duration(scrubFor(scrollingDown));
         if (!trigger.isActive) {
           resize();
           trigger.refresh();
@@ -480,7 +528,7 @@ export function walkthrough() {
   }
   function fallback() {
     if (!alive) return;
-    route.scrollTrigger?.kill();
+    routeRef.trigger?.kill();
     cleanup();
     ScrollTrigger.refresh();
     document

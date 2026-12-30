@@ -3,8 +3,8 @@
 Official single-page departmental website for the **Centre for Indian Knowledge Systems (CIKS)** at **Parul University**, Vadodara, Gujarat, India. It introduces the centre, its institutional vision and objectives, its syllabus, leadership, the **A.S.T.R.Ā** student collective, and departmental events.
 
 - **Live site (GitHub Pages):** https://dhruvsharma86.github.io/CIKS_Website/
-- **Walkthrough journey:** Gurukul Hero → About CIKS → Carved entrance doors → Study room (`Vision` & `Objectives` wall frames opening animated wooden-roller parchment dialogs) → Interactive 3D Syllabus book → Chessboard Leadership (5 pieces: King, Queen, Bishop, Knight, Rook) → A.S.T.R.Ā student representative hall (12 display-only hanging portrait frames) → Upcoming and Organized Events → Garden with Resources and Contact → Footer.
-- **Accessibility & resilience:** Native scrolling, direct section anchors, keyboard navigation, reduced-motion static layout, WCAG 2.2 AA target, WebGL2 fallback, and client-side content protection (`src/contentProtection.ts`, `src/content-protection.css`).
+- **Walkthrough journey:** Gurukul Hero → About CIKS → Carved entrance doors → Study room (`Vision` & `Objectives` wall frames opening animated wooden-roller parchment dialogs) → Interactive 3D Syllabus book → Chessboard Leadership (5 pieces: King, Queen, Bishop, Knight, Rook) → A.S.T.R.Ā student representative hall (12 display-only hanging portrait frames) → Organized Events → Garden with Resources and Contact → Footer.
+- **Accessibility & resilience:** Native scrolling (slower scenic downward glide, brisker upward return via `scrollTiming` in `src/data/animation.ts`), direct section anchors, keyboard navigation, reduced-motion static layout, WCAG 2.2 AA target, WebGL2 fallback, and client-side content protection (`src/contentProtection.ts`, `src/content-protection.css`).
 
 > **Review vs. production builds:** Default `npm run build` excludes AI-assisted review artwork behind the `reviewArt` gate in `src/main.tsx` and `src/data/assets.ts`. Per owner direction (PR #30), `.github/workflows/pages.yml` currently runs `npm run build:review`, keeping the `AI-assisted artwork awaiting approval` notice visible in the footer.
 
@@ -47,7 +47,7 @@ CIKS_Website/
 ├── src/
 │   ├── art/                      # Active study, chessboard, portrait-hall & review-mode artwork
 │   ├── components/               # Header, LibraryStage, ChessboardScene, Students, PortraitFrame, etc.
-│   ├── data/                     # Editable text, profiles, upcoming-events.json and resources.json
+│   ├── data/                     # Editable text, profiles, animation timings and resources.json
 │   ├── library/                  # Isolated Three.js scene, book, curved sheet, print & walnut desk
 │   ├── materials/                # Stone/wood/plaster textures and source masters
 │   ├── sections/                 # Hero, Leadership, Page, Closing, Albums, Resources
@@ -113,24 +113,9 @@ For routine updates, edit the source files below. Leave `dist/` and the website 
 
 | Update | Where to make the change |
 | --- | --- |
-| [Upcoming workshop](#adding-an-upcoming-event) | [`src/data/upcoming-events.json`](src/data/upcoming-events.json) |
 | [Organized event album](#1-adding-an-organized-event-or-updating-photos) | A folder under [`events/`](events/) with photographs and `event.json` |
 | [Downloadable PDF](#adding-a-downloadable-pdf) | The approved file under [`resources/`](resources/) and an entry in [`src/data/resources.json`](src/data/resources.json) |
 | [External link](#adding-an-external-resource) | One entry in [`src/data/resources.json`](src/data/resources.json) |
-
-### Adding an upcoming event
-
-In `src/data/upcoming-events.json`, add an object inside the array. Separate objects with commas. All three fields are required. Use the approved title and ISO calendar dates (`YYYY-MM-DD`). For a one-day event use identical dates. This example is already present.
-
-```json
-{
-  "title": "Indian Knowledge Systems and the Philosophy of Education: Curriculum Development, Multidisciplinary Learning and Innovative Pedagogies in Higher Education",
-  "start": "2027-01-22",
-  "end": "2027-01-23"
-}
-```
-
-Open Events → Upcoming Events to verify the title and dates. Entries sort by earliest start and remain visible through their end date in India. The queue refreshes when opened, every minute while open and when the tab becomes visible. Expiry needs no deployment. Create an organized album separately once photographs are approved.
 
 ### Managing the Resources chest
 
@@ -295,7 +280,7 @@ The `#leadership` chessboard maps five pieces to institutional leaders.
 
 ### 5. Brand Marks & Artwork Originals
 
-The Events cards and the garden chest use lazy-loaded 480 px and 960 px WebP variants in `src/art/`. The battlefield (`battlefield-*.webp`) identifies Upcoming Events. Lakshmi Vilas Palace, Vadodara (`vadodara-*.webp`), identifies Organized Events. Changing an album cover leaves these illustrations unchanged. The lid, front panel and base share `manuscript-chest-*.webp`. Preserve their alignment when replacing the artwork. See the [motion guide](docs/ANIMATION_ARCHITECTURE.md#quality-and-resources).
+The Events card and the garden chest use lazy-loaded 480 px and 960 px WebP variants in `src/art/`. Lakshmi Vilas Palace, Vadodara (`vadodara-*.webp`), identifies Organized Events. Changing an album cover leaves this illustration unchanged. The lid, front panel and base share `manuscript-chest-*.webp`. Preserve their alignment when replacing the artwork. See the [motion guide](docs/ANIMATION_ARCHITECTURE.md#quality-and-resources).
 
 - Official brand originals live untouched in `public/assets/branding/` (`CIKS.webp`, `PU_Logo.webp`, `ASTRA.webp`). The sticky header and 3D book cover load `CIKS-512.webp` and `pu_logo1.webp` via `logos` in `src/data/assets.ts`.
 - Full-size texture masters live in `src/materials/` (`plaster.webp`, `walnut.webp`, `walnut-normal.webp`, `walnut-roughness.webp`). Regenerate responsive copies (`plaster-540.webp`, `walnut-1600.webp`) with Sharp if replacing masters.
