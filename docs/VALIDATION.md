@@ -282,8 +282,8 @@ Run the [README commands](../README.md#3-build-check--test) for standard and rev
 1. Cold-load and deep-link on a slow connection. Confirm the correct hero, marks, menu and focus at 200% zoom. Check for HTTP failures and console errors.
 2. Scroll in both directions using touch, wheel and trackpad. Resize, rotate and toggle reduced motion. Open each frame during approach and withdrawal, scroll to the final objective, close and check restoration.
 3. Turn the book pages, reverse through the curtain reveal and select each chess piece. Swipe or drag through all twelve portraits and exit vertically.
-4. Open Upcoming and Organized by keyboard and touch. Verify date order, horizontal album swiping and numeric photo order. Exercise Back, outside and Escape at every layer including an interrupted chest zoom. Check the opener regains focus.
-5. Verify the empty chest or download and compare each approved PDF. Check Contact and both social destinations. Collect field INP and hardware frame timing on real devices.
+4. Open Upcoming and Organized by keyboard and touch. Verify date order, horizontal album swiping and numeric photo order. Exercise Back, outside and Escape on event dialogs. Check the opener regains focus. Open the garden chest, follow a link, scroll away and verify Contact stays active. Reverse both hinges with Close chest.
+5. Verify external destinations and compare any downloaded PDFs. Check Contact and both social destinations. Collect field INP and hardware frame timing on real devices.
 
 ### Performance
 
@@ -306,3 +306,9 @@ Accessibility scored 100 before and after. Final Best Practices and SEO scored 1
 Both the production build at the root and the review build under /CIKS_Website/ passed Chromium smoke checks. The static layout sweep used widths 320, 360, 375, 390, 412, 414, 430, 768, 820, 1024, 1280, 1366, 1440, 1920, 2560, 3440 and 3840 px. It checked logo proportions, page overflow, heading clipping, section flow and responsive navigation. The suite runs axe at 390 and 1440. Cinematic checks cover selected sizes, including resizing between 768, 390 and 1440 px.
 
 Separate checks confirmed the first wheel loads the deferred scene, the two-core emulation selects light mode, the chest reverses during opening, and Back, outside and Escape restore page position and focus. Checked the chest at 320×640, 390×844, 844×390 and 1440×900. Confirmed Saptotsav cover 1 and gallery order 1–6, queue sorting and expiry at midnight in India. An isolated preview with a temporary PDF verified the download name and bytes, and excluded a missing file and an unapproved file. Neither real build contains a PDF.
+
+## Integrated garden and event artwork
+
+Linux Chromium 156 checked the two event views and inline Resources interaction at 320, 390, 768, 844 (landscape), 1024 and 1440 px. Verified the 480 and 960 px WebP choices, opposite hinge rotations, no modal, Contact access, scrolling and keyboard closure. A separate 320 px fixture included 11 visible items, a missing PDF and an unapproved file. The long list expanded above Contact without horizontal overflow. The approved test PDF downloaded with its original name and bytes. Only the demo link ships. Verified its new tab and exact URL with a stubbed response because the network proxy denied the live domain. Firefox and WebKit downloads returned HTTP 403. Safari and physical devices still need validation.
+
+Both root production and repository-base review builds passed Chromium smoke tests, lint and type checking. The resize test now samples both wall frames in one browser frame to avoid comparing different camera poses.

@@ -3,7 +3,7 @@
 Official single-page departmental website for the **Centre for Indian Knowledge Systems (CIKS)** at **Parul University**, Vadodara, Gujarat, India. It introduces the centre, its institutional vision and objectives, its syllabus, leadership, the **A.S.T.R.Ā** student collective, and departmental events.
 
 - **Live site (GitHub Pages):** https://dhruvsharma86.github.io/CIKS_Website/
-- **Walkthrough journey:** Gurukul Hero → About CIKS → Carved entrance doors → Study room (`Vision` & `Objectives` wall frames opening animated wooden-roller parchment dialogs) → Interactive 3D Syllabus book → Chessboard Leadership (5 pieces: King, Queen, Bishop, Knight, Rook) → A.S.T.R.Ā student representative hall (12 display-only hanging portrait frames) → Upcoming and Organized Events → Resources → Contact & Footer.
+- **Walkthrough journey:** Gurukul Hero → About CIKS → Carved entrance doors → Study room (`Vision` & `Objectives` wall frames opening animated wooden-roller parchment dialogs) → Interactive 3D Syllabus book → Chessboard Leadership (5 pieces: King, Queen, Bishop, Knight, Rook) → A.S.T.R.Ā student representative hall (12 display-only hanging portrait frames) → Upcoming and Organized Events → Garden with Resources and Contact → Footer.
 - **Accessibility & resilience:** Native scrolling, direct section anchors, keyboard navigation, reduced-motion static layout, WCAG 2.2 AA target, WebGL2 fallback, and client-side content protection (`src/contentProtection.ts`, `src/content-protection.css`).
 
 > **Review vs. production builds:** Default `npm run build` excludes AI-assisted review artwork behind the `reviewArt` gate in `src/main.tsx` and `src/data/assets.ts`. Per owner direction (PR #30), `.github/workflows/pages.yml` currently runs `npm run build:review`, keeping the `AI-assisted artwork awaiting approval` notice visible in the footer.
@@ -34,7 +34,7 @@ Official single-page departmental website for the **Centre for Indian Knowledge 
 CIKS_Website/
 ├── .github/workflows/pages.yml   # GitHub Pages build & deploy workflow
 ├── eventAlbums.ts                # Vite plugin that turns events/ folders into optimized albums
-├── resources.ts                  # Vite plugin for the approved PDF manifest
+├── resources.ts                  # Vite plugin for approved PDFs and HTTPS links
 ├── resources/                    # Publicly approved PDF source files only
 ├── events/                       # Event album folders (one folder + event.json per event)
 │   └── pending/saptotsav/        # Current Saptotsav album awaiting confirmed date/description
@@ -127,9 +127,9 @@ Open Events → Upcoming Events to verify the title and dates. Entries sort by e
 
 ### Adding a downloadable PDF
 
-The Resources chest starts empty. Keep `src/data/resources.json` as `[]` until files are approved. Confirm public distribution rights and check the actual PDF for confidential details **before committing any file**. A repository may expose files through source history even when the website omits them. Keep drafts and internal proposals off the repository.
+The chest shares the Contact garden. Open it using the chest or its button. The only initial item is a demonstration link. Delete that object from `src/data/resources.json` to remove it. Use `[]` to show the empty state. Confirm public distribution rights and check the actual PDF for confidential details **before committing any file**. A repository may expose files through source history even when the website omits them. Keep drafts and internal proposals off the repository.
 
-1. Create the relevant folder at the repository root. Use `resources/brochures/`, `resources/proposals/`, `resources/syllabus/`, `resources/events/` or `resources/other/`. Never put documents in `public/`, which bypasses the approval check.
+1. Create the relevant folder at the repository root. Use `resources/brochures/`, `resources/proposals/`, `resources/reports/`, `resources/syllabus/`, `resources/events/` or `resources/other/`. Never put documents in `public/`, which bypasses the approval check.
 2. Copy the approved PDF unchanged. Use a simple lowercase filename with hyphens, for example `resources/brochures/workshop.pdf`.
 3. Edit `src/data/resources.json`. Add only the matching object below, replacing the example values. The required `filename` is relative to `resources/` with forward slashes and exact case. Set `title`, `category` and `approved`. Omit `description` and `published` (YYYY-MM-DD) if unknown. These examples are disabled. **Change `false` to `true` only for an approved, present file**. Use a comma between entries.
 
@@ -151,9 +151,24 @@ The Resources chest starts empty. Keep `src/data/resources.json` as `[]` until f
 ]
 ```
 
-4. Run `VITE_BASE=/CIKS_Website/ npm run build:review` in Bash, then `npm run preview`. Open the printed URL with the `/CIKS_Website/` path. Choose Resources → Open the Knowledge Chest. Click the download icon or title, open the saved file and verify its name, contents and version. Missing or invalid PDFs produce build warnings and no link. Fix warnings before release.
+4. Run `VITE_BASE=/CIKS_Website/ npm run build:review` in Bash, then `npm run preview`. Open the printed URL with the `/CIKS_Website/` path. Choose Resources, then click or tap the chest. Click the download icon or title, open the saved file and verify its name, contents and version. Missing or invalid PDFs produce build warnings and no link. Fix warnings before release.
 5. Commit the PDF and JSON together on `CODEX`. Request publication through the university release process. Recheck the download on Pages after deployment.
 6. To replace a document, replace the approved PDF and update its entry. To retire one, remove the entry and obsolete file. Rebuild and redeploy after either change. Removing a link cannot recall already distributed copies.
+
+### Adding an external resource
+
+Edit the same `src/data/resources.json` array. Each entry needs exactly one of `external` (a public HTTPS address) or `filename` (a local PDF). The build derives the action and file type. A link opens in a new tab. No file upload is required for a link. Entries appear in array order.
+
+```json
+{
+  "title": "Sample Resource — Demo Link",
+  "category": "Demo",
+  "external": "https://paruluniversity.ac.in/",
+  "approved": true
+}
+```
+
+To replace the demo, edit its title, category and URL or remove `external` and add `filename` following the PDF instructions. Optional fields are `description` and `published`. Only set `approved` to true after review. To remove an entry delete its entire object and any redundant comma. Preview the link in a new tab and check the destination. Rebuild and redeploy through [GitHub Pages](#deployment-github-pages) for every file or metadata edit.
 
 ### 1. Adding an organized event or updating photos
 

@@ -20,11 +20,23 @@ export function publicDocuments(): Plugin {
       for (const doc of docs) {
         if (doc.approved !== true) continue;
         const { filename, title, category } = doc;
-        if (
-          !title?.trim() ||
-          !category?.trim() ||
-          !/^([\w-]+\/)*[\w.-]+\.pdf$/i.test(filename)
-        )
+        if (!title?.trim() || !category?.trim())
+          this.error("Each approved resource needs a title and category");
+        if (doc.external !== undefined) {
+          if (
+            filename ||
+            !URL.canParse(doc.external) ||
+            new URL(doc.external).protocol !== "https:"
+          )
+            this.error(
+              "Use a public HTTPS link without a filename in resources.json",
+            );
+          entries.push(
+            JSON.stringify({ ...doc, url: doc.external, type: "Link" }),
+          );
+          continue;
+        }
+        if (!/^([\w-]+\/)*[\w.-]+\.pdf$/i.test(filename))
           this.error("Check the approved entry in resources.json");
         const file = resolve("resources", filename);
         this.addWatchFile(file);
@@ -44,7 +56,9 @@ export function publicDocuments(): Plugin {
             JSON.stringify("/resources/" + filename + "?url&no-inline") +
             ";",
         );
-        entries.push("{..." + JSON.stringify(doc) + ",url:" + name + "}");
+        entries.push(
+          "{..." + JSON.stringify(doc) + ',type:"PDF",url:' + name + "}",
+        );
       }
       return (
         imports.join("\n") + "\nexport default [" + entries.join(",") + "];"

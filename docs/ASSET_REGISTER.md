@@ -150,4 +150,12 @@ Removed six unreferenced legacy image files (`src/art/library.webp`, `src/art/wo
 
 Existing art remains the source. The four 820 px WebP hero layers total 234,502 bytes versus 690,640 bytes for the full stack. Use these layers in the standard build. The review build preloads only the matching Gurukul image. The 1200 px study is 154,132 bytes versus 318,662. The two 768 px walnut material maps total 71,986 bytes versus 202,182. Preserve registration and alpha when regenerating from originals. Match the existing width with Sharp resize and encode WebP, then compare crops and transparency at both breakpoints.
 
-The event entry backgrounds are 720 px WebP crops of the existing chessboard and study illustrations (114,188 bytes combined). They illustrate navigation and are separate from official album photographs. The chest reuses teak and walnut. Keep source rights and pending approvals unchanged. The [album workflow](../README.md#upgradability) handles photo derivatives automatically.
+The battlefield and Lakshmi Vilas Palace entry images replace the two former navigation crops. These AI-generated illustrations are separate from event photographs. The palace follows the supplied Vadodara reference photograph. The teak chest is a generated transparent illustration with existing teak grain on the interior. Confirm artwork approval and reference rights before public release. Original generated PNGs remain outside the build.
+
+| WebP in src/art | 480 px bytes | 960 px bytes |
+| --- | ---: | ---: |
+| battlefield | 35,706 | 137,580 |
+| vadodara | 29,282 | 118,898 |
+| manuscript-chest | 45,334 | 175,998 |
+
+All use native lazy loading and responsive selection. The three chest slices reuse the same URL. Preserve the 960×409 registration when replacing chest artwork. See the [motion guide](ANIMATION_ARCHITECTURE.md#quality-and-resources).

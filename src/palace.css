@@ -125,18 +125,18 @@
     linear-gradient(#21140b 64%, #43261799 66%, transparent 74%),
     linear-gradient(125deg, #271607b3 26%, transparent 29% 64%, #20171075 65%);
 }
-#contact {
+#garden {
   background:
     linear-gradient(95deg, #f7e8d9ab, #faedcb66),
     url(./materials/plaster-540.webp) center/500px;
   color: #38251b;
 }
-#contact .arcade {
+#garden .arcade {
   opacity: 1;
   inset: 0 -2%;
   height: 100%;
 }
-#contact .wrap {
+#garden .wrap {
   background: #fffaecf5;
   padding: 4%;
   box-shadow: 4px 8px 24px #29160e50;
@@ -145,11 +145,11 @@
 }
 
 @media (max-width: 740px) {
-  #contact .wrap {
+  #garden .wrap {
     width: 87%;
     padding: 7%;
   }
-  #contact h2 {
+  #garden h2 {
     font-size: 36px;
   }
 }

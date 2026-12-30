@@ -43,7 +43,7 @@ try {
   assert.equal(await page.locator('nav a[href="#astra"]').count(), 1);
   assert.match(await page.innerText("#vision"), /Vishwa Guru/);
   assert.equal(await page.locator(".album-stack").count(), 0);
-  await page.locator(".event-entries img").evaluateAll((images) =>
+  await page.locator(".event-entries img, .coffer img").evaluateAll((images) =>
     Promise.all(
       images.map((image) => {
         image.loading = "eager";
@@ -254,6 +254,10 @@ try {
             document.getElementById(id).getBoundingClientRect().top -
               document.querySelector("header").offsetHeight,
           ) <= 0.5) ||
+        (id === "resources" &&
+          link?.hash === "#contact" &&
+          document.querySelector(".chest-trigger").getBoundingClientRect()
+            .bottom <= innerHeight) ||
         (id === "contact" && link?.hash === "#contact")
       );
     }, id);
@@ -438,26 +442,33 @@ try {
   await events.waitFor({ state: "hidden" });
   await seek("resources");
   const chest = page.locator(".chest-trigger");
-  const box = page.locator("#resources dialog");
-  for (const action of ["Back", "Escape", "outside"]) {
-    await chest.evaluate((el) =>
-      el.addEventListener(
-        "click",
-        () => {
-          window.openY = scrollY;
-        },
-        { once: true },
-      ),
-    );
-    await chest.click();
-    await box.waitFor();
-    if (action === "Back") await box.locator("button").click();
-    else if (action === "Escape") await page.keyboard.press("Escape");
-    else await page.mouse.click(4, 4);
-    await box.waitFor({ state: "hidden" });
-    assert(await page.evaluate(() => scrollY === window.openY));
-    assert(await chest.evaluate((el) => el === document.activeElement));
+  assert.equal(await page.locator(".contact-room #resources").count(), 1);
+  await chest.tap();
+  await page.waitForFunction(() => {
+    const rotation = (part) =>
+      new DOMMatrix(
+        getComputedStyle(document.querySelector(".coffer ." + part)).transform,
+      ).m23;
+    return rotation("lid") > 0.7 && rotation("front") < -0.85;
+  });
+  assert.equal(await page.locator("dialog[open]").count(), 0);
+  assert(await guide.isVisible());
+  assert(
+    await page.evaluate(
+      () => getComputedStyle(document.documentElement).overflowY !== "hidden",
+    ),
+  );
+  for (const item of await page.locator("#documents a").all()) {
+    if ((await item.getAttribute("target")) === "_blank") {
+      assert.match(await item.getAttribute("href"), /^https:\/\//);
+    } else assert(await item.getAttribute("download"));
   }
+  await page.locator("#contact .social a").first().focus();
+  assert.equal(await chest.getAttribute("aria-expanded"), "true");
+  await chest.focus();
+  await page.keyboard.press("Enter");
+  await page.locator("#documents").waitFor({ state: "hidden" });
+  assert.equal(await chest.getAttribute("aria-expanded"), "false");
   await seek("contact");
   await page.locator(".contact-room").waitFor({ state: "visible" });
   await seek("syllabus");
@@ -489,8 +500,10 @@ try {
         );
       }),
     );
-    const upper = await vision.boundingBox(),
-      lower = await objectives.boundingBox();
+    // Compare both frames at the same camera position during reverse travel.
+    const [upper, lower] = await page.locator(".wall-frame").evaluateAll(
+      (frames) => frames.map((frame) => frame.getBoundingClientRect().toJSON()),
+    );
     // The hovered or focused frame scales around its centre.
     assert(upper.y + upper.height < lower.y);
     assert(Math.abs(upper.x + upper.width / 2 - lower.x - lower.width / 2) < 1);

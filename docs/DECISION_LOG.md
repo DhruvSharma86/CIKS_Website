@@ -54,3 +54,7 @@ Use the existing chess profile panels for immediate piece selection. Keep the mo
 ## CODEX · Event views and public documents
 
 Separate upcoming announcements from the existing photo archive so expired workshops cannot imply coverage or approval. Require explicit PDF approval and build-time file checks. Reuse native dialogs and an interruptible GSAP timeline for the chest. Load the album manifest on demand and defer the library until navigation begins. No new packages, branch, service or deployment changes.
+
+## CODEX · Integrated garden
+
+The garden now contains both panels. The previous chest dialog and zoom timeline were removed. The lid and front use independent CSS hinges controlled by one button. Event viewers retain native dialogs. Approved HTTPS links share the existing PDF manifest. The sample link is explicitly marked as a demo.

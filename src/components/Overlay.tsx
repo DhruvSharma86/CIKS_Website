@@ -6,57 +6,39 @@ export function Overlay({
   opener,
   close,
   children,
-  animate,
 }: {
   label: string;
   opener: HTMLElement;
   close: () => void;
   children: ReactNode;
-  animate?: (
-    dialog: HTMLDialogElement,
-    source: HTMLElement,
-  ) => { reverse: (done: () => void) => void; dispose: () => void };
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const animation = useRef<ReturnType<NonNullable<typeof animate>> | undefined>(
-    undefined,
-  );
-  const closing = useRef(false);
   useLayoutEffect(() => {
     const box = ref.current!;
     const y = scrollY;
     box.showModal();
     box.querySelector("button")?.focus({ preventScroll: true });
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-      animation.current = animate?.(box, opener);
     return () => {
-      animation.current?.dispose();
       box.close();
       opener.focus({ preventScroll: true });
       window.scrollTo({ top: y, behavior: "instant" });
     };
-  }, [opener, animate]);
-  function dismiss() {
-    if (closing.current) return;
-    closing.current = true;
-    if (animation.current) animation.current.reverse(close);
-    else close();
-  }
+  }, [opener]);
   return (
     <dialog
       ref={ref}
       aria-label={label}
       onCancel={(e) => {
         e.preventDefault();
-        dismiss();
+        close();
       }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) dismiss();
+        if (e.target === e.currentTarget) close();
       }}
     >
-      <div className={animate ? "chest-camera" : "album-pages"}>
+      <div className="album-pages">
         <div className="album-toolbar">
-          <button type="button" onClick={dismiss}>
+          <button type="button" onClick={close}>
             <ArrowLeft size={18} aria-hidden /> Back
           </button>
           <h3>{label}</h3>
