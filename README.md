@@ -3,8 +3,8 @@
 Official single-page departmental website for the **Centre for Indian Knowledge Systems (CIKS)** at **Parul University**, Vadodara, Gujarat, India. It introduces the centre, its institutional vision and objectives, its syllabus, leadership, the **A.S.T.R.Ā** student collective, and departmental events.
 
 - **Live site (GitHub Pages):** https://dhruvsharma86.github.io/CIKS_Website/
-- **Walkthrough journey:** Gurukul Hero → About CIKS → Carved entrance doors → Study room (`Vision` & `Objectives` wall frames opening animated wooden-roller parchment dialogs) → Interactive 3D Syllabus book → Chessboard Leadership (5 pieces: King, Queen, Bishop, Knight, Rook) → A.S.T.R.Ā student representative hall (12 display-only hanging portrait frames) → Upcoming and Organized Events → Garden with Resources and Contact → Footer.
-- **Accessibility & resilience:** Native scrolling, direct section anchors, keyboard navigation, reduced-motion static layout, WCAG 2.2 AA target, WebGL2 fallback, and client-side content protection (`src/contentProtection.ts`, `src/content-protection.css`).
+- **Walkthrough journey:** Gurukul Hero → About CIKS → Carved entrance doors → Study room (`Vision` & `Objectives` wall frames opening animated wooden-roller parchment dialogs) → Interactive 3D Syllabus book → Chessboard Leadership (5 pieces: King, Queen, Bishop, Knight, Rook) → A.S.T.R.Ā student representative hall (12 display-only hanging portrait frames) → Organized Events → Garden with Resources and Contact → Footer.
+- **Accessibility & resilience:** Native scrolling (slower scenic downward glide, brisker upward return via `scrollTiming` in `src/data/animation.ts`), direct section anchors, keyboard navigation, reduced-motion static layout, WCAG 2.2 AA target, WebGL2 fallback, and client-side content protection (`src/contentProtection.ts`, `src/content-protection.css`).
 
 > **Review vs. production builds:** Default `npm run build` excludes AI-assisted review artwork behind the `reviewArt` gate in `src/main.tsx` and `src/data/assets.ts`. Per owner direction (PR #30), `.github/workflows/pages.yml` currently runs `npm run build:review`, keeping the `AI-assisted artwork awaiting approval` notice visible in the footer.
 
@@ -47,7 +47,7 @@ CIKS_Website/
 ├── src/
 │   ├── art/                      # Active study, chessboard, portrait-hall & review-mode artwork
 │   ├── components/               # Header, LibraryStage, ChessboardScene, Students, PortraitFrame, etc.
-│   ├── data/                     # Editable text, profiles, upcoming-events.json and resources.json
+│   ├── data/                     # Editable text, profiles, animation timings and resources.json
 │   ├── library/                  # Isolated Three.js scene, book, curved sheet, print & walnut desk
 │   ├── materials/                # Stone/wood/plaster textures and source masters
 │   ├── sections/                 # Hero, Leadership, Page, Closing, Albums, Resources
@@ -110,20 +110,6 @@ CHROME_PATH=/usr/bin/google-chrome npm run smoke -- http://localhost:4173/CIKS_W
 ## Upgradability
 
 All everyday content updates only require editing files in `resources/`, `events/`, `public/images/portraits/`, or `src/data/` — **never edit `dist/` directly**. Every change requires rebuilding and redeploying (the GitHub Pages workflow does this automatically when merged to `main`).
-
-### Adding an upcoming event
-
-In `src/data/upcoming-events.json`, add an object inside the array. Separate objects with commas. All three fields are required. Use the approved title and ISO calendar dates (`YYYY-MM-DD`). For a one-day event use identical dates. This example is already present.
-
-```json
-{
-  "title": "Indian Knowledge Systems and the Philosophy of Education: Curriculum Development, Multidisciplinary Learning and Innovative Pedagogies in Higher Education",
-  "start": "2027-01-22",
-  "end": "2027-01-23"
-}
-```
-
-Open Events → Upcoming Events to verify the title and dates. Entries sort by earliest start and remain visible through their end date in India. The queue refreshes when opened, every minute while open and when the tab becomes visible. Expiry needs no deployment. Create an organized album separately once photographs are approved.
 
 ### Adding a downloadable PDF
 

@@ -32,7 +32,7 @@ The native dialog in [LibraryStage.tsx](../src/components/LibraryStage.tsx) uses
 
 ## Responsive route
 
-The sticky stage follows 100dvh minus the header. The travel spacer uses svh so mobile browser controls can change height independently. The route follows native scroll with 0.16 s interpolation on desktop and 0.26 s through 800 px. Hero movement is local to its own height and capped at 8 px on desktop or 2 px on mobile. Scroll input cancels scripted link travel.
+The sticky stage follows 100dvh minus the header. The travel spacer uses svh so mobile browser controls can change height independently. Scroll motion stays native while `scrollTiming` in `src/data/animation.ts` makes downward travel slower/scenic and upward travel brisker — both for ScrollTrigger catch-up lag (`0.36/0.42 s` down vs. `0.09/0.12 s` up on desktop/mobile) and scripted anchor link glides (up to `3.8/4.4 s` down with `sine.inOut` vs. `1.5/1.65 s` up with `power2.out`, with `0.08 s` scrub during link travel). Scroll, wheel and touchstart listeners are explicitly `passive: true`, `ScrollTrigger.config({ ignoreMobileResize: true })` avoids mobile URL-bar jitter, transforms use `translate3d` with cached style writes in `route.ts` and `room.ts`, and `.chess-profile` drops `backdrop-filter` on narrow/coarse/light-quality devices. Hero movement is local to its own height and capped at 8 px on desktop or 2 px on mobile. Scroll input cancels scripted link travel.
 
 Only guided mode positions the statement and syllabus anchors absolutely. The fallback orders About, statements, syllabus and leadership in flow. Closed readers clear cloned text. Roller travel is measured at open and resize. Coarse pointers use a tinted backdrop without blur.
 

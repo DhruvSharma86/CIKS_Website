@@ -80,7 +80,7 @@ export function Header() {
     observer.observe(document.body);
     window.addEventListener("resize", measure);
     measure();
-    window.addEventListener("scroll", update);
+    window.addEventListener("scroll", update, { passive: true });
     document.addEventListener("pointerdown", close);
     return () => {
       observer.disconnect();

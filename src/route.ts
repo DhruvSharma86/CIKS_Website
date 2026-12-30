@@ -45,22 +45,36 @@ function board(section: HTMLElement, signal: AbortSignal) {
     },
     { signal },
   );
+  let lastIntroOpacity = "",
+    lastWorldTransform = "";
+  const lastPanelShow = panels.map(() => -1);
+  const lastPanelY = panels.map(() => NaN);
   function showDetails() {
     const clock = (time - path.leaders) / path.leaderStep;
     const direct = selected !== -1;
     section.classList.toggle("picked", direct);
-    intro.style.opacity = String(
+    const introOpacity = String(
       direct ? 0 : 1 - ease(time, path.leaders - 0.09, path.leaders + 0.21),
     );
+    if (introOpacity !== lastIntroOpacity) {
+      lastIntroOpacity = introOpacity;
+      intro.style.opacity = introOpacity;
+    }
     panels.forEach((panel, i) => {
       const local = clock - i;
       const show = direct
         ? Number(i === selected)
         : ease(local, 0.29, 0.55) * (1 - ease(local, 0.95, 1.2));
-      panel.style.opacity = String(show);
-      panel.style.transform =
-        "translateY(" + (1 - show) * (local < 0.7 ? 14 : -12) + "px)";
-      if (panel.inert !== (show === 0)) panel.inert = show === 0;
+      const y = (1 - show) * (local < 0.7 ? 14 : -12);
+      if (show !== lastPanelShow[i]) {
+        lastPanelShow[i] = show;
+        panel.style.opacity = String(show);
+        if (panel.inert !== (show === 0)) panel.inert = show === 0;
+      }
+      if (y !== lastPanelY[i]) {
+        lastPanelY[i] = y;
+        panel.style.transform = "translate3d(0," + y + "px,0)";
+      }
       const pressed = String(i === selected);
       if (markers[i].getAttribute("aria-pressed") !== pressed)
         markers[i].setAttribute("aria-pressed", pressed);
@@ -89,14 +103,18 @@ function board(section: HTMLElement, signal: AbortSignal) {
     const y =
       h * (h < 530 ? 0.245 : compact ? 0.32 : 0.4) -
       dy * (mix(from.y, to.y, f) / 100 + 0.1);
-    world.style.transform =
-      "translate(-50%,0) translate(" +
+    const nextTransform =
+      "translate3d(-50%,0,0) translate3d(" +
       x +
       "px," +
       y +
-      "px) scale(" +
+      "px,0) scale(" +
       actual +
       ")";
+    if (nextTransform !== lastWorldTransform) {
+      lastWorldTransform = nextTransform;
+      world.style.transform = nextTransform;
+    }
   };
   return (t: number, w: number, h: number) => {
     const clock = (t - path.leaders) / path.leaderStep;
@@ -163,7 +181,9 @@ export function rooms(root: HTMLElement) {
   const gallery = portraits(sections[2], controller.signal);
   let width = 0,
     height = 0,
-    previous = -1;
+    previous = -1,
+    lastAboutOpacity = "",
+    lastGather = "";
   function resize(w: number, h: number) {
     if (width === w && height === h) return;
     const end = path.astra;
@@ -181,7 +201,11 @@ export function rooms(root: HTMLElement) {
   function draw(t: number) {
     const v = ease(t, 0.91, 1.08) * (1 - ease(t, 1.34, 1.5));
     if (intro.hidden !== (v === 0)) intro.hidden = v === 0;
-    intro.style.opacity = String(v);
+    const aboutOpacity = String(v);
+    if (aboutOpacity !== lastAboutOpacity) {
+      lastAboutOpacity = aboutOpacity;
+      intro.style.opacity = aboutOpacity;
+    }
 
     const curtain = (range: readonly [number, number]) => {
       const u = (t - range[0]) / (range[1] - range[0]);
@@ -193,7 +217,11 @@ export function rooms(root: HTMLElement) {
     const closure = curtain(path.toBoard) + curtain(path.toWall);
     const amount = mix(current === 2 ? 0.17 : 0, 1, closure);
     if (drape.hidden !== (amount === 0)) drape.hidden = amount === 0;
-    drape.style.setProperty("--gather", String(amount));
+    const gather = String(amount);
+    if (gather !== lastGather) {
+      lastGather = gather;
+      drape.style.setProperty("--gather", gather);
+    }
     for (const [i, el] of sections.entries()) {
       el.style.visibility = i === current ? "visible" : "hidden";
       const inactive = i !== current || (i !== 0 && closure > 0.25);
