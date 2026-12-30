@@ -107,7 +107,7 @@
   }
 }
 
-#contact.contact-room .arcade {
+#garden.contact-room .arcade {
   background: var(--garden-art) center/cover;
 }
 @media (max-width: 1024px) {

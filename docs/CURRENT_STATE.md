@@ -6,4 +6,4 @@ The V17 brief supersedes earlier domain, founder and transition specifications. 
 
 The five front-rank chess pieces now open their leadership profiles directly. On phones the Vision panel sits above the first portrait, and swiping or using the arrows moves between members. Desktop also supports mouse dragging. Vertical scrolling continues straight to Events on all screen sizes. See [interaction details](ANIMATION_ARCHITECTURE.md#direct-exploration).
 
-The workshop on 22–23 January 2027 uses the supplied brief. Its brochure has not been verified. The resource list is intentionally empty. See [Upgradability](../README.md#upgradability) for the three independent content workflows.
+The workshop on 22–23 January 2027 uses the supplied brief. Its brochure has not been verified. The garden chest opens in place alongside Contact. It has one university demo link and no published PDF. See [Upgradability](../README.md#upgradability) for the three independent content workflows.

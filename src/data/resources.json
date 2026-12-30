@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "title": "Sample Resource — Demo Link",
+    "category": "Demo",
+    "external": "https://paruluniversity.ac.in/",
+    "approved": true
+  }
+]

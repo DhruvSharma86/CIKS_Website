@@ -16,7 +16,7 @@ export function Header() {
       contact: "top",
     } as Record<string, string>
   )[active];
-  const hint = active === "events" ? "Explore events" : "";
+  const hint = active === "events" ? "Resources" : "";
   useEffect(() => {
     const bar = header.current!;
     const positions: { id: string; top: number }[] = [];

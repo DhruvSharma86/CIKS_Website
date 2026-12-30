@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 export function startMotion() {
   const media = gsap.matchMedia();
   const board = document.querySelector<HTMLElement>(".chess-section")!;
-  const contact = document.querySelector<HTMLElement>("#contact")!;
+  const contact = document.querySelector<HTMLElement>("#garden")!;
   const upcoming = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -22,7 +22,6 @@ export function startMotion() {
     { rootMargin: "1200px 0px" },
   );
   upcoming.observe(contact);
-  upcoming.observe(document.querySelector("#resources")!);
   upcoming.observe(board);
   // Leave the exhibit in flow where a fixed reading stage cannot fit.
   media.add(

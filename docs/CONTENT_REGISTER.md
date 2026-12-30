@@ -44,4 +44,4 @@ The entries below are kept solely for decision traceability. Earlier standalone 
 
 ## Events and Resources on CODEX
 
-The January 2027 workshop title and dates in src/data/upcoming-events.json come from the project brief. Brochure verification is pending. Keep the six Saptotsav photographs in numeric order with 1.jpg first. The date and description still require confirmation. Leave src/data/resources.json empty until approved copies are supplied. Use the [public PDF workflow](../README.md#adding-a-downloadable-pdf).
+The January 2027 workshop title and dates in src/data/upcoming-events.json come from the project brief. Brochure verification is pending. Keep the six Saptotsav photographs in numeric order with 1.jpg first. The date and description still require confirmation. src/data/resources.json contains only a sample university link. No PDFs were supplied for public distribution. Use the [public PDF workflow](../README.md#adding-a-downloadable-pdf).

@@ -4,8 +4,11 @@ import { useState, useEffect, lazy, Suspense } from "react";
 import { CalendarDays, Images } from "lucide-react";
 import { Overlay } from "../components/Overlay";
 import { upcoming } from "../data/queue";
-import court from "../art/event-court.webp";
-import study from "../art/event-study.webp";
+import { Resources } from "./Resources";
+import field from "../art/battlefield-960.webp";
+import fieldSmall from "../art/battlefield-480.webp";
+import palace from "../art/vadodara-960.webp";
+import palaceSmall from "../art/vadodara-480.webp";
 const Albums = lazy(() =>
   import("./Albums").catch(() => ({
     default: () => (
@@ -55,9 +58,19 @@ export function Events() {
         <h2 id="events-title">Events</h2>
         <div className="event-entries">
           {[
-            { title: "Upcoming Events", art: court, Icon: CalendarDays },
-            { title: "Organized Events", art: study, Icon: Images },
-          ].map(({ title, art, Icon }) => (
+            {
+              title: "Upcoming Events",
+              art: field,
+              small: fieldSmall,
+              Icon: CalendarDays,
+            },
+            {
+              title: "Organized Events",
+              art: palace,
+              small: palaceSmall,
+              Icon: Images,
+            },
+          ].map(({ title, art, small, Icon }) => (
             <button
               key={title}
               type="button"
@@ -66,10 +79,12 @@ export function Events() {
             >
               <img
                 src={art}
+                srcSet={`${small} 480w, ${art} 960w`}
+                sizes="(max-width: 600px) 288px, min(46vw, 464px)"
                 loading="lazy"
                 decoding="async"
-                width="720"
-                height="350"
+                width="960"
+                height="480"
                 alt=""
               />
               <Icon aria-hidden />
@@ -98,9 +113,10 @@ export function Events() {
 }
 export function Contact() {
   return (
-    <section id="contact" className="contact-room">
+    <section id="garden" className="contact-room">
       <div className="arcade" aria-hidden="true" />
-      <div className="wrap">
+      <Resources />
+      <div id="contact" className="wrap">
         <span className="eyebrow">Contact</span>
         <h2>{centre}</h2>
         <h3>{university}</h3>

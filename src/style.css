@@ -192,7 +192,7 @@ small {
   margin: 14px 0 0;
   font-size: 11px;
 }
-#contact,
+#garden,
 footer {
   background: #38251b;
   color: #fffcf7;
@@ -629,6 +629,9 @@ article:before {
   white-space: nowrap;
   padding-inline: 6px;
 }
+@media (max-width: 740px) {
+  .scroll-guide span { display: none; }
+}
 .scroll-guide.to-top svg {
   transform: rotate(180deg);
 }
@@ -668,7 +671,7 @@ body:has(dialog[open]) .scroll-guide {
   backdrop-filter: none;
 }
 :root[data-quality="light"]
-  :is(.mount .portrait-frame-3x4, .chess-profile, .casing) {
+  :is(.mount .portrait-frame-3x4, .chess-profile) {
   box-shadow: 0 3px 8px #220d0580;
 }
 :root[data-quality="light"] .facade dialog::backdrop {

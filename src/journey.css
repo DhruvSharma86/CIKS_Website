@@ -3,17 +3,17 @@
   inset: 0;
   z-index: -1;
 }
-#contact {
+#garden {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   background: #fbf3e3;
   color: #38251b;
 }
-#contact .eyebrow {
+#garden .eyebrow {
   color: #983908;
 }
-#contact:before {
+#garden:before {
   position: absolute;
   content: "";
   inset: 0;

@@ -4,13 +4,12 @@ declare module "virtual:event-albums" {
 }
 
 declare module "virtual:ciks-documents" {
-  const documents: {
+  const documents: ({
     title: string;
     category: string;
-    filename: string;
     description?: string;
     published?: string;
     url: string;
-  }[];
+  } & ({ type: "Link" } | { type: "PDF"; filename: string }))[];
   export default documents;
 }
