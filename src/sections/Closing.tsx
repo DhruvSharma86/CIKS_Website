@@ -1,12 +1,9 @@
 import { centre, university, location, contact } from "../data/site";
 import "./closing.css";
-import { useState, useEffect, lazy, Suspense } from "react";
-import { CalendarDays, Images } from "lucide-react";
+import { useState, lazy, Suspense } from "react";
+import { Images } from "lucide-react";
 import { Overlay } from "../components/Overlay";
-import { upcoming } from "../data/queue";
 import { Resources } from "./Resources";
-import field from "../art/battlefield-960.webp";
-import fieldSmall from "../art/battlefield-480.webp";
 import palace from "../art/vadodara-960.webp";
 import palaceSmall from "../art/vadodara-480.webp";
 const Albums = lazy(() =>
@@ -16,40 +13,9 @@ const Albums = lazy(() =>
     ),
   })),
 );
-const dateFormat = new Intl.DateTimeFormat("en-IN", {
-  dateStyle: "long",
-  timeZone: "UTC",
-});
-
-function Queue() {
-  const [items, setItems] = useState(() => upcoming());
-  useEffect(() => {
-    const refresh = () => setItems(upcoming());
-    const timer = setInterval(refresh, 60000);
-    document.addEventListener("visibilitychange", refresh);
-    return () => {
-      clearInterval(timer);
-      document.removeEventListener("visibilitychange", refresh);
-    };
-  }, []);
-  return items.length ? (
-    <ol className="queue">
-      {items.map(({ title, start, end }) => (
-        <li key={start + title}>
-          <strong>{title}</strong>
-          <time dateTime={start}>
-            {dateFormat.formatRange(new Date(start), new Date(end))}
-          </time>
-        </li>
-      ))}
-    </ol>
-  ) : (
-    <p>No upcoming events.</p>
-  );
-}
 
 export function Events() {
-  const [view, setView] = useState<{ title: string; opener: HTMLElement }>();
+  const [view, setView] = useState<HTMLElement>();
 
   return (
     <section id="events" aria-labelledby="events-title">
@@ -57,54 +23,34 @@ export function Events() {
         <span className="eyebrow">CIKS</span>
         <h2 id="events-title">Events</h2>
         <div className="event-entries">
-          {[
-            {
-              title: "Upcoming Events",
-              art: field,
-              small: fieldSmall,
-              Icon: CalendarDays,
-            },
-            {
-              title: "Organized Events",
-              art: palace,
-              small: palaceSmall,
-              Icon: Images,
-            },
-          ].map(({ title, art, small, Icon }) => (
-            <button
-              key={title}
-              type="button"
-              aria-haspopup="dialog"
-              onClick={(e) => setView({ title, opener: e.currentTarget })}
-            >
-              <img
-                src={art}
-                srcSet={`${small} 480w, ${art} 960w`}
-                sizes="(max-width: 600px) 288px, min(46vw, 464px)"
-                loading="lazy"
-                decoding="async"
-                width="960"
-                height="480"
-                alt=""
-              />
-              <Icon aria-hidden />
-              <span>{title}</span>
-            </button>
-          ))}
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={(e) => setView(e.currentTarget)}
+          >
+            <img
+              src={palace}
+              srcSet={`${palaceSmall} 480w, ${palace} 960w`}
+              sizes="(max-width: 600px) 92vw, 520px"
+              loading="lazy"
+              decoding="async"
+              width="960"
+              height="480"
+              alt=""
+            />
+            <Images aria-hidden />
+            <span>Organized Events</span>
+          </button>
         </div>
         {view && (
           <Overlay
-            label={view.title}
-            opener={view.opener}
+            label="Organized Events"
+            opener={view}
             close={() => setView(undefined)}
           >
-            {view.title === "Upcoming Events" ? (
-              <Queue />
-            ) : (
-              <Suspense fallback={<p role="status">Loading albums…</p>}>
-                <Albums />
-              </Suspense>
-            )}
+            <Suspense fallback={<p role="status">Loading albums…</p>}>
+              <Albums />
+            </Suspense>
           </Overlay>
         )}
       </div>

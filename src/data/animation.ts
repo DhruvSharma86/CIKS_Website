@@ -21,6 +21,26 @@ export const library = {
   subdivisions: 80,
   pixelRatio: 1.65,
 } as const;
+// Directional scroll timing (seconds). Down is slower & scenic; up is brisk.
+export const scrollTiming = {
+  // Guided ScrollTrigger catch-up lag during manual scrolling
+  downScrub: 0.36,
+  downMobileScrub: 0.42,
+  upScrub: 0.09,
+  upMobileScrub: 0.12,
+  navScrub: 0.08,
+  // Anchor link click glide: min(max, base + sqrt(distance) / divisor)
+  downBase: 0.55,
+  downDivisor: 28,
+  downMax: 3.8,
+  downMobileDivisor: 24,
+  downMobileMax: 4.4,
+  upBase: 0.25,
+  upDivisor: 68,
+  upMax: 1.5,
+  upMobileDivisor: 62,
+  upMobileMax: 1.65,
+} as const;
 // Pixel coordinates in the original study.webp.
 export const study = {
   width: 1672,

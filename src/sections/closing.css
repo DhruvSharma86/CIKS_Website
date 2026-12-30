@@ -211,16 +211,15 @@ html:has(dialog[open]) {
 
 .event-entries {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(8px, 2vw, 26px);
-  max-width: 940px;
+  grid-template-columns: minmax(0, 520px);
+  justify-content: center;
   margin: auto;
 }
 .event-entries button {
   isolation: isolate;
   position: relative;
   overflow: hidden;
-  min-height: clamp(144px, 24vw, 252px);
+  min-height: clamp(180px, 28vw, 272px);
   background: #522810;
   color: #fff7dc;
   border: 2px solid #a37838;
@@ -230,7 +229,7 @@ html:has(dialog[open]) {
   display: grid;
   place-content: end center;
   justify-items: center;
-  padding: 12px 5px clamp(12px, 2vw, 24px);
+  padding: 12px 16px clamp(14px, 2vw, 24px);
   gap: 10px;
 }
 .event-entries button:before,
@@ -264,32 +263,8 @@ html:has(dialog[open]) {
   height: auto;
 }
 .event-entries span {
-  font: 600 clamp(20px, 3vw, 36px)/1.05 var(--font-serif);
+  font: 600 clamp(22px, 3vw, 38px)/1.05 var(--font-serif);
   text-shadow: 0 1px 3px #1b0903;
-}
-.queue {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 16px;
-  margin: 22px 0;
-}
-.queue li {
-  border-radius: 12px;
-  background: #fff9e9;
-  box-shadow: 0 4px 12px #59220723;
-  border: 1px solid #bd883d;
-  padding: clamp(14px, 3vw, 28px);
-  text-align: left;
-}
-.queue strong {
-  display: block;
-  font: 600 clamp(21px, 2.4vw, 30px)/1.17 var(--font-serif);
-  margin-bottom: 14px;
-}
-#events .queue time {
-  font-size: 16px;
-  font-weight: 600;
 }
 .album-toolbar h3 {
   font: 600 clamp(20px, 3vw, 32px)/1.08 var(--font-serif);
@@ -305,14 +280,12 @@ html:has(dialog[open]) {
   flex-shrink: 0;
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .event-entries button,
-  .queue li {
+  .event-entries button {
     transition:
-      transform 0.22s,
-      box-shadow 0.22s;
+      transform 0.22s ease,
+      box-shadow 0.22s ease;
   }
-  .event-entries button:hover,
-  .queue li:hover {
+  .event-entries button:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 22px #54270840;
   }

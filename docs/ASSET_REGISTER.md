@@ -159,3 +159,5 @@ The battlefield and Lakshmi Vilas Palace entry images replace the two former nav
 | manuscript-chest | 45,334 | 175,998 |
 
 All use native lazy loading and responsive selection. The three chest slices reuse the same URL. Preserve the 960×409 registration when replacing chest artwork. See the [motion guide](ANIMATION_ARCHITECTURE.md#quality-and-resources).
+
+*Update (ANTIGRAVITY):* `src/art/battlefield-480.webp` and `src/art/battlefield-960.webp` were removed when Upcoming Events was removed per owner direction. `vadodara-*.webp` (Organized Events) and `manuscript-chest-*.webp` (Resources) remain active.

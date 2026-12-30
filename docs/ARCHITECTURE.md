@@ -64,6 +64,6 @@ Use Header.tsx for menu disclosure, active link and floating guidance. ResizeObs
 
 ## Events and documents
 
-Closing.tsx renders two equal entry buttons even on narrow phones. Upcoming reads src/data/upcoming-events.json through queue.ts and compares ISO calendar dates in Asia/Kolkata. Expiry is independent of the archive. Organized loads Albums.tsx and the virtual album manifest on demand. eventAlbums.ts turns event folders into dated or pending albums. Native horizontal scrolling handles the stack. Opening a cover mounts a separate vertically scrollable viewer with responsive lazy images.
+Closing.tsx renders a single centered Organized Events entry button that loads Albums.tsx and the virtual album manifest on demand. eventAlbums.ts turns event folders into dated or pending albums. Native horizontal scrolling handles the stack. Opening a cover mounts a separate vertically scrollable viewer with responsive lazy images.
 
 Closing.tsx places the #resources and #contact panels inside #garden. The desktop panels share a row and stack in that order through 740 px. Navigation retains both anchors. Resources.tsx reads virtual:ciks-documents. The resources.ts plugin accepts explicitly approved public HTTPS links or local PDF filenames in src/data/resources.json. It checks the PDF header and emits original bytes at hashed URLs under the configured base. This is a publication filter. Keep private files out of the repository. See [Upgradability](../README.md#upgradability).

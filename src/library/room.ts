@@ -87,6 +87,7 @@ export function illuminate(scene: T.Scene) {
   scene.add(sun);
 }
 const mix = T.MathUtils.lerp;
+let lastRise = -1;
 export function pose(t: number) {
   const pan = ease(library.wall, t) * (1 - ease(library.withdraw, t));
   const move = ease(library.approach, t) * (1 - ease(library.withdraw, t));
@@ -147,15 +148,18 @@ export function positionCamera(
   const rise = (tilt * Math.max(h * 0.61, pixels * 0.8)) / zoom;
   // Split the illustration at the front lip. Its near edge moves down
   // and widens as the lamp and manuscripts recede with the wall.
-  painting.style.setProperty("--rise", rise + "px");
-  painting.style.setProperty("--splay", rise * 0.42 + "px");
-  painting.style.setProperty("--lip-scale", String(1 + (rise * 0.42) / 189));
+  if (rise !== lastRise) {
+    lastRise = rise;
+    painting.style.setProperty("--rise", rise + "px");
+    painting.style.setProperty("--splay", rise * 0.42 + "px");
+    painting.style.setProperty("--lip-scale", String(1 + (rise * 0.42) / 189));
+  }
   painting.style.transform =
-    "translate(" +
+    "translate3d(" +
     (x - deskX * zoom) +
     "px," +
     (y - deskY * zoom) +
-    "px) scale(" +
+    "px,0) scale(" +
     zoom +
     ")";
   // A low oblique view matches the perspective of the reading table.

@@ -2,9 +2,9 @@
 
 Work in the existing repository. Keep a copy of supplied originals and obtain clearance for names and images. Only the content files below and public images need editing. Save text in UTF-8.
 
-## Upcoming events and files
+## Resources and files
 
-Follow [Upgradability](../README.md#upgradability) for exact examples. Edit src/data/upcoming-events.json for announcements. Only add public PDFs under resources/ with corresponding src/data/resources.json entries. Rebuild and redeploy both kinds of edits.
+Follow [Upgradability](../README.md#upgradability) for exact examples. Only add public PDFs under resources/ with corresponding src/data/resources.json entries. Rebuild and redeploy after edits.
 
 ## Event albums
 
