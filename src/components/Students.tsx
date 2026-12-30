@@ -61,7 +61,7 @@ export function Students() {
           <ChevronLeft />
         </button>
         <span>
-          Swipe to explore<output aria-live="polite">Vision</output>
+          Swipe left or right<output aria-live="polite">Vision</output>
         </span>
         <button type="button" aria-label="Next member">
           <ChevronRight />

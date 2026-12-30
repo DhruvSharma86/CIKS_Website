@@ -261,3 +261,48 @@ Chromium 156 with touch emulation and mouse input. On the review build, tapping 
 The smoke suite checks immediate piece selection and Escape, arrow travel, mouse drag, horizontal navigation through all twelve members, independent vertical travel to Events and back, stationary heading, reverse scrolling, keyboard navigation, dialogs, albums and the static fallback. Retest native momentum and safe areas on physical Android Chrome and iOS Safari.
 
 Both smoke runs passed. In a 390 × 844 review run using the same 60-position protocol, the rail was 7934 px and initial image entries totaled 1,482,692 bytes. Elapsed time was 4.933 s. The shorter route samples different scenes. Script duration increased to 1.765 s and layout count to 24, so the elapsed result alone cannot establish smoother frame pacing.
+
+## CODEX browser and performance checks
+
+### Compatibility and manual release checks
+
+The target is the current stable release and previous two major versions where practical. Automated coverage here uses Linux Chromium 156 with software WebGL, simulated touch, viewport resizing and reduced motion. These are browser tests, not physical device certification. The Playwright Firefox and WebKit binary hosts returned HTTP 403. External Instagram and LinkedIn URLs also need a check outside the restricted network.
+
+| Platform | Browsers to verify manually |
+| --- | --- |
+| Windows 10 and 11 | Chrome, Edge, Firefox |
+| macOS | Safari, Chrome, Edge, Firefox |
+| Linux | Chrome, Edge, Firefox and hardware accelerated Chromium |
+| Android | Chrome, Samsung Internet, Firefox, Edge |
+| iOS and iPadOS | Safari, Chrome, Firefox, Edge |
+| ChromeOS | Chrome |
+
+Run the [README commands](../README.md#3-build-check--test) for standard and review builds. For a Pages preview run `VITE_BASE=/CIKS_Website/ npm run build:review`, start `npm run preview` and pass its full URL including /CIKS_Website/ to `npm run smoke --`. Run these checks on each platform before release.
+
+1. Cold-load and deep-link on a slow connection. Confirm the correct hero, marks, menu and focus at 200% zoom. Check for HTTP failures and console errors.
+2. Scroll in both directions using touch, wheel and trackpad. Resize, rotate and toggle reduced motion. Open each frame during approach and withdrawal, scroll to the final objective, close and check restoration.
+3. Turn the book pages, reverse through the curtain reveal and select each chess piece. Swipe or drag through all twelve portraits and exit vertically.
+4. Open Upcoming and Organized by keyboard and touch. Verify date order, horizontal album swiping and numeric photo order. Exercise Back, outside and Escape at every layer including an interrupted chest zoom. Check the opener regains focus.
+5. Verify the empty chest or download and compare each approved PDF. Check Contact and both social destinations. Collect field INP and hardware frame timing on real devices.
+
+### Performance
+
+Single cold Lighthouse 13 runs on local review builds at /CIKS_Website/ under headless Linux Chromium with SwiftShader, before (61ccea2) and after. Desktop preset and default simulated mobile throttling. Results vary with host load. Initial bytes below are uncompressed network resource sizes excluding data URLs, not the total deployment or a complete visit.
+
+| Metric | Desktop before → after | Mobile before → after |
+| --- | --- | --- |
+| Performance | 61 → 75 | 35 → 43 |
+| Largest Contentful Paint | 1.7 → 1.4 s | 7.0 → 5.1 s |
+| Total Blocking Time | 1510 → 380 ms | 5780 → 1660 ms |
+| CLS (rounded) | 0.003 → 0 | 0.004 → 0.004 |
+| Initial images | 1,914,898 → 1,123,924 B | 1,482,516 → 691,542 B |
+| Initial JavaScript | 872,246 → 386,267 B | 872,246 → 386,267 B |
+| Stylesheets | 55,467 → 62,517 B | 55,467 → 62,517 B |
+
+Accessibility scored 100 before and after. Final Best Practices and SEO scored 100 on both profiles. These automated scores do not establish WCAG compliance. The performance goal of 90 and mobile LCP goal of 2.5 s remain unmet. Startup scripting, rendering and raster delivery on slow networks remain concerns. The entry bundle grew from 131.85 to 133.05 kB gzip. The 124.95 kB gzip scene now loads on navigation and the 1.30 kB album module on request. CSS increased with the new sections. Real-device frame rate and field INP are unknown.
+
+### Interaction results
+
+Both the production build at the root and the review build under /CIKS_Website/ passed Chromium smoke checks. The static layout sweep used widths 320, 360, 375, 390, 412, 414, 430, 768, 820, 1024, 1280, 1366, 1440, 1920, 2560, 3440 and 3840 px. It checked logo proportions, page overflow, heading clipping, section flow and responsive navigation. The suite runs axe at 390 and 1440. Cinematic checks cover selected sizes, including resizing between 768, 390 and 1440 px.
+
+Separate checks confirmed the first wheel loads the deferred scene, the two-core emulation selects light mode, the chest reverses during opening, and Back, outside and Escape restore page position and focus. Checked the chest at 320×640, 390×844, 844×390 and 1440×900. Confirmed Saptotsav cover 1 and gallery order 1–6, queue sorting and expiry at midnight in India. An isolated preview with a temporary PDF verified the download name and bytes, and excluded a missing file and an unapproved file. Neither real build contains a PDF.

@@ -41,3 +41,7 @@ The entries below are kept solely for decision traceability. Earlier standalone 
 
 - V7–V8 recorded eleven owner-supplied knowledge domains in the removed `src/data/domains.ts`, `faculty`/`staff`/`founders` in the removed `src/data/people.ts`, and `UNDER THE GUIDANCE OF` hierarchy for the Director.
 - V9 introduced `src/data/chess.ts` for the five leadership pieces (then paired with eight pawns before V17 replaced the pawn gallery with the twelve-member `#astra` portrait hall).
+
+## Events and Resources on CODEX
+
+The January 2027 workshop title and dates in src/data/upcoming-events.json come from the project brief. Brochure verification is pending. Keep the six Saptotsav photographs in numeric order with 1.jpg first. The date and description still require confirmation. Leave src/data/resources.json empty until approved copies are supplied. Use the [public PDF workflow](../README.md#adding-a-downloadable-pdf).

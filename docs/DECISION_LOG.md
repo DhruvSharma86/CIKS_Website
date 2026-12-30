@@ -50,3 +50,7 @@ Retire the legacy palace overlays that took Vision out of document flow. Keep on
 ## Direct interaction
 
 Use the existing chess profile panels for immediate piece selection. Keep the mobile portrait rail horizontal with native inertia and snapping. Remove the vertical member traversal from mobile and keep desktop cinematic travel alongside manual controls. No additional libraries are required.
+
+## CODEX · Event views and public documents
+
+Separate upcoming announcements from the existing photo archive so expired workshops cannot imply coverage or approval. Require explicit PDF approval and build-time file checks. Reuse native dialogs and an interruptible GSAP timeline for the chest. Load the album manifest on demand and defer the library until navigation begins. No new packages, branch, service or deployment changes.

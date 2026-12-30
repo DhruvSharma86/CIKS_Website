@@ -1,5 +1,4 @@
 import { library } from "../data/animation";
-import albums from "virtual:event-albums";
 import { logos } from "../data/assets";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Menu, X } from "lucide-react";
@@ -9,15 +8,15 @@ export function Header() {
   const [active, setActive] = useState("");
   const button = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
-  const destination =
-    active === "astra"
-      ? "events"
-      : active === "events"
-        ? "contact"
-        : active === "contact"
-          ? "top"
-          : null;
-  const albumHint = active === "events" && albums.length > 0;
+  const destination = (
+    {
+      astra: "events",
+      events: "resources",
+      resources: "contact",
+      contact: "top",
+    } as Record<string, string>
+  )[active];
+  const hint = active === "events" ? "Explore events" : "";
   useEffect(() => {
     const bar = header.current!;
     const positions: { id: string; top: number }[] = [];
@@ -47,10 +46,7 @@ export function Header() {
       for (const id of Object.keys(nav)) {
         const target = document.getElementById(id);
         if (!target) continue;
-        const top = Math.min(
-          limit,
-          target.getBoundingClientRect().top + scrollY - h,
-        );
+        const top = target.getBoundingClientRect().top + scrollY - h;
         const guided = passage && id in focus;
         positions.push({
           id,
@@ -112,6 +108,8 @@ export function Header() {
             {logos.university ? (
               <img
                 src={import.meta.env.BASE_URL + logos.university}
+                width={1536}
+                height={206}
                 alt={university}
               />
             ) : (
@@ -119,7 +117,12 @@ export function Header() {
             )}
             <span>
               {logos.centre ? (
-                <img src={import.meta.env.BASE_URL + logos.centre} alt="CIKS" />
+                <img
+                  width={512}
+                  height={512}
+                  src={import.meta.env.BASE_URL + logos.centre}
+                  alt="CIKS"
+                />
               ) : (
                 <strong>CIKS</strong>
               )}
@@ -156,15 +159,13 @@ export function Header() {
           aria-label={
             destination === "top"
               ? "Back to top"
-              : destination === "events"
-                ? "Scroll to Events"
-                : albumHint
-                  ? "Open an album — Next: Contact"
-                  : "Scroll to Contact"
+              : (hint ? hint + " — " : "") +
+                "Scroll to " +
+                nav[destination as keyof typeof nav]
           }
           hidden={open}
         >
-          {albumHint && <span>Open an album</span>}
+          {hint && <span>{hint}</span>}
           <ArrowDown size={20} aria-hidden="true" />
         </a>
       )}

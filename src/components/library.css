@@ -131,6 +131,7 @@
   }
 }
 .study-painting {
+  --study-art: url(../art/study.webp);
   position: absolute;
   left: 0;
   top: 0;
@@ -141,7 +142,7 @@
 .study-apron {
   position: absolute;
   inset: 0;
-  background: url(../art/study.webp) center / 100% 100%;
+  background: var(--study-art) center / 100% 100%;
 }
 .study-rear {
   transform: translateY(calc(-1 * var(--rise)));
@@ -341,7 +342,8 @@ html:has(.facade dialog[open]) {
 .desk-details:after {
   content: "";
   position: absolute;
-  background-image: url(../art/study.webp);
+  background-image: var(--study-art);
+  background-size: 1672px 941px;
   border-radius: 2px 3px 5px 3px;
   box-shadow: 2px 3px 4px #1f080299;
   mask-image: linear-gradient(to right, transparent, black 26px);
@@ -384,4 +386,18 @@ html:has(.facade dialog[open]) {
   font-size: 0.43em;
   letter-spacing: 0;
   color: #753511;
+}
+
+@media (max-width: 800px) {
+  .study-painting {
+    --study-art: url(../art/study-1200.webp);
+  }
+}
+
+/* The closed doors conceal these surfaces until createScene decodes them. */
+.guided:not([data-ready]) .study-painting {
+  --study-art: none;
+}
+.guided:not([data-ready]) {
+  --walnut: none;
 }
