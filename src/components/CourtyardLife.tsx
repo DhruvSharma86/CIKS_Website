@@ -1,3 +1,4 @@
+import {lightweight} from "../quality";
 import { environment } from "../data/animation";
 import type { CSSProperties } from "react";
 
@@ -12,7 +13,7 @@ const paths = [
 export function CourtyardLife() {
   return (
     <>
-      {[0, 1, 2].map((i) => (
+      {!lightweight && [0, 1, 2].map((i) => (
         <svg
           key={i}
           className={"bird bird" + i}
@@ -27,7 +28,7 @@ export function CourtyardLife() {
         </svg>
       ))}
       {paths
-        .slice(0, environment.leaves)
+        .slice(0, lightweight?1:environment.leaves)
         .map(({ x, y, ground, colour, delay }, i) => (
           <span
             key={x}

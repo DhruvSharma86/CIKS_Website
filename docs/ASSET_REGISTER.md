@@ -145,3 +145,9 @@ Additional responsive WebP copies use gate-1220.webp through 1024 px in review m
 ## Code pollution cleanup
 
 Removed six unreferenced legacy image files (`src/art/library.webp`, `src/art/wood.webp`, `src/art/corridor.webp`, `src/art/hall.webp`, `public/assets/hero/morning.webp`, `public/assets/hero/steps.webp`). All official brand originals (`CIKS.webp`, `PU_Logo.webp`, `ASTRA.webp`), `CIKS-512.webp`, `pu_logo1.webp`, full-size source masters (`src/materials/plaster.webp`, `src/materials/walnut.webp`, normal/roughness maps), active hero fallbacks, active review studies, and `events/pending/saptotsav/` remain preserved unchanged.
+
+## CODEX responsive derivatives
+
+Existing art remains the source. The four 820 px WebP hero layers total 234,502 bytes versus 690,640 bytes for the full stack. Use these layers in the standard build. The review build preloads only the matching Gurukul image. The 1200 px study is 154,132 bytes versus 318,662. The two 768 px walnut material maps total 71,986 bytes versus 202,182. Preserve registration and alpha when regenerating from originals. Match the existing width with Sharp resize and encode WebP, then compare crops and transparency at both breakpoints.
+
+The event entry backgrounds are 720 px WebP crops of the existing chessboard and study illustrations (114,188 bytes combined). They illustrate navigation and are separate from official album photographs. The chest reuses teak and walnut. Keep source rights and pending approvals unchanged. The [album workflow](../README.md#upgradability) handles photo derivatives automatically.

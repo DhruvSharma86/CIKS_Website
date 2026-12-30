@@ -3,7 +3,7 @@
 Official single-page departmental website for the **Centre for Indian Knowledge Systems (CIKS)** at **Parul University**, Vadodara, Gujarat, India. It introduces the centre, its institutional vision and objectives, its syllabus, leadership, the **A.S.T.R.Ā** student collective, and departmental events.
 
 - **Live site (GitHub Pages):** https://dhruvsharma86.github.io/CIKS_Website/
-- **Walkthrough journey:** Gurukul Hero → About CIKS → Carved entrance doors → Study room (`Vision` & `Objectives` wall frames opening animated wooden-roller parchment dialogs) → Interactive 3D Syllabus book → Chessboard Leadership (5 pieces: King, Queen, Bishop, Knight, Rook) → A.S.T.R.Ā student representative hall (12 display-only hanging portrait frames) → Horizontal Events albums → Contact & Footer.
+- **Walkthrough journey:** Gurukul Hero → About CIKS → Carved entrance doors → Study room (`Vision` & `Objectives` wall frames opening animated wooden-roller parchment dialogs) → Interactive 3D Syllabus book → Chessboard Leadership (5 pieces: King, Queen, Bishop, Knight, Rook) → A.S.T.R.Ā student representative hall (12 display-only hanging portrait frames) → Upcoming and Organized Events → Resources → Contact & Footer.
 - **Accessibility & resilience:** Native scrolling, direct section anchors, keyboard navigation, reduced-motion static layout, WCAG 2.2 AA target, WebGL2 fallback, and client-side content protection (`src/contentProtection.ts`, `src/content-protection.css`).
 
 > **Review vs. production builds:** Default `npm run build` excludes AI-assisted review artwork behind the `reviewArt` gate in `src/main.tsx` and `src/data/assets.ts`. Per owner direction (PR #30), `.github/workflows/pages.yml` currently runs `npm run build:review`, keeping the `AI-assisted artwork awaiting approval` notice visible in the footer.
@@ -34,6 +34,8 @@ Official single-page departmental website for the **Centre for Indian Knowledge 
 CIKS_Website/
 ├── .github/workflows/pages.yml   # GitHub Pages build & deploy workflow
 ├── eventAlbums.ts                # Vite plugin that turns events/ folders into optimized albums
+├── resources.ts                  # Vite plugin for the approved PDF manifest
+├── resources/                    # Publicly approved PDF source files only
 ├── events/                       # Event album folders (one folder + event.json per event)
 │   └── pending/saptotsav/        # Current Saptotsav album awaiting confirmed date/description
 ├── public/
@@ -45,10 +47,10 @@ CIKS_Website/
 ├── src/
 │   ├── art/                      # Active study, chessboard, portrait-hall & review-mode artwork
 │   ├── components/               # Header, LibraryStage, ChessboardScene, Students, PortraitFrame, etc.
-│   ├── data/                     # Editable content (site.ts, chess.ts, students.ts, assets.ts, animation.ts)
+│   ├── data/                     # Editable text, profiles, upcoming-events.json and resources.json
 │   ├── library/                  # Isolated Three.js scene, book, curved sheet, print & walnut desk
 │   ├── materials/                # Stone/wood/plaster textures and source masters
-│   ├── sections/                 # Hero, Leadership, Page, Closing (Events & Contact)
+│   ├── sections/                 # Hero, Leadership, Page, Closing, Albums, Resources
 │   ├── camera.ts                 # ScrollTrigger route, parchment scroll tween & anchor glide
 │   ├── route.ts                  # Chess camera cues, curtain transitions & section anchors
 │   ├── portraits.ts              # Horizontal portrait gallery dragging, momentum & pendulum swing
@@ -105,11 +107,55 @@ CHROME_PATH=/usr/bin/google-chrome npm run smoke -- http://localhost:4173/CIKS_W
 
 ---
 
-## How to Update Content
+## Upgradability
 
-All everyday content updates only require editing files in `events/`, `public/images/portraits/`, or `src/data/` — **never edit `dist/` directly**. Every change requires rebuilding and redeploying (the GitHub Pages workflow does this automatically when merged to `main`).
+All everyday content updates only require editing files in `resources/`, `events/`, `public/images/portraits/`, or `src/data/` — **never edit `dist/` directly**. Every change requires rebuilding and redeploying (the GitHub Pages workflow does this automatically when merged to `main`).
 
-### 1. Adding or Updating Event Photos (Albums)
+### Adding an upcoming event
+
+In `src/data/upcoming-events.json`, add an object inside the array. Separate objects with commas. All three fields are required. Use the approved title and ISO calendar dates (`YYYY-MM-DD`). For a one-day event use identical dates. This example is already present.
+
+```json
+{
+  "title": "Indian Knowledge Systems and the Philosophy of Education: Curriculum Development, Multidisciplinary Learning and Innovative Pedagogies in Higher Education",
+  "start": "2027-01-22",
+  "end": "2027-01-23"
+}
+```
+
+Open Events → Upcoming Events to verify the title and dates. Entries sort by earliest start and remain visible through their end date in India. The queue refreshes when opened, every minute while open and when the tab becomes visible. Expiry needs no deployment. Create an organized album separately once photographs are approved.
+
+### Adding a downloadable PDF
+
+The Resources chest starts empty. Keep `src/data/resources.json` as `[]` until files are approved. Confirm public distribution rights and check the actual PDF for confidential details **before committing any file**. A repository may expose files through source history even when the website omits them. Keep drafts and internal proposals off the repository.
+
+1. Create the relevant folder at the repository root. Use `resources/brochures/`, `resources/proposals/`, `resources/syllabus/`, `resources/events/` or `resources/other/`. Never put documents in `public/`, which bypasses the approval check.
+2. Copy the approved PDF unchanged. Use a simple lowercase filename with hyphens, for example `resources/brochures/workshop.pdf`.
+3. Edit `src/data/resources.json`. Add only the matching object below, replacing the example values. The required `filename` is relative to `resources/` with forward slashes and exact case. Set `title`, `category` and `approved`. Omit `description` and `published` (YYYY-MM-DD) if unknown. These examples are disabled. **Change `false` to `true` only for an approved, present file**. Use a comma between entries.
+
+```json
+[
+  {
+    "title": "Workshop brochure",
+    "category": "Workshop brochures",
+    "filename": "brochures/workshop.pdf",
+    "description": "Official workshop information",
+    "approved": false
+  },
+  {
+    "title": "CIKS proposal",
+    "category": "Official proposals",
+    "filename": "proposals/ciks.pdf",
+    "approved": false
+  }
+]
+```
+
+4. Run `VITE_BASE=/CIKS_Website/ npm run build:review` in Bash, then `npm run preview`. Open the printed URL with the `/CIKS_Website/` path. Choose Resources → Open the Knowledge Chest. Click the download icon or title, open the saved file and verify its name, contents and version. Missing or invalid PDFs produce build warnings and no link. Fix warnings before release.
+5. Commit the PDF and JSON together on `CODEX`. Request publication through the university release process. Recheck the download on Pages after deployment.
+6. To replace a document, replace the approved PDF and update its entry. To retire one, remove the entry and obsolete file. Rebuild and redeploy after either change. Removing a link cannot recall already distributed copies.
+
+### 1. Adding an organized event or updating photos
 
 Albums are discovered automatically at build time by `eventAlbums.ts` — no React or list changes are needed.
 
@@ -117,7 +163,7 @@ Albums are discovered automatically at build time by `eventAlbums.ts` — no Rea
 - **Unconfirmed date:** create `events/pending/event-name/` and set `"date": null` (currently used by `events/pending/saptotsav/`).
 
 **Steps:**
-1. Copy approved images directly into the event folder (`.webp`, `.jpg`/`.jpeg`, `.png`, or `.avif`). Name them in viewing order (e.g. `1.jpg`, `2.jpg` or `cover.webp`, `photo-01.webp`).
+1. Copy approved images directly into the event folder (`.webp`, `.jpg`/`.jpeg`, `.png`, or `.avif`). Name them in viewing order (e.g. `1.jpg`, `2.jpg` then `3.jpg` through `10.jpg` and onward).
    - Sharp automatically keeps smaller originals as the top size, caps oversized files inside `1920 × 2560` WebP, and generates `480`, `960`, and `1600` px WebP variants during `npm run build` / `build:review`.
    - Keep `events/.gitkeep` in place.
 2. Add an `event.json` file inside the same folder (double quotes, no trailing commas):
@@ -127,10 +173,10 @@ Albums are discovered automatically at build time by `eventAlbums.ts` — no Rea
   "title": "Approved Event Title",
   "date": "2026-12-15",
   "description": "Short approved description of the event.",
-  "cover": "cover.webp",
+  "cover": "1.jpg",
   "alt": {
-    "cover.webp": "Description of the cover photograph",
-    "photo-01.webp": "Description of the first gallery photograph"
+    "1.jpg": "Description of the cover photograph",
+    "2.jpg": "Description of the second gallery photograph"
   }
 }
 ```
@@ -157,7 +203,7 @@ Edit **`src/data/site.ts`**:
 
 **Optional motion & timing tweaks:**
 - Camera stops, scroll travel distance (`travel`, `mobileTravel`), leaf/bird counts & durations: **`src/data/animation.ts`**.
-- Smooth anchor link click glide duration (`About`, `Vision`, `Syllabus`, `Leadership`, `A.S.T.R.Ā`, `Events`, `Contact`): **`src/camera.ts`** (inside the `document.addEventListener("click", ...)` handler, lines `289–293`).
+- Smooth anchor link click glide duration (`About`, `Vision`, `Syllabus`, `Leadership`, `A.S.T.R.Ā`, `Events`, `Resources`, `Contact`): **`src/camera.ts`** (inside the `document.addEventListener("click", ...)` handler, lines `289–293`).
 
 ### 3. Adding or Updating the 12 A.S.T.R.Ā Student Members
 
@@ -217,14 +263,18 @@ The `#leadership` chessboard maps five pieces to institutional leaders.
 
 ## Deployment (GitHub Pages)
 
-1. Make edits on a branch (e.g. `ANTIGRAVITY` or a feature branch — do not commit directly to `main`).
+1. Use only the existing `CODEX` branch for this work. Leave `main` and `ANTIGRAVITY` untouched.
 2. Run `npm run check`, `npm run lint`, and `npm run build:review`.
-3. Open a pull request into `main` and merge after review.
+3. Send the tested commit to the authorized release maintainer. A CODEX push alone does not publish the site.
 4. `.github/workflows/pages.yml` automatically installs with `npm ci`, builds with `VITE_BASE=/CIKS_Website/ npm run build:review`, and deploys `./dist` to https://dhruvsharma86.github.io/CIKS_Website/.
 
 *(If GitHub Pages ever stops serving updates, confirm repository Settings → Pages → Source is set to **GitHub Actions**.)*
 
 ---
+
+## Browser and performance checks
+
+See [compatibility and measured results](docs/VALIDATION.md#codex-browser-and-performance-checks) for target browsers, test coverage and release checks. [Motion settings](docs/ANIMATION_ARCHITECTURE.md#quality-and-resources) explain how the site adapts to device capacity and reduced motion.
 
 ## Documentation Index
 

@@ -1,3 +1,4 @@
+import { lightweight } from "./quality";
 import { walkthrough } from "./camera";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -14,13 +15,14 @@ export function startMotion() {
         if (entry.target === board) {
           if (board.closest(".guided")) continue;
           board.closest<HTMLElement>(".passage")!.dataset.board = "";
-        } else contact.classList.add("nearby");
+        } else entry.target.classList.add("nearby");
         upcoming.unobserve(entry.target);
       }
     },
     { rootMargin: "1200px 0px" },
   );
   upcoming.observe(contact);
+  upcoming.observe(document.querySelector("#resources")!);
   upcoming.observe(board);
   // Leave the exhibit in flow where a fixed reading stage cannot fit.
   media.add(
@@ -46,7 +48,7 @@ export function startMotion() {
     },
     (ctx) => {
       if (!ctx.conditions?.motion) return;
-      const mobile = ctx.conditions.mobile;
+      const mobile = lightweight || ctx.conditions.mobile;
       const hero = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {

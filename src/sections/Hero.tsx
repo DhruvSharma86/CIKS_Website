@@ -40,6 +40,17 @@ export function Hero() {
                   alt=""
                   width="1800"
                   height="1600"
+                  fetchPriority={name === "trunk" ? "high" : "auto"}
+                  decoding="async"
+                  srcSet={
+                    file.endsWith(".webp")
+                      ? heroAsset("small-" + file) +
+                        " 820w, " +
+                        heroAsset(file) +
+                        " 1800w"
+                      : undefined
+                  }
+                  sizes="(max-width:820px) min(100vw,540px), 55vw"
                   src={heroAsset(file)}
                 />
               ),

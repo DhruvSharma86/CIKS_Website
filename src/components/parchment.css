@@ -51,7 +51,6 @@
     0 12px 48px #17060385;
   outline: 3px double #975321a6;
   outline-offset: calc(-1 * clamp(8px, 1.6vw, 18px));
-  will-change: clip-path;
 }
 .facade dialog[data-statement] form {
   position: static;

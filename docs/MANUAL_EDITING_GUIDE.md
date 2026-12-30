@@ -2,6 +2,10 @@
 
 Work in the existing repository. Keep a copy of supplied originals and obtain clearance for names and images. Only the content files below and public images need editing. Save text in UTF-8.
 
+## Upcoming events and files
+
+Follow [Upgradability](../README.md#upgradability) for exact examples. Edit src/data/upcoming-events.json for announcements. Only add public PDFs under resources/ with corresponding src/data/resources.json entries. Rebuild and redeploy both kinds of edits.
+
 ## Event albums
 
 Each album lives in its own folder under `events/YYYY/MM/event-name/` at the repository root. Use a two-digit month and a distinct lowercase folder name with hyphens. For example, the folder for December 2026 would start with `events/2026/12/`. Keep the root .gitkeep file.

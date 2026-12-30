@@ -54,10 +54,16 @@ CIKS_Website/
 
 ## Walkthrough
 
-src/sections/Page.tsx composes the walkthrough with normal-flow Events and Contact. See the [motion reference](ANIMATION_ARCHITECTURE.md) for rendering and lifecycle details.
+src/sections/Page.tsx composes the walkthrough with normal-flow Events, Resources and Contact. See the [motion reference](ANIMATION_ARCHITECTURE.md) for rendering and lifecycle details.
 
 Keep the facade opening centered and align the door pair with the cutout. The visible opening occupies x 1200–1600 and y 120–820 in a 2800 × 1000 elevation. Match any replacement to those coordinates. Verify desktop and phone views, including reverse scrolling, before changing the camera or artwork.
 
 ## Responsive navigation and reading
 
-Use Header.tsx for menu disclosure, active link and floating guidance. ResizeObserver refreshes the section positions outside the scroll handler. Follow [the camera reference](ANIMATION_ARCHITECTURE.md#responsive-route) for sticky layout and the static fallback. Keep editable content in src/data and events. [The editing guide](MANUAL_EDITING_GUIDE.md#event-albums) describes the build-time photo limits.
+Use Header.tsx for menu disclosure, active link and floating guidance. ResizeObserver refreshes the section positions outside the scroll handler. Follow [the camera reference](ANIMATION_ARCHITECTURE.md#responsive-route) for sticky layout and the static fallback. Keep editable content in src/data, resources and events. [The editing guide](MANUAL_EDITING_GUIDE.md#event-albums) describes the build-time photo limits.
+
+## Events and documents
+
+Closing.tsx renders two equal entry buttons even on narrow phones. Upcoming reads src/data/upcoming-events.json through queue.ts and compares ISO calendar dates in Asia/Kolkata. Expiry is independent of the archive. Organized loads Albums.tsx and the virtual album manifest on demand. eventAlbums.ts turns event folders into dated or pending albums. Native horizontal scrolling handles the stack. Opening a cover mounts a separate vertically scrollable viewer with responsive lazy images.
+
+Resources.tsx reads virtual:ciks-documents. The resources.ts Vite plugin imports only explicitly approved PDF entries in src/data/resources.json with a matching file and PDF header. It emits unchanged files at hashed URLs under the configured base. This is a publication filter, not access control. Keep private documents outside the repository. See the [editor instructions](../README.md#upgradability).

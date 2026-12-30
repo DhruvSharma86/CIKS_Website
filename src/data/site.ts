@@ -9,6 +9,7 @@ export const nav = {
   leadership: "Leadership",
   astra: "A.S.T.R.Ā",
   events: "Events",
+  resources: "Resources",
   contact: "Contact",
 };
 export const location = "Vadodara, Gujarat, India";

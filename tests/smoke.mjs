@@ -42,8 +42,8 @@ try {
   );
   assert.equal(await page.locator('nav a[href="#astra"]').count(), 1);
   assert.match(await page.innerText("#vision"), /Vishwa Guru/);
-  // The album row is below the fold. Load its lazy covers for the asset check.
-  await page.locator(".album-stack img").evaluateAll((images) =>
+  assert.equal(await page.locator(".album-stack").count(), 0);
+  await page.locator(".event-entries img").evaluateAll((images) =>
     Promise.all(
       images.map((image) => {
         image.loading = "eager";
@@ -74,6 +74,14 @@ try {
     [768, 1024],
     [1024, 768],
     [1440, 900],
+    [375, 812],
+    [414, 896],
+    [820, 1180],
+    [1280, 720],
+    [1366, 768],
+    [2560, 1440],
+    [3440, 1440],
+    [3840, 2160],
     [1920, 1080],
   ]) {
     await page.setViewportSize({ width, height });
@@ -245,7 +253,7 @@ try {
           Math.abs(
             document.getElementById(id).getBoundingClientRect().top -
               document.querySelector("header").offsetHeight,
-          ) < 2) ||
+          ) <= 0.5) ||
         (id === "contact" && link?.hash === "#contact")
       );
     }, id);
@@ -403,18 +411,52 @@ try {
   }
   await page.mouse.move(0, 0);
   await seek("events");
+  const entries = page.locator(".event-entries button");
+  await entries.first().tap();
+  const events = page.locator("#events dialog").first();
+  await events.waitFor();
+  assert(await guide.isHidden());
+  await page.keyboard.press("Escape");
+  await events.waitFor({ state: "hidden" });
+  await entries.last().click();
+  await events.waitFor();
+  await events.locator(".album-stack, p:not([role])").first().waitFor();
   const album = page.locator(".album-stack button").first();
   if (await album.count()) {
     await album.click();
-    const gallery = page.locator("#events dialog");
-    await gallery.waitFor();
-    assert(await guide.isHidden());
+    const gallery = page.locator("#events dialog").last();
     const last = gallery.locator("img").last();
     await last.scrollIntoViewIfNeeded();
     await last.evaluate((image) => image.decode());
     await gallery.locator("button").click();
-    await gallery.waitFor({ state: "hidden" });
-    assert(await guide.isVisible());
+    await page.waitForFunction(
+      () => document.querySelectorAll("dialog[open]").length === 1,
+    );
+    assert(await guide.isHidden());
+  }
+  await page.mouse.click(4, 4);
+  await events.waitFor({ state: "hidden" });
+  await seek("resources");
+  const chest = page.locator(".chest-trigger");
+  const box = page.locator("#resources dialog");
+  for (const action of ["Back", "Escape", "outside"]) {
+    await chest.evaluate((el) =>
+      el.addEventListener(
+        "click",
+        () => {
+          window.openY = scrollY;
+        },
+        { once: true },
+      ),
+    );
+    await chest.click();
+    await box.waitFor();
+    if (action === "Back") await box.locator("button").click();
+    else if (action === "Escape") await page.keyboard.press("Escape");
+    else await page.mouse.click(4, 4);
+    await box.waitFor({ state: "hidden" });
+    assert(await page.evaluate(() => scrollY === window.openY));
+    assert(await chest.evaluate((el) => el === document.activeElement));
   }
   await seek("contact");
   await page.locator(".contact-room").waitFor({ state: "visible" });

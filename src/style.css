@@ -94,7 +94,7 @@ header button {
   cursor: pointer;
   padding: 10px;
 }
-@media (max-width: 1080px) {
+@media (max-width: 1200px) {
   :root {
     --bar: 72px;
   }
@@ -661,5 +661,30 @@ body:has(dialog[open]) .scroll-guide {
   }
   .copy p {
     margin-block: 10px 16px;
+  }
+}
+
+:root[data-quality="light"] .chess-profile {
+  backdrop-filter: none;
+}
+:root[data-quality="light"]
+  :is(.mount .portrait-frame-3x4, .chess-profile, .casing) {
+  box-shadow: 0 3px 8px #220d0580;
+}
+:root[data-quality="light"] .facade dialog::backdrop {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+:root[data-quality="light"] .drift {
+  animation-iteration-count: 1;
+}
+:where(button, a):focus-visible {
+  outline: 3px solid #1970ab;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+@supports not (height: 100dvh) {
+  :root {
+    --stage: calc(100vh - var(--bar));
   }
 }

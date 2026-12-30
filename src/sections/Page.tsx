@@ -1,3 +1,4 @@
+import { Resources } from "./Resources";
 import { reviewArt } from "../data/assets";
 import { LibraryStage } from "../components/LibraryStage";
 import { Events, Contact } from "./Closing";
@@ -10,6 +11,7 @@ export function Page() {
       <div className="lintel stone" aria-hidden="true" />
       <LibraryStage />
       <Events />
+      <Resources />
       <Contact />
     </>
   );

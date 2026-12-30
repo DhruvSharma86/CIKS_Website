@@ -1,3 +1,4 @@
+import { lightweight } from "../quality";
 import * as T from "three";
 import { readingHeight } from "./layout";
 
@@ -7,15 +8,20 @@ import { readingHeight } from "./layout";
 export async function createTable(canvas: HTMLCanvasElement) {
   const context = canvas.getContext("2d")!;
   const loader = new T.TextureLoader();
+  const compact = lightweight || matchMedia("(max-width:800px)").matches;
   const maps = await Promise.all([
     loader.loadAsync(
       new URL("../materials/walnut-1600.webp", import.meta.url).href,
     ),
     loader.loadAsync(
-      new URL("../materials/walnut-normal.webp", import.meta.url).href,
+      compact
+        ? new URL("../materials/normal-768.webp", import.meta.url).href
+        : new URL("../materials/walnut-normal.webp", import.meta.url).href,
     ),
     loader.loadAsync(
-      new URL("../materials/walnut-roughness.webp", import.meta.url).href,
+      compact
+        ? new URL("../materials/roughness-768.webp", import.meta.url).href
+        : new URL("../materials/walnut-roughness.webp", import.meta.url).href,
     ),
   ]);
   const [map, normalMap, roughnessMap] = maps;

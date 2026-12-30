@@ -45,4 +45,12 @@ The renderer caps backing pixels at 680k on mobile and 1.55M on desktop. The des
 - Each chess button shares the painting’s 16:9 coordinate system. Edit anchors as percentages of the original image in src/data/chess.ts. The focused camera coordinates are separate. A selection shows the matching existing profile until another selection, Escape, a second activation or renewed camera travel. Static mode links directly to the readable profile.
 - src/portraits.ts listens to native horizontal scroll. Touch uses browser momentum and mobile CSS snapping. Mouse dragging captures only the mouse pointer and projects release velocity to a bounded destination. Arrows use the same spacing. The swing is driven by actual horizontal displacement. Vertical movement never calls preventDefault.
 - Only horizontal gestures and the member arrows move the rope. Vertical scrolling reveals Events immediately from the hall at every width. The arrows, counter and swipe prompt stay outside the moving carriage. Keep member nodes non-interactive. Reduced motion retains the static gallery and readable profiles.
-- Header.tsx renders the floating guide only for A.S.T.R.Ā, Events and Contact. The chess pieces remain directly selectable. In the hall, horizontal controls provide the prompt and the compact downward arrow exits to Events.
+- Header.tsx renders the floating guide for A.S.T.R.Ā, Events, Resources and Contact. The chess pieces remain directly selectable. In the hall, horizontal controls provide the prompt and the compact downward arrow exits to Events.
+
+## Quality and Resources
+
+The normal route starts importing the Three.js scene on first scroll, wheel, key, pointer or hash input. Restored scroll positions and deep links load immediately. Closed doors conceal the surfaces until decoding finishes. Slow connections can delay the first reveal. Do not add an unconditional preload for the scene.
+
+On Save-Data, up to four logical cores or at most 2 GB reported device memory, quality.ts selects lighter parallax, fewer ambient effects, smaller material maps, a 600k render budget and 60 Hz pendulum substeps instead of 120 Hz. Width independently controls image selection. Reduced motion, short screens and unavailable WebGL use the in-flow reading route. Reduced motion also skips the chest timeline.
+
+Events and Resources stay in document flow. Overlay.tsx uses native modal focus containment, Back, Escape and outside dismissal. Each layer remembers its opener and page position. The Resources timeline matches the trigger rectangle, moves to the close view, rotates the lid 117 degrees at its rear hinge and reveals the scrollable manuscript list. Dismissal reverses from the current time before unmounting. No additional pinned distance is involved.

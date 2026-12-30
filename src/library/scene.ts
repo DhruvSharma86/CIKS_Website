@@ -1,3 +1,4 @@
+import { lightweight } from "../quality";
 import { createTable } from "./table";
 import * as T from "three";
 import { library } from "../data/animation";
@@ -9,7 +10,9 @@ export async function createScene(
   painting: HTMLElement,
 ) {
   const study = new Image();
-  study.src = new URL("../art/study.webp", import.meta.url).href;
+  study.src = matchMedia("(max-width:800px)").matches
+    ? new URL("../art/study-1200.webp", import.meta.url).href
+    : new URL("../art/study.webp", import.meta.url).href;
   const [art, table] = await Promise.all([
     materials(),
     createTable(
@@ -45,9 +48,11 @@ export async function createScene(
 
     renderer.setPixelRatio(
       Math.min(
-        devicePixelRatio,
+        lightweight ? 1 : devicePixelRatio,
         w <= 800 ? 1.35 : library.pixelRatio,
-        Math.sqrt((w <= 800 ? 680000 : 1550000) / (w * h)),
+        Math.sqrt(
+          (lightweight ? 600000 : w <= 800 ? 680000 : 1550000) / (w * h),
+        ),
       ),
     );
     renderer.setSize(w, h, false);

@@ -13,6 +13,12 @@ export function walkthrough() {
   let world: Awaited<ReturnType<typeof createScene>> | undefined;
   let alive = true,
     visible = false;
+  if (
+    !("showModal" in HTMLDialogElement.prototype) ||
+    !CSS.supports("position", "sticky") ||
+    !CSS.supports("container-type", "size")
+  )
+    return;
   if (!canvas.getContext("webgl2", { alpha: true, antialias: false })) return;
   const controls = get(".book-actions");
   const dialog = root.querySelector<HTMLDialogElement>(".facade > dialog")!;
@@ -482,19 +488,43 @@ export function walkthrough() {
       ?.scrollIntoView({ behavior: "instant" });
   }
   canvas.addEventListener("webglcontextlost", fallback, options);
-  void import("./library/scene")
-    .then(async ({ createScene }) => {
-      if (!alive) return;
-      const created = await createScene(canvas, painting);
-      if (!alive) {
-        created.dispose();
-        return;
-      }
-      world = created;
-      resize();
-      paint();
-      root.dataset.ready = "true";
-    })
-    .catch(fallback);
+  // Start the library on approach, before the visitor reaches the doors.
+  // Deep links and restored sessions need the scene immediately.
+  const approach = new AbortController();
+  events.signal.addEventListener("abort", () => approach.abort(), {
+    once: true,
+  });
+  function loadScene() {
+    if (!alive || approach.signal.aborted) return;
+    approach.abort();
+    void import("./library/scene")
+      .then(async ({ createScene }) => {
+        if (!alive) return;
+        const created = await createScene(canvas, painting);
+        if (!alive) {
+          created.dispose();
+          return;
+        }
+        world = created;
+        resize();
+        paint();
+        root.dataset.ready = "true";
+      })
+      .catch(fallback);
+  }
+  if (location.hash || scrollY) loadScene();
+  else {
+    for (const type of [
+      "scroll",
+      "wheel",
+      "pointerdown",
+      "keydown",
+      "hashchange",
+    ])
+      window.addEventListener(type, loadScene, {
+        passive: true,
+        signal: approach.signal,
+      });
+  }
   return cleanup;
 }

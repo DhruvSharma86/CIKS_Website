@@ -117,7 +117,7 @@
   border-radius: 40px;
   background: #2b1009ed;
   color: #ffe4ae;
-  font: 600 14px/1.15 var(--font-serif);
+  font: 600 clamp(12px,3.7vw,14px)/1.15 var(--font-serif);
   text-align: center;
   white-space: nowrap;
 }

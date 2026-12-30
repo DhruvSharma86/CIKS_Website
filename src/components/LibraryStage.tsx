@@ -66,7 +66,6 @@ export function LibraryStage() {
                     height: study.frameHeight,
                   }}
                   aria-haspopup="dialog"
-                  aria-label={"Read " + title}
                 >
                   <span>
                     <b>{title}</b>

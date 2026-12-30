@@ -1,0 +1,54 @@
+import { existsSync, readFileSync, lstatSync } from "node:fs";
+import { resolve } from "node:path";
+import type { Plugin } from "vite";
+
+// Only explicitly approved files are imported. Never copy the source directory.
+export function publicDocuments(): Plugin {
+  const id = "virtual:ciks-documents";
+  return {
+    name: "ciks-documents",
+    resolveId(source) {
+      if (source === id) return "\0" + id;
+    },
+    load(source) {
+      if (source !== "\0" + id) return;
+      const manifest = resolve("src/data/resources.json");
+      this.addWatchFile(manifest);
+      const docs = JSON.parse(readFileSync(manifest, "utf8"));
+      const imports: string[] = [],
+        entries: string[] = [];
+      for (const doc of docs) {
+        if (doc.approved !== true) continue;
+        const { filename, title, category } = doc;
+        if (
+          !title?.trim() ||
+          !category?.trim() ||
+          !/^([\w-]+\/)*[\w.-]+\.pdf$/i.test(filename)
+        )
+          this.error("Check the approved entry in resources.json");
+        const file = resolve("resources", filename);
+        this.addWatchFile(file);
+        if (
+          !existsSync(file) ||
+          !lstatSync(file).isFile() ||
+          readFileSync(file).subarray(0, 5).toString() !== "%PDF-"
+        ) {
+          this.warn("Omitting missing or invalid PDF " + filename);
+          continue;
+        }
+        const name = "pdf" + imports.length;
+        imports.push(
+          "import " +
+            name +
+            " from " +
+            JSON.stringify("/resources/" + filename + "?url&no-inline") +
+            ";",
+        );
+        entries.push("{..." + JSON.stringify(doc) + ",url:" + name + "}");
+      }
+      return (
+        imports.join("\n") + "\nexport default [" + entries.join(",") + "];"
+      );
+    },
+  };
+}

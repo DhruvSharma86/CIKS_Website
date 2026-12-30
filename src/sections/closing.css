@@ -31,7 +31,7 @@
 }
 .album-stack li:is(:hover, :focus-within) {
   z-index: 1;
-  transform: translateY(-9px);
+  transform: translateY(-7px) scale(1.025);
 }
 .album-stack button {
   display: block;
@@ -78,7 +78,7 @@
   font-size: 0.85rem;
   color: #713615;
 }
-html:has(#events dialog[open]) {
+html:has(dialog[open]) {
   overflow: hidden;
   overscroll-behavior: none;
 }
@@ -104,6 +104,7 @@ html:has(#events dialog[open]) {
 }
 .album-toolbar {
   position: sticky;
+  z-index: 2;
   top: 0;
   display: flex;
   align-items: center;
@@ -123,11 +124,7 @@ html:has(#events dialog[open]) {
   color: #fff7ea;
   cursor: pointer;
 }
-#album-title {
-  font: 600 clamp(26px, 4vw, 46px)/1.1 var(--font-serif);
-  margin: 22px 0 10px;
-}
-.album-pages img {
+.album-pages > img {
   display: block;
   margin: 24px auto 0;
   max-width: 100%;
@@ -208,4 +205,113 @@ html:has(#events dialog[open]) {
 .album-toolbar small {
   margin: 0;
   text-align: right;
+}
+
+.event-entries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 26px);
+  max-width: 940px;
+  margin: auto;
+}
+.event-entries button {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(144px, 24vw, 252px);
+  background: #522810;
+  color: #fff7dc;
+  border: 2px solid #a37838;
+  border-radius: 16px;
+  box-shadow: 0 6px 14px #4d240a33;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: 12px 5px;
+  gap: 10px;
+}
+.event-entries button:before,
+.event-entries button:after,
+.event-entries img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.event-entries button:before {
+  content: "";
+  background: linear-gradient(#20090060, #1b0803c4 65%, #2d0e04ed);
+}
+.event-entries button:after {
+  content: "";
+  inset: 5px;
+  width: auto;
+  height: auto;
+  border: 1px solid #ecc27ebd;
+  border-radius: 11px;
+}
+.event-entries img {
+  z-index: -2;
+}
+.event-entries svg {
+  color: #ffdb89;
+  width: clamp(26px, 3vw, 40px);
+  height: auto;
+}
+.event-entries span {
+  font: 600 clamp(20px, 3vw, 36px)/1.05 var(--font-serif);
+  text-shadow: 0 1px 3px #1b0903;
+}
+.queue {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  margin: 22px 0;
+}
+.queue li {
+  border-radius: 12px;
+  background: #fff9e9;
+  box-shadow: 0 4px 12px #59220723;
+  border: 1px solid #bd883d;
+  padding: clamp(14px, 3vw, 28px);
+  text-align: left;
+}
+.queue strong {
+  display: block;
+  font: 600 clamp(21px, 2.4vw, 30px)/1.17 var(--font-serif);
+  margin-bottom: 14px;
+}
+#events .queue time {
+  font-size: 16px;
+  font-weight: 600;
+}
+.album-toolbar h3 {
+  font: 600 clamp(20px, 3vw, 32px)/1.08 var(--font-serif);
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.album-pages {
+  padding-bottom: 20px;
+}
+.album-toolbar button {
+  min-height: 44px;
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .event-entries button,
+  .queue li {
+    transition:
+      transform 0.22s,
+      box-shadow 0.22s;
+  }
+  .event-entries button:hover,
+  .queue li:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px #54270840;
+  }
 }

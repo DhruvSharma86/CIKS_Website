@@ -1,3 +1,4 @@
+import { lightweight } from "./quality";
 export function portraits(section: HTMLElement, signal: AbortSignal) {
   const viewport = section.querySelector<HTMLElement>(".portrait-window")!;
   const track = section.querySelector<HTMLElement>(".carriage")!;
@@ -30,7 +31,7 @@ export function portraits(section: HTMLElement, signal: AbortSignal) {
     omega += (speed - velocity) * 0.88;
     velocity = speed;
     delta = 0;
-    const n = Math.ceil(dt * 120);
+    const n = Math.ceil(dt * (lightweight ? 60 : 120));
     for (let i = 0; i < n; i++) {
       omega -= ((42 * angle + 4.2 * omega) * dt) / n;
       angle += (omega * dt) / n;
@@ -84,7 +85,7 @@ export function portraits(section: HTMLElement, signal: AbortSignal) {
     "pointerdown",
     (e) => {
       if (!e.isPrimary || e.button !== 0) return;
-      if (e.pointerType !== "mouse") return; // Native touch panning and momentum.
+      if (e.pointerType === "touch") return; // Native touch panning and momentum.
       dragging = true;
       viewport.setPointerCapture(e.pointerId);
       viewport.classList.add("dragging");

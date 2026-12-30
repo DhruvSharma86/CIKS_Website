@@ -1,111 +1,97 @@
 import { centre, university, location, contact } from "../data/site";
 import "./closing.css";
-import { useLayoutEffect, useRef, useState } from "react";
-import { ArrowLeft } from "lucide-react";
-import albums from "virtual:event-albums";
-import type { Album, Photo } from "../data/events";
-
+import { useState, useEffect, lazy, Suspense } from "react";
+import { CalendarDays, Images } from "lucide-react";
+import { Overlay } from "../components/Overlay";
+import { upcoming } from "../data/queue";
+import court from "../art/event-court.webp";
+import study from "../art/event-study.webp";
+const Albums = lazy(() =>
+  import("./Albums").catch(() => ({
+    default: () => (
+      <p role="alert">Albums unavailable. Please reload the page.</p>
+    ),
+  })),
+);
 const dateFormat = new Intl.DateTimeFormat("en-IN", {
   dateStyle: "long",
   timeZone: "UTC",
 });
 
-function AlbumDate({ date }: { date: Album["date"] }) {
-  return date ? (
-    <time dateTime={date}>{dateFormat.format(new Date(date))}</time>
-  ) : (
-    <small>Date pending confirmation</small>
-  );
-}
-
-function Photograph({
-  photo,
-  cover = false,
-}: {
-  photo: Photo;
-  cover?: boolean;
-}) {
-  return (
-    <img
-      src={photo.src}
-      srcSet={photo.srcSet}
-      sizes={cover ? "min(70vw, 270px)" : "min(82vw, 960px)"}
-      alt={photo.alt}
-      width={photo.width}
-      height={photo.height}
-      loading="lazy"
-      decoding="async"
-    />
-  );
-}
-
-function Gallery({ album, back }: { album: Album; back: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useLayoutEffect(() => {
-    const box = ref.current!;
-    const opener = document.activeElement;
-    const y = window.scrollY;
-    box.showModal();
+function Queue() {
+  const [items, setItems] = useState(() => upcoming());
+  useEffect(() => {
+    const refresh = () => setItems(upcoming());
+    const timer = setInterval(refresh, 60000);
+    document.addEventListener("visibilitychange", refresh);
     return () => {
-      box.close();
-      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
-      window.scrollTo({ top: y, behavior: "instant" });
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
     };
   }, []);
-  return (
-    <dialog
-      ref={ref}
-      aria-labelledby="album-title"
-      onCancel={back}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) back();
-      }}
-    >
-      <div className="album-pages">
-        <div className="album-toolbar">
-          <button type="button" autoFocus onClick={back}>
-            <ArrowLeft size={18} aria-hidden />
-            Back
-          </button>
-          <AlbumDate date={album.date} />
-        </div>
-        <h3 id="album-title">{album.title}</h3>
-        <p>{album.description ?? "Description pending confirmation."}</p>
-        {[album.cover, ...album.gallery].map((photo) => (
-          <Photograph key={photo.src} photo={photo} />
-        ))}
-      </div>
-    </dialog>
+  return items.length ? (
+    <ol className="queue">
+      {items.map(({ title, start, end }) => (
+        <li key={start + title}>
+          <strong>{title}</strong>
+          <time dateTime={start}>
+            {dateFormat.formatRange(new Date(start), new Date(end))}
+          </time>
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <p>No upcoming events.</p>
   );
 }
 
 export function Events() {
-  const [active, setActive] = useState<Album>();
+  const [view, setView] = useState<{ title: string; opener: HTMLElement }>();
+
   return (
     <section id="events" aria-labelledby="events-title">
       <div className="wrap">
         <span className="eyebrow">CIKS</span>
         <h2 id="events-title">Events</h2>
-        {!albums.length ? (
-          <p>Events will be listed here.</p>
-        ) : (
-          <ol className="album-stack">
-            {albums.map((album) => (
-              <li key={album.id}>
-                <button
-                  type="button"
-                  aria-haspopup="dialog"
-                  onClick={() => setActive(album)}
-                >
-                  <Photograph photo={album.cover} cover />
-                  <span>{album.title}</span>
-                  <AlbumDate date={album.date} />
-                </button>
-              </li>
-            ))}
-          </ol>
+        <div className="event-entries">
+          {[
+            { title: "Upcoming Events", art: court, Icon: CalendarDays },
+            { title: "Organized Events", art: study, Icon: Images },
+          ].map(({ title, art, Icon }) => (
+            <button
+              key={title}
+              type="button"
+              aria-haspopup="dialog"
+              onClick={(e) => setView({ title, opener: e.currentTarget })}
+            >
+              <img
+                src={art}
+                loading="lazy"
+                decoding="async"
+                width="720"
+                height="350"
+                alt=""
+              />
+              <Icon aria-hidden />
+              <span>{title}</span>
+            </button>
+          ))}
+        </div>
+        {view && (
+          <Overlay
+            label={view.title}
+            opener={view.opener}
+            close={() => setView(undefined)}
+          >
+            {view.title === "Upcoming Events" ? (
+              <Queue />
+            ) : (
+              <Suspense fallback={<p role="status">Loading albums…</p>}>
+                <Albums />
+              </Suspense>
+            )}
+          </Overlay>
         )}
-        {active && <Gallery album={active} back={() => setActive(undefined)} />}
       </div>
     </section>
   );
