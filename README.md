@@ -109,7 +109,14 @@ CHROME_PATH=/usr/bin/google-chrome npm run smoke -- http://localhost:4173/CIKS_W
 
 ## Upgradability
 
-All everyday content updates only require editing files in `resources/`, `events/`, `public/images/portraits/`, or `src/data/` — **never edit `dist/` directly**. Every change requires rebuilding and redeploying (the GitHub Pages workflow does this automatically when merged to `main`).
+For routine updates, edit the source files below. Leave `dist/` and the website code alone. Publish content changes through the [GitHub Pages workflow](#deployment-github-pages). Editing this README alone requires no website rebuild.
+
+| Update | Where to make the change |
+| --- | --- |
+| [Upcoming workshop](#adding-an-upcoming-event) | [`src/data/upcoming-events.json`](src/data/upcoming-events.json) |
+| [Organized event album](#1-adding-an-organized-event-or-updating-photos) | A folder under [`events/`](events/) with photographs and `event.json` |
+| [Downloadable PDF](#adding-a-downloadable-pdf) | The approved file under [`resources/`](resources/) and an entry in [`src/data/resources.json`](src/data/resources.json) |
+| [External link](#adding-an-external-resource) | One entry in [`src/data/resources.json`](src/data/resources.json) |
 
 ### Adding an upcoming event
 
@@ -125,39 +132,42 @@ In `src/data/upcoming-events.json`, add an object inside the array. Separate obj
 
 Open Events → Upcoming Events to verify the title and dates. Entries sort by earliest start and remain visible through their end date in India. The queue refreshes when opened, every minute while open and when the tab becomes visible. Expiry needs no deployment. Create an organized album separately once photographs are approved.
 
+### Managing the Resources chest
+
+Choose **Resources** in the navigation to reach the chest beside Contact, or above it on phones. The lid and front panel open in place. Visitors can scroll through the list, use Contact and select **Close chest** when finished.
+
+The chest currently contains **Sample Resource — Demo Link**. No brochure or proposal is published. To replace the demo with your first PDF, follow the steps below and replace the demo object in [`src/data/resources.json`](src/data/resources.json).
+
 ### Adding a downloadable PDF
 
-The chest shares the Contact garden. Open it using the chest or its button. The only initial item is a demonstration link. Delete that object from `src/data/resources.json` to remove it. Use `[]` to show the empty state. Confirm public distribution rights and check the actual PDF for confidential details **before committing any file**. A repository may expose files through source history even when the website omits them. Keep drafts and internal proposals off the repository.
+1. Confirm the university has approved the exact PDF for public distribution. Keep private files out of the repository, even if their entry is disabled. Git history can retain copies.
+2. From the repository root, create a folder under [`resources/`](resources/) if needed. For example, use `resources/brochures/`, `resources/proposals/`, `resources/reports/`, `resources/events/`, `resources/syllabus/` or `resources/other/`. Files in `public/` bypass the approval check.
+3. Copy the PDF unchanged. Use simple names without spaces, such as `resources/brochures/workshop.pdf`. Its JSON `filename` is **`brochures/workshop.pdf`**. Match capitalization, use forward slashes and omit the leading `resources/`.
+4. Add an object to the single list in `src/data/resources.json`. Keep the outer square brackets, separate objects with commas and omit the final comma. The chest follows the order of the list.
 
-1. Create the relevant folder at the repository root. Use `resources/brochures/`, `resources/proposals/`, `resources/reports/`, `resources/syllabus/`, `resources/events/` or `resources/other/`. Never put documents in `public/`, which bypasses the approval check.
-2. Copy the approved PDF unchanged. Use a simple lowercase filename with hyphens, for example `resources/brochures/workshop.pdf`.
-3. Edit `src/data/resources.json`. Add only the matching object below, replacing the example values. The required `filename` is relative to `resources/` with forward slashes and exact case. Set `title`, `category` and `approved`. Omit `description` and `published` (YYYY-MM-DD) if unknown. These examples are disabled. **Change `false` to `true` only for an approved, present file**. Use a comma between entries.
+This example shows two disabled entries. Copy only the entries you need, replace the example values and set `approved` to `true` once each approved file is in place.
 
 ```json
 [
   {
     "title": "Workshop brochure",
-    "category": "Workshop brochures",
+    "category": "Workshop documents",
     "filename": "brochures/workshop.pdf",
     "description": "Official workshop information",
     "approved": false
   },
   {
     "title": "CIKS proposal",
-    "category": "Official proposals",
+    "category": "Proposals",
     "filename": "proposals/ciks.pdf",
     "approved": false
   }
 ]
 ```
 
-4. Run `VITE_BASE=/CIKS_Website/ npm run build:review` in Bash, then `npm run preview`. Open the printed URL with the `/CIKS_Website/` path. Choose Resources, then click or tap the chest. Click the download icon or title, open the saved file and verify its name, contents and version. Missing or invalid PDFs produce build warnings and no link. Fix warnings before release.
-5. Commit the PDF and JSON together on `CODEX`. Request publication through the university release process. Recheck the download on Pages after deployment.
-6. To replace a document, replace the approved PDF and update its entry. To retire one, remove the entry and obsolete file. Rebuild and redeploy after either change. Removing a link cannot recall already distributed copies.
-
 ### Adding an external resource
 
-Edit the same `src/data/resources.json` array. Each entry needs exactly one of `external` (a public HTTPS address) or `filename` (a local PDF). The build derives the action and file type. A link opens in a new tab. No file upload is required for a link. Entries appear in array order.
+Add one object to the same list. Use `external` for a full HTTPS address. The link opens in a new tab and requires no file upload. This example is the existing demo.
 
 ```json
 {
@@ -168,7 +178,21 @@ Edit the same `src/data/resources.json` array. Each entry needs exactly one of `
 }
 ```
 
-To replace the demo, edit its title, category and URL or remove `external` and add `filename` following the PDF instructions. Optional fields are `description` and `published`. Only set `approved` to true after review. To remove an entry delete its entire object and any redundant comma. Preview the link in a new tab and check the destination. Rebuild and redeploy through [GitHub Pages](#deployment-github-pages) for every file or metadata edit.
+Both types require `title`, `category` and exactly one destination, either `filename` or `external`. Only entries with `"approved": true` appear. You may add `description` and `published` (a date in `YYYY-MM-DD` format). The website supplies the file type, icon and action automatically.
+
+### Replacing or removing a resource
+
+- **Replace the demo with a PDF** by substituting the PDF object for the demo object. Remove the `external` field when switching to `filename`.
+- **Update a PDF** by replacing the file and revising its entry. If its path changes, update `filename` and remove the obsolete file once no other entry uses it.
+- **Update a link** by editing `external`, the title and any other changed details.
+- **Remove an item** by deleting its object and the adjoining comma. Remove any unused PDF. To leave the chest empty, save `[]`.
+
+### Previewing and publishing resources
+
+1. From the repository root in Git Bash, run the two commands under [Build, check & test](#3-build-check--test) for the nested GitHub Pages path. Use `VITE_BASE=/CIKS_Website/` for **both** the review build and preview.
+2. Open the printed preview URL ending in `/CIKS_Website/`, choose **Resources** and open the chest. Check the list order. Download each changed PDF and verify its filename, version and contents. Confirm each external link opens the correct page in a new tab.
+3. If an item is missing, check `approved`, spelling and capitalization. A missing PDF or one without a PDF header produces a build warning and no download link. Fix the file or entry and rebuild before previewing again.
+4. Commit the JSON and any added, replaced or removed files together on `CODEX`. Follow [Deployment](#deployment-github-pages) for every resource change, including removals. Verify the live chest after the authorized deployment.
 
 ### 1. Adding an organized event or updating photos
 
@@ -271,6 +295,8 @@ The `#leadership` chessboard maps five pieces to institutional leaders.
 
 ### 5. Brand Marks & Artwork Originals
 
+The Events cards and the garden chest use lazy-loaded 480 px and 960 px WebP variants in `src/art/`. The battlefield (`battlefield-*.webp`) identifies Upcoming Events. Lakshmi Vilas Palace, Vadodara (`vadodara-*.webp`), identifies Organized Events. Changing an album cover leaves these illustrations unchanged. The lid, front panel and base share `manuscript-chest-*.webp`. Preserve their alignment when replacing the artwork. See the [motion guide](docs/ANIMATION_ARCHITECTURE.md#quality-and-resources).
+
 - Official brand originals live untouched in `public/assets/branding/` (`CIKS.webp`, `PU_Logo.webp`, `ASTRA.webp`). The sticky header and 3D book cover load `CIKS-512.webp` and `pu_logo1.webp` via `logos` in `src/data/assets.ts`.
 - Full-size texture masters live in `src/materials/` (`plaster.webp`, `walnut.webp`, `walnut-normal.webp`, `walnut-roughness.webp`). Regenerate responsive copies (`plaster-540.webp`, `walnut-1600.webp`) with Sharp if replacing masters.
 
@@ -281,7 +307,7 @@ The `#leadership` chessboard maps five pieces to institutional leaders.
 1. Use only the existing `CODEX` branch for this work. Leave `main` and `ANTIGRAVITY` untouched.
 2. Run `npm run check`, `npm run lint`, and `npm run build:review`.
 3. Send the tested commit to the authorized release maintainer. A CODEX push alone does not publish the site.
-4. `.github/workflows/pages.yml` automatically installs with `npm ci`, builds with `VITE_BASE=/CIKS_Website/ npm run build:review`, and deploys `./dist` to https://dhruvsharma86.github.io/CIKS_Website/.
+4. When the approved changes reach `main`, [`.github/workflows/pages.yml`](.github/workflows/pages.yml) automatically installs with `npm ci`, builds with `VITE_BASE=/CIKS_Website/ npm run build:review`, and deploys `./dist` to https://dhruvsharma86.github.io/CIKS_Website/.
 
 *(If GitHub Pages ever stops serving updates, confirm repository Settings → Pages → Source is set to **GitHub Actions**.)*
 
