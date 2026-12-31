@@ -2,17 +2,17 @@
 
 Native scrolling drives one sticky stage. src/motion.ts enables the guided route at heights of 540px or more when motion is allowed. src/camera.ts binds GSAP ScrollTrigger to the route clock, wall dialogs and WebGL scene. Reduced motion, small heights or missing WebGL2 leave readable sections in flow. Preserve keyboard access and fragment alignment on resize.
 
-Use src/data/animation.ts for timing and original study coordinates. Desktop travel is 816.5svh and mobile travel is 848.9svh through 800 px. Route units are positions, independent of elapsed time.
+Use src/data/animation.ts for timing and original study coordinates. Desktop travel is 765.1svh and mobile travel is 795.4svh through 800 px. Route units are positions, independent of elapsed time.
 
 | Position | Action |
 | --- | --- |
 | 0–0.94 | Enter through the doors directly into the study |
 | 0.92–1.64 | Pan to the three frames. #about and #vision open their respective readers at 1.36 and 1.47 |
-| 1.64–4.86 | Approach the desk. Open at 2.51–2.89. Hold the interactive index until 3.68 with #syllabus at 3.28. Close by 4.05 and withdraw |
-| 4.86–6.10 | Close both curtains, switch at full coverage at 5.48 and immediately reveal chess with its heading and description |
-| 6.33–11.60 | #leadership establishes the board, then follows five targets |
-| 11.60–12.61 | Switch at 12.105 under full cover. Leave 17% of each panel visible |
-| 12.86 | #astra ends the pinned journey on all screens. Events follows in document flow |
+| 1.64–4.05 | Approach the desk. Open at 2.51–2.89. Hold the interactive index until 3.68 with #syllabus at 3.28. Close at 4.05 and keep the camera at the desk |
+| 4.05–5.29 | Close both curtains, switch at full coverage at 4.67 and immediately reveal chess with its heading and description |
+| 5.52–10.79 | #leadership establishes the board, then follows five targets |
+| 10.79–11.80 | Switch at 11.295 under full cover. Leave 17% of each panel visible |
+| 12.05 | #astra ends the pinned journey on all screens. Events follows in document flow |
 
 src/route.ts places anchors outside transformed layers, disables obscured controls and uses the same timing in reverse. The first curtain has no closed hold. The second retains its middle 8% cover. The portrait hall, camera and A.S.T.R.Ā title stay fixed outside the carriage. One native horizontal scroller carries the rope, pivots and frames. Changes in support velocity excite a damped pendulum with integration steps no longer than 1/120 second. Large jumps skip the impulse. Portraits have no controls. Vertical scrolling leaves the chosen member in place.
 
@@ -52,5 +52,7 @@ The renderer caps backing pixels at 680k on mobile and 1.55M on desktop. The des
 The normal route starts importing the Three.js scene on first scroll, wheel, key, pointer or hash input. Restored scroll positions and deep links load immediately. Closed doors conceal the surfaces until decoding finishes. Slow connections can delay the first reveal. Do not add an unconditional preload for the scene.
 
 On Save-Data, up to four logical cores or at most 2 GB reported device memory, quality.ts selects lighter parallax, fewer ambient effects, smaller material maps, a 600k render budget and 60 Hz pendulum substeps instead of 120 Hz. Width independently controls image selection. Reduced motion, short screens and unavailable WebGL use the in-flow reading route. Reduced motion also skips the chest timeline.
+
+Closing.tsx mounts Albums on first activation. In closing.css the palace moves left, then a shared easing curve drives the woven surface clip and travelling roll. Back reverses the sequence. Only the album row scrolls horizontally. ResizeObserver exposes arrows when that row overflows. Reduced motion skips the transitions.
 
 Only individual photo albums use Overlay.tsx for modal focus, Back, Escape, outside dismissal and scroll restoration. Resources.tsx renders a disclosure in the garden. The button controls #documents and its inert state. Three slices of the same responsive image share one registration. In resources.css the upper seam is 120 px and the foot hinges are 365 px down the 960 px version. The lid rotates 132 degrees around its rear edge and the front folds down 115 degrees. The base stays below the expandable list. A grid row opens to intrinsic height. CSS transitions reverse on close and reduced motion uses the final poses directly. No camera, scroll lock or animation loop is involved.

@@ -431,7 +431,34 @@ try {
       innerHeight - 2,
   );
   assert.equal(await strip.evaluate((el) => el.scrollLeft), lastMemberX);
-  for (const time of [4.76, 1.73, 1.26]) {
+  // Reverse through the opening curtain directly to the closed book.
+  await stop(4.91);
+  await page.waitForFunction(() => {
+    const gather = Number(
+      document.querySelector(".drape").style.getPropertyValue("--gather"),
+    );
+    const intro = getComputedStyle(
+      document.querySelector(".chess-intro-overlay"),
+    );
+    return (
+      gather > 0.5 &&
+      gather < 0.8 &&
+      intro.visibility === "visible" &&
+      intro.opacity === "1"
+    );
+  });
+  await stop(4.16);
+  await page.waitForFunction(() => {
+    const gather = Number(
+      document.querySelector(".drape").style.getPropertyValue("--gather"),
+    );
+    return (
+      gather > 0 &&
+      gather < 0.2 &&
+      !document.querySelector(".reading-room").inert
+    );
+  });
+  for (const time of [1.73, 1.26]) {
     await stop(time);
     await page.waitForFunction(
       () => !document.querySelector(".reading-room").inert,
@@ -457,6 +484,15 @@ try {
   await page.locator(".album-stack, #events p:not([role])").first().waitFor();
   assert.equal(await page.locator("#events dialog").count(), 0);
   const album = page.locator(".album-stack button").first();
+  await page.waitForFunction(() => {
+    const rug = document.querySelector(".carpet-weave");
+    return rug.getAnimations().length === 0 && !rug.parentElement.inert;
+  });
+  const rail = page.locator(".event-rail");
+  assert.equal(
+    await page.locator(".event-controls button").count(),
+    await rail.evaluate((el) => (el.scrollWidth > el.clientWidth + 1 ? 3 : 1)),
+  );
   if (await album.count()) {
     await album.click();
     const gallery = page.locator("#events dialog").last();
@@ -474,7 +510,9 @@ try {
   }
   await page.getByText("Back to entrance").click();
   await page.waitForFunction(
-    () => document.querySelector(".event-rail").scrollLeft < 1,
+    () =>
+      document.querySelector(".carpet").inert &&
+      document.querySelector(".event-entries").getAnimations().length === 0,
   );
   await seek("resources");
   const chest = page.locator(".chest-trigger");
