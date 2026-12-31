@@ -281,7 +281,7 @@ Run the [README commands](../README.md#3-build-check--test) for standard and rev
 
 1. Cold-load and deep-link on a slow connection. Confirm the correct hero, marks, menu and focus at 200% zoom. Check for HTTP failures and console errors.
 2. Scroll in both directions using touch, wheel and trackpad. Resize, rotate and toggle reduced motion. Open each frame during approach and withdrawal, scroll to the final objective, close and check restoration.
-3. Turn the book pages, reverse through the curtain reveal and select each chess piece. Swipe or drag through all twelve portraits and exit vertically.
+3. Open the syllabus index, check chapter links and return, reverse through the curtain reveal and select each chess piece. Swipe or drag through all twelve portraits and exit vertically.
 4. Open Upcoming and Organized by keyboard and touch. Verify date order, horizontal album swiping and numeric photo order. Exercise Back, outside and Escape on event dialogs. Check the opener regains focus. Open the garden chest, follow a link, scroll away and verify Contact stays active. Reverse both hinges with Close chest.
 5. Verify external destinations and compare any downloaded PDFs. Check Contact and both social destinations. Collect field INP and hardware frame timing on real devices.
 
@@ -312,3 +312,19 @@ Separate checks confirmed the first wheel loads the deferred scene, the two-core
 Linux Chromium 156 checked the two event views and inline Resources interaction at 320, 390, 768, 844 (landscape), 1024 and 1440 px. Verified the 480 and 960 px WebP choices, opposite hinge rotations, no modal, Contact access, scrolling and keyboard closure. A separate 320 px fixture included 11 visible items, a missing PDF and an unapproved file. The long list expanded above Contact without horizontal overflow. The approved test PDF downloaded with its original name and bytes. Only the demo link ships. Verified its new tab and exact URL with a stubbed response because the network proxy denied the live domain. Firefox and WebKit downloads returned HTTP 403. Safari and physical devices still need validation.
 
 Both root production and repository-base review builds passed Chromium smoke tests, lint and type checking. The resize test now samples both wall frames in one browser frame to avoid comparing different camera poses.
+
+## Library and syllabus index on CODEX
+
+Run the smoke test against both the root production preview and the review build served under `/CIKS_Website/`. Use Chromium with software WebGL for reproducibility. Check About from both the navigation and Explore CIKS. Confirm all three statements during forward and reverse travel, including dismissal and a reduced-motion change while open. Sample the cover at 2.56 and 2.73, the index at 2.95 and 3.40, closing at 3.87, then return to 3.28. Swipe vertically over a link before trying a tap. Verify the full list in static mode and test keyboard entry, refresh, browser history, end buttons and Back to Index.
+
+An isolated copy with the README sixth chapter example passed at 320 px with a test image, approved-manifest test PDF, external reference and navigation. The repository retains only five samples. Chromium network checks at 390 and 1440 px verified one appropriate Gurukul preload on the review homepage and none on the chapter page. The direct reading page fetched only its chosen chapter payload and skipped the 3D scene. Desktop full quality used 12 px blur. Mobile and simulated low-power desktop used the opaque fallback.
+
+Production build sizes against CODEX `5ef95ec` after integration with PR #40, in gzip kB reported by Vite.
+
+| Resource | Before | After |
+| --- | ---: | ---: |
+| Entry JS | 132.96 | 133.27 |
+| Entry CSS | 16.31 | 16.28 |
+| Deferred 3D scene JS | 124.96 | 124.46 |
+
+The new transparent stack costs 53,076 WebP bytes on guided library load. Chapter JS and CSS cost 1.02 and 0.92 gzip kB on demand plus the selected content. These are artifact sizes. Actual network, GPU performance and physical-device frame rates vary. The test environment lacked Safari, Firefox and WebKit. Playwright browser downloads returned HTTP 403. Check real iOS and Android devices before publication.

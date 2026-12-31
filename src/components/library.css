@@ -1,10 +1,3 @@
-.passage:not(.guided) {
-  display: flex;
-  flex-direction: column;
-}
-.passage:not(.guided) .introduction {
-  order: -1;
-}
 .passage .facade {
   display: contents;
 }
@@ -35,78 +28,16 @@
 .passage .library-text h2 {
   margin-top: 1rem;
 }
-.guided .library-text section {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  clip-path: inset(50%);
-  overflow: hidden;
-  padding: 0;
-}
-.guided #vision {
-  top: calc(var(--travel) * var(--intro));
-}
-.guided #syllabus {
-  top: calc(var(--travel) * var(--syllabus));
-}
-.passage [hidden] {
-  display: none !important;
-}
-.passage:not(.guided) .introduction {
-  padding-block: clamp(24px, 5vw, 56px);
-}
-.passage:not(.guided) .introduction .split {
-  gap: 20px;
-}
-.passage:not(.guided) .introduction h2 {
-  font-size: clamp(32px, 5vw, 56px);
-}
-.passage:not(.guided) .library-text {
-  overflow-wrap: anywhere;
-}
-.facade dialog:not([open]) {
+.guided .library-text {
   display: none;
 }
-@media (max-width: 740px) {
-  .guided .book-actions {
-    left: calc(14px + env(safe-area-inset-left));
-    bottom: calc(14px + env(safe-area-inset-bottom));
-  }
-}
-.book-actions {
-  position: absolute;
-  bottom: 1%;
-  left: 4%;
-  display: flex;
-  white-space: nowrap;
-  align-items: center;
-  gap: 10px;
-}
-.book-actions button,
-.facade dialog button {
-  background: none;
-  color: #fff2d5;
-  font:
-    600 15px Georgia,
-    serif;
-  cursor: pointer;
-  padding: 7px;
-  text-shadow: 0 1px 4px #180400;
-}
-.book-actions button:hover {
-  text-decoration: underline;
+.passage [hidden],
+.facade dialog:not([open]) {
+  display: none !important;
 }
 .facade dialog {
   margin: auto;
-  color: #481915;
-  max-height: 85svh;
-  overflow: auto;
   overscroll-behavior: contain;
-}
-.facade dialog form {
-  position: sticky;
-  top: 0;
-  text-align: right;
 }
 .passage :is(dialog, .library-text) li {
   margin: 1.5em auto;
@@ -120,15 +51,6 @@
 }
 .guided:not([data-ready]) .door {
   transform: none !important;
-}
-@media (max-height: 440px) {
-  .book-actions {
-    bottom: 0;
-  }
-  .book-actions button {
-    font-size: 13px;
-    padding: 4px;
-  }
 }
 .study-painting {
   --study-art: url(../art/study.webp);
@@ -168,11 +90,8 @@
     620px 649px,
     605px 659px,
     597px 660px,
-    583px 674px,
-    544px 673px,
-    548px 686px,
-    543px 695px,
-    538px 704px,
+    579px 670px,
+    541px 666px,
     calc(538px - var(--splay)) calc(705px + 2 * var(--rise)),
     calc(538px - var(--splay)) 100%,
     0 100%
@@ -247,7 +166,7 @@
 }
 .wall-frame b {
   font:
-    600 45px/1 "Cormorant Garamond",
+    600 40px/1 "Cormorant Garamond",
     serif;
 }
 .wall-frame em {
@@ -271,26 +190,15 @@
 html:has(.facade dialog[open]) {
   overflow: hidden;
 }
-.facade dialog {
-  width: min(92vw, 620px);
-  padding: clamp(24px, 4vw, 50px);
-  background:
-    linear-gradient(#fff0d5df, #fae4bfda),
-    url(../materials/plaster-540.webp) center/cover;
-  border: 8px ridge #8c4821;
-  outline: 3px double #ad702f;
-  outline-offset: -19px;
-  box-shadow:
-    0 20px 60px #13060380,
-    inset 0 0 45px #91532a60;
-}
 .facade dialog button {
+  color: #fff2d5;
+  cursor: pointer;
+  font:
+    600 15px Georgia,
+    serif;
   background: #641b20;
   padding: 10px 16px;
   border: 2px solid #d8a360;
-}
-.facade dialog::backdrop {
-  background: #17090470;
 }
 .facade dialog h2 {
   margin: 0.18em 0 0.38em;
@@ -313,18 +221,48 @@ html:has(.facade dialog[open]) {
   height: 110px;
   transform: translateY(calc(-1 * var(--rise)));
   background:
-    radial-gradient(ellipse 76px 10px at 57px 65px, #2b0f07b8, transparent),
-    radial-gradient(ellipse 16px 5px at 181px 43px, #2209048c, transparent),
+    radial-gradient(ellipse 101px 14px at 74px 63px, #210a02e3, transparent),
+    radial-gradient(ellipse 24px 6px at 181px 45px, #2209048c, transparent),
     radial-gradient(ellipse 45px 9px at 246px 73px, #220904eb, transparent),
     radial-gradient(ellipse 58px 7px at 321px 82px, #220904b5, transparent);
 }
-/* Continue only the edges hidden by the old open folio. Reuse the spines
-   directly above it in the source. All positions use the study pixel grid. */
+/* Bevel the two receding sides of the walnut cutout. Both share the
+   apron’s splay and the rear painting’s rise, including during reversal. */
+.guided[data-ready] .study-painting::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #733e2480, #d18b4d56 42%, #52250c7a),
+    var(--walnut) center / 380px;
+  clip-path: polygon(
+    540px calc(678px - var(--rise)),
+    543px calc(678px - var(--rise)),
+    calc(541px - var(--splay)) calc(705px + var(--rise)),
+    calc(887px + var(--splay) * 0.847) calc(705px + var(--rise)),
+    calc(913px + var(--splay)) calc(682px + var(--rise)),
+    913px calc(682px - var(--rise)),
+    916px calc(682px - var(--rise)),
+    calc(917px + var(--splay)) calc(683px + var(--rise)),
+    calc(888px + var(--splay) * 0.847) calc(706px + var(--rise)),
+    calc(537px - var(--splay)) calc(706px + var(--rise))
+  );
+}
+/* The volumes and inkpot follow the painted rear edge as the camera tilts. */
 .desk-details {
   position: absolute;
+  left: 536px;
+  top: 603px;
+  width: 149px;
+  height: 74.5px;
   transform: translateY(calc(-1 * var(--rise)));
-  left: 704px;
-  top: 648px;
+  background: url(../art/leather-volumes.webp) center / contain no-repeat;
+}
+.desk-details:after {
+  content: "";
+  position: absolute;
+  left: 168px;
+  top: 45px;
   width: 24px;
   height: 10px;
   border-radius: 50%;
@@ -338,40 +276,12 @@ html:has(.facade dialog[open]) {
   border-bottom: 2px solid #532909;
   box-shadow: 1px 2px 3px #2909009e;
 }
-.desk-details:before,
-.desk-details:after {
-  content: "";
-  position: absolute;
-  background-image: var(--study-art);
-  background-size: 1672px 941px;
-  border-radius: 2px 3px 5px 3px;
-  box-shadow: 2px 3px 4px #1f080299;
-  mask-image: linear-gradient(to right, transparent, black 26px);
+.guided:not([data-ready]) .desk-details {
+  background: none;
 }
-.desk-details:before {
-  left: -132px;
-  top: -5px;
-  width: 92px;
-  height: 17px;
-  background-position: -578px -623px;
-  filter: brightness(0.77);
+.wall-frames {
+  transform: scale(var(--frame-scale, 1));
 }
-.desk-details:after {
-  left: -152px;
-  top: 11px;
-  width: 99px;
-  height: 17px;
-  background-position: -571px -623px;
-  transform: rotate(1deg);
-}
-
-.book-actions button {
-  min-width: 44px;
-  min-height: 44px;
-  display: grid;
-  place-items: center;
-}
-
 .passage :is(dialog, .library-text) ol {
   list-style: decimal;
   padding-left: 1.4em;

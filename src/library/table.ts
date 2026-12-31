@@ -4,7 +4,7 @@ import { readingHeight } from "./layout";
 
 // The carved apron and lamp remain in the illustration between the walnut
 // and the volume. Use one WebGL context and project both passes with the
-// same camera. Reuse the desk pass for every page turn and reading hold.
+// same camera. Reuse the desk pass throughout the reading hold.
 export async function createTable(canvas: HTMLCanvasElement) {
   const context = canvas.getContext("2d")!;
   const loader = new T.TextureLoader();

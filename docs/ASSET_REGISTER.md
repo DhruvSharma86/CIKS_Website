@@ -161,3 +161,7 @@ The battlefield and Lakshmi Vilas Palace entry images replace the two former nav
 All use native lazy loading and responsive selection. The three chest slices reuse the same URL. Preserve the 960×409 registration when replacing chest artwork. See the [motion guide](ANIMATION_ARCHITECTURE.md#quality-and-resources).
 
 *Update (ANTIGRAVITY):* `src/art/battlefield-480.webp` and `src/art/battlefield-960.webp` were removed when Upcoming Events was removed per owner direction. `vadodara-*.webp` (Organized Events) and `manuscript-chest-*.webp` (Resources) remain active.
+
+## Library desk refinement
+
+`src/art/leather-volumes.webp` is an AI-assisted transparent cutout generated for this study and optimized with Sharp at 540 × 270, WebP quality 85, 53,076 bytes. It replaces repeated strips of painted spines in both builds. It loads with the guided study. The owner should review the new asset before publication. The original study and responsive image are unchanged. Chapter pages reuse the existing plaster texture and roots.svg.

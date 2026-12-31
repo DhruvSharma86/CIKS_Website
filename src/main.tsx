@@ -1,7 +1,7 @@
 import { heroAsset, layers } from "./data/assets";
 import { startContentProtection } from "./contentProtection";
 import { startMotion } from "./motion";
-import { StrictMode, useEffect, useLayoutEffect } from "react";
+import { StrictMode, useEffect, useLayoutEffect, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/dm-sans/wght.css";
 import "@fontsource/cormorant-garamond/latin-600.css";
@@ -23,8 +23,11 @@ for (const [token, file] of Object.entries({
     "--" + token,
     "url(" + heroAsset(file) + ")",
   );
-function App() {
+function Site({ children }: { children: ReactNode }) {
   useEffect(startContentProtection, []);
+  return children;
+}
+function App() {
   useLayoutEffect(startMotion, []);
   // The browser may resolve a URL fragment before the SPA creates its target.
   useLayoutEffect(() => {
@@ -57,12 +60,20 @@ function App() {
   );
 }
 async function mount() {
-  // Keep uncleared artwork out of the production dependency graph.
-  if (import.meta.env.DEV || import.meta.env.MODE === "review")
-    await import("./art/review.css");
+  const id = new URLSearchParams(location.search).get("chapter");
+  let page: ReactNode;
+  if (id !== null) {
+    const { chapterPage } = await import("./sections/Chapter");
+    page = await chapterPage(id);
+  } else {
+    // Keep uncleared artwork out of the production dependency graph.
+    if (import.meta.env.DEV || import.meta.env.MODE === "review")
+      await import("./art/review.css");
+    page = <App />;
+  }
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
-      <App />
+      <Site>{page}</Site>
     </StrictMode>,
   );
 }

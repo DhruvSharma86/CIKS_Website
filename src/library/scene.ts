@@ -3,6 +3,7 @@ import { createTable } from "./table";
 import * as T from "three";
 import { library } from "../data/animation";
 import { materials, illuminate, positionCamera, ease, pose } from "./room";
+import { paperWidth, readingScale } from "./layout";
 import { buildBook } from "./book";
 
 export async function createScene(
@@ -13,6 +14,8 @@ export async function createScene(
   study.src = matchMedia("(max-width:800px)").matches
     ? new URL("../art/study-1200.webp", import.meta.url).href
     : new URL("../art/study.webp", import.meta.url).href;
+  const volumes = new Image();
+  volumes.src = new URL("../art/leather-volumes.webp", import.meta.url).href;
   const [art, table] = await Promise.all([
     materials(),
     createTable(
@@ -21,6 +24,7 @@ export async function createScene(
       )!,
     ),
     study.decode(),
+    volumes.decode(),
     document.fonts.load("600 44px Cormorant Garamond", "Vijñāna"),
   ]);
   const renderer = new T.WebGLRenderer({
@@ -34,15 +38,21 @@ export async function createScene(
 
   illuminate(scene);
   const book = buildBook(scene, art);
-  let last = "",
-    lastCamera = "";
+  const index = painting
+    .closest(".facade")!
+    .querySelector<HTMLElement>(".book-index")!;
+  let last = "";
   let width = 0,
     height = 0;
   function resize(w: number, h: number) {
     if (w === width && h === height) return;
     width = w;
     height = h;
-    last = lastCamera = "";
+    last = "";
+    index.style.setProperty(
+      "--spread",
+      2 * paperWidth * readingScale(w, h) + "px",
+    );
     camera.aspect = w / h;
     table.resize(camera.aspect);
 
@@ -57,26 +67,15 @@ export async function createScene(
     );
     renderer.setSize(w, h, false);
   }
-  function draw(t: number, chapter: number) {
+  function draw(t: number) {
     const open = ease(library.open, t) * (1 - ease(library.close, t));
     const view = pose(t);
-    const key = [view.pan, view.move, view.entry, open, chapter].join();
+    const key = [view.pan, view.move, view.entry, open].join();
     if (key === last) return;
     last = key;
-    const cameraKey = [view.pan, view.move, view.entry, open].join();
-    if (cameraKey !== lastCamera) {
-      const bounds = positionCamera(
-        camera,
-        painting,
-        view,
-        open,
-        width,
-        height,
-      );
-      table.render(renderer, camera, bounds);
-      lastCamera = cameraKey;
-    }
-    book(open, chapter);
+    const bounds = positionCamera(camera, painting, view, open, width, height);
+    table.render(renderer, camera, bounds);
+    book(open);
     renderer.render(scene, camera);
   }
   function dispose() {

@@ -2,25 +2,25 @@
 
 Native scrolling drives one sticky stage. src/motion.ts enables the guided route at heights of 540px or more when motion is allowed. src/camera.ts binds GSAP ScrollTrigger to the route clock, wall dialogs and WebGL scene. Reduced motion, small heights or missing WebGL2 leave readable sections in flow. Preserve keyboard access and fragment alignment on resize.
 
-Use src/data/animation.ts for timing and original study coordinates. Desktop travel is 845.1svh and mobile travel is 878.6svh through 800 px. Route units are positions, independent of elapsed time.
+Use src/data/animation.ts for timing and original study coordinates. Desktop travel is 816.5svh and mobile travel is 848.9svh through 800 px. Route units are positions, independent of elapsed time.
 
 | Position | Action |
 | --- | --- |
-| 0–1.37 | Enter doors and show About at 1.24 |
-| 1.37–2.09 | Approach Vision and Objectives. #vision opens the reader at 1.92 |
-| 2.09–5.31 | Approach the desk. Covers open at 2.96–3.34. The sheet bends at 3.34–3.59 and returns at 3.88–4.13 around #syllabus at 3.73. Close and withdraw |
-| 5.31–6.55 | Close both curtains, switch at full coverage at 5.93 and immediately reveal chess with its heading and description |
-| 6.78–12.05 | #leadership establishes the board, then follows five targets |
-| 12.05–13.06 | Switch at 12.555 under full cover. Leave 17% of each panel visible |
-| 13.31 | #astra ends the pinned journey on all screens. Events follows in document flow |
+| 0–0.94 | Enter through the doors directly into the study |
+| 0.92–1.64 | Pan to the three frames. #about and #vision open their respective readers at 1.36 and 1.47 |
+| 1.64–4.86 | Approach the desk. Open at 2.51–2.89. Hold the interactive index until 3.68 with #syllabus at 3.28. Close by 4.05 and withdraw |
+| 4.86–6.10 | Close both curtains, switch at full coverage at 5.48 and immediately reveal chess with its heading and description |
+| 6.33–11.60 | #leadership establishes the board, then follows five targets |
+| 11.60–12.61 | Switch at 12.105 under full cover. Leave 17% of each panel visible |
+| 12.86 | #astra ends the pinned journey on all screens. Events follows in document flow |
 
 src/route.ts places anchors outside transformed layers, disables obscured controls and uses the same timing in reverse. The first curtain has no closed hold. The second retains its middle 8% cover. The portrait hall, camera and A.S.T.R.Ā title stay fixed outside the carriage. One native horizontal scroller carries the rope, pivots and frames. Changes in support velocity excite a damped pendulum with integration steps no longer than 1/120 second. Large jumps skip the impulse. Portraits have no controls. Vertical scrolling leaves the chosen member in place.
 
-src/library/room.ts pans horizontally at a fixed height before approaching the desk directly. Frame buttons share the painting transform. IntersectionObserver adjusts Tab order only. Keep hit testing independent of route time. layout.ts fits the open spread against both dimensions, with a 960 CSS pixel per unit limit in room.ts. scene.ts coordinates book.ts, sheet.ts and print.ts. Preserve the hinge, desk anchor, double-sided paper and semantic reader.
+src/library/room.ts pans horizontally at a fixed height before approaching the desk directly. Frame buttons share the painting transform. IntersectionObserver adjusts Tab order only. Keep hit testing independent of route time. layout.ts fits the open spread against both dimensions, with a 960 CSS pixel per unit limit in layout.ts. scene.ts coordinates book.ts and print.ts. The cover and page stack turn about the binding. Only the parchment texture is printed. The index uses native links over the fully open spread. Its width uses the same readingScale and paperWidth as the camera. Route teardown restores the same links in flow. There is no chapter animation. The registered desk cutout, beveled edge, shadows and leather stack share the study coordinates. Keep the original study artwork intact.
 
 ## Statement reader
 
-The native dialog in [LibraryStage.tsx](../src/components/LibraryStage.tsx) uses [parchment.css](../src/components/parchment.css) only for Vision and Objectives statements. Real DOM `.scroll-roller-top` and `.scroll-roller-bottom` wooden rollers replace `::before`/`::after` pseudo-elements so both rollers always move reliably across browsers. One synchronized GSAP timeline (`scrollState.p`, `0 ↔ 1`, `720ms`, `power3.inOut`) in [camera.ts](../src/camera.ts) drives:
+The native dialog in [LibraryStage.tsx](../src/components/LibraryStage.tsx) uses [parchment.css](../src/components/parchment.css) for About CIKS, Vision and Objectives. Real DOM `.scroll-roller-top` and `.scroll-roller-bottom` wooden rollers replace `::before`/`::after` pseudo-elements so both rollers always move reliably across browsers. One synchronized GSAP timeline (`scrollState.p`, `0 ↔ 1`, `720ms`, `power3.inOut`) in [camera.ts](../src/camera.ts) drives:
 
 - Upper roller downward and lower roller upward simultaneously to meet flush at the vertical centre.
 - Parchment `clip-path: inset(closedOffset 0)` connected to both rollers (text stays full size, never squashes, and scrolls independently inside `.reader-copy`).
@@ -28,7 +28,7 @@ The native dialog in [LibraryStage.tsx](../src/components/LibraryStage.tsx) uses
 - Background blur (`::backdrop`) stays active until the rollers finish closing and `dialog.close()` executes.
 - Consistent dismissal via close button (`submit`), `Escape` (`cancel`), and outside click (`event.target === dialog`), reversing smoothly from the current position even mid-opening and regardless of internal `reader-copy.scrollTop`.
 - `camera.ts` captures route time, page scroll position, and container height (`wall`) before opening, restoring exact scroll position (or equivalent route time after resizing) without jumping.
-- Keeps keyboard `tabIndex`, the compact syllabus layout, and instant reduced-motion open/close intact.
+- Closing and changing motion preference both clear the temporary reader copy. Reduced motion displays the original statements and the index inline.
 
 ## Responsive route
 
@@ -38,7 +38,7 @@ Only guided mode positions the statement and syllabus anchors absolutely. The fa
 
 Header.tsx measures fragment positions on resize. The header updates React state only when the active section changes. Menus and open dialogs hide the guide. At the end it targets #top.
 
-The renderer caps backing pixels at 680k on mobile and 1.55M on desktop. The desk pass shades the visible cutout before tilt, then the full tabletop. Keep its bounds in room.ts aligned with .study-rear and .study-apron. Identical chapter positions reuse the sheet geometry. Suspend WebGL draws outside the passage and stop the pendulum outside the portrait scene.
+The renderer caps backing pixels at 680k on mobile and 1.55M on desktop. The desk pass shades the visible cutout before tilt, then the full tabletop. Keep its bounds in room.ts aligned with .study-rear and .study-apron. The fully open hold reuses the last rendered frame. Suspend WebGL draws outside the passage and stop the pendulum outside the portrait scene.
 
 ## Direct exploration
 

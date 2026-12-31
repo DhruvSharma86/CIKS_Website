@@ -163,8 +163,9 @@ export function rooms(root: HTMLElement) {
     find(".chess-section"),
     find(".students"),
   ];
-  const intro = find(".introduction");
-  const rail = (["about", "leadership", "astra"] as const).map((id) => {
+  const rail = (
+    ["about", "vision", "syllabus", "leadership", "astra"] as const
+  ).map((id) => {
     const content = find("#" + id);
     const anchor = document.createElement("div");
     anchor.className = "route-stop";
@@ -172,7 +173,7 @@ export function rooms(root: HTMLElement) {
     content.removeAttribute("id");
     anchor.id = id;
     root.append(anchor);
-    return { content, anchor };
+    return { content, anchor, id };
   });
   const drape = find(".drape");
   const controller = new AbortController();
@@ -182,31 +183,19 @@ export function rooms(root: HTMLElement) {
   let width = 0,
     height = 0,
     previous = -1,
-    lastAboutOpacity = "",
     lastGather = "";
   function resize(w: number, h: number) {
     if (width === w && height === h) return;
     const end = path.astra;
-    for (const { anchor } of rail) {
-      const id = anchor.id as "about" | "leadership" | "astra";
+    for (const { anchor, id } of rail) {
       anchor.style.top = `calc(var(--travel) * ${path[id] / end})`;
     }
-    root.style.setProperty("--intro", String(path.vision / end));
-    root.style.setProperty("--syllabus", String(path.syllabus / end));
     world.style.width = boardWidth(w, h) + "px";
     width = w;
     height = h;
     gallery.resize(w, h);
   }
   function draw(t: number) {
-    const v = ease(t, 0.91, 1.08) * (1 - ease(t, 1.34, 1.5));
-    if (intro.hidden !== (v === 0)) intro.hidden = v === 0;
-    const aboutOpacity = String(v);
-    if (aboutOpacity !== lastAboutOpacity) {
-      lastAboutOpacity = aboutOpacity;
-      intro.style.opacity = aboutOpacity;
-    }
-
     const curtain = (range: readonly [number, number]) => {
       const u = (t - range[0]) / (range[1] - range[0]);
       const edge = range === path.toBoard ? 0.5 : 0.46;
@@ -237,8 +226,6 @@ export function rooms(root: HTMLElement) {
       content.id = anchor.id;
       anchor.remove();
     }
-    intro.hidden = false;
-    intro.style.opacity = "";
     controller.abort();
     gallery.dispose();
     sections[1].classList.remove("picked");
