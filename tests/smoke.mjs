@@ -112,12 +112,9 @@ try {
     assert.equal(metrics.overflow, 0);
     assert(
       await page.evaluate(() => {
-        const sections = [
-          ".introduction",
-          "#vision",
-          "#syllabus",
-          "#leadership",
-        ].map((s) => document.querySelector(s).getBoundingClientRect());
+        const sections = ["#about", "#vision", "#syllabus", "#leadership"].map(
+          (s) => document.querySelector(s).getBoundingClientRect(),
+        );
         return sections.every(
           (r, i) => !i || r.top >= sections[i - 1].bottom - 1,
         );
@@ -203,8 +200,8 @@ try {
   await page.keyboard.press("Enter");
   await modal.waitFor({ state: "visible" });
   assert.equal(
-    await modal.locator("ol").innerText(),
-    await page.innerText('[data-copy="objectives"] ol'),
+    await modal.locator("ol").textContent(),
+    await page.textContent('[data-copy="objectives"] ol'),
   );
   const paper = modal.locator(".reader-copy");
   assert(
@@ -223,8 +220,8 @@ try {
   await modal.waitFor({ state: "visible" });
   await page.mouse.click(2, 250);
   await modal.waitFor({ state: "hidden" });
-  await page.locator('nav a[href="#syllabus"]').click();
-  // The control becomes visible during approach. Wait for the anchor before
+  await page.locator('nav a[href="#syllabus"]').press("Enter");
+  // The index becomes visible before the glide finishes. Wait for the anchor before
   // sending another pointerdown, which intentionally cancels navigation.
   await page.waitForFunction(
     () =>
@@ -233,13 +230,70 @@ try {
           document.querySelector("header").offsetHeight,
       ) < 2,
   );
-  const reader = page.locator("[data-reader]");
-  await reader.click();
-  assert.deepEqual(
-    await modal.locator("p").allTextContents(),
-    await page.locator("#syllabus p").allTextContents(),
+  const reader = page.locator(".book-index");
+  const links = reader.locator("a");
+  await reader.waitFor({ state: "visible" });
+  await page.waitForFunction(
+    () => document.activeElement === document.querySelector(".book-index a"),
   );
-  await page.keyboard.press("Escape");
+  const chapters = await links.evaluateAll((nodes) =>
+    nodes.map((a) => ({
+      url: a.href,
+      title: a.querySelector(".chapter-title").textContent,
+    })),
+  );
+  assert(chapters.length > 0);
+  assert.equal(new Set(chapters.map((c) => c.url)).size, chapters.length);
+  const checkChapter = async (i) => {
+    await page.waitForURL(chapters[i].url);
+    assert.equal(
+      await page.locator(".chapter-page h1").innerText(),
+      chapters[i].title,
+    );
+    assert.equal(
+      await page
+        .getByText("This chapter is unavailable.", { exact: false })
+        .count(),
+      0,
+    );
+    const requests = await page.evaluate(() =>
+      performance.getEntriesByType("resource").map((r) => r.name),
+    );
+    assert(
+      !requests.some((url) =>
+        /\/(?:gurukul[^/]*\.webp|scene-[^/]+\.js)$/.test(url),
+      ),
+    );
+    assert.equal(
+      await page.locator(".chapter-actions > :first-child").isDisabled(),
+      i === 0,
+    );
+    assert.equal(
+      await page.locator(".chapter-actions > :last-child").isDisabled(),
+      i === chapters.length - 1,
+    );
+    assert.equal(await page.locator(".guided").count(), 0);
+  };
+  for (let i = 0; i < chapters.length; i++) {
+    if (i === 0) await page.keyboard.press("Enter");
+    else await links.nth(i).click();
+    await checkChapter(i);
+    await page.reload();
+    await checkChapter(i);
+    if (i === 0 && chapters.length > 1) {
+      await page.locator('[rel="next"]').click();
+      await checkChapter(1);
+      await page.goBack();
+      await checkChapter(0);
+      await page.goForward();
+      await checkChapter(1);
+      await page.locator('[rel="prev"]').click();
+      await checkChapter(0);
+    }
+    await page.getByText("Back to Index", { exact: true }).click();
+    await reader.waitFor({ state: "visible" });
+    assert.equal(new URL(page.url()).hash, "#syllabus");
+  }
   const seek = async (id) => {
     console.log("Direct navigation", id);
     await page
@@ -263,7 +317,14 @@ try {
     }, id);
   };
   await seek("about");
-  await page.locator(".introduction").waitFor({ state: "visible" });
+  await modal.waitFor({ state: "visible" });
+  assert.equal(await modal.locator("h2").innerText(), "About CIKS");
+  assert.equal(
+    await modal.locator("p").textContent(),
+    await page.textContent('[data-copy="about"] p'),
+  );
+  await page.keyboard.press("Escape");
+  await modal.waitFor({ state: "hidden" });
   await seek("leadership");
   await page.locator(".chess-world").waitFor({ state: "visible" });
   assert.equal(await guide.count(), 0);
@@ -401,12 +462,16 @@ try {
       innerHeight - 2,
   );
   assert.equal(await strip.evaluate((el) => el.scrollLeft), lastMemberX);
-  for (const time of [5.18, 2.24, 1.26]) {
+  for (const time of [4.76, 1.73, 1.26]) {
     await stop(time);
     await page.waitForFunction(
       () => !document.querySelector(".reading-room").inert,
     );
-    for (const frame of [vision, objectives]) {
+    for (const frame of [
+      vision,
+      objectives,
+      page.locator('button[data-statement="about"]'),
+    ]) {
       await frame.click();
       await modal.waitFor({ state: "visible" });
       await page.keyboard.press("Escape");
@@ -478,6 +543,7 @@ try {
   await reader.waitFor({ state: "visible" });
   for (const [width, height] of [
     [768, 1024],
+    [320, 640],
     [390, 844],
     [1440, 900],
   ]) {
@@ -489,6 +555,25 @@ try {
         .scrollIntoView({ behavior: "instant" }),
     );
     await reader.waitFor({ state: "visible" });
+    assert(
+      await links.evaluateAll((nodes) =>
+        nodes.every((a) => {
+          const r = a.getBoundingClientRect();
+          return (
+            r.left >= 0 &&
+            r.right <= innerWidth &&
+            r.bottom <= innerHeight &&
+            a.scrollWidth <= a.clientWidth + 1
+          );
+        }),
+      ),
+    );
+    if (width === 390) {
+      await links.first().tap();
+      await checkChapter(0);
+      await page.goBack();
+      await reader.waitFor({ state: "visible" });
+    }
     await page.evaluate(() =>
       document.querySelector("#vision").scrollIntoView({ behavior: "instant" }),
     );
@@ -503,26 +588,37 @@ try {
         );
       }),
     );
-    // Compare both frames at the same camera position during reverse travel.
-    const [upper, lower] = await page.locator(".wall-frame").evaluateAll(
-      (frames) => frames.map((frame) => frame.getBoundingClientRect().toJSON()),
-    );
+    // Compare the three frames at the same camera position during reverse travel.
+    const [upper, middle, lower] = await page
+      .locator(".wall-frame")
+      .evaluateAll((frames) =>
+        frames.map((frame) => frame.getBoundingClientRect().toJSON()),
+      );
     // The hovered or focused frame scales around its centre.
-    assert(upper.y + upper.height < lower.y);
+    assert(upper.bottom < middle.top && middle.bottom < lower.top);
     assert(Math.abs(upper.x + upper.width / 2 - lower.x - lower.width / 2) < 1);
     assert(
       upper.x >= 0 &&
         lower.x + lower.width <= width &&
         lower.y + lower.height <= height,
     );
+    await page.locator('button[data-statement="about"]').tap();
+    await modal.waitFor({ state: "visible" });
+    assert.equal(await modal.locator("h2").innerText(), "About CIKS");
+    await modal.locator("button").tap();
+    await modal.waitFor({ state: "hidden" });
     await objectives.tap();
     await modal.waitFor({ state: "visible" });
     assert.equal(await modal.locator("h2").innerText(), "Objectives");
     await page.keyboard.press("Escape");
     await modal.waitFor({ state: "hidden" });
   }
+  await vision.click();
+  await modal.waitFor({ state: "visible" });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.waitForSelector(".guided", { state: "detached" });
+  assert.equal(await modal.locator(".reader-copy").textContent(), "");
+  assert(await page.locator("#syllabus a").first().isVisible());
   await page.addInitScript(() => {
     const get = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (type, ...args) {

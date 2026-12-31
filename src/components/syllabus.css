@@ -1,0 +1,105 @@
+.book-index {
+  width: min(89%, 820px);
+  margin: auto;
+  color: #481e0c;
+  font: 600 24px/1.2 var(--font-serif);
+}
+.index-page h2 {
+  color: #762419;
+  font-size: 1.6em;
+  text-align: center;
+  letter-spacing: -0.015em;
+}
+.index-links a {
+  display: flex;
+  gap: 0.55em;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid #a875405c;
+  padding: 0.42em 0.18em;
+  overflow-wrap: anywhere;
+  touch-action: manipulation;
+}
+.index-links a > span:first-child {
+  white-space: nowrap;
+  color: #863b17;
+  font-size: 0.75em;
+  font-variant-numeric: lining-nums;
+}
+.index-links a:is(:hover, :focus-visible) {
+  background: #bc773621;
+  color: #77220e;
+  outline-offset: -3px;
+}
+.passage:not(.guided) .index-page + .index-page h2 {
+  display: none;
+}
+.guided .book-index {
+  display: none;
+}
+.guided .book-index[data-open] {
+  display: flex;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: var(--spread);
+  aspect-ratio: 3/2;
+  padding: 0;
+  container-type: inline-size;
+}
+.guided .index-page {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  padding: 7% 4% 5%;
+  font-size: clamp(14px, 3.65cqw, 34px);
+}
+.guided .index-page h2::after {
+  content: "";
+  display: block;
+  width: 60%;
+  margin: 0.27em auto;
+  height: 3px;
+  border-block: 1px solid #ab743e;
+}
+.guided .index-links {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #a07642 transparent;
+}
+.guided .index-links a {
+  min-height: clamp(36px, 13cqw, 104px);
+}
+@container (width < 405px) {
+  .guided .index-links span span {
+    display: none;
+  }
+  .guided .index-page {
+    padding: 5% 3.2% 4%;
+  }
+  .guided .index-page h2 {
+    font-size: 1.34em;
+  }
+  .guided .index-links a {
+    padding: 0.15em 0.1em;
+    gap: 0.3em;
+    line-height: 1.08;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guided .index-page {
+    transition: opacity 0.18s;
+  }
+  @starting-style {
+    .guided .index-page {
+      opacity: 0;
+    }
+  }
+  .index-links a {
+    transition:
+      color 0.18s,
+      background-color 0.18s;
+  }
+}

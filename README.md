@@ -1,9 +1,9 @@
 # Centre for Indian Knowledge Systems (CIKS) — Website
 
-Official single-page departmental website for the **Centre for Indian Knowledge Systems (CIKS)** at **Parul University**, Vadodara, Gujarat, India. It introduces the centre, its institutional vision and objectives, its syllabus, leadership, the **A.S.T.R.Ā** student collective, and departmental events.
+Official departmental website for the **Centre for Indian Knowledge Systems (CIKS)** at **Parul University**, Vadodara, Gujarat, India. It introduces the centre, its institutional vision and objectives, its syllabus, leadership, the **A.S.T.R.Ā** student collective, and departmental events.
 
 - **Live site (GitHub Pages):** https://dhruvsharma86.github.io/CIKS_Website/
-- **Walkthrough journey:** Gurukul Hero → About CIKS → Carved entrance doors → Study room (`Vision` & `Objectives` wall frames opening animated wooden-roller parchment dialogs) → Interactive 3D Syllabus book → Chessboard Leadership (5 pieces: King, Queen, Bishop, Knight, Rook) → A.S.T.R.Ā student representative hall (12 display-only hanging portrait frames) → Organized Events → Garden with Resources and Contact → Footer.
+- **Walkthrough journey:** Gurukul Hero → Carved entrance doors → Study room (Vision, Objectives and About CIKS open on parchment) → 3D Syllabus index and chapter links → Chessboard Leadership (5 pieces: King, Queen, Bishop, Knight, Rook) → A.S.T.R.Ā student representative hall (12 display-only hanging portrait frames) → Organized Events → Garden with Resources and Contact → Footer.
 - **Accessibility & resilience:** Native scrolling (slower scenic downward glide, brisker upward return via `scrollTiming` in `src/data/animation.ts`), direct section anchors, keyboard navigation, reduced-motion static layout, WCAG 2.2 AA target, WebGL2 fallback, and client-side content protection (`src/contentProtection.ts`, `src/content-protection.css`).
 
 > **Review vs. production builds:** Default `npm run build` excludes AI-assisted review artwork behind the `reviewArt` gate in `src/main.tsx` and `src/data/assets.ts`. Per owner direction (PR #30), `.github/workflows/pages.yml` currently runs `npm run build:review`, keeping the `AI-assisted artwork awaiting approval` notice visible in the footer.
@@ -15,14 +15,14 @@ Official single-page departmental website for the **Centre for Indian Knowledge 
 | Layer | Technology | Purpose |
 | --- | --- | --- |
 | Language | **TypeScript** (`~5.9.3`), **HTML5**, **CSS3**, **JavaScript (ESM)** | Strict typing across UI, data, motion, and 3D modules |
-| UI Framework | **React 19** (`react`, `react-dom`) | Component-based single-page app |
+| UI Framework | **React 19** (`react`, `react-dom`) | Shared walkthrough and chapter views |
 | Build Tool | **Vite 7** (`@vitejs/plugin-react`) | Fast local dev server, static bundle, custom `eventAlbums` plugin |
 | Styling | **Tailwind CSS 4** (`@tailwindcss/vite`) + scoped native CSS | Preflight reset, tokens, responsive layouts, container queries |
-| 3D Rendering | **Three.js** (`three`, `@types/three`) | WebGL2 library desk, walnut tabletop, rigid hardcover book & curved turning sheet |
+| 3D Rendering | **Three.js** (`three`, `@types/three`) | WebGL2 library desk, walnut tabletop, hinged hardcover and two parchment pages |
 | Scroll & Motion | **GSAP 3** (`gsap` + `ScrollTrigger`) | Coordinated scroll route, parchment rollers, hero parallax, smooth anchor glide |
 | Icons & Fonts | **Lucide React**, **Cormorant Garamond** & **DM Sans** (`@fontsource*`) | Locally bundled UI icons and serif/sans typography |
 | Image Pipeline | **Sharp** (`sharp`) | Build-time auto-orientation and responsive WebP resizing for event albums |
-| Testing & QA | **Playwright** (`tests/smoke.mjs`), **axe-core** | Multi-viewport (`320`–`1920 px`), interaction, reduced-motion, fallback & WCAG checks |
+| Testing & QA | **Playwright** (`tests/smoke.mjs`), **axe-core** | Multi-viewport (`320`–`3840 px`), interaction, reduced-motion, fallback & WCAG checks |
 | Linting & Format | **ESLint 9** (`typescript-eslint`, `eslint-plugin-react-hooks`), **Prettier 3** | Code quality and React Hooks rules |
 | Deployment | **GitHub Actions** + **GitHub Pages** | Automated build & deploy from `main` via `.github/workflows/pages.yml` |
 
@@ -47,10 +47,10 @@ CIKS_Website/
 ├── src/
 │   ├── art/                      # Active study, chessboard, portrait-hall & review-mode artwork
 │   ├── components/               # Header, LibraryStage, ChessboardScene, Students, PortraitFrame, etc.
-│   ├── data/                     # Editable text, profiles, animation timings and resources.json
-│   ├── library/                  # Isolated Three.js scene, book, curved sheet, print & walnut desk
+│   ├── data/                     # Editable text, profiles, syllabus/, animation timings and resources.json
+│   ├── library/                  # Isolated Three.js scene, hinged book, paper texture and walnut desk
 │   ├── materials/                # Stone/wood/plaster textures and source masters
-│   ├── sections/                 # Hero, Leadership, Page, Closing, Albums, Resources
+│   ├── sections/                 # Hero, Leadership, Page, Chapter, Closing, Albums, Resources
 │   ├── camera.ts                 # ScrollTrigger route, parchment scroll tween & anchor glide
 │   ├── route.ts                  # Chess camera cues, curtain transitions & section anchors
 │   ├── portraits.ts              # Horizontal portrait gallery dragging, momentum & pendulum swing
@@ -216,18 +216,53 @@ Albums are discovered automatically at build time by `eventAlbums.ts` — no Rea
 Edit **`src/data/site.ts`**:
 
 - **Hero & Identity:** `titleLines`, `motto`, `university`, `location`.
-- **Navigation labels:** `nav` (`about`, `vision`, `syllabus`, `leadership`, `astra`, `events`, `contact`).
-- **About introduction:** `draft.intro`.
+- **Navigation labels:** `nav` (`about`, `vision`, `syllabus`, `leadership`, `astra`, `events`, `resources`, `contact`).
+- Edit `draft.heading` and `draft.intro` for About CIKS. The wall frame, About navigation and Explore CIKS all use the same text. The frame label lives in `study.frames` in `src/data/animation.ts`.
 - **Vision & Objectives parchment dialogs:** `vision` (single string) and `objectives` (ordered array of quoted strings — one per objective).
-- **Syllabus book & reader:**
-  - `syllabus.title` — printed on the left page of the 3D book.
-  - `syllabus.summary` — short text printed on the right page (keep concise so it fits nicely on the page).
-  - `syllabus.paragraphs` — array of full-text paragraphs shown in the enlarged magnifier modal and static reading fallback.
+- The book uses the [syllabus index and chapters](#syllabus-index-and-chapters) below.
 - **Contact & social links:** `contact.email` (plain address without `mailto:`, or `""` to show `Email pending.`), `contact.instagram`, `contact.linkedin` (full `https://` URLs).
 
 **Optional motion & timing tweaks:**
 - Camera stops, scroll travel distance (`travel`, `mobileTravel`), leaf/bird counts & durations: **`src/data/animation.ts`**.
-- Smooth anchor link click glide duration (`About`, `Vision`, `Syllabus`, `Leadership`, `A.S.T.R.Ā`, `Events`, `Resources`, `Contact`): **`src/camera.ts`** (inside the `document.addEventListener("click", ...)` handler, lines `289–293`).
+- Smooth anchor link click glide duration (`About`, `Vision`, `Syllabus`, `Leadership`, `A.S.T.R.Ā`, `Events`, `Resources`, `Contact`): **`src/camera.ts`** (inside the `document.addEventListener("click", ...)` handler, look for `Math.sqrt(distance)`).
+
+#### Syllabus index and chapters
+
+The five sample chapters are temporary. Replace them with approved material before publication. Edit JSON in UTF-8 with double quotes and no trailing commas.
+
+- [src/data/syllabus/index.json](src/data/syllabus/index.json) controls the title and order of each chapter. Move a whole object to reorder it. Use a unique, stable lowercase ID with letters, numbers and hyphens. Renaming a title preserves existing links when the ID stays the same. The book splits the list across both pages, with additional entries accessible by scrolling each list. Chapter numbers and Previous/Next follow the array order.
+- [src/data/syllabus/chapters/](src/data/syllabus/chapters/) holds one file named `<id>.json` per chapter. Edit `paragraphs` there. Each string becomes one paragraph. The optional lists below can be omitted. To remove a chapter, remove its index entry and its JSON file. Check for shared files before removing attachments.
+- Use `?chapter=sample-1` after the site’s trailing slash, e.g. `/CIKS_Website/?chapter=sample-1`. The browser requests the same static entry on refresh. The chapter template loads the selected JSON on demand. Back to Index opens `./#syllabus` at the open book or the in-flow index with reduced motion, a short screen or unavailable WebGL. Native links preserve browser history.
+
+**Example procedure for a sixth sample chapter**
+
+1. Add a comma after the fifth object inside `src/data/syllabus/index.json` and append this object before the closing square bracket.
+
+```json
+{ "id": "sample-6", "title": "Sample Chapter 6" }
+```
+
+2. Create `src/data/syllabus/chapters/sample-6.json`. This example uses illustrative attachment names. Omit any optional list until its files or links are approved.
+
+```json
+{
+  "paragraphs": ["This is placeholder text for the sixth sample chapter."],
+  "images": [{ "file": "sample-6/figure.webp", "alt": "A labelled manuscript illustration" }],
+  "pdfs": ["syllabus/sample-6.pdf"],
+  "references": [{ "label": "Parul University", "url": "https://paruluniversity.ac.in/" }]
+}
+```
+
+3. For an image, create `public/images/syllabus/sample-6/`, add `figure.webp` and write alt text describing that specific picture. All files under `public/` ship with the site. Use only cleared images. External references use full HTTPS addresses.
+4. For a PDF, put the approved file at `resources/syllabus/sample-6.pdf`. Follow [Adding a downloadable PDF](#adding-a-downloadable-pdf) to add the following object to the array in `src/data/resources.json` once cleared. The exact `filename` must also appear in `pdfs`. This makes the file available in both the chapter and the Resources chest. Missing, invalid or unapproved PDFs are omitted.
+
+```json
+{ "filename": "syllabus/sample-6.pdf", "title": "Sample Chapter 6 notes", "category": "Syllabus", "approved": true }
+```
+
+5. Run `npm run build`, then `npm run preview`. Check the sixth entry, refresh `?chapter=sample-6`, open every attachment, follow Previous and return to the index. The sixth chapter has no Next link until another follows it. Rebuild and redeploy for all text, order and attachment updates. No camera, component, style or route edits are needed.
+
+The [architecture notes](docs/ARCHITECTURE.md#responsive-navigation-and-reading) describe the glass header and its opaque fallback.
 
 ### 3. Adding or Updating the 12 A.S.T.R.Ā Student Members
 

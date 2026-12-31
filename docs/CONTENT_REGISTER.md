@@ -30,7 +30,7 @@ Record source, named approver, revision and date for each accepted item. Reconfi
 
 ## Current data files (post-V17 cleanup)
 
-- `src/data/site.ts`: header/hero copy, navigation order, `vision`, seven `objectives`, `syllabus` (`title`, `summary`, empty `paragraphs` slot), and `contact` (blank `email` slot plus supplied Instagram/LinkedIn URLs). The unused `lab` export was removed during code cleanup while preserving the supplied A.S.T.R.Ā name, expansion, and tagline above.
+- `src/data/site.ts`: header/hero copy, navigation order, `vision`, seven `objectives`, About CIKS (`draft.heading` and `draft.intro`) and `contact` (blank `email` slot plus supplied Instagram/LinkedIn URLs). The unused `lab` export was removed during code cleanup while preserving the supplied A.S.T.R.Ā name, expansion, and tagline above.
 - `src/data/chess.ts`: five leadership chess pieces (`king` = Director, `queen`, `bishop`, `knight`, `rook`), awaiting approved names, portraits, messages, and bios.
 - `src/data/students.ts`: twelve display-only A.S.T.R.Ā student representative rows and `studentVision`, awaiting approved profiles and photographs.
 - `src/data/domains.ts` and `src/data/people.ts` were removed in V17.
@@ -45,3 +45,5 @@ The entries below are kept solely for decision traceability. Earlier standalone 
 ## Events and Resources (current)
 
 Upcoming Events and `src/data/upcoming-events.json` were removed per owner direction. Organized Events retains the six Saptotsav photographs in numeric order with 1.jpg first (date and description still require confirmation). `src/data/resources.json` contains only a sample university link. No PDFs were supplied for public distribution. Use the [public PDF workflow](../README.md#adding-a-downloadable-pdf).
+
+The five chapters under `src/data/syllabus/` are samples pending official content. See [syllabus editing](../README.md#syllabus-index-and-chapters) for order, text, images, approval of PDF downloads and external references.

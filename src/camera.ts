@@ -20,7 +20,7 @@ export function walkthrough() {
   )
     return;
   if (!canvas.getContext("webgl2", { alpha: true, antialias: false })) return;
-  const controls = get(".book-actions");
+  const index = get(".book-index");
   const dialog = root.querySelector<HTMLDialogElement>(".facade > dialog")!;
   const sheet = dialog.querySelector<HTMLElement>(".reader-sheet")!;
   const copy = dialog.querySelector<HTMLElement>(".reader-copy")!;
@@ -32,7 +32,12 @@ export function walkthrough() {
   const clock = { time: 0 };
   const events = new AbortController(),
     options = { signal: events.signal };
-  let pendingVision = location.hash === "#vision";
+  function statementFor(hash: string): "about" | "vision" | null {
+    return hash === "#about" ? "about" : hash === "#vision" ? "vision" : null;
+  }
+  let pending: "about" | "vision" | "syllabus" | null = statementFor(
+    location.hash,
+  );
   // Keep the wall pose stable through touch momentum and resize. Native
   // dialog handles focus containment, Escape and returning to the opener.
   let wall: { time: number; y: number; height: number } | undefined;
@@ -110,11 +115,7 @@ export function walkthrough() {
     "close",
     () => {
       if (dialog.open) return;
-      scrollTween?.kill();
-      closing = false;
-      clearScrollStyles();
-      copy.replaceChildren();
-      delete dialog.dataset.statement;
+      resetReader();
       if (!wall) return;
       const { time, y, height } = wall;
       wall = undefined;
@@ -134,50 +135,39 @@ export function walkthrough() {
     options,
   );
 
-  function read(source: HTMLElement, label: string, statement?: string) {
-    if (dialog.open) return;
+  function resetReader() {
     scrollTween?.kill();
     closing = false;
-    dialog.setAttribute("aria-label", label);
-    if (statement) {
-      dialog.dataset.statement = statement;
-      wall = { time: clock.time, y: window.scrollY, height: root.offsetHeight };
-    } else {
-      delete dialog.dataset.statement;
-      clearScrollStyles();
-    }
-    copy.tabIndex = statement ? 0 : -1;
+    clearScrollStyles();
+    copy.replaceChildren();
+    delete dialog.dataset.statement;
+  }
+
+  function readStatement(frame: HTMLElement) {
+    if (dialog.open) return;
+    const id = frame.dataset.statement!;
+    frame.focus({ preventScroll: true });
+    dialog.setAttribute("aria-label", frame.querySelector("b")!.innerText);
+    dialog.dataset.statement = id;
+    wall = { time: clock.time, y: window.scrollY, height: root.offsetHeight };
+    const source = get('[data-copy="' + id + '"]');
+    copy.tabIndex = 0;
     copy.replaceChildren(
       ...Array.from(source.children, (n) => n.cloneNode(true)),
     );
     dialog.showModal();
     dialog.scrollTop = copy.scrollTop = 0;
-
-    if (statement) {
-      measureRollers();
-      if (prefersReducedMotion()) {
-        scrollState.p = 1;
-        applyScrollFrame(1);
-      } else {
-        scrollState.p = 0;
-        applyScrollFrame(0);
-        scrollTween = gsap.to(scrollState, {
-          p: 1,
-          duration: SCROLL_DURATION,
-          ease: "power3.inOut",
-          onUpdate: () => applyScrollFrame(scrollState.p),
-        });
-      }
+    measureRollers();
+    scrollState.p = prefersReducedMotion() ? 1 : 0;
+    applyScrollFrame(scrollState.p);
+    if (!scrollState.p) {
+      scrollTween = gsap.to(scrollState, {
+        p: 1,
+        duration: SCROLL_DURATION,
+        ease: "power3.inOut",
+        onUpdate: () => applyScrollFrame(scrollState.p),
+      });
     }
-  }
-  function readStatement(frame: HTMLElement) {
-    const id = frame.dataset.statement!;
-    frame.focus({ preventScroll: true });
-    read(
-      get('[data-copy="' + id + '"]'),
-      frame.querySelector("b")!.innerText,
-      id,
-    );
   }
   root.addEventListener(
     "click",
@@ -185,20 +175,17 @@ export function walkthrough() {
       const button = (e.target as HTMLElement).closest("button");
       if (!button) return;
       if (button.dataset.statement) readStatement(button);
-      if (button.hasAttribute("data-reader")) {
-        read(get("#syllabus"), "Syllabus");
-      }
     },
     options,
   );
   window.addEventListener(
     "hashchange",
     () => {
-      if (dialog.open && location.hash !== "#vision") {
+      if (dialog.open && location.hash !== "#" + dialog.dataset.statement) {
         wall = undefined;
         dialog.close();
       }
-      pendingVision = location.hash === "#vision" && !dialog.open;
+      pending = dialog.open ? null : statementFor(location.hash);
       paint();
     },
     options,
@@ -228,7 +215,7 @@ export function walkthrough() {
     window.addEventListener(
       event,
       () => {
-        pendingVision = false;
+        pending = null;
         cancelNavScroll();
       },
       { signal: events.signal, passive: true },
@@ -300,7 +287,10 @@ export function walkthrough() {
         dialog.close();
       }
       if (location.hash !== hash) history.pushState(null, "", hash);
-      pendingVision = hash === "#vision";
+      pending =
+        hash === "#syllabus" && event.detail === 0
+          ? "syllabus"
+          : statementFor(hash);
 
       const barOffset = parseFloat(getComputedStyle(stage).top) || 0;
       const maxScroll = Math.max(
@@ -384,17 +374,17 @@ export function walkthrough() {
     if (!door.hidden) doors.time(t);
     if (!door.hidden)
       door.style.transform = "translate3d(0,0,0) scale(" + (world ? scale : 1) + ")";
-    const margin = Math.min(t - library.open[1], library.close[0] - t);
-    const hideReader = !world || margin < 0.095;
-    if (controls.hidden !== hideReader) controls.hidden = hideReader;
+    const reading = !!world && t >= library.open[1] && t <= library.close[0];
+    if (reading !== index.hasAttribute("data-open"))
+      index.toggleAttribute("data-open", reading);
     if (visible && world && !document.hidden) {
-      if (t <= (library.toBoard[0] + library.toBoard[1]) / 2) {
-        const u = gsap.utils.clamp(0, 1, margin / 0.25);
-        world.draw(t, u * u * (3 - 2 * u));
-      }
-      if (pendingVision && !navTween && Math.abs(t - library.vision) < 0.015) {
-        pendingVision = false;
-        readStatement(get('[data-statement="vision"]'));
+      if (t <= (library.toBoard[0] + library.toBoard[1]) / 2) world.draw(t);
+      if (pending && !navTween && Math.abs(t - library[pending]) < 0.015) {
+        const target = pending;
+        pending = null;
+        if (target === "syllabus")
+          index.querySelector("a")?.focus({ preventScroll: true });
+        else readStatement(get('button[data-statement="' + target + '"]'));
       }
     }
   }
@@ -511,9 +501,9 @@ export function walkthrough() {
     alive = false;
     cancelAnimationFrame(pendingResize);
     cancelNavScroll();
-    scrollTween?.kill();
+    resetReader();
+    index.removeAttribute("data-open");
     doors.revert();
-    clearScrollStyles();
     events.abort();
     journey.dispose();
     dialog.close();

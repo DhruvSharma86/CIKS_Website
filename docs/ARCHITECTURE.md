@@ -6,7 +6,7 @@ The header owns scroll tracking and disclosure state. Page sections share typed 
 
 ## Delivery and content
 
-Use Vite for a static production bundle with a configurable base path. Support a university subdomain at the root or a nested directory. Resolve assets through imports or the configured base, avoid hard-coded root paths and use fragment links within one document. Test direct anchor loads under both configurations. Confirm university URL, cache policy, security headers and MIME support before release.
+Use Vite for a static production bundle with a configurable base path. Support a university subdomain at the root or a nested directory. Resolve assets through imports or the configured base, avoid hard-coded root paths and use fragments for walkthrough stops and a query parameter for chapters. Test direct anchor loads under both configurations. Confirm university URL, cache policy, security headers and MIME support before release.
 
 React would separate page sections and shared elements. TypeScript would check local data records for profiles, domains and links. Keep stable section IDs and reviewed content separate from presentation. Omit unapproved fields and avoid publishing placeholders. Evaluate build-time HTML prerendering to retain core content before hydration and limit client work. No application server or router is needed for the proposed page.
 
@@ -61,6 +61,14 @@ Keep the facade opening centered and align the door pair with the cutout. The vi
 ## Responsive navigation and reading
 
 Use Header.tsx for menu disclosure, active link and floating guidance. ResizeObserver refreshes the section positions outside the scroll handler. Follow [the camera reference](ANIMATION_ARCHITECTURE.md#responsive-route) for sticky layout and the static fallback. Keep editable content in src/data, resources and events. [The editing guide](MANUAL_EDITING_GUIDE.md#event-albums) describes the build-time photo limits.
+
+The sticky header in `src/style.css` layers ivory highlights and a fine border over an opaque base. Full-quality displays wider than 800 px with standard or prefixed backdrop filtering use translucent ivory and 12 px blur. Small screens, lower-power devices, reduced transparency and browsers without filter support retain solid ivory. CSS animates the current link only with motion allowed. Chapter pages reuse Header with Syllabus selected and no scroll observer.
+
+## Syllabus reading pages
+
+`SyllabusIndex.tsx` maps `src/data/syllabus/index.json` to native query links. On a normal activation it records `#syllabus` in the current history entry, including after manual scrolling. `src/main.tsx` dispatches `?chapter=<id>` to the lazy `src/sections/Chapter.tsx` template before mounting the walkthrough. The review preload in `vite.config.ts` runs only on the walkthrough. The template selects a single JSON loader from Vite’s glob of `src/data/syllabus/chapters/`. Unknown IDs or missing files show a route back. Native Previous and Next links follow manifest order. The relative Back to Index link clears the query and uses the existing fragment alignment. This works from the root or Pages subdirectory without rewrites.
+
+Images resolve under `public/images/syllabus/` using the configured base. PDFs reuse the approved Resources manifest. See the [complete example](../README.md#syllabus-index-and-chapters).
 
 ## Events and documents
 

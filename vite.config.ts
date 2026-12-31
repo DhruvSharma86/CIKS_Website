@@ -9,7 +9,7 @@ export default defineConfig(({ mode }) => ({
     tailwind(),
     eventAlbums(),
     publicDocuments(),
-    // Let the HTML scanner request exactly one review hero before JS executes.
+    // Start the responsive hero before the app bundle, except on chapter URLs.
     mode === "review" && {
       name: "ciks-review-hero",
       transformIndexHtml: {
@@ -18,8 +18,14 @@ export default defineConfig(({ mode }) => ({
           return html.replace(
             "</head>",
             `
-            <link rel="preload" as="image" fetchpriority="high" media="(max-width: 1024px)" href="/src/art/gurukul-820.webp">
-            <link rel="preload" as="image" fetchpriority="high" media="(width > 1024px)" href="/src/art/gurukul.webp">
+            <template id="hero-preload">
+              <link rel="preload" as="image" fetchpriority="high" media="(max-width: 1024px)" href="/src/art/gurukul-820.webp">
+              <link rel="preload" as="image" fetchpriority="high" media="(width > 1024px)" href="/src/art/gurukul.webp">
+            </template>
+            <script>
+              if (!new URLSearchParams(location.search).has("chapter"))
+                document.head.append(document.getElementById("hero-preload").content);
+            </script>
           </head>`,
           );
         },

@@ -1,12 +1,4 @@
-/* Keep the syllabus reader in its existing compact layout. */
-.reader-sheet {
-  display: contents;
-}
-.scroll-roller {
-  display: none;
-}
-
-/* Official Vision & Objectives parchment scroll dialog */
+/* Shared by all three framed statements. */
 .facade dialog[data-statement] {
   --edge: clamp(22px, 4dvh, 42px);
   --rod: clamp(20px, 3.8dvh, 36px);

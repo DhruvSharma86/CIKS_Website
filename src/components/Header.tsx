@@ -3,9 +3,9 @@ import { logos } from "../data/assets";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Menu, X } from "lucide-react";
 import { nav, university } from "../data/site";
-export function Header() {
+export function Header({ reading = false } = {}) {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("");
+  const [active, setActive] = useState(reading ? "syllabus" : "");
   const button = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   const destination = (
@@ -36,7 +36,7 @@ export function Header() {
         : 0;
       const focus: Record<string, number> = {
         about: 0,
-        vision: library.wall[0],
+        vision: (library.about + library.vision) / 2,
         syllabus: (library.approach[0] + library.approach[1]) / 2,
         leadership: (library.toBoard[0] + library.toBoard[1]) / 2,
         astra: (library.toWall[0] + library.toWall[1]) / 2,
@@ -76,19 +76,21 @@ export function Header() {
     function close(e: Event) {
       if (!header.current?.contains(e.target as Node)) setOpen(false);
     }
+    document.addEventListener("pointerdown", close);
+    if (reading)
+      return () => document.removeEventListener("pointerdown", close);
     const observer = new ResizeObserver(measure);
     observer.observe(document.body);
     window.addEventListener("resize", measure);
     measure();
     window.addEventListener("scroll", update, { passive: true });
-    document.addEventListener("pointerdown", close);
     return () => {
       observer.disconnect();
       window.removeEventListener("resize", measure);
       window.removeEventListener("scroll", update);
       document.removeEventListener("pointerdown", close);
     };
-  }, []);
+  }, [reading]);
   return (
     <>
       <header
@@ -104,7 +106,11 @@ export function Header() {
         }}
       >
         <div className="wrap flex items-center justify-between">
-          <a href="#top" className="brand" onClick={() => setOpen(false)}>
+          <a
+            href={reading ? "./#top" : "#top"}
+            className="brand"
+            onClick={() => setOpen(false)}
+          >
             {logos.university ? (
               <img
                 src={import.meta.env.BASE_URL + logos.university}
@@ -143,7 +149,7 @@ export function Header() {
                 key={id}
                 aria-current={active === id ? "location" : undefined}
                 onClick={() => setOpen(false)}
-                href={"#" + id}
+                href={(reading ? "./#" : "#") + id}
               >
                 {label}
                 {id === "contact" && <ArrowUpRight size={16} />}

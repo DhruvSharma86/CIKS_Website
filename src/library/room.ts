@@ -1,9 +1,4 @@
-import {
-  halfDepth,
-  readingDistance,
-  readingHeight,
-  boardWidth,
-} from "./layout";
+import { halfDepth, readingDistance, readingScale, boardWidth } from "./layout";
 import * as T from "three";
 import { logos } from "../data/assets";
 import { library, study } from "../data/animation";
@@ -32,7 +27,6 @@ export function box(
   const mesh = new T.Mesh(new T.BoxGeometry(w, h, d), mat);
   mesh.position.set(x, y, z);
   parent.add(mesh);
-  return mesh;
 }
 export function shadow(
   parent: T.Object3D,
@@ -114,20 +108,22 @@ export function positionCamera(
     halfW,
     width - halfW,
   );
-  const wallY = clamp(
-    Math.min(450, 338 + Math.max(0, halfH - 225)),
-    halfH,
-    height - halfH,
+  const wallY = clamp(study.frames[1].y, halfH, height - halfH);
+  const frameSpan = study.frames[2].y - study.frames[0].y + study.frameHeight;
+  const frameScale = Math.min(
+    1,
+    (1.87 * halfW) / study.frameWidth,
+    (1.85 * halfH) / frameSpan,
   );
+  painting.style.setProperty("--frame-scale", String(frameScale));
   const startX = clamp(785, halfW, width - halfW);
   const centerX = mix(startX, wallX, pan);
   const centerY = wallY;
   const approach = ease([0, 0.85], move);
   const tilt = ease([0.31, 1], move);
-  const fit = readingHeight(camera.aspect);
   const pixels = mix(
     base * 150 * (0.97 + 0.03 * entry),
-    Math.min(960, h / fit),
+    readingScale(w, h),
     move ** 1.45,
   );
   const zoom = mix(

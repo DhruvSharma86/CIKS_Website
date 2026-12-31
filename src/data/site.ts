@@ -15,6 +15,7 @@ export const nav = {
 export const location = "Vadodara, Gujarat, India";
 // Draft editorial copy for institutional review.
 export const draft = {
+  heading: "A Living Tradition of Knowledge",
   intro:
     "At Parul University, the Centre for Indian Knowledge Systems brings India’s knowledge traditions into conversation with contemporary learning, inquiry and innovation.",
 };
@@ -29,11 +30,6 @@ export const objectives = [
   "To develop digital and open-access resources (including online courses, e-libraries, and AI/ IKS tools) to make IKS accessible to a global audience. ",
   "To position Parul University as a national and global destination for IKS scholarship, contributing to India's re-emergence as a Vishwa Guru in the 21st century.",
 ];
-export const syllabus = {
-  title: "Syllabus",
-  summary: "Content pending.",
-  paragraphs: [] as string[],
-};
 export const contact = {
   email: "",
   instagram: "https://www.instagram.com/ciks_pu/",

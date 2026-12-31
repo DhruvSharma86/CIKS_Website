@@ -1,7 +1,7 @@
 .passage {
   --walnut: url(../materials/walnut-1600.webp);
 }
-:is(#about, #leadership, #astra).route-stop {
+.route-stop {
   clip-path: inset(50%);
   position: absolute;
   height: 1px;
@@ -21,34 +21,6 @@
 }
 .guided .reading-room {
   background: #572716;
-}
-.guided .introduction {
-  position: absolute;
-  inset: auto 5% 6%;
-  margin: auto;
-  z-index: 3;
-  padding: clamp(18px, 3vh, 42px) 3%;
-  width: min(90%, 960px);
-  color: #45230f;
-  border: 4px ridge #a46d39;
-  outline: 1px solid #b98441;
-  outline-offset: -10px;
-  background:
-    linear-gradient(90deg, #fff2d9da, #fff9e8ec), var(--paper-texture);
-  box-shadow: 0 10px 28px #19080180;
-  pointer-events: none;
-}
-.guided .introduction .wrap {
-  width: 95%;
-  gap: 4%;
-}
-.guided .introduction p {
-  font-size: clamp(14px, 2.2cqh, 20px);
-  line-height: 1.48;
-}
-.guided .introduction h2 {
-  font-size: clamp(26px, 5cqh, 46px);
-  margin: 6px 0;
 }
 .guided .chess-stage {
   position: absolute;
@@ -84,9 +56,6 @@
   margin-bottom: 2cqh;
 }
 @container (width < 840px) or (height < 530px) {
-  .guided .introduction {
-    bottom: max(6%, 60px + env(safe-area-inset-bottom));
-  }
   .guided .chess-profile-slot {
     padding: 3% 3% calc(62px + env(safe-area-inset-bottom));
     align-items: end;

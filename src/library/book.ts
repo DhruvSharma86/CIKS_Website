@@ -1,5 +1,4 @@
 import { boardWidth, halfDepth, paperLength, paperWidth } from "./layout";
-import { sheet } from "./sheet";
 import { print } from "./print";
 import * as T from "three";
 import { box, shadow, surface, texture, type Materials } from "./room";
@@ -47,8 +46,7 @@ export function buildBook(scene: T.Scene, art: Materials) {
   edges.fillStyle = "#ac865a";
   for (let i = 1; i < 100; i += 4) edges.fillRect(0, i, 512, 1);
   const pages = new T.MeshStandardMaterial({ map: texture(edges) });
-  // Closed, the two equal sections sandwich the turning sheet. The
-  // front section (board, block and endpaper) rotates as one about its
+  // The front section (board, block and endpaper) rotates as one about its
   // bound edge. Reflecting the lower section puts both boards on the desk
   // at full extension, without translating the hinge.
   const bindingRoot = new T.Group();
@@ -115,10 +113,9 @@ export function buildBook(scene: T.Scene, art: Materials) {
       new T.MeshStandardMaterial({ map: ink, roughness: 1 }),
     );
     parent.add(face);
-    return face;
   }
-  const left = section(front, 1, print(art, "title"));
-  const detail = section(bindingRoot, -1, print(art, "detail"));
+  section(front, 1, print(art, true));
+  section(bindingRoot, -1, print(art, false));
   const cover = new T.Mesh(
     new T.PlaneGeometry(boardWidth, 0.72),
     new T.MeshBasicMaterial({ map: binding(art) }),
@@ -128,34 +125,11 @@ export function buildBook(scene: T.Scene, art: Materials) {
   front.add(cover);
   shadow(scene, 0.56, 0.755, 0.285, 0.0007, 0.012);
   const movingShadow = shadow(scene, 0.55, 0.755, 0, 0.0009, 0.012);
-  // Carry the turning sheet's moving shadow onto the inside board now
-  // that the left title is printed here instead of on a second leaf.
-  const uv = left.geometry.getAttribute("uv");
-  const tint = new T.BufferAttribute(new Float32Array(uv.count * 3), 3);
-  left.geometry.setAttribute("color", tint);
-  left.material.vertexColors = true;
-  const leaf = sheet(bindingRoot, print(art, "detail"), print(art, "title"));
-  let lastChapter = -1;
-  return (open: number, chapter: number) => {
+  return (open: number) => {
     front.rotation.z = open * Math.PI;
     const reach = Math.min(0, Math.cos(front.rotation.z));
     movingShadow.position.x = (reach * boardWidth) / 2 + 0.009;
     movingShadow.scale.x = Math.max(0.04, -reach);
     movingShadow.material.opacity = 0.72 * reach * reach;
-    if (chapter === lastChapter) return;
-    lastChapter = chapter;
-    const shadowCenter = Math.abs(Math.cos(chapter * Math.PI));
-    for (let i = 0; i < uv.count; i++) {
-      const u = 1 - uv.getX(i);
-      const tone =
-        1 -
-        0.31 *
-          Math.exp(-((u - shadowCenter) ** 2) / 0.09) *
-          Math.sin(chapter * Math.PI);
-      tint.setXYZ(i, tone, tone, tone);
-    }
-    tint.needsUpdate = true;
-    detail.material.color.setScalar(1 - 0.3 * Math.sin(Math.PI * chapter));
-    leaf.bend(chapter);
   };
 }
