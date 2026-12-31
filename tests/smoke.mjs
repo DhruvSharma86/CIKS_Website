@@ -231,68 +231,37 @@ try {
       ) < 2,
   );
   const reader = page.locator(".book-index");
-  const links = reader.locator("a");
+  const links = reader.locator(".index-links button");
   await reader.waitFor({ state: "visible" });
   await page.waitForFunction(
-    () => document.activeElement === document.querySelector(".book-index a"),
+    () =>
+      document.activeElement === document.querySelector(".book-index button"),
   );
-  const chapters = await links.evaluateAll((nodes) =>
-    nodes.map((a) => ({
-      url: a.href,
-      title: a.querySelector(".chapter-title").textContent,
-    })),
-  );
-  assert(chapters.length > 0);
-  assert.equal(new Set(chapters.map((c) => c.url)).size, chapters.length);
+  const chapters = await reader.locator(".chapter-title").allTextContents();
+  const actions = reader.locator(".chapter-actions button");
   const checkChapter = async (i) => {
-    await page.waitForURL(chapters[i].url);
-    assert.equal(
-      await page.locator(".chapter-page h1").innerText(),
-      chapters[i].title,
-    );
-    assert.equal(
-      await page
-        .getByText("This chapter is unavailable.", { exact: false })
-        .count(),
-      0,
-    );
-    const requests = await page.evaluate(() =>
-      performance.getEntriesByType("resource").map((r) => r.name),
-    );
-    assert(
-      !requests.some((url) =>
-        /\/(?:gurukul[^/]*\.webp|scene-[^/]+\.js)$/.test(url),
-      ),
-    );
-    assert.equal(
-      await page.locator(".chapter-actions > :first-child").isDisabled(),
-      i === 0,
-    );
-    assert.equal(
-      await page.locator(".chapter-actions > :last-child").isDisabled(),
-      i === chapters.length - 1,
-    );
-    assert.equal(await page.locator(".guided").count(), 0);
+    await reader.locator(".chapter-text p").waitFor();
+    assert.equal(await reader.locator("h2").innerText(), chapters[i]);
+    assert.equal(await actions.first().isDisabled(), i === 0);
+    assert.equal(await actions.last().isDisabled(), i === chapters.length - 1);
+    assert.equal(new URL(page.url()).hash, "#syllabus");
+    await page.waitForSelector(".book-index[data-turn]", { state: "detached" });
   };
+  const startY = await page.evaluate(() => scrollY);
   for (let i = 0; i < chapters.length; i++) {
-    if (i === 0) await page.keyboard.press("Enter");
+    if (!i) await page.keyboard.press("Enter");
     else await links.nth(i).click();
     await checkChapter(i);
-    await page.reload();
-    await checkChapter(i);
-    if (i === 0 && chapters.length > 1) {
-      await page.locator('[rel="next"]').click();
+    if (!i && chapters.length > 1) {
+      await actions.last().click();
       await checkChapter(1);
-      await page.goBack();
-      await checkChapter(0);
-      await page.goForward();
-      await checkChapter(1);
-      await page.locator('[rel="prev"]').click();
+      await actions.first().click();
       await checkChapter(0);
     }
-    await page.getByText("Back to Index", { exact: true }).click();
-    await reader.waitFor({ state: "visible" });
-    assert.equal(new URL(page.url()).hash, "#syllabus");
+    await actions.nth(1).click();
+    await links.first().waitFor();
+    await page.waitForSelector(".book-index[data-turn]", { state: "detached" });
+    assert.equal(await page.evaluate(() => scrollY), startY);
   }
   const seek = async (id) => {
     console.log("Direct navigation", id);
@@ -485,14 +454,8 @@ try {
   assert.equal(await entries.first().innerText(), "Organized Events");
   assert.equal(await page.locator(".queue").count(), 0);
   await entries.first().tap();
-  const events = page.locator("#events dialog").first();
-  await events.waitFor();
-  assert(await guide.isHidden());
-  await page.keyboard.press("Escape");
-  await events.waitFor({ state: "hidden" });
-  await entries.first().click();
-  await events.waitFor();
-  await events.locator(".album-stack, p:not([role])").first().waitFor();
+  await page.locator(".album-stack, #events p:not([role])").first().waitFor();
+  assert.equal(await page.locator("#events dialog").count(), 0);
   const album = page.locator(".album-stack button").first();
   if (await album.count()) {
     await album.click();
@@ -502,12 +465,17 @@ try {
     await last.evaluate((image) => image.decode());
     await gallery.locator("button").click();
     await page.waitForFunction(
-      () => document.querySelectorAll("dialog[open]").length === 1,
+      () => document.querySelectorAll("dialog[open]").length === 0,
     );
-    assert(await guide.isHidden());
+    await album.click();
+    await gallery.waitFor();
+    await page.mouse.click(4, 4);
+    await gallery.waitFor({ state: "hidden" });
   }
-  await page.mouse.click(4, 4);
-  await events.waitFor({ state: "hidden" });
+  await page.getByText("Back to entrance").click();
+  await page.waitForFunction(
+    () => document.querySelector(".event-rail").scrollLeft < 1,
+  );
   await seek("resources");
   const chest = page.locator(".chest-trigger");
   assert.equal(await page.locator(".contact-room #resources").count(), 1);
@@ -571,7 +539,7 @@ try {
     if (width === 390) {
       await links.first().tap();
       await checkChapter(0);
-      await page.goBack();
+      await actions.nth(1).tap();
       await reader.waitFor({ state: "visible" });
     }
     await page.evaluate(() =>
@@ -618,7 +586,7 @@ try {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.waitForSelector(".guided", { state: "detached" });
   assert.equal(await modal.locator(".reader-copy").textContent(), "");
-  assert(await page.locator("#syllabus a").first().isVisible());
+  assert(await page.locator("#syllabus button").first().isVisible());
   await page.addInitScript(() => {
     const get = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (type, ...args) {

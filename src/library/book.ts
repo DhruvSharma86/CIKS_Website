@@ -1,4 +1,5 @@
 import { boardWidth, halfDepth, paperLength, paperWidth } from "./layout";
+import { sheet } from "./sheet";
 import { print } from "./print";
 import * as T from "three";
 import { box, shadow, surface, texture, type Materials } from "./room";
@@ -125,11 +126,21 @@ export function buildBook(scene: T.Scene, art: Materials) {
   front.add(cover);
   shadow(scene, 0.56, 0.755, 0.285, 0.0007, 0.012);
   const movingShadow = shadow(scene, 0.55, 0.755, 0, 0.0009, 0.012);
-  return (open: number) => {
+  const leaf = new T.Group();
+  bindingRoot.add(leaf);
+  leaf.position.y = 0.005;
+  leaf.visible = false;
+  const bend = sheet(leaf, print(art, false), print(art, true));
+  function turn(progress: number) {
+    leaf.visible = progress > 0 && progress < 1;
+    if (leaf.visible) bend(progress);
+  }
+  function pose(open: number) {
     front.rotation.z = open * Math.PI;
     const reach = Math.min(0, Math.cos(front.rotation.z));
     movingShadow.position.x = (reach * boardWidth) / 2 + 0.009;
     movingShadow.scale.x = Math.max(0.04, -reach);
     movingShadow.material.opacity = 0.72 * reach * reach;
-  };
+  }
+  return { pose, turn };
 }

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Overlay } from "../components/Overlay";
 import albums from "virtual:event-albums";
 import type { Album, Photo } from "../data/events";
@@ -46,12 +46,23 @@ export default function Albums() {
     opener: HTMLElement;
   }>();
   const album = gallery?.album;
+  const list = useRef<HTMLOListElement>(null);
+  useLayoutEffect(() => {
+    const rail = list.current?.parentElement;
+    if (rail)
+      rail.scrollTo({
+        left: Math.min(
+          rail.clientWidth * 0.84,
+          rail.scrollWidth - rail.clientWidth,
+        ),
+      });
+  }, []);
   return (
     <>
       {!albums.length ? (
         <p>Events will be listed here.</p>
       ) : (
-        <ol className="album-stack">
+        <ol ref={list} className="album-stack">
           {albums.map((album) => (
             <li key={album.id}>
               <button

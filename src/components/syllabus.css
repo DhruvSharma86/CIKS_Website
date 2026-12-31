@@ -10,7 +10,7 @@
   text-align: center;
   letter-spacing: -0.015em;
 }
-.index-links a {
+.index-links button {
   display: flex;
   gap: 0.55em;
   align-items: center;
@@ -20,13 +20,13 @@
   overflow-wrap: anywhere;
   touch-action: manipulation;
 }
-.index-links a > span:first-child {
+.index-links button > span:first-child {
   white-space: nowrap;
   color: #863b17;
   font-size: 0.75em;
   font-variant-numeric: lining-nums;
 }
-.index-links a:is(:hover, :focus-visible) {
+.index-links button:is(:hover, :focus-visible) {
   background: #bc773621;
   color: #77220e;
   outline-offset: -3px;
@@ -69,7 +69,7 @@
   scrollbar-width: thin;
   scrollbar-color: #a07642 transparent;
 }
-.guided .index-links a {
+.guided .index-links button {
   min-height: clamp(36px, 13cqw, 104px);
 }
 @container (width < 405px) {
@@ -82,7 +82,7 @@
   .guided .index-page h2 {
     font-size: 1.34em;
   }
-  .guided .index-links a {
+  .guided .index-links button {
     padding: 0.15em 0.1em;
     gap: 0.3em;
     line-height: 1.08;
@@ -97,9 +97,99 @@
       opacity: 0;
     }
   }
-  .index-links a {
+  .index-links button {
     transition:
       color 0.18s,
       background-color 0.18s;
+  }
+}
+.book-index button {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.chapter-spread {
+  display: grid;
+  gap: 14px;
+  font:
+    1.1rem/1.45 Georgia,
+    serif;
+  overflow-wrap: anywhere;
+}
+.chapter-title-page {
+  text-align: center;
+  color: #702217;
+  align-self: center;
+  max-height: 100%;
+  overflow: auto;
+}
+.chapter-title-page h2 {
+  font-size: 1.6em;
+  margin-top: 0.4em;
+}
+.chapter-text {
+  overflow: auto;
+  min-height: 0;
+}
+.chapter-text p {
+  font: inherit;
+  margin: 0 0 0.6em;
+}
+.chapter-text a {
+  display: block;
+  text-decoration: underline;
+  color: #722508;
+  padding-block: 0.35em;
+}
+.chapter-actions {
+  display: flex;
+  gap: 3%;
+  justify-content: space-between;
+}
+.chapter-actions button {
+  text-align: center;
+  line-height: 1.12;
+  min-height: 34px;
+  border-top: 1px solid #ad7849;
+  font-weight: bold;
+  color: #681c0f;
+}
+.chapter-actions button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.chapter-actions button:enabled:hover {
+  background: #ad784922;
+}
+.guided .chapter-spread {
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 3% 9%;
+  padding: 6% 4% 5%;
+  font-size: clamp(13px, 3cqw, 23px);
+}
+.guided .chapter-actions {
+  grid-column: 1/-1;
+  font-size: clamp(12px, 2.6cqw, 20px);
+}
+.guided .chapter-actions button:nth-child(2) {
+  background: #fae5be;
+  border: 1px solid #ae7b45;
+  border-radius: 4px;
+}
+.guided .chapter-title-page h2 {
+  font-size: 1.35em;
+}
+.guided .book-index[data-turn] > * {
+  animation: ink-in 0.6s both;
+}
+@keyframes ink-in {
+  0%,
+  46% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
   }
 }

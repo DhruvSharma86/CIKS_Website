@@ -60,20 +60,13 @@ function App() {
   );
 }
 async function mount() {
-  const id = new URLSearchParams(location.search).get("chapter");
-  let page: ReactNode;
-  if (id !== null) {
-    const { chapterPage } = await import("./sections/Chapter");
-    page = await chapterPage(id);
-  } else {
-    // Keep uncleared artwork out of the production dependency graph.
-    if (import.meta.env.DEV || import.meta.env.MODE === "review")
-      await import("./art/review.css");
-    page = <App />;
-  }
+  if (import.meta.env.DEV || import.meta.env.MODE === "review")
+    await import("./art/review.css");
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
-      <Site>{page}</Site>
+      <Site>
+        <App />
+      </Site>
     </StrictMode>,
   );
 }

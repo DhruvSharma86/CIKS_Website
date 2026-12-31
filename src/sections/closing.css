@@ -1,18 +1,45 @@
 #events {
   text-align: center;
-  padding: clamp(22px, 4svh, 52px) 0;
+  padding: 6px 0 12px;
   background: linear-gradient(#fff9e7ee, #fff3dee6), var(--paper-texture);
 }
-#events h2 {
-  margin: 4px 0 10px;
+.event-rail {
+  --card: min(86vw, 680px);
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  padding: 24px max(7vw, calc(50% - 340px));
+  gap: 32px;
+  scrollbar-width: thin;
+  scrollbar-color: #996333 #edd7ac;
+  overscroll-behavior-x: contain;
+}
+.event-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  align-items: center;
+}
+.event-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+  color: #70251b;
+  font-weight: 600;
+}
+.event-controls button:hover {
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .event-rail {
+    scroll-behavior: smooth;
+  }
 }
 .album-stack {
   display: flex;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
+  flex: none;
   list-style: none;
-  padding: 26px 12px 24px;
+  padding: 0 10px;
   scrollbar-color: #965d32 #e5d1ae;
   scrollbar-width: thin;
   isolation: isolate;
@@ -20,7 +47,7 @@
 .album-stack li {
   flex: 0 0 clamp(220px, 73vw, 292px);
   position: relative;
-  scroll-snap-align: center;
+
   transform: rotate(-1.5deg);
 }
 .album-stack li:nth-child(even) {
@@ -88,6 +115,7 @@ html:has(dialog[open]) {
   border: 0;
   background: transparent;
   width: min(92vw, 1040px);
+  max-height: 88vh;
   max-height: 88dvh;
   overflow: auto;
   overscroll-behavior: contain;
@@ -211,15 +239,13 @@ html:has(dialog[open]) {
 
 .event-entries {
   display: grid;
-  grid-template-columns: minmax(0, 520px);
-  justify-content: center;
-  margin: auto;
+  flex: 0 0 var(--card);
 }
 .event-entries button {
   isolation: isolate;
   position: relative;
   overflow: hidden;
-  min-height: clamp(180px, 28vw, 272px);
+  min-height: clamp(192px, 43vw, 340px);
   background: #522810;
   color: #fff7dc;
   border: 2px solid #a37838;
@@ -289,4 +315,25 @@ html:has(dialog[open]) {
     transform: translateY(-4px);
     box-shadow: 0 10px 22px #54270840;
   }
+}
+
+.event-controls {
+  position: relative;
+  padding-top: 6px;
+}
+.event-controls::before,
+.event-controls::after {
+  position: absolute;
+  content: "";
+  height: 3px;
+  top: 0;
+  left: calc(50% - 75px);
+  border-radius: 2px;
+  background: #dbc296;
+  width: 150px;
+}
+.event-controls::after {
+  width: 35px;
+  background: #87501c;
+  transform: translateX(calc(clamp(0, var(--progress, 0), 1) * 115px));
 }

@@ -3,7 +3,7 @@
 Official departmental website for the **Centre for Indian Knowledge Systems (CIKS)** at **Parul University**, Vadodara, Gujarat, India. It introduces the centre, its institutional vision and objectives, its syllabus, leadership, the **A.S.T.R.Ā** student collective, and departmental events.
 
 - **Live site (GitHub Pages):** https://dhruvsharma86.github.io/CIKS_Website/
-- **Walkthrough journey:** Gurukul Hero → Carved entrance doors → Study room (Vision, Objectives and About CIKS open on parchment) → 3D Syllabus index and chapter links → Chessboard Leadership (5 pieces: King, Queen, Bishop, Knight, Rook) → A.S.T.R.Ā student representative hall (12 display-only hanging portrait frames) → Organized Events → Garden with Resources and Contact → Footer.
+- **Walkthrough journey:** Gurukul Hero → Carved entrance doors → Study room (Vision, Objectives and About CIKS open on parchment) → 3D Syllabus index and in-book chapters → Chessboard Leadership (5 pieces: King, Queen, Bishop, Knight, Rook) → A.S.T.R.Ā student representative hall (12 display-only hanging portrait frames) → Organized Events → Garden with Resources and Contact → Footer.
 - **Accessibility & resilience:** Native scrolling (slower scenic downward glide, brisker upward return via `scrollTiming` in `src/data/animation.ts`), direct section anchors, keyboard navigation, reduced-motion static layout, WCAG 2.2 AA target, WebGL2 fallback, and client-side content protection (`src/contentProtection.ts`, `src/content-protection.css`).
 
 > **Review vs. production builds:** Default `npm run build` excludes AI-assisted review artwork behind the `reviewArt` gate in `src/main.tsx` and `src/data/assets.ts`. Per owner direction (PR #30), `.github/workflows/pages.yml` currently runs `npm run build:review`, keeping the `AI-assisted artwork awaiting approval` notice visible in the footer.
@@ -50,7 +50,7 @@ CIKS_Website/
 │   ├── data/                     # Editable text, profiles, syllabus/, animation timings and resources.json
 │   ├── library/                  # Isolated Three.js scene, hinged book, paper texture and walnut desk
 │   ├── materials/                # Stone/wood/plaster textures and source masters
-│   ├── sections/                 # Hero, Leadership, Page, Chapter, Closing, Albums, Resources
+│   ├── sections/                 # Hero, Leadership, Page, Closing, Albums, Resources
 │   ├── camera.ts                 # ScrollTrigger route, parchment scroll tween & anchor glide
 │   ├── route.ts                  # Chess camera cues, curtain transitions & section anchors
 │   ├── portraits.ts              # Horizontal portrait gallery dragging, momentum & pendulum swing
@@ -181,6 +181,8 @@ Both types require `title`, `category` and exactly one destination, either `file
 
 ### 1. Adding an organized event or updating photos
 
+Select the palace entrance to slide the album strip into view. Swipe horizontally, use the trackpad or select the arrows. Back to entrance returns to the palace. Vertical scrolling continues to Resources and Contact. Only opening an individual album locks the page. Back, Escape or an outside click dismisses its photographs.
+
 Albums are discovered automatically at build time by `eventAlbums.ts` — no React or list changes are needed.
 
 - **Confirmed date:** create `events/YYYY/MM/event-name/` (two-digit month, lowercase hyphenated slug), e.g. `events/2026/12/annual-symposium/`.
@@ -232,7 +234,7 @@ The five sample chapters are temporary. Replace them with approved material befo
 
 - [src/data/syllabus/index.json](src/data/syllabus/index.json) controls the title and order of each chapter. Move a whole object to reorder it. Use a unique, stable lowercase ID with letters, numbers and hyphens. Renaming a title preserves existing links when the ID stays the same. The book splits the list across both pages, with additional entries accessible by scrolling each list. Chapter numbers and Previous/Next follow the array order.
 - [src/data/syllabus/chapters/](src/data/syllabus/chapters/) holds one file named `<id>.json` per chapter. Edit `paragraphs` there. Each string becomes one paragraph. The optional lists below can be omitted. To remove a chapter, remove its index entry and its JSON file. Check for shared files before removing attachments.
-- Use `?chapter=sample-1` after the site’s trailing slash, e.g. `/CIKS_Website/?chapter=sample-1`. The browser requests the same static entry on refresh. The chapter template loads the selected JSON on demand. Back to Index opens `./#syllabus` at the open book or the in-flow index with reduced motion, a short screen or unavailable WebGL. Native links preserve browser history.
+- Open Syllabus and select a chapter to turn the sheet within the book. Previous Chapter, Next Chapter and Back to Index keep the current URL and scroll position. Scroll the text inside a page when necessary. Continue scrolling the site to close the cover and enter Leadership. Reduced motion and unsupported WebGL use the same buttons in a static reader.
 
 **Example procedure for a sixth sample chapter**
 
@@ -260,7 +262,9 @@ The five sample chapters are temporary. Replace them with approved material befo
 { "filename": "syllabus/sample-6.pdf", "title": "Sample Chapter 6 notes", "category": "Syllabus", "approved": true }
 ```
 
-5. Run `npm run build`, then `npm run preview`. Check the sixth entry, refresh `?chapter=sample-6`, open every attachment, follow Previous and return to the index. The sixth chapter has no Next link until another follows it. Rebuild and redeploy for all text, order and attachment updates. No camera, component, style or route edits are needed.
+5. Run `npm run build`, then `npm run preview`. Check the sixth entry, turn to the sixth chapter, open every attachment, follow Previous and return to the index. The sixth chapter has a disabled Next button until another follows it. Rebuild and redeploy for all text, order and attachment updates. No camera, component, style or route edits are needed.
+
+On Safari the sticky stage follows the dynamic viewport while the scroll distance uses the small viewport. Safe-area insets protect the header and floating guide. The glass header uses native blur and saturation with an opaque fallback on low-power devices, reduced transparency or missing filter support.
 
 The [architecture notes](docs/ARCHITECTURE.md#responsive-navigation-and-reading) describe the glass header and its opaque fallback.
 
