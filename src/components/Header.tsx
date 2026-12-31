@@ -26,9 +26,7 @@ export function Header() {
     function measure() {
       const passage = document.querySelector<HTMLElement>(".passage.guided");
       const h = bar.offsetHeight;
-      const start = passage
-        ? passage.getBoundingClientRect().top + scrollY - h
-        : 0;
+      const start = passage ? passage.getBoundingClientRect().top + scrollY : 0;
       const unit = passage
         ? (passage.offsetHeight -
             passage.querySelector<HTMLElement>(".facade")!.offsetHeight) /
@@ -92,7 +90,7 @@ export function Header() {
   return (
     <>
       <header
-        className="glass"
+        className={`glass${["vision", "syllabus", "leadership", "astra"].includes(active) ? " on-dark" : ""}`}
         ref={header}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);

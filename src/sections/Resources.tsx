@@ -4,23 +4,15 @@ import documents from "virtual:ciks-documents";
 import chest from "../art/manuscript-chest-960.webp";
 import small from "../art/manuscript-chest-480.webp";
 import "./resources.css";
-import { useDeck, useCompact } from "../components/Deck";
-import { useResourceStack } from "./useResourceStack";
+import { useDeck } from "../components/Deck";
 
 export function Resources() {
   const [open, setOpen] = useState(false);
-  const [keyboard, setKeyboard] = useState(false);
-  const mobile = useCompact();
-  const deck = useDeck(documents.length, mobile, "resource");
-  const track = useResourceStack(
-    open && !keyboard && !mobile,
-    documents.length,
-  );
+  const deck = useDeck(documents.length, true, "resource");
   return (
     <div
       id="resources"
-      ref={track}
-      className="wrap resource-track"
+      className="wrap"
       role="region"
       aria-labelledby="resources-title"
     >
@@ -32,12 +24,7 @@ export function Resources() {
             type="button"
             aria-expanded={open}
             aria-controls="documents"
-            onClick={(e) => {
-              if (!open) setKeyboard(e.detail === 0);
-              if (open && track.current!.getBoundingClientRect().top < 0)
-                track.current!.scrollIntoView({ behavior: "instant" });
-              setOpen(!open);
-            }}
+            onClick={() => setOpen(!open)}
           >
             {open ? (
               "Close chest"

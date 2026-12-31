@@ -3,25 +3,12 @@
   :root {
     --bar: calc(66px + env(safe-area-inset-top, 0px));
   }
-  header.glass,
-  header.glass nav.open {
-    --glass-ivory: 255 253 247;
-    --glass-alpha: 0.73;
-    --glass-blur: 12px;
-  }
-  header.glass nav.open {
-    --glass-alpha: 0.94;
-  }
   header .brand {
     gap: 0;
   }
   header .brand span {
     margin-left: 11px;
     padding-left: 11px;
-  }
-  header .brand img {
-    background: none;
-    border-radius: 0;
   }
   header button,
   .actions a {
@@ -144,76 +131,55 @@
   #events .album-stack li:only-child {
     transform: none;
   }
-  #documents > div {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: stretch;
-  }
-  #documents > div:has(a + a) {
-    padding: 19px 5px 3px;
-  }
-  #documents a.glass {
-    grid-area: 1/1;
-    margin: 0;
-    min-width: 0;
-    min-height: 142px;
-    padding: 19px 12px;
-    gap: 6px;
-    font-size: 16px;
-  }
-  #documents a.glass small {
-    font-size: 13px;
-  }
-  #documents > div,
   .album-stack {
     touch-action: pan-y pinch-zoom;
   }
-  .deck-nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    color: #482916;
-    margin-top: 8px;
-  }
-  #events .deck-nav output {
-    color: white;
-    text-shadow: 0 1px 3px #281305;
-  }
-  .deck-nav button {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 22px;
-  }
+}
+.deck-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #482916;
+  margin-top: 8px;
+}
+#events .deck-nav output {
+  color: white;
+  text-shadow: 0 1px 3px #281305;
+}
+.deck-nav button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 22px;
+}
+#events .album-stack li[data-rank],
+#documents a.glass[data-rank] {
+  transform: translateY(calc(var(--rank) * -7px))
+    scale(calc(1 - var(--rank) * 0.045));
+  transform-origin: top center;
+}
+[data-rank="3"] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
   #events .album-stack li[data-rank],
   #documents a.glass[data-rank] {
-    transform: translateY(calc(var(--rank) * -7px))
-      scale(calc(1 - var(--rank) * 0.045));
-    transform-origin: top center;
+    transition:
+      transform 0.32s ease,
+      opacity 0.32s,
+      z-index 0.32s;
   }
-  [data-rank="3"] {
-    opacity: 0;
+  [data-rank="0"] {
+    animation: take-place 0.34s ease-out;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    #events .album-stack li[data-rank],
-    #documents a.glass[data-rank] {
-      transition:
-        transform 0.32s ease,
-        opacity 0.32s,
-        z-index 0.32s;
+  @keyframes take-place {
+    from {
+      translate: 8% -8px;
     }
-    [data-rank="0"] {
-      animation: take-place 0.34s ease-out;
-    }
-    @keyframes take-place {
-      from {
-        translate: 8% -8px;
-      }
-      to {
-        translate: 0 0;
-      }
+    to {
+      translate: 0 0;
     }
   }
 }

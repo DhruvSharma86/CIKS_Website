@@ -587,6 +587,7 @@ article:before {
   width: clamp(118px, 33vw, 164px);
 }
 .brand span img {
+  border-radius: 50%;
   width: clamp(34px, 9vw, 42px);
 }
 @media (max-width: 480px) {
@@ -680,6 +681,6 @@ body:has(dialog[open]) .scroll-guide {
 }
 @supports not (height: 100dvh) {
   .passage {
-    --stage: calc(100vh - var(--bar));
+    --stage: 100vh;
   }
 }

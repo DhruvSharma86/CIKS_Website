@@ -119,7 +119,7 @@ For routine updates, edit the source files below. Leave `dist/` and the website 
 
 ### Managing the Resources chest
 
-Choose **Resources** in the navigation to reach the chest beside Contact, or above it on phones. The lid and front panel open in place. Visitors can scroll through the list, use Contact and select **Close chest** when finished.
+Choose **Resources** in the navigation to reach the chest beside Contact, or above it on phones. The lid and front panel open in place. Visitors can swipe horizontally or use the Previous and Next buttons, use Contact and select **Close chest** when finished.
 
 The chest contains five numbered demonstrations. **Sample Resource — Demo Link** opens the university website. The four other examples open https://example.com/. No brochure or proposal is published. To replace the demo with your first PDF, follow the steps below and replace the demo object in [`src/data/resources.json`](src/data/resources.json).
 
@@ -167,7 +167,7 @@ Add one object to the same list. Use `external` for a full HTTPS address. The li
 
 Both types require `title`, `category` and exactly one destination, either `filename` or `external`. Only entries with `"approved": true` appear. You may add `description` and `published` (a date in `YYYY-MM-DD` format). The website supplies the file type, icon and action automatically.
 
-Use a unique stable string `id` for each entry. If omitted, the filename or HTTPS URL serves as its ID. Add optional `size` as display text such as `"1.2 MB"` after checking the file. Reorder whole objects in `src/data/resources.json` to change display order. One item appears alone. On desktop with two or more items, `src/sections/useResourceStack.ts` anchors the panel and adds one scroll step per extra item. Scrolling up restores earlier cards. Keyboard opening, reduced motion and short viewports use a simple list. Zero items show an empty message. To replace all demos, remove the five objects whose category is `Demo` and add only the cleared entries described above.
+Use a unique stable string `id` for each entry. If omitted, the filename or HTTPS URL serves as its ID. Add optional `size` as display text such as `"1.2 MB"` after checking the file. Reorder whole objects in `src/data/resources.json` to change display order. One item appears alone. Two or more items form a circular deck on all screens. Adding cards leaves the open chest dimensions and page scroll distance unchanged. Zero items show an empty message. To replace all demos, remove the five objects whose category is `Demo` and add only the cleared entries described above.
 
 ### Replacing or removing a resource
 
