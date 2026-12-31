@@ -4,7 +4,20 @@
  * (wooden doors, stone, books/paper, chess pieces, curtains, carpets, chest, logos).
  */
 :root {
-  /* Light warm ivory optical glass */
+  /* True translucent optical header glass (live immediately at scrollY = 0) */
+  --header-glass-tint: rgb(255 250 238 / 0.22);
+  --header-glass-tint-raised: rgb(255 250 238 / 0.34);
+  --header-glass-blur: 16px;
+  --header-glass-sat: 155%;
+  --header-glass-edge: rgb(255 252 242 / 0.58);
+  --header-glass-highlight: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.42) 0%,
+    rgb(255 248 228 / 0.1) 52%,
+    rgb(236 200 132 / 0.14) 100%
+  );
+
+  /* Light warm ivory optical glass (panels, controls, floating buttons) */
   --glass-tint: rgb(255 251 240 / 0.56);
   --glass-tint-strong: rgb(255 249 235 / 0.74);
   --glass-tint-solid: #fffaf0;
@@ -110,10 +123,30 @@
   transform: translateY(1px) scale(0.98);
 }
 
-/* Enable real backdrop-filter on capable browsers when full quality is active */
+/* Header & mobile menu ALWAYS use genuine liquid glass wherever backdrop-filter
+ * is supported, regardless of data-quality="light", so artwork visibly shines
+ * through from the very top of the page. */
 @supports (
   (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
 ) {
+  header {
+    background: var(--header-glass-highlight), var(--header-glass-tint);
+    -webkit-backdrop-filter: blur(var(--header-glass-blur))
+      saturate(var(--header-glass-sat));
+    backdrop-filter: blur(var(--header-glass-blur))
+      saturate(var(--header-glass-sat));
+  }
+  header.raised {
+    background: var(--header-glass-highlight), var(--header-glass-tint-raised);
+  }
+  nav.open {
+    background: var(--glass-highlight), rgb(255 250 238 / 0.78);
+    -webkit-backdrop-filter: blur(var(--header-glass-blur))
+      saturate(var(--header-glass-sat));
+    backdrop-filter: blur(var(--header-glass-blur))
+      saturate(var(--header-glass-sat));
+  }
+
   :root[data-quality="full"]
     :is(
       .glass-surface,
@@ -121,15 +154,14 @@
       .glass-pill,
       .glass-card,
       .glass-control,
-      header,
-      nav.open,
       .scroll-guide,
       #garden.contact-room > .wrap,
       .event-controls,
       .album-toolbar,
       .album-pages,
       .chest-trigger,
-      #documents a
+      .doc-controls,
+      .doc-card
     ) {
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
     backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
@@ -142,22 +174,19 @@
   }
 }
 
-/* Subtle glass shimmer sweep on interactive glass hover */
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  :is(.glass-control, .scroll-guide, .chest-trigger, .event-controls button) {
-    position: relative;
-    overflow: hidden;
-  }
-}
-
-/* Graceful degradation: reduced transparency, light quality, or unsupported browsers */
+/* Graceful degradation: reduced transparency or unsupported browsers */
 @media (prefers-reduced-transparency: reduce) {
   :root {
+    --header-glass-tint: var(--glass-tint-solid);
+    --header-glass-tint-raised: var(--glass-tint-solid);
     --glass-tint: var(--glass-tint-solid);
     --glass-tint-strong: var(--glass-tint-solid);
     --glass-card-tint: var(--glass-card-solid);
     --glass-dark-tint: var(--glass-dark-solid);
   }
+  header,
+  header.raised,
+  nav.open,
   :root[data-quality]
     :is(
       .glass-surface,
@@ -166,15 +195,14 @@
       .glass-card,
       .glass-dark,
       .glass-control,
-      header,
-      nav.open,
       .scroll-guide,
       #garden.contact-room > .wrap,
       .event-controls,
       .album-toolbar,
       .album-pages,
       .chest-trigger,
-      #documents a,
+      .doc-controls,
+      .doc-card,
       .chess-profile,
       .member-controls
     ) {
@@ -198,15 +226,14 @@
     .glass-card,
     .glass-dark,
     .glass-control,
-    header,
-    nav.open,
     .scroll-guide,
     #garden.contact-room > .wrap,
     .event-controls,
     .album-toolbar,
     .album-pages,
     .chest-trigger,
-    #documents a,
+    .doc-controls,
+    .doc-card,
     .chess-profile,
     .member-controls
   ) {
@@ -218,6 +245,8 @@
   (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
 ) {
   :root {
+    --header-glass-tint: var(--glass-tint-solid);
+    --header-glass-tint-raised: var(--glass-tint-solid);
     --glass-tint: var(--glass-tint-solid);
     --glass-tint-strong: var(--glass-tint-solid);
     --glass-card-tint: var(--glass-card-solid);

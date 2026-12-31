@@ -1,6 +1,6 @@
-/* Resources panel & inline carved-wood manuscript chest with progressive stacking.
- * Chest height is deepened (~40% taller interior) to accommodate layered cards cleanly.
- * Liquid glass applies ONLY to the outer panel, trigger pill, and resource cards —
+/* Fixed-size inline carved-wood manuscript chest with a circular physical card stack.
+ * Adding more resources NEVER stretches the chest vertically.
+ * Liquid glass applies to the outer panel, trigger pill, controls, and cards —
  * never to the carved wooden chest itself.
  */
 #garden #resources {
@@ -8,13 +8,6 @@
 }
 #garden #resources h2 {
   margin: 0 0 18px;
-}
-@media (min-width: 741px) {
-  #garden:has(#documents:not([inert]) .doc-slot + .doc-slot) #contact {
-    position: sticky;
-    align-self: flex-start;
-    top: calc(var(--bar) + 16px);
-  }
 }
 #resources {
   text-align: center;
@@ -34,7 +27,7 @@
   justify-content: center;
   gap: 7px;
   font-weight: 600;
-  margin-top: 14px;
+  margin-top: 10px;
   min-height: 44px;
   padding: 0 20px;
   color: #6c2d06;
@@ -69,15 +62,54 @@
   transition: transform 0.26s ease;
 }
 
-/* Deepened inline carved wooden chest (40% deeper interior than original 42.6cqw) */
+/* Circular stack controls pill (rendered right under the open chest) */
+.doc-controls {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 3px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-edge-gold-strong);
+  background: var(--glass-highlight), var(--glass-tint-strong);
+  box-shadow: var(--glass-shadow);
+}
+.doc-controls button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  color: #6b2d0a;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    transform 0.16s ease;
+}
+.doc-controls button:is(:hover, :focus-visible) {
+  background: rgb(255 244 212 / 0.72);
+}
+.doc-controls button:active {
+  transform: scale(0.92);
+}
+.doc-controls output {
+  min-width: 64px;
+  text-align: center;
+  font: 700 13px/1 var(--font-sans);
+  letter-spacing: 0.08em;
+  color: #5c2a0c;
+}
+
+/* Fixed carved-wood chest matching the natural 960x409 illustration ratio */
 .coffer {
   position: relative;
   perspective: 260cqw;
-  min-height: 59.5cqw;
+  height: 42.6cqw;
+  min-height: 228px;
   margin: 0;
   pointer-events: none;
 }
-/* Recessed interior wooden chamber with warm dark shadows and brass-toned lip */
 .coffer:before {
   content: "";
   position: absolute;
@@ -91,12 +123,11 @@
       rgb(24 9 2 / 0.92) 100%
     ),
     var(--chest-grain, #673511) center/cover;
-  border: 1.8cqw ridge #85441c;
+  border: 1.6cqw ridge #85441c;
   box-shadow:
     inset 0 0 0 2px rgb(198 148 76 / 0.45),
-    inset 0 3cqw 5cqw rgb(14 5 1 / 0.85),
-    inset 0 -2cqw 4cqw rgb(14 5 1 / 0.72),
-    0 3.2cqw 4cqw -2cqw #3a1408b0;
+    inset 0 2.5cqw 4cqw rgb(14 5 1 / 0.85),
+    0 3cqw 3.2cqw -2cqw #3a1408b0;
 }
 .coffer :is(.lid, .front, .base) {
   position: absolute;
@@ -108,10 +139,10 @@
   width: 100%;
   height: auto;
 }
-/* Keep lid and base hinges aligned cleanly with the deepened chamber */
+/* Lid seam and foot hinges align with the 960x409 illustration */
 .coffer .lid {
   top: 0;
-  height: 17.6cqw;
+  height: 29.6%;
   transform-origin: 50% 0;
 }
 .coffer .lid img {
@@ -121,8 +152,8 @@
   object-position: center top;
 }
 .coffer .front {
-  bottom: 6.4cqw;
-  height: 36cqw;
+  bottom: 10.7%;
+  height: 60.2%;
   transform-origin: 50% 100%;
 }
 .coffer .front img {
@@ -133,7 +164,7 @@
 }
 .coffer .base {
   bottom: 0;
-  height: 6.5cqw;
+  height: 10.9%;
 }
 .coffer .base img {
   bottom: 0;
@@ -148,14 +179,19 @@
   background:
     linear-gradient(#47200b38, #1f0b04b0),
     var(--chest-grain, #673511) center/cover;
-  border: 1.2cqw ridge #985920;
+  border: 1.1cqw ridge #985920;
   box-shadow:
     inset 0 0 0 2px #c89348,
-    inset 0 0 3.5cqw #270b04;
+    inset 0 0 3cqw #270b04;
   opacity: 0;
 }
 .repository[data-open="true"] .coffer {
-  margin: 12cqw 0 12cqw;
+  margin: 10cqw 0 10cqw;
+}
+@media (max-width: 740px) {
+  .repository[data-open="true"] .coffer {
+    margin: 22cqw 0 25cqw;
+  }
 }
 .repository[data-open="true"] .lid {
   transform: rotateX(132deg);
@@ -167,61 +203,67 @@
   opacity: 1;
 }
 
-/* Inline document stack inside the open chest */
+/* Fixed-size physical document stack inside the open chest */
 #documents {
+  position: absolute;
+  inset: 0;
   display: grid;
-  grid-template-rows: 0fr;
-  position: relative;
-  padding: 5cqw 4.5cqw 6.5cqw;
+  place-items: center;
+  padding: 10% 6% 6%;
   visibility: hidden;
   opacity: 0;
-}
-.doc-stack {
-  min-height: 0;
-  overflow: clip;
-  color: #42200b;
+  touch-action: pan-y;
 }
 .repository[data-open="true"] #documents {
-  grid-template-rows: 1fr;
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
 }
-/* Use overflow: visible when open so position: sticky works in Safari/Chrome/Firefox */
-.repository[data-open="true"] .doc-stack {
-  overflow: visible;
+.doc-deck {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 158px;
+  perspective: 900px;
 }
 .doc-slot {
-  position: relative;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  transform-origin: center center;
+  transform: translate3d(0, var(--stack-y, 0px), 0)
+    scale(var(--stack-scale, 1)) rotate(var(--stack-rot, 0deg));
+  opacity: var(--stack-opacity, 1);
+  pointer-events: none;
 }
-.doc-slot + .doc-slot {
-  margin-top: 16px;
+.doc-slot.is-front {
+  pointer-events: auto;
 }
 .doc-card {
   display: flex;
+  width: 100%;
+  height: 100%;
   justify-content: space-between;
   align-items: center;
-  padding: clamp(16px, 4.2cqw, 26px);
-  min-height: clamp(132px, 34cqw, 196px);
-  gap: 14px;
+  padding: clamp(12px, 3.4cqw, 22px);
+  gap: clamp(8px, 2.4cqw, 14px);
   text-align: left;
   overflow-wrap: anywhere;
-  font-size: clamp(15px, 4.2cqw, 20px);
-  line-height: 1.32;
+  font-size: clamp(14px, 3.6cqw, 18px);
+  line-height: 1.28;
   position: relative;
-  transform-origin: center top;
   color: #3c1c08;
-  /* Solid warm ivory base beneath glass highlight prevents text bleed-through when stacked */
   background:
     var(--glass-highlight),
     linear-gradient(125deg, #fff9ea 0%, #f9ebd0 52%, #efd39e 100%);
   border: 2px solid #b3803a;
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.85),
-    inset 0 0 0 4px rgb(255 239 198 / 0.65),
-    0 12px 24px rgb(24 9 2 / 0.32),
-    0 3px 8px rgb(24 9 2 / 0.2);
+    inset 0 0 0 3px rgb(255 239 198 / 0.65),
+    0 12px 22px rgb(24 9 2 / 0.34),
+    0 2px 6px rgb(24 9 2 / 0.22);
   transition:
     border-color 0.2s ease,
     box-shadow 0.22s ease;
@@ -233,17 +275,17 @@
   top: 2px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1;
 }
 .doc-index {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: clamp(34px, 8cqw, 44px);
-  height: clamp(34px, 8cqw, 44px);
+  width: clamp(30px, 7.2cqw, 42px);
+  height: clamp(30px, 7.2cqw, 42px);
   border-radius: 999px;
-  font: 700 clamp(13px, 3.2cqw, 16px)/1 var(--font-sans);
+  font: 700 clamp(12px, 2.8cqw, 15px)/1 var(--font-sans);
   letter-spacing: 0.04em;
   color: #6b2d0a;
   background: linear-gradient(135deg, #fff6df, #e9c98d);
@@ -256,80 +298,69 @@
 }
 .doc-body strong {
   display: block;
-  font: 700 clamp(16px, 4.4cqw, 21px)/1.2 var(--font-serif);
+  font: 700 clamp(15px, 4cqw, 20px)/1.18 var(--font-serif);
   color: #3a1a07;
 }
 .doc-desc {
   display: block;
-  margin-top: 5px;
-  font-size: clamp(13px, 3.1cqw, 15px);
-  line-height: 1.42;
+  margin-top: 4px;
+  font-size: clamp(11.5px, 2.6cqw, 14px);
+  line-height: 1.32;
   color: #5b3319;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .doc-body small {
   display: block;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: clamp(10px, 2.1cqw, 11.5px);
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #7c3f12;
-  margin: 8px 0 0;
+  margin: 6px 0 0;
 }
 .doc-icon {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: clamp(30px, 7cqw, 36px);
+  height: clamp(30px, 7cqw, 36px);
   border-radius: 999px;
   color: #6d2e0b;
-  background: rgb(255 247 224 / 0.72);
+  background: rgb(255 247 224 / 0.78);
   border: 1px solid rgb(179 128 58 / 0.45);
 }
-.doc-card:is(:hover, :focus-visible) {
+.doc-slot.is-front .doc-card:is(:hover, :focus-visible) {
   border-color: #d6a247;
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.92),
-    inset 0 0 0 4px rgb(255 242 206 / 0.8),
-    0 16px 32px rgb(22 8 2 / 0.4),
+    inset 0 1px 0 rgb(255 255 255 / 0.94),
+    inset 0 0 0 3px rgb(255 242 206 / 0.85),
+    0 16px 30px rgb(22 8 2 / 0.42),
     0 4px 10px rgb(22 8 2 / 0.24);
   outline-offset: -4px;
 }
-.doc-slot:focus-within {
-  z-index: 20 !important;
-}
 .doc-empty {
   background: #ffedbe;
-  padding: 14px;
+  padding: 14px 18px;
   border-radius: 10px;
+  color: #42200b;
 }
 
-/* Progressive sticky vertical card stacking (Parul University Campus Life pattern).
- * Automatically adapts to 0, 1 (no extra scroll), 5, 10+ resources.
- */
-@media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
-  #documents:not([inert]) .doc-slot:not(:only-child) {
-    position: sticky;
-    top: calc(var(--bar) + 18px + var(--layer) * 18px);
-  }
-  #documents:not([inert]) .doc-slot:not(:only-child) .doc-card {
-    min-height: clamp(188px, 30svh, 272px);
-    padding-block: clamp(22px, 3.2svh, 32px);
-  }
-  #documents:not([inert]) .doc-slot:not(:only-child):not(.is-last) {
-    margin-bottom: clamp(44px, 9svh, 88px);
-  }
-  #documents:not([inert]) .doc-slot.is-last {
-    margin-bottom: 0;
-  }
-  #documents:not([inert]) .doc-stack:has(.doc-slot + .doc-slot)::after {
-    content: "";
-    display: block;
-    height: clamp(56px, 10svh, 110px);
-  }
-}
-
+/* Front-to-back & back-to-front physical card cycling arcs */
 @media (prefers-reduced-motion: no-preference) {
+  .doc-slot {
+    transition:
+      transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 380ms ease;
+  }
+  .doc-slot.is-cycling-next {
+    animation: card-to-back 540ms cubic-bezier(0.32, 0.08, 0.24, 1);
+  }
+  .doc-slot.is-cycling-prev {
+    animation: card-to-front 540ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
   .coffer {
     transition: margin 0.48s cubic-bezier(0.28, 0.08, 0.2, 1);
   }
@@ -350,15 +381,53 @@
   }
   #documents {
     transition:
-      grid-template-rows 0.46s ease,
-      opacity 0.18s,
-      visibility 0.18s;
+      opacity 0.2s ease,
+      visibility 0.2s ease;
   }
   .repository[data-open="true"] #documents {
     transition:
-      grid-template-rows 0.46s ease,
-      opacity 0.22s 0.46s,
-      visibility 0.22s 0.46s;
+      opacity 0.28s 0.44s ease,
+      visibility 0.28s 0.44s ease;
+  }
+}
+
+@keyframes card-to-back {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+    z-index: 20;
+  }
+  44% {
+    transform: translate3d(0, -68%, 36px) scale(0.97) rotate(-4deg);
+    opacity: 0.96;
+    z-index: 20;
+  }
+  52% {
+    z-index: 1;
+  }
+  100% {
+    transform: translate3d(0, var(--stack-y, -34px), 0)
+      scale(var(--stack-scale, 0.83)) rotate(var(--stack-rot, 0.7deg));
+    opacity: var(--stack-opacity, 0.56);
+    z-index: 1;
+  }
+}
+
+@keyframes card-to-front {
+  0% {
+    transform: translate3d(0, -34px, 0) scale(0.84) rotate(1.5deg);
+    opacity: 0.6;
+    z-index: 1;
+  }
+  46% {
+    transform: translate3d(0, -66%, 32px) scale(0.97) rotate(3deg);
+    opacity: 0.96;
+    z-index: 20;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+    z-index: 20;
   }
 }
 

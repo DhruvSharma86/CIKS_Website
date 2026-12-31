@@ -119,9 +119,11 @@ For routine updates, edit the source files below. Leave `dist/` and the website 
 
 ### Managing the Resources chest
 
-Choose **Resources** in the navigation to reach the chest beside Contact, or above it on phones. The deepened carved-wood chest opens inline (no modal overlay or scroll lock), and visitors can scroll through progressively stacked resource cards while keeping Contact accessible, then select **Close chest** when finished.
+Choose **Resources** in the navigation to reach the chest beside Contact, or above it on phones. The carved-wood chest keeps a **fixed, realistic size** regardless of how many resources you add — it opens inline (no modal overlay or scroll lock) and stays open until you select **Close chest**.
 
-The chest currently contains **five clearly labeled demonstration entries (`01`–`05`)** using `https://paruluniversity.ac.in/` and `https://example.com/`. No official brochure or proposal PDF is published yet. To replace these demos with approved PDFs or official links, edit [`src/data/resources.json`](src/data/resources.json) using the steps below. The stacking animation automatically adapts to `0`, `1` (no extra scroll distance), `5`, `10+`, or any number of entries without modifying component code.
+Inside the open chest, documents are arranged as a **physical circular card stack** (`01 / 05`). Use the **Previous / Next** arrow buttons, **up/down swipe** on touch devices, or **arrow keys** when focused inside the deck to cycle front-to-back (`01 → 02 → 03 → 04 → 05 → 01`) and back again. Clicking the active front card opens or downloads that resource directly. Normal webpage scrolling stays completely unblocked.
+
+The chest currently contains **five clearly labeled demonstration entries (`01`–`05`)** using `https://paruluniversity.ac.in/` and `https://example.com/`. No official brochure or proposal PDF is published yet. Replace them in [`src/data/resources.json`](src/data/resources.json) using the steps below. The circular stack automatically handles `0`, `1` (no controls/counter), `5`, or any number of entries with zero animation code changes.
 
 ### Adding a downloadable PDF
 
@@ -338,26 +340,26 @@ Adjust global styling and motion parameters from the centralized files below wit
 
 | Setting | File | Key / Token |
 | --- | --- | --- |
-| Liquid glass transparency (light UI) | `src/glass.css` | `--glass-tint`, `--glass-tint-strong`, `--glass-card-tint` |
-| Liquid glass transparency (dark UI) | `src/glass.css` | `--glass-dark-tint`, `--glass-dark-solid` |
-| Backdrop blur & saturation | `src/glass.css` | `--glass-blur`, `--glass-blur-soft`, `--glass-sat` |
-| Glass borders & highlights | `src/glass.css` | `--glass-edge`, `--glass-edge-gold`, `--glass-edge-gold-strong`, `--glass-highlight` |
-| Glass dimensional shadows | `src/glass.css` | `--glass-shadow`, `--glass-shadow-raised`, `--glass-shadow-dark` |
+| Header liquid glass transparency & tint | `src/glass.css` | `--header-glass-tint`, `--header-glass-tint-raised` |
+| Header backdrop blur, saturation & reflection | `src/glass.css` | `--header-glass-blur`, `--header-glass-sat`, `--header-glass-edge`, `--header-glass-highlight` |
+| Panel / card liquid glass transparency (light UI) | `src/glass.css` | `--glass-tint`, `--glass-tint-strong`, `--glass-card-tint` |
+| Panel / pill liquid glass transparency (dark UI) | `src/glass.css` | `--glass-dark-tint`, `--glass-dark-solid` |
+| General backdrop blur, saturation & shadows | `src/glass.css` | `--glass-blur`, `--glass-blur-soft`, `--glass-sat`, `--glass-shadow*` |
 | About-to-Vision & route scroll distance | `src/data/animation.ts` | `library.travel`, `library.mobileTravel`, `doors`, `enter`, `wall`, `about`, `vision` |
 | Directional scroll speed (down slower / up brisk) | `src/data/animation.ts` | `scrollTiming.downScrub`, `upScrub`, `downBase`/`Divisor`/`Max`, `upBase`/`Divisor`/`Max` |
 | Events carpet roll duration & easing | `src/sections/closing.css` | `.carpet { --turn; --shift; }` |
-| Resource chest height & interior depth | `src/sections/resources.css` | `.coffer { min-height: 59.5cqw; }`, `.coffer .lid`, `.coffer .front`, `.coffer .base` |
-| Resource card sticky offset & spacing | `src/sections/resources.css` | `#documents:not([inert]) .doc-slot:not(:only-child)` (`top`, `margin-bottom`) |
-| Resource card stacking scale & dim depth | `src/sections/Resources.tsx` | `STACK_SCALE_STEP`, `STACK_MIN_SCALE`, `STACK_DIM_STEP`, `STACK_MIN_BRIGHTNESS` |
+| Fixed resource chest dimensions | `src/sections/resources.css` | `.coffer { height: 42.6cqw; min-height: 228px; }` |
+| Circular card stack spacing, tilt & swipe | `src/sections/Resources.tsx` | `STACK_Y_STEP`, `STACK_SCALE_STEP`, `STACK_ROTATIONS`, `SWIPE_THRESHOLD` |
+| Circular card arc animation duration | `src/sections/resources.css` | `.doc-slot`, `@keyframes card-to-back`, `@keyframes card-to-front` |
 
 > **Physical materials excluded from glass:** Wooden doors, stone architecture, books/paper pages, chess pieces, curtains, woven carpets, the carved wooden chest, background artwork, and official logos intentionally keep their opaque/physical appearance.
 
 ```css
-/* Example: slightly frostier liquid glass in src/glass.css */
+/* Example: adjust header liquid glass transparency and blur in src/glass.css */
 :root {
-  --glass-tint: rgb(255 251 240 / 0.64);
-  --glass-blur: 22px;
-  --glass-sat: 175%;
+  --header-glass-tint: rgb(255 250 238 / 0.22);
+  --header-glass-blur: 16px;
+  --header-glass-sat: 155%;
 }
 ```
 
