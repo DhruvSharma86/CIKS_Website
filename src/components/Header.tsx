@@ -92,6 +92,7 @@ export function Header() {
   return (
     <>
       <header
+        className="glass"
         ref={header}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
@@ -137,7 +138,11 @@ export function Header() {
           >
             {open ? <X /> : <Menu />}
           </button>
-          <nav id="navigation" aria-label="Main" className={open ? "open" : ""}>
+          <nav
+            id="navigation"
+            aria-label="Main"
+            className={open ? "open glass" : ""}
+          >
             {Object.entries(nav).map(([id, label]) => (
               <a
                 key={id}
@@ -154,7 +159,7 @@ export function Header() {
       </header>
       {destination && (
         <a
-          className={`scroll-guide${destination === "top" ? " to-top" : ""}`}
+          className={`glass scroll-guide${destination === "top" ? " to-top" : ""}`}
           href={"#" + destination}
           aria-label={
             destination === "top"

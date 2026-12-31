@@ -331,7 +331,9 @@ html:has(dialog[open]) {
 }
 
 .event-stage {
-  --rug: 54%;
+  --rug: min(54%, max(49%, 330px));
+  --unroll: 940ms;
+  --lead: 440ms;
   position: relative;
   max-width: 1480px;
   margin: auto;
@@ -363,7 +365,7 @@ html:has(dialog[open]) {
   height: calc(100% - 32px);
   pointer-events: none;
   --pile: url("./weave.svg");
-  --turn: 940ms cubic-bezier(0.35, 0.04, 0.22, 1);
+  --turn: var(--unroll) cubic-bezier(0.28, 0.08, 0.26, 1);
 }
 .carpet-weave {
   position: absolute;
@@ -460,29 +462,97 @@ html:has(dialog[open]) {
 @media (prefers-reduced-motion: no-preference) {
   .event-entries {
     transition:
-      transform 480ms ease 940ms,
-      left 480ms ease 940ms,
-      width 480ms ease 940ms;
+      transform 480ms ease calc(var(--unroll) + 160ms),
+      left 480ms ease calc(var(--unroll) + 160ms),
+      width 480ms ease calc(var(--unroll) + 160ms);
   }
   #events[data-open="true"] .event-entries {
     transition-delay: 0s;
   }
+  .event-rail {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 8px;
+    transition:
+      opacity 150ms,
+      visibility 150ms,
+      translate 150ms;
+  }
+  #events[data-open="true"] .event-rail {
+    opacity: 1;
+    translate: 0;
+    visibility: visible;
+    transition-delay: calc(var(--lead) + var(--unroll));
+    transition-duration: 240ms;
+  }
   .carpet-weave {
-    transition: clip-path var(--turn);
+    transition: clip-path var(--turn) 160ms;
   }
-  .carpet-edge {
-    transition: transform var(--turn);
-  }
+
   .carpet-edge i {
     transition:
-      background-position var(--turn),
-      transform var(--turn),
-      scale 100ms ease 840ms;
+      background-position var(--turn) 160ms,
+      transform var(--turn) 160ms,
+      scale 100ms ease calc(var(--unroll) + 60ms);
   }
   #events[data-open="true"] :is(.carpet-weave, .carpet-edge) {
-    transition-delay: 440ms;
+    transition-delay: var(--lead);
   }
   #events[data-open="true"] .carpet-edge i {
-    transition-delay: 440ms, 440ms, 400ms;
+    transition-delay: var(--lead), var(--lead), var(--lead);
+  }
+}
+
+.carpet-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 44px;
+  background: linear-gradient(90deg, transparent, #ffdd9529 25%, #3e200cb3);
+  border-radius: 0 50% 50% 0;
+}
+.carpet-edge {
+  visibility: hidden;
+}
+#events[data-open="true"] .carpet-edge {
+  visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .carpet-edge {
+    transition:
+      transform var(--turn) 160ms,
+      visibility 0s calc(var(--unroll) + 160ms);
+  }
+  .carpet-edge i::before,
+  .carpet-edge i::after {
+    background: repeating-conic-gradient(
+      #674122 0deg 11deg,
+      #e1b87d 11deg 30deg
+    );
+    transform: scaleY(0.28) rotate(0turn);
+    height: 48px;
+    top: -20px;
+    transition: transform var(--turn) 160ms;
+  }
+  .carpet-edge i::after {
+    top: auto;
+    bottom: -20px;
+  }
+
+  #events[data-open="true"] .carpet-edge i::before,
+  #events[data-open="true"] .carpet-edge i::after {
+    transform: scaleY(0.28) rotate(4turn);
+    transition-delay: var(--lead);
+  }
+  #events[data-open="true"] .carpet-edge i {
+    animation: settle 260ms calc(var(--lead) + var(--unroll));
+  }
+  @keyframes settle {
+    40% {
+      translate: -3px 1px;
+    }
+    75% {
+      translate: 1px 0;
+    }
   }
 }

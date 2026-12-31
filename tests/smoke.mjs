@@ -69,6 +69,8 @@ try {
     [320, 640],
     [360, 800],
     [390, 844],
+    [393, 852],
+    [402, 874],
     [412, 915],
     [430, 932],
     [768, 1024],
@@ -303,6 +305,16 @@ try {
   for (const piece of await pieces.all()) {
     await piece.click();
     assert.equal(await piece.getAttribute("aria-pressed"), "true");
+    assert(
+      await piece.evaluate((button) => {
+        const index = [...document.querySelectorAll(".chess-marker")].indexOf(
+          button,
+        );
+        return [...document.querySelectorAll(".piece-lights g")].every(
+          (light, i) => Number(light.style.opacity) === Number(i === index),
+        );
+      }),
+    );
     const panel = page.locator(
       "#" + (await piece.getAttribute("aria-controls")),
     );
@@ -432,7 +444,7 @@ try {
   );
   assert.equal(await strip.evaluate((el) => el.scrollLeft), lastMemberX);
   // Reverse through the opening curtain directly to the closed book.
-  await stop(4.91);
+  await stop(4.23);
   await page.waitForFunction(() => {
     const gather = Number(
       document.querySelector(".drape").style.getPropertyValue("--gather"),
@@ -447,7 +459,7 @@ try {
       intro.opacity === "1"
     );
   });
-  await stop(4.16);
+  await stop(3.48);
   await page.waitForFunction(() => {
     const gather = Number(
       document.querySelector(".drape").style.getPropertyValue("--gather"),
@@ -458,7 +470,7 @@ try {
       !document.querySelector(".reading-room").inert
     );
   });
-  for (const time of [1.73, 1.26]) {
+  for (const time of [1.05, 0.64]) {
     await stop(time);
     await page.waitForFunction(
       () => !document.querySelector(".reading-room").inert,

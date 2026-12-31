@@ -61,7 +61,7 @@ export function LibraryStage() {
                     }}
                     aria-haspopup="dialog"
                   >
-                    <span>
+                    <span className="glass glaze">
                       <b>{title}</b>
                       <em>Read statement →</em>
                     </span>

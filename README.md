@@ -121,7 +121,7 @@ For routine updates, edit the source files below. Leave `dist/` and the website 
 
 Choose **Resources** in the navigation to reach the chest beside Contact, or above it on phones. The lid and front panel open in place. Visitors can scroll through the list, use Contact and select **Close chest** when finished.
 
-The chest currently contains **Sample Resource — Demo Link**. No brochure or proposal is published. To replace the demo with your first PDF, follow the steps below and replace the demo object in [`src/data/resources.json`](src/data/resources.json).
+The chest contains five numbered demonstrations. **Sample Resource — Demo Link** opens the university website. The four other examples open https://example.com/. No brochure or proposal is published. To replace the demo with your first PDF, follow the steps below and replace the demo object in [`src/data/resources.json`](src/data/resources.json).
 
 ### Adding a downloadable PDF
 
@@ -167,7 +167,7 @@ Add one object to the same list. Use `external` for a full HTTPS address. The li
 
 Both types require `title`, `category` and exactly one destination, either `filename` or `external`. Only entries with `"approved": true` appear. You may add `description` and `published` (a date in `YYYY-MM-DD` format). The website supplies the file type, icon and action automatically.
 
-Use a unique stable string `id` for each entry. If omitted, the filename or HTTPS URL serves as its ID. Add optional `size` as display text such as `"1.2 MB"` after checking the file. Reorder whole objects in `src/data/resources.json` to change display order. One item appears alone. Multiple items stack during normal page scrolling, with a simple list for reduced motion.
+Use a unique stable string `id` for each entry. If omitted, the filename or HTTPS URL serves as its ID. Add optional `size` as display text such as `"1.2 MB"` after checking the file. Reorder whole objects in `src/data/resources.json` to change display order. One item appears alone. On desktop with two or more items, `src/sections/useResourceStack.ts` anchors the panel and adds one scroll step per extra item. Scrolling up restores earlier cards. Keyboard opening, reduced motion and short viewports use a simple list. Zero items show an empty message. To replace all demos, remove the five objects whose category is `Demo` and add only the cleared entries described above.
 
 ### Replacing or removing a resource
 
@@ -185,7 +185,9 @@ Use a unique stable string `id` for each entry. If omitted, the filename or HTTP
 
 ### 1. Adding an organized event or updating photos
 
-Select the palace entrance to unroll the album carpet. When albums overflow, swipe horizontally, use the trackpad or select the arrows. Select the palace again to roll up the carpet. Vertical scrolling continues to Resources and Contact. Only opening an individual album locks the page. Back, Escape or an outside click dismisses its photographs.
+On desktop, select the palace entrance to unroll the album carpet. When albums overflow, swipe horizontally, use the trackpad or select the arrows. Select the palace again to roll up the carpet. Vertical scrolling continues to Resources and Contact. Only opening an individual album locks the page. Back, Escape or an outside click dismisses its photographs.
+
+At widths through 768 px and on short landscape screens through 940 × 520 px, the albums appear directly on the carpet. Swipe or use the arrows to cycle between entries. Tap the front album for its gallery. The open chest uses the same circular controls for multiple resources. Single entries need no arrows. The controls live in `src/components/Deck.tsx` and `src/mobile.css`. Both layouts use the same folders and JSON.
 
 Albums are discovered automatically at build time by `eventAlbums.ts` — no React or list changes are needed.
 
@@ -275,6 +277,12 @@ The five sample chapters are temporary. Replace them with approved material befo
 On Safari the sticky stage follows the dynamic viewport while the scroll distance uses the small viewport. Safe-area insets protect the header and floating guide. The glass header uses native blur and saturation with an opaque fallback on low-power devices, reduced transparency or missing filter support.
 
 The [architecture notes](docs/ARCHITECTURE.md#responsive-navigation-and-reading) describe the glass header and its opaque fallback.
+
+### Adjusting the visual effects
+
+- In `src/glass.css`, apply `glass` to an ivory UI surface, `glass smoked` for light text on bronze or `glass glaze` for frame inserts. Lower `--glass-alpha` for more transmission. Adjust `--glass-blur` and `--glass-rim` for blur and border colour. The header has a local opacity override. Resource cards use a dense tint to keep earlier text hidden.
+- In `src/data/animation.ts`, the guided entrance uses `doors`, `enter` and `wall`. The `about` and `vision` anchors are at 0.68 and 0.79. To lengthen the entrance only, shift all later times from About onward by the same amount and extend `wall` accordingly. Multiply `travel` and `mobileTravel` by the new `astra` endpoint divided by its old value to retain later pacing. Check both directions and update route samples in `tests/smoke.mjs`.
+- In `src/sections/closing.css`, adjust `--unroll` (940ms) on `.event-stage` for the roll duration. `--lead` (440ms) allows the palace to move first. The album reveal follows both automatically. Event folders and metadata follow [Adding an organized event](#1-adding-an-organized-event-or-updating-photos).
 
 ### 3. Adding or Updating the 12 A.S.T.R.Ā Student Members
 

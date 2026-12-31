@@ -115,7 +115,6 @@
   align-items: center;
   border: 1px solid #cc9e54;
   border-radius: 40px;
-  background: #2b1009ed;
   color: #ffe4ae;
   font: 600 clamp(12px,3.7vw,14px)/1.15 var(--font-serif);
   text-align: center;
@@ -178,7 +177,6 @@
 .guided .student-intro {
   width: var(--bay);
   margin: 0;
-  background: #301508ed;
   padding: 4cqh 2vw;
   border: 5px ridge #c89559;
   outline: 1px solid #c89559;

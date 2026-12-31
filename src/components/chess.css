@@ -101,30 +101,7 @@
   flex-direction: column;
   justify-content: center;
   text-shadow: 0 1px 6px rgb(12 5 2 / 0.72);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
 }
-@media (max-width: 800px), (pointer: coarse) {
-  .chess-profile {
-    background: linear-gradient(
-      115deg,
-      rgb(32 15 7 / 0.92),
-      rgb(44 21 10 / 0.86)
-    );
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-}
-html[data-quality="light"] .chess-profile {
-  background: linear-gradient(
-    115deg,
-    rgb(32 15 7 / 0.92),
-    rgb(44 21 10 / 0.86)
-  );
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
 .chess-profile-badge {
   display: flex;
   align-items: center;
@@ -347,4 +324,20 @@ html[data-quality="light"] .chess-profile {
 
 .passage:not([data-board]) .chess-backdrop {
   background-image: none;
+}
+.piece-lights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.piece-lights g {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .piece-lights g {
+    transition: opacity 0.14s ease;
+  }
 }

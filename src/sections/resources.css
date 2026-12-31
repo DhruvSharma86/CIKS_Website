@@ -1,6 +1,12 @@
-#garden #resources {
+#garden #resources.wrap {
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+#garden .resource-panel {
   padding: clamp(16px, 1.6vw, 26px) 3.5% 20px;
-  padding-inline: min(1.4vw, 20px);
+  padding-inline: 4%;
 }
 #garden #resources h2 {
   margin: 0 0 20px;
@@ -49,7 +55,7 @@
 .coffer {
   position: relative;
   perspective: 260cqw;
-  min-height: 42.6cqw;
+  min-height: 57cqw;
   margin: 0;
   pointer-events: none;
 }
@@ -83,7 +89,7 @@
   transform-origin: 50% 0;
 }
 .coffer .front {
-  bottom: 4.55cqw;
+  bottom: 18.95cqw;
   height: 25.65cqw;
   transform-origin: 50% 100%;
 }
@@ -92,9 +98,18 @@
 }
 .coffer .base {
   bottom: 0;
-  height: 4.65cqw;
+  height: 19.05cqw;
+  background:
+    linear-gradient(#29100088, transparent 26%, #230c0088),
+    var(--chest-grain, #663313) center/cover;
+  border-inline: 1.5cqw ridge #89511e;
+  box-shadow:
+    inset 0 1.3cqw #ad772f,
+    inset 0 2cqw #502609,
+    inset 0 -5cqw #603517;
 }
 .coffer .base img {
+  clip-path: inset(89% 0 0);
   bottom: 0;
 }
 .coffer :is(.lid, .front):after {
@@ -111,7 +126,7 @@
   opacity: 0;
 }
 .repository[data-open="true"] .coffer {
-  margin: 10cqw 0 10cqw;
+  margin: 10cqw 0 0;
 }
 .repository[data-open="true"] .lid {
   transform: rotateX(132deg);
@@ -126,7 +141,7 @@
   display: grid;
   grid-template-rows: 0fr;
   position: relative;
-  padding: 5cqw 5cqw 7cqw;
+  padding: 5cqw 5cqw 21cqw;
   visibility: hidden;
   opacity: 0;
 }
@@ -182,21 +197,42 @@
   background: #ffedbe;
   padding: 12px;
 }
-@media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
-  #documents:not([inert]) a:not(:only-child) {
-    position: sticky;
-    top: calc(var(--bar) + 14px + var(--layer) * 14px);
-    min-height: clamp(168px, 28svh, 264px);
-    padding-block: 24px;
-  }
-  #documents a:not(:only-child) + a {
-    margin-top: clamp(24px, 6svh, 70px);
-  }
-  #documents:not([inert]) > div:has(a + a)::after {
-    content: "";
-    display: block;
-    height: 96px;
-  }
+
+.resource-track[data-stack]::after {
+  content: "";
+  display: block;
+  height: var(--distance, 0px);
+}
+[data-stack] .resource-panel {
+  position: sticky;
+  top: calc(var(--bar) + 12px);
+}
+[data-stack] #documents > div {
+  position: relative;
+  height: calc(var(--card-height, 180px) + 64px);
+}
+[data-stack] #documents a {
+  position: absolute;
+  inset: 60px 0 auto;
+  margin: 0;
+  min-height: max(160px, 30cqw);
+  padding-block: 20px;
+  transform-origin: top center;
+}
+#documents a[hidden] {
+  display: none;
+}
+.coffer .base::before {
+  content: "❖";
+  position: absolute;
+  inset: 2cqw 0 5cqw;
+  margin: auto;
+  width: 90%;
+  display: grid;
+  place-content: center;
+  color: #ddae64;
+  font-size: 5cqw;
+  border: 3px double #b98439;
 }
 #documents a:is(:hover, :focus-visible) {
   background: #fff5d4;
