@@ -87,9 +87,9 @@
 }
 
 .chess-profile {
-  background: var(--glass-dark-highlight), var(--glass-dark-tint);
+  background: var(--glass-dark-highlight), rgb(24 11 5 / 0.86);
   border: 1px solid var(--glass-edge-gold-strong);
-  outline: 1px solid rgb(212 166 90 / 0.34);
+  outline: 1px solid rgb(212 166 90 / 0.4);
   outline-offset: -9px;
   border-left: 3px solid #d4a65a;
   padding: clamp(28px, 3.6vw, 52px);
@@ -98,12 +98,14 @@
   justify-content: center;
   text-shadow: 0 1px 6px rgb(12 5 2 / 0.72);
   box-shadow: var(--glass-shadow-dark);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
 }
 @media (max-width: 800px), (pointer: coarse) {
   .chess-profile {
     background:
       var(--glass-dark-highlight),
-      rgb(32 15 7 / 0.9);
+      rgb(24 11 5 / 0.92);
   }
 }
 

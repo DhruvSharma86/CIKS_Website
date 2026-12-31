@@ -155,17 +155,17 @@
 .wall-frame span:after {
   content: "✥";
   position: absolute;
-  top: calc(50% - 21px);
+  top: calc(50% - 17px);
   font:
-    36px/42px Georgia,
+    28px/34px Georgia,
     serif;
   color: #9a5421;
 }
 .wall-frame span:before {
-  left: 35px;
+  left: 18px;
 }
 .wall-frame span:after {
-  right: 35px;
+  right: 18px;
 }
 .wall-frame b {
   font:

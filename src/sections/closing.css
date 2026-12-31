@@ -269,10 +269,11 @@ html:has(dialog[open]) {
 .event-entries {
   display: grid;
   position: absolute;
+  top: 16px;
+  z-index: 2;
   width: min(86vw, 680px);
   height: calc(100% - 32px);
-  left: 50%;
-  transform: translateX(-50%);
+  left: calc(50% - min(43vw, 340px));
   grid-template-columns: minmax(0, 1fr);
 }
 .event-entries button {
@@ -352,7 +353,6 @@ html:has(dialog[open]) {
 }
 
 .event-stage {
-  --rug: 54%;
   position: relative;
   max-width: 1480px;
   margin: auto;
@@ -360,16 +360,9 @@ html:has(dialog[open]) {
   display: flex;
   align-items: center;
   overflow: clip;
-}
-#events[data-open="true"] .event-entries {
-  width: calc(94% - var(--rug));
-  transform: translateX(0);
-  left: 3%;
+  isolation: isolate;
 }
 @media (max-width: 640px) {
-  .event-stage {
-    --rug: 62%;
-  }
   #events[data-open="true"] .event-entries button {
     padding-inline: 6px;
   }
@@ -379,13 +372,12 @@ html:has(dialog[open]) {
 }
 .carpet {
   position: absolute;
-  right: 3%;
-  width: var(--rug);
+  z-index: 1;
+  top: 16px;
   height: calc(100% - 32px);
   pointer-events: none;
+  visibility: hidden;
   --pile: url("./weave.svg");
-  --turn: 1080ms cubic-bezier(0.28, 0.08, 0.2, 1);
-  --shift: 480ms cubic-bezier(0.28, 0.08, 0.2, 1);
 }
 .carpet-weave {
   position: absolute;
@@ -411,26 +403,8 @@ html:has(dialog[open]) {
     0 9px 18px #3d1b1058;
   clip-path: inset(-14px 100% -14px 0);
 }
-.carpet-weave::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 28px;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgb(42 16 4 / 0.34) 72%,
-    rgb(28 10 2 / 0.56)
-  );
-  opacity: 0.9;
-}
 #events[data-open="true"] .carpet-weave {
-  clip-path: inset(-14px 0 -14px 0);
   pointer-events: auto;
-}
-#events[data-open="true"] .carpet-weave::after {
-  opacity: 0;
 }
 .event-rail {
   overflow-x: auto;
@@ -449,22 +423,20 @@ html:has(dialog[open]) {
   padding: 19px 12px;
   color: ivory;
   opacity: 0;
-  transform: translate3d(-14px, 0, 0);
-}
-#events[data-open="true"] .album-row {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
 }
 
 .carpet-edge {
   position: absolute;
-  inset: 0;
-  transform: translate3d(-100%, 0, 0);
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
   pointer-events: none;
+  opacity: 0;
 }
 .carpet-edge i {
   position: absolute;
-  left: calc(100% - 4px);
+  left: -4px;
   top: -3px;
   width: 48px;
   height: calc(100% + 6px);
@@ -483,11 +455,10 @@ html:has(dialog[open]) {
     var(--pile) 0 center / 96px 96px,
     #9d693a;
   box-shadow:
-    -12px 4px 18px rgb(24 6 0 / 0.62),
-    6px 8px 10px rgb(52 24 8 / 0.34),
+    -10px 4px 16px rgb(24 6 0 / 0.56),
+    5px 6px 10px rgb(52 24 8 / 0.3),
     inset 0 0 10px rgb(28 10 2 / 0.45);
   transform: scaleX(0);
-  opacity: 0;
 }
 .carpet-edge i::before,
 .carpet-edge i::after {
@@ -506,57 +477,4 @@ html:has(dialog[open]) {
 .carpet-edge i::after {
   top: auto;
   bottom: -5px;
-}
-#events[data-open="true"] .carpet-edge {
-  transform: translate3d(0, 0, 0);
-}
-#events[data-open="true"] .carpet-edge i {
-  opacity: 1;
-  transform: scaleX(0.36);
-  background-position:
-    0 center,
-    672px center;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .event-entries {
-    transition:
-      transform var(--shift) 920ms,
-      left var(--shift) 920ms,
-      width var(--shift) 920ms;
-  }
-  #events[data-open="true"] .event-entries {
-    transition-delay: 0s;
-  }
-  .carpet-weave {
-    transition: clip-path var(--turn);
-  }
-  .carpet-weave::after {
-    transition: opacity 320ms ease;
-  }
-  #events[data-open="true"] .carpet-weave::after {
-    transition-delay: 1120ms;
-  }
-  .album-row {
-    transition:
-      opacity 360ms ease,
-      transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  #events[data-open="true"] .album-row {
-    transition-delay: 720ms;
-  }
-  .carpet-edge {
-    transition: transform var(--turn);
-  }
-  .carpet-edge i {
-    transition:
-      background-position var(--turn),
-      transform var(--turn),
-      opacity 180ms ease 900ms;
-  }
-  #events[data-open="true"] :is(.carpet-weave, .carpet-edge) {
-    transition-delay: 320ms;
-  }
-  #events[data-open="true"] .carpet-edge i {
-    transition-delay: 320ms, 320ms, 260ms;
-  }
 }

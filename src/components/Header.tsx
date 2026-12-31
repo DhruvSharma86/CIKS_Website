@@ -27,7 +27,7 @@ export function Header() {
       const passage = document.querySelector<HTMLElement>(".passage.guided");
       const h = bar.offsetHeight;
       const start = passage
-        ? passage.getBoundingClientRect().top + scrollY - h
+        ? passage.getBoundingClientRect().top + scrollY
         : 0;
       const unit = passage
         ? (passage.offsetHeight -
@@ -68,6 +68,12 @@ export function Header() {
       for (const position of positions)
         if (position.top <= y + 2) current = position.id;
       if (y >= limit - 2) current = "contact";
+      const onDark =
+        current === "vision" ||
+        current === "syllabus" ||
+        current === "leadership" ||
+        current === "astra";
+      bar.classList.toggle("on-dark", onDark);
       if (current !== lastActive) {
         setActive(current);
         lastActive = current;

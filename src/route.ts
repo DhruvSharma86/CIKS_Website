@@ -64,7 +64,7 @@ function board(section: HTMLElement, signal: AbortSignal) {
       const local = clock - i;
       const show = direct
         ? Number(i === selected)
-        : ease(local, 0.29, 0.55) * (1 - ease(local, 0.95, 1.2));
+        : ease(local, 0.14, 0.34) * (1 - ease(local, 0.98, 1.18));
       const y = (1 - show) * (local < 0.7 ? 14 : -12);
       if (show !== lastPanelShow[i]) {
         lastPanelShow[i] = show;

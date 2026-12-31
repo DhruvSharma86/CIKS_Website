@@ -90,11 +90,12 @@
 .guided #students-title {
   display: grid;
   place-items: center;
-  height: 15%;
+  height: calc(15% + var(--bar) * 0.55);
+  padding-top: calc(var(--bar) * 0.78);
   margin: 0;
-  font-size: min(7cqh, 11vw, 64px);
+  font-size: min(6.5cqh, 10.5vw, 60px);
   line-height: 1;
-  background: linear-gradient(#190803ef, #2a1007af 70%, transparent);
+  background: linear-gradient(#190803e6, #2a10079e 72%, transparent);
 }
 .guided .students {
   --hall-art: url(../art/portrait-hall.webp);
@@ -139,7 +140,7 @@
 }
 .guided .portrait-window {
   position: absolute;
-  inset: 15% 0 calc(60px + env(safe-area-inset-bottom));
+  inset: calc(15% + var(--bar) * 0.55) 0 calc(60px + env(safe-area-inset-bottom));
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
