@@ -20,10 +20,12 @@ export function eventAlbums(): Plugin {
       if (id === moduleId) return "\0" + id;
     },
     configureServer(server) {
-      server.watcher.on("all", (_, file) => {
+      server.watcher.on("all", (change, file) => {
         if (
-          file.startsWith(root + sep) &&
-          (image.test(file) || file.endsWith("event.json"))
+          (file === root || file.startsWith(root + sep)) &&
+          (change === "unlinkDir" ||
+            image.test(file) ||
+            file.endsWith("event.json"))
         ) {
           const mod = server.moduleGraph.getModuleById("\0" + moduleId);
           if (mod) server.moduleGraph.invalidateModule(mod);
@@ -44,7 +46,8 @@ export function eventAlbums(): Plugin {
         const {
           title,
           date,
-          description,
+          description = null,
+          order = Number.MAX_SAFE_INTEGER,
           cover,
           alt = {},
         } = JSON.parse(readFileSync(resolve(root, path), "utf8"));
@@ -59,13 +62,14 @@ export function eventAlbums(): Plugin {
           date === null && parts.length === 2 && parts[0] === "pending";
         if (
           (!dated && !pending) ||
+          !Number.isSafeInteger(order) ||
           ![title, cover].every((v) => typeof v === "string" && v.trim()) ||
           (description !== null &&
             !(typeof description === "string" && description.trim()))
         )
           throw Error(
             path +
-              ": check title, date, description, cover and folder. Use pending/name for an unconfirmed date.",
+              ": check integer order, title, date, description, cover and folder. Use pending/name for an unconfirmed date.",
           );
         const dir = resolve(root, folder);
         const files = readdirSync(dir, { withFileTypes: true })
@@ -127,6 +131,7 @@ export function eventAlbums(): Plugin {
         const [first, ...rest] = photos;
         albums.push({
           id: folder,
+          order: pending ? order : 0,
           title,
           date,
           description,
@@ -137,6 +142,7 @@ export function eventAlbums(): Plugin {
       albums.sort(
         (a, b) =>
           (b.date ?? "").localeCompare(a.date ?? "") ||
+          a.order - b.order ||
           collator.compare(a.id, b.id),
       );
       const data = JSON.stringify(albums).replace(

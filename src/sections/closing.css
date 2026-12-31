@@ -32,7 +32,9 @@
   isolation: isolate;
 }
 .album-stack li {
-  width: clamp(210px, 66vw, 292px);
+  width: min(49vw, 274px);
+  scroll-snap-align: center;
+  z-index: var(--depth);
   flex: none;
   position: relative;
 
@@ -42,11 +44,29 @@
   transform: rotate(1.5deg);
 }
 .album-stack li + li {
-  margin-left: -22px;
+  margin-left: max(-19vw, -106px);
 }
-.album-stack li:is(:hover, :focus-within) {
+.album-stack li:focus-within {
   z-index: 1;
   transform: translateY(-7px) scale(1.025);
+}
+@media (hover: hover) {
+  .album-stack li:hover {
+    z-index: 2;
+    transform: translateY(-7px) scale(1.025);
+  }
+}
+@media (max-width: 540px) {
+  #events .album-stack button {
+    padding: 12px 9px 14px 19px;
+  }
+  #events .album-stack span {
+    font-size: 1.14rem;
+  }
+  #events .album-stack small {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
 }
 .album-stack button {
   display: block;
@@ -228,17 +248,17 @@ html:has(dialog[open]) {
 .event-entries {
   display: grid;
   position: absolute;
-  width: 100%;
-  justify-items: center;
-  pointer-events: none;
+  width: min(86vw, 680px);
+  height: calc(100% - 32px);
+  left: 50%;
+  transform: translateX(-50%);
+  grid-template-columns: minmax(0, 1fr);
 }
 .event-entries button {
   isolation: isolate;
   position: relative;
   overflow: hidden;
-  pointer-events: auto;
-  width: min(86vw, 680px);
-  min-height: clamp(192px, 43vw, 340px);
+  width: 100%;
   background: #522810;
   color: #fff7dc;
   border: 2px solid #a37838;
@@ -304,14 +324,14 @@ html:has(dialog[open]) {
       transform 0.22s ease,
       box-shadow 0.22s ease;
   }
-  .event-entries button:hover {
+  #events[data-open="false"] .event-entries button:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 22px #54270840;
   }
 }
 
 .event-stage {
-  --rug: min(82%, max(420px, 54%));
+  --rug: 54%;
   position: relative;
   max-width: 1480px;
   margin: auto;
@@ -321,27 +341,20 @@ html:has(dialog[open]) {
   overflow: clip;
 }
 #events[data-open="true"] .event-entries {
-  transform: translateX(calc(47% - var(--rug) - min(43vw, 340px)));
+  width: calc(94% - var(--rug));
+  transform: translateX(0);
+  left: 3%;
 }
-.event-entries :is(svg, span) {
-  transition: translate 480ms ease 940ms;
-}
-#events[data-open="true"] .event-entries :is(svg, span) {
-  translate: max(0px, calc(min(43vw, 340px) - 21.5vw)) 0;
-  transition-delay: 0s;
-}
-@media (max-width: 699px) {
-  #events[data-open="true"] .event-entries :is(svg, span) {
-    visibility: hidden;
+@media (max-width: 640px) {
+  .event-stage {
+    --rug: 62%;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .event-entries :is(svg, span) {
-    transition: none;
+  #events[data-open="true"] .event-entries button {
+    padding-inline: 6px;
   }
-}
-.event-controls {
-  min-height: 44px;
+  #events[data-open="true"] .event-entries span {
+    font-size: clamp(16px, 4vw, 22px);
+  }
 }
 .carpet {
   position: absolute;
@@ -360,9 +373,10 @@ html:has(dialog[open]) {
   grid-template-columns: minmax(0, 1fr);
   background:
     repeating-linear-gradient(0deg, #18080221 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, #ffe9bc25 0 1px, transparent 1px 3px),
     var(--pile) center,
-    #832e23;
-  border-block: 10px double #c19150;
+    #aa8259;
+  border-block: 10px double #dfbd87;
   box-shadow:
     inset 0 0 25px #321108aa,
     0 7px 9px #3d1b1052;
@@ -374,6 +388,7 @@ html:has(dialog[open]) {
 }
 .event-rail {
   overflow-x: auto;
+  scroll-snap-type: x proximity;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
@@ -385,7 +400,7 @@ html:has(dialog[open]) {
   place-items: center;
   width: max-content;
   min-width: 100%;
-  padding: 19px 6px;
+  padding: 19px 5px;
   color: ivory;
 }
 
@@ -403,13 +418,13 @@ html:has(dialog[open]) {
   background:
     linear-gradient(
       90deg,
-      #210803cf,
+      #3b2815cf,
       transparent 25%,
       #ffe9a257 55%,
-      #310702c9
+      #412b12c9
     ),
     var(--pile) 0 center,
-    #9a3e26;
+    #9d693a;
   box-shadow:
     -9px 3px 14px #25060099,
     4px 6px 6px #42230955;
@@ -423,7 +438,7 @@ html:has(dialog[open]) {
   height: 14px;
   background: repeating-radial-gradient(
     ellipse closest-side,
-    #461913 0 12%,
+    #634324 0 12%,
     #d2a660 16% 24%
   );
   border-radius: 50%;
@@ -444,7 +459,10 @@ html:has(dialog[open]) {
 }
 @media (prefers-reduced-motion: no-preference) {
   .event-entries {
-    transition: transform 480ms ease 940ms;
+    transition:
+      transform 480ms ease 940ms,
+      left 480ms ease 940ms,
+      width 480ms ease 940ms;
   }
   #events[data-open="true"] .event-entries {
     transition-delay: 0s;

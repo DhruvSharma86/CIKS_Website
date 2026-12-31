@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Overlay } from "../components/Overlay";
 import albums from "virtual:event-albums";
 import type { Album, Photo } from "../data/events";
@@ -52,8 +52,8 @@ export default function Albums() {
         <p>Events will be listed here.</p>
       ) : (
         <ol className="album-stack">
-          {albums.map((album) => (
-            <li key={album.id}>
+          {albums.map((album, index) => (
+            <li key={album.id} style={{ "--depth": -index } as CSSProperties}>
               <button
                 type="button"
                 aria-haspopup="dialog"

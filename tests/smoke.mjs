@@ -491,7 +491,7 @@ try {
   const rail = page.locator(".event-rail");
   assert.equal(
     await page.locator(".event-controls button").count(),
-    await rail.evaluate((el) => (el.scrollWidth > el.clientWidth + 1 ? 3 : 1)),
+    await rail.evaluate((el) => (el.scrollWidth > el.clientWidth + 1 ? 2 : 0)),
   );
   if (await album.count()) {
     await album.click();
@@ -508,7 +508,11 @@ try {
     await page.mouse.click(4, 4);
     await gallery.waitFor({ state: "hidden" });
   }
-  await page.getByText("Back to entrance").click();
+  const cardBox = await entries.first().boundingBox();
+  const rugBox = await page.locator(".carpet").boundingBox();
+  assert(cardBox.x > 0 && Math.abs(cardBox.y - rugBox.y) < 1);
+  assert(Math.abs(cardBox.height - rugBox.height) < 1);
+  await entries.first().click();
   await page.waitForFunction(
     () =>
       document.querySelector(".carpet").inert &&

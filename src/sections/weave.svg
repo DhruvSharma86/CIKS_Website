@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
- <g fill="#502520" stroke="#cf904d" stroke-width="1.4">
+ <g fill="#795436" stroke="#d4b382" stroke-width="1.4">
   <path d="M48 1 95 48 48 95 1 48Z" fill="none"/>
-  <path d="M48 11 58 24 72 24 72 38 85 48 72 58 72 72 58 72 48 85 38 72 24 72 24 58 11 48 24 38 24 24 38 24Z" fill="#244542"/>
-  <path id="petal" d="M48 48Q31 36 48 22Q65 36 48 48Z" fill="#a94527"/>
+  <path d="M48 11 58 24 72 24 72 38 85 48 72 58 72 72 58 72 48 85 38 72 24 72 24 58 11 48 24 38 24 24 38 24Z" fill="#95704b"/>
+  <path id="petal" d="M48 48Q31 36 48 22Q65 36 48 48Z" fill="#b48b5e"/>
   <use href="#petal" transform="rotate(90 48 48)"/><use href="#petal" transform="rotate(180 48 48)"/><use href="#petal" transform="rotate(270 48 48)"/>
-  <circle cx="48" cy="48" r="6" fill="#ecba71"/>
+  <circle cx="48" cy="48" r="6" fill="#e7cbb1"/>
   <path d="M0 16 16 0M80 0 96 16M0 80 16 96M80 96 96 80"/>
  </g>
 </svg>
