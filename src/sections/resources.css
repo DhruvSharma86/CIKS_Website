@@ -1,16 +1,13 @@
+/* Fixed-size inline carved-wood manuscript chest with a circular physical card stack.
+ * Adding more resources NEVER stretches the chest vertically.
+ * Liquid glass applies to the outer panel, trigger pill, controls, and cards —
+ * never to the carved wooden chest itself.
+ */
 #garden #resources {
-  padding: clamp(16px, 1.6vw, 26px) 3.5% 20px;
-  padding-inline: min(1.4vw, 20px);
+  padding: clamp(20px, 2vw, 32px) clamp(14px, 2.2vw, 28px) clamp(20px, 2vw, 28px);
 }
 #garden #resources h2 {
-  margin: 0 0 20px;
-}
-@media (min-width: 741px) {
-  #garden:has(#documents:not([inert]) a + a) #contact {
-    position: sticky;
-    align-self: flex-start;
-    top: calc(var(--bar) + 12px);
-  }
+  margin: 0 0 18px;
 }
 #resources {
   text-align: center;
@@ -28,14 +25,29 @@
   align-items: center;
   align-self: center;
   justify-content: center;
-  gap: 6px;
+  gap: 7px;
   font-weight: 600;
-  margin-top: 8px;
+  margin-top: 10px;
   min-height: 44px;
-  padding: 0 14px;
-  color: #733007;
+  padding: 0 20px;
+  color: #6c2d06;
   cursor: pointer;
-  border-bottom: 1px solid #ab7537;
+  border-radius: 999px;
+  border: 1px solid var(--glass-edge-gold-strong);
+  background: var(--glass-highlight), var(--glass-tint-strong);
+  box-shadow: var(--glass-shadow);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+.chest-trigger:is(:hover, :focus-visible) {
+  border-color: #d6a44e;
+  box-shadow: var(--glass-shadow-raised);
+  transform: translateY(-1px);
+}
+.chest-trigger:active {
+  transform: translateY(1px) scale(0.98);
 }
 .chest-trigger[aria-expanded="false"]:after {
   content: "";
@@ -46,10 +58,55 @@
 .chest-trigger[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
+.chest-trigger svg {
+  transition: transform 0.26s ease;
+}
+
+/* Circular stack controls pill (rendered right under the open chest) */
+.doc-controls {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 3px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-edge-gold-strong);
+  background: var(--glass-highlight), var(--glass-tint-strong);
+  box-shadow: var(--glass-shadow);
+}
+.doc-controls button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  color: #6b2d0a;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    transform 0.16s ease;
+}
+.doc-controls button:is(:hover, :focus-visible) {
+  background: rgb(255 244 212 / 0.72);
+}
+.doc-controls button:active {
+  transform: scale(0.92);
+}
+.doc-controls output {
+  min-width: 64px;
+  text-align: center;
+  font: 700 13px/1 var(--font-sans);
+  letter-spacing: 0.08em;
+  color: #5c2a0c;
+}
+
+/* Fixed carved-wood chest matching the natural 960x409 illustration ratio */
 .coffer {
   position: relative;
   perspective: 260cqw;
-  min-height: 42.6cqw;
+  height: 42.6cqw;
+  min-height: 228px;
   margin: 0;
   pointer-events: none;
 }
@@ -58,12 +115,19 @@
   position: absolute;
   inset: 0 1% 1%;
   background:
-    linear-gradient(#190700e3, #521c0977),
+    linear-gradient(
+      180deg,
+      rgb(22 8 2 / 0.9) 0%,
+      rgb(48 18 6 / 0.62) 22%,
+      rgb(68 28 10 / 0.56) 72%,
+      rgb(24 9 2 / 0.92) 100%
+    ),
     var(--chest-grain, #673511) center/cover;
   border: 1.6cqw ridge #85441c;
   box-shadow:
-    inset 0 0 4cqw #170801,
-    0 3cqw 3cqw -2cqw #3a1408a8;
+    inset 0 0 0 2px rgb(198 148 76 / 0.45),
+    inset 0 2.5cqw 4cqw rgb(14 5 1 / 0.85),
+    0 3cqw 3.2cqw -2cqw #3a1408b0;
 }
 .coffer :is(.lid, .front, .base) {
   position: absolute;
@@ -75,34 +139,45 @@
   width: 100%;
   height: auto;
 }
-/* A single illustration. The lid seam and foot hinges are at
-   120 and 365 pixels down the 960 px image. */
+/* Lid seam and foot hinges align with the 960x409 illustration */
 .coffer .lid {
   top: 0;
-  height: 12.6cqw;
+  height: 29.6%;
   transform-origin: 50% 0;
 }
+.coffer .lid img {
+  top: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
 .coffer .front {
-  bottom: 4.55cqw;
-  height: 25.65cqw;
+  bottom: 10.7%;
+  height: 60.2%;
   transform-origin: 50% 100%;
 }
 .coffer .front img {
-  top: -12.45cqw;
+  top: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
 }
 .coffer .base {
   bottom: 0;
-  height: 4.65cqw;
+  height: 10.9%;
 }
 .coffer .base img {
   bottom: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
 }
 .coffer :is(.lid, .front):after {
   content: "";
   position: absolute;
   inset: 0 1%;
   background:
-    linear-gradient(#47200b33, #1f0b04aa),
+    linear-gradient(#47200b38, #1f0b04b0),
     var(--chest-grain, #673511) center/cover;
   border: 1.1cqw ridge #985920;
   box-shadow:
@@ -113,6 +188,11 @@
 .repository[data-open="true"] .coffer {
   margin: 10cqw 0 10cqw;
 }
+@media (max-width: 740px) {
+  .repository[data-open="true"] .coffer {
+    margin: 22cqw 0 25cqw;
+  }
+}
 .repository[data-open="true"] .lid {
   transform: rotateX(132deg);
 }
@@ -122,128 +202,232 @@
 .repository[data-open="true"] :is(.lid, .front):after {
   opacity: 1;
 }
+
+/* Fixed-size physical document stack inside the open chest */
 #documents {
+  position: absolute;
+  inset: 0;
   display: grid;
-  grid-template-rows: 0fr;
-  position: relative;
-  padding: 5cqw 5cqw 7cqw;
+  place-items: center;
+  padding: 10% 6% 6%;
   visibility: hidden;
   opacity: 0;
-}
-#documents > div {
-  min-height: 0;
-  overflow: clip;
-  color: #49250d;
+  touch-action: pan-y;
 }
 .repository[data-open="true"] #documents {
-  grid-template-rows: 1fr;
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
 }
-#documents a {
+.doc-deck {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 158px;
+  perspective: 900px;
+}
+.doc-slot {
+  position: absolute;
+  inset: 0;
   display: flex;
+  align-items: center;
+  transform-origin: center center;
+  transform: translate3d(0, var(--stack-y, 0px), 0)
+    scale(var(--stack-scale, 1)) rotate(var(--stack-rot, 0deg));
+  opacity: var(--stack-opacity, 1);
+  pointer-events: none;
+}
+.doc-slot.is-front {
+  pointer-events: auto;
+}
+.doc-card {
+  display: flex;
+  width: 100%;
+  height: 100%;
   justify-content: space-between;
   align-items: center;
-  padding: clamp(12px, 4cqw, 22px);
-  min-height: 30cqw;
-  gap: 10px;
+  padding: clamp(12px, 3.4cqw, 22px);
+  gap: clamp(8px, 2.4cqw, 14px);
   text-align: left;
   overflow-wrap: anywhere;
-  font-size: clamp(16px, 4.6cqw, 21px);
-  line-height: 1.3;
+  font-size: clamp(14px, 3.6cqw, 18px);
+  line-height: 1.28;
   position: relative;
+  color: #3c1c08;
   background:
-    linear-gradient(110deg, #e8c18b, #fff5d9df 25% 75%, #e4b77a),
-    var(--paper-texture);
-  border: 3px double #a87534;
+    var(--glass-highlight),
+    linear-gradient(125deg, #fff9ea 0%, #f9ebd0 52%, #efd39e 100%);
+  border: 2px solid #b3803a;
   border-radius: 12px;
   box-shadow:
-    inset 0 0 0 4px #ffedbe,
-    inset 0 0 16px #75410c44,
-    0 6px 10px #210e0388;
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
+    inset 0 0 0 3px rgb(255 239 198 / 0.65),
+    0 12px 22px rgb(24 9 2 / 0.34),
+    0 2px 6px rgb(24 9 2 / 0.22);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.22s ease;
 }
-#documents a::before {
+.doc-card::before {
   content: "❖";
-  color: #996633;
+  color: #9e6a2e;
   position: absolute;
-  top: 0;
+  top: 2px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 14px;
+  font-size: 12px;
+  line-height: 1;
 }
-#documents a + a {
-  margin-top: 16px;
+.doc-index {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: clamp(30px, 7.2cqw, 42px);
+  height: clamp(30px, 7.2cqw, 42px);
+  border-radius: 999px;
+  font: 700 clamp(12px, 2.8cqw, 15px)/1 var(--font-sans);
+  letter-spacing: 0.04em;
+  color: #6b2d0a;
+  background: linear-gradient(135deg, #fff6df, #e9c98d);
+  border: 1px solid #b07d34;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.85);
 }
-#documents a:focus-visible {
-  z-index: 1;
+.doc-body {
+  flex: 1 1 auto;
+  min-width: 0;
 }
-#documents p {
-  background: #ffedbe;
-  padding: 12px;
+.doc-body strong {
+  display: block;
+  font: 700 clamp(15px, 4cqw, 20px)/1.18 var(--font-serif);
+  color: #3a1a07;
 }
-@media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
-  #documents:not([inert]) a:not(:only-child) {
-    position: sticky;
-    top: calc(var(--bar) + 14px + var(--layer) * 14px);
-    min-height: clamp(168px, 28svh, 264px);
-    padding-block: 24px;
-  }
-  #documents a:not(:only-child) + a {
-    margin-top: clamp(24px, 6svh, 70px);
-  }
-  #documents:not([inert]) > div:has(a + a)::after {
-    content: "";
-    display: block;
-    height: 96px;
-  }
+.doc-desc {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(11.5px, 2.6cqw, 14px);
+  line-height: 1.32;
+  color: #5b3319;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
-#documents a:is(:hover, :focus-visible) {
-  background: #fff5d4;
+.doc-body small {
+  display: block;
+  font-size: clamp(10px, 2.1cqw, 11.5px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7c3f12;
+  margin: 6px 0 0;
+}
+.doc-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: clamp(30px, 7cqw, 36px);
+  height: clamp(30px, 7cqw, 36px);
+  border-radius: 999px;
+  color: #6d2e0b;
+  background: rgb(255 247 224 / 0.78);
+  border: 1px solid rgb(179 128 58 / 0.45);
+}
+.doc-slot.is-front .doc-card:is(:hover, :focus-visible) {
+  border-color: #d6a247;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.94),
+    inset 0 0 0 3px rgb(255 242 206 / 0.85),
+    0 16px 30px rgb(22 8 2 / 0.42),
+    0 4px 10px rgb(22 8 2 / 0.24);
   outline-offset: -4px;
 }
-#documents svg {
-  flex-shrink: 0;
+.doc-empty {
+  background: #ffedbe;
+  padding: 14px 18px;
+  border-radius: 10px;
+  color: #42200b;
 }
-#documents :is(span, small) {
-  display: block;
-}
-#documents small {
-  font-size: 14px;
-  letter-spacing: normal;
-  text-transform: none;
-  margin: 5px 0 0;
-}
+
+/* Front-to-back & back-to-front physical card cycling arcs */
 @media (prefers-reduced-motion: no-preference) {
+  .doc-slot {
+    transition:
+      transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 380ms ease;
+  }
+  .doc-slot.is-cycling-next {
+    animation: card-to-back 540ms cubic-bezier(0.32, 0.08, 0.24, 1);
+  }
+  .doc-slot.is-cycling-prev {
+    animation: card-to-front 540ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
   .coffer {
-    transition: margin 0.45s ease;
+    transition: margin 0.48s cubic-bezier(0.28, 0.08, 0.2, 1);
   }
   .coffer .lid {
-    transition: transform 0.58s ease-in-out;
+    transition: transform 0.6s cubic-bezier(0.28, 0.08, 0.2, 1);
   }
   .coffer .front {
-    transition: transform 0.52s ease-in-out;
+    transition: transform 0.56s cubic-bezier(0.28, 0.08, 0.2, 1);
   }
   .repository[data-open="true"] .front {
-    transition-delay: 0.14s;
+    transition-delay: 0.12s;
   }
   .coffer :is(.lid, .front):after {
-    transition: opacity 0.12s 0.18s;
+    transition: opacity 0.14s 0.18s;
   }
   .repository[data-open="true"] :is(.lid, .front):after {
-    transition-delay: 0.31s;
+    transition-delay: 0.3s;
   }
   #documents {
     transition:
-      grid-template-rows 0.45s ease,
-      opacity 0.15s,
-      visibility 0.15s;
+      opacity 0.2s ease,
+      visibility 0.2s ease;
   }
   .repository[data-open="true"] #documents {
     transition:
-      grid-template-rows 0.45s ease,
-      opacity 0.2s 0.49s,
-      visibility 0.2s 0.49s;
+      opacity 0.28s 0.44s ease,
+      visibility 0.28s 0.44s ease;
+  }
+}
+
+@keyframes card-to-back {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+    z-index: 20;
+  }
+  44% {
+    transform: translate3d(0, -68%, 36px) scale(0.97) rotate(-4deg);
+    opacity: 0.96;
+    z-index: 20;
+  }
+  52% {
+    z-index: 1;
+  }
+  100% {
+    transform: translate3d(0, var(--stack-y, -34px), 0)
+      scale(var(--stack-scale, 0.83)) rotate(var(--stack-rot, 0.7deg));
+    opacity: var(--stack-opacity, 0.56);
+    z-index: 1;
+  }
+}
+
+@keyframes card-to-front {
+  0% {
+    transform: translate3d(0, -34px, 0) scale(0.84) rotate(1.5deg);
+    opacity: 0.6;
+    z-index: 1;
+  }
+  46% {
+    transform: translate3d(0, -66%, 32px) scale(0.97) rotate(3deg);
+    opacity: 0.96;
+    z-index: 20;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+    z-index: 20;
   }
 }
 

@@ -144,25 +144,28 @@
   height: 100%;
   border: 5px double #ae7130;
   background:
-    linear-gradient(110deg, #ffe7a857, #ffdf9a44),
+    var(--glass-highlight),
+    linear-gradient(110deg, rgb(255 240 198 / 0.52), rgb(255 229 170 / 0.36)),
     url(../materials/plaster-540.webp) center/cover;
-  box-shadow: inset 0 2px 14px #4b200e99;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.58),
+    inset 0 2px 14px #4b200e80;
 }
 .wall-frame span:before,
 .wall-frame span:after {
   content: "✥";
   position: absolute;
-  top: calc(50% - 21px);
+  top: calc(50% - 17px);
   font:
-    36px/42px Georgia,
+    28px/34px Georgia,
     serif;
   color: #9a5421;
 }
 .wall-frame span:before {
-  left: 35px;
+  left: 18px;
 }
 .wall-frame span:after {
-  right: 35px;
+  right: 18px;
 }
 .wall-frame b {
   font:

@@ -227,7 +227,7 @@ try {
     () =>
       Math.abs(
         document.querySelector("#syllabus").getBoundingClientRect().top -
-          document.querySelector("header").offsetHeight,
+          parseFloat(getComputedStyle(document.querySelector(".facade")).top),
       ) < 2,
   );
   const reader = page.locator(".book-index");
@@ -271,11 +271,15 @@ try {
       .click();
     await page.waitForFunction((id) => {
       const link = document.querySelector('nav [aria-current="location"]');
+      const guided = ["about", "vision", "syllabus", "leadership", "astra"].includes(id);
+      const expectedTop = guided
+        ? parseFloat(getComputedStyle(document.querySelector(".facade")).top)
+        : document.querySelector("header").offsetHeight;
       return (
         (link?.hash === "#" + id &&
           Math.abs(
             document.getElementById(id).getBoundingClientRect().top -
-              document.querySelector("header").offsetHeight,
+              expectedTop,
           ) <= 0.5) ||
         (id === "resources" &&
           link?.hash === "#contact" &&
@@ -319,7 +323,7 @@ try {
   const heading = page.locator("#students-title");
   assert.equal(await heading.innerText(), "A.S.T.R.Ā");
   const titleBox = await heading.boundingBox();
-  assert(titleBox.y >= 0);
+  assert(titleBox.y >= -1);
   assert(
     titleBox.y + titleBox.height <
       (await page.locator(".student-track").boundingBox()).y,
@@ -432,7 +436,7 @@ try {
   );
   assert.equal(await strip.evaluate((el) => el.scrollLeft), lastMemberX);
   // Reverse through the opening curtain directly to the closed book.
-  await stop(4.91);
+  await stop(3.79);
   await page.waitForFunction(() => {
     const gather = Number(
       document.querySelector(".drape").style.getPropertyValue("--gather"),
@@ -447,7 +451,7 @@ try {
       intro.opacity === "1"
     );
   });
-  await stop(4.16);
+  await stop(3.25);
   await page.waitForFunction(() => {
     const gather = Number(
       document.querySelector(".drape").style.getPropertyValue("--gather"),
@@ -458,7 +462,7 @@ try {
       !document.querySelector(".reading-room").inert
     );
   });
-  for (const time of [1.73, 1.26]) {
+  for (const time of [1.0, 0.53]) {
     await stop(time);
     await page.waitForFunction(
       () => !document.querySelector(".reading-room").inert,

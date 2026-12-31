@@ -87,13 +87,9 @@
 }
 
 .chess-profile {
-  background: linear-gradient(
-    115deg,
-    rgb(32 15 7 / 0.84),
-    rgb(44 21 10 / 0.72)
-  );
-  border: 1px solid #c69a4699;
-  outline: 1px solid #c69a4640;
+  background: var(--glass-dark-highlight), rgb(24 11 5 / 0.86);
+  border: 1px solid var(--glass-edge-gold-strong);
+  outline: 1px solid rgb(212 166 90 / 0.4);
   outline-offset: -9px;
   border-left: 3px solid #d4a65a;
   padding: clamp(28px, 3.6vw, 52px);
@@ -101,28 +97,16 @@
   flex-direction: column;
   justify-content: center;
   text-shadow: 0 1px 6px rgb(12 5 2 / 0.72);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  box-shadow: var(--glass-shadow-dark);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
 }
 @media (max-width: 800px), (pointer: coarse) {
   .chess-profile {
-    background: linear-gradient(
-      115deg,
-      rgb(32 15 7 / 0.92),
-      rgb(44 21 10 / 0.86)
-    );
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+    background:
+      var(--glass-dark-highlight),
+      rgb(24 11 5 / 0.92);
   }
-}
-html[data-quality="light"] .chess-profile {
-  background: linear-gradient(
-    115deg,
-    rgb(32 15 7 / 0.92),
-    rgb(44 21 10 / 0.86)
-  );
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 
 .chess-profile-badge {

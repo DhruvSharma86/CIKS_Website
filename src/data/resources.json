@@ -3,7 +3,40 @@
     "id": "demo",
     "title": "Sample Resource — Demo Link",
     "category": "Demo",
+    "description": "Demonstration entry — replace with an approved CIKS PDF or official link.",
     "external": "https://paruluniversity.ac.in/",
+    "approved": true
+  },
+  {
+    "id": "ciks-brochure-sample",
+    "title": "CIKS Brochure — Sample",
+    "category": "Demo",
+    "description": "Placeholder brochure slot for demonstration. Replace with the official PDF.",
+    "external": "https://example.com/",
+    "approved": true
+  },
+  {
+    "id": "ciks-proposal-sample",
+    "title": "CIKS Proposal — Sample",
+    "category": "Demo",
+    "description": "Placeholder proposal slot for demonstration. Replace with the approved document.",
+    "external": "https://example.com/",
+    "approved": true
+  },
+  {
+    "id": "workshop-information-sample",
+    "title": "Workshop Information — Sample",
+    "category": "Demo",
+    "description": "Placeholder workshop notice for demonstration. Replace with verified details.",
+    "external": "https://example.com/",
+    "approved": true
+  },
+  {
+    "id": "academic-resources-sample",
+    "title": "Academic Resources — Sample",
+    "category": "Demo",
+    "description": "Placeholder reading-list slot for demonstration. Replace with official links or PDFs.",
+    "external": "https://example.com/",
     "approved": true
   }
 ]
