@@ -181,7 +181,7 @@ Both types require `title`, `category` and exactly one destination, either `file
 
 ### 1. Adding an organized event or updating photos
 
-Select the palace entrance to slide the album strip into view. Swipe horizontally, use the trackpad or select the arrows. Back to entrance returns to the palace. Vertical scrolling continues to Resources and Contact. Only opening an individual album locks the page. Back, Escape or an outside click dismisses its photographs.
+Select the palace entrance to unroll the album carpet. When albums overflow, swipe horizontally, use the trackpad or select the arrows. Back to entrance rolls the carpet up and recentres the palace. Vertical scrolling continues to Resources and Contact. Only opening an individual album locks the page. Back, Escape or an outside click dismisses its photographs.
 
 Albums are discovered automatically at build time by `eventAlbums.ts` — no React or list changes are needed.
 

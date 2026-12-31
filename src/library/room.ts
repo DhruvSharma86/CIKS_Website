@@ -83,8 +83,8 @@ export function illuminate(scene: T.Scene) {
 const mix = T.MathUtils.lerp;
 let lastRise = -1;
 export function pose(t: number) {
-  const pan = ease(library.wall, t) * (1 - ease(library.withdraw, t));
-  const move = ease(library.approach, t) * (1 - ease(library.withdraw, t));
+  const pan = ease(library.wall, t);
+  const move = ease(library.approach, t);
   return { pan, move, entry: ease(library.enter, t) };
 }
 // The illustration and its buttons share one pixel space. The perspective

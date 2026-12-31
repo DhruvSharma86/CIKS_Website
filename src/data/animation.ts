@@ -1,7 +1,7 @@
 // Native scroll route, in route units except for explicit seconds.
 export const library = {
-  travel: 816.5,
-  mobileTravel: 848.9,
+  travel: 765.1,
+  mobileTravel: 795.4,
   about: 1.36,
   doors: [0.12, 0.55],
   enter: [0.36, 0.94],
@@ -11,13 +11,12 @@ export const library = {
   open: [2.51, 2.89],
   syllabus: 3.28,
   close: [3.68, 4.05],
-  withdraw: [4.05, 4.86],
-  toBoard: [4.86, 6.1],
-  leadership: 6.33,
-  leaders: 6.65,
+  toBoard: [4.05, 5.29],
+  leadership: 5.52,
+  leaders: 5.84,
   leaderStep: 0.92,
-  toWall: [11.6, 12.61],
-  astra: 12.86,
+  toWall: [10.79, 11.80],
+  astra: 12.05,
   pixelRatio: 1.65,
 } as const;
 // Directional scroll timing (seconds). Down is slower & scenic; up is brisk.

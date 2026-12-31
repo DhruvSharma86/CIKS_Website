@@ -1,6 +1,6 @@
 import { centre, university, location, contact } from "../data/site";
 import "./closing.css";
-import { useRef, useState, lazy, Suspense } from "react";
+import { useLayoutEffect, useRef, useState, lazy, Suspense } from "react";
 import { Images } from "lucide-react";
 
 import { Resources } from "./Resources";
@@ -18,44 +18,41 @@ export function Events() {
   const [opened, setOpened] = useState(false);
   const rail = useRef<HTMLDivElement>(null);
   const entrance = useRef<HTMLButtonElement>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [overflow, setOverflow] = useState(false);
+  useLayoutEffect(() => {
+    const el = rail.current!;
+    const observer = new ResizeObserver(() => {
+      setOverflow(el.scrollWidth > el.clientWidth + 1);
+    });
+    observer.observe(el);
+    if (el.firstElementChild) observer.observe(el.firstElementChild);
+    return () => observer.disconnect();
+  }, [loaded, opened]);
   function move(step: number) {
     const el = rail.current!;
     const card = el.querySelector<HTMLElement>(".album-stack li");
-    const distance =
-      el.scrollLeft < 1 && step > 0
-        ? el.clientWidth * 0.84
-        : card
-          ? card.offsetWidth - 22
-          : el.clientWidth * 0.84;
-    el.scrollBy({ left: step * distance });
+    if (card) el.scrollBy({ left: step * (card.offsetWidth - 22) });
   }
   function returnHome() {
-    rail.current!.scrollTo({ left: 0 });
+    setOpened(false);
     entrance.current!.focus({ preventScroll: true });
   }
   return (
-    <section id="events" aria-label="Organized Events">
-      <div
-        ref={rail}
-        className="event-rail"
-        onScroll={(e) => {
-          const el = e.currentTarget;
-          el.parentElement!.style.setProperty(
-            "--progress",
-            String(
-              el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth),
-            ),
-          );
-        }}
-      >
+    <section id="events" aria-label="Organized Events" data-open={opened}>
+      <div className="event-stage">
         <div className="event-entries">
           <button
             ref={entrance}
             type="button"
             aria-expanded={opened}
             onClick={() => {
-              if (opened) move(1);
-              else setOpened(true);
+              if (opened) returnHome();
+              else {
+                rail.current!.scrollLeft = 0;
+                setLoaded(true);
+                setOpened(true);
+              }
             }}
           >
             <img
@@ -72,23 +69,40 @@ export function Events() {
             <span>Organized Events</span>
           </button>
         </div>
+        <div className="carpet" inert={!opened}>
+          <div className="carpet-weave">
+            <div ref={rail} className="event-rail">
+              <div className="album-row">
+                {loaded && (
+                  <Suspense fallback={<p role="status">Loading albums…</p>}>
+                    <Albums />
+                  </Suspense>
+                )}
+              </div>
+            </div>
+          </div>
+          <div className="carpet-edge" aria-hidden="true">
+            <i />
+          </div>
+        </div>
+      </div>
+      <div className="event-controls">
         {opened && (
-          <Suspense fallback={<p role="status">Loading albums…</p>}>
-            <Albums />
-          </Suspense>
+          <>
+            {overflow && (
+              <button aria-label="Previous album" onClick={() => move(-1)}>
+                ←
+              </button>
+            )}
+            <button onClick={returnHome}>Back to entrance</button>
+            {overflow && (
+              <button aria-label="Next album" onClick={() => move(1)}>
+                →
+              </button>
+            )}
+          </>
         )}
       </div>
-      {opened && (
-        <div className="event-controls">
-          <button aria-label="Previous album" onClick={() => move(-1)}>
-            ←
-          </button>
-          <button onClick={returnHome}>Back to entrance</button>
-          <button aria-label="Next album" onClick={() => move(1)}>
-            →
-          </button>
-        </div>
-      )}
     </section>
   );
 }
