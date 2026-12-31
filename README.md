@@ -119,7 +119,7 @@ For routine updates, edit the source files below. Leave `dist/` and the website 
 
 ### Managing the Resources chest
 
-Choose **Resources** in the navigation to reach the chest beside Contact, or above it on phones. The lid and front panel open in place. Visitors can swipe horizontally or use the Previous and Next buttons, use Contact and select **Close chest** when finished.
+Choose **Resources** in the navigation to reach the chest beside Contact, or above it on phones. Open the chest and swipe horizontally, use the wheel or trackpad over the cards, or select Previous and Next. Sustained wheel scrolling returns control to the page. Select **Close chest** when finished.
 
 The chest contains five numbered demonstrations. **Sample Resource — Demo Link** opens the university website. The four other examples open https://example.com/. No brochure or proposal is published. To replace the demo with your first PDF, follow the steps below and replace the demo object in [`src/data/resources.json`](src/data/resources.json).
 
