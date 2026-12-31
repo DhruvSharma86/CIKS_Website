@@ -564,6 +564,13 @@ try {
   const chest = page.locator(".chest-trigger");
   assert.equal(await page.locator(".contact-room #resources").count(), 1);
   const coffer = page.locator(".coffer");
+  assert(await coffer.locator(".closed-art").isVisible());
+  assert(await coffer.locator(".base").isHidden());
+  assert(
+    await coffer.evaluate(
+      (box) => getComputedStyle(box, "::before").visibility === "hidden",
+    ),
+  );
   assert(
     await coffer.evaluate((box) => {
       const rect = (name) => box.querySelector(name).getBoundingClientRect();
@@ -600,6 +607,22 @@ try {
   });
   const count = await page.locator("#documents a").count();
   if (count > 1) {
+    assert(await coffer.locator(".closed-art").isHidden());
+    const viewport = page.locator("#documents");
+    await viewport.hover();
+    const position = await coffer.boundingBox();
+    for (const [delta, number] of [
+      [100, 2],
+      [-100, 1],
+    ]) {
+      await page.mouse.wheel(0, delta);
+      await page.waitForFunction(
+        (expected) =>
+          document.querySelector("#resources output").textContent === expected,
+        number + " / " + count,
+      );
+      assert.deepEqual(await coffer.boundingBox(), position);
+    }
     const size = await coffer.evaluate((box) => [
       box.offsetWidth,
       box.offsetHeight,

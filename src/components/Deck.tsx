@@ -90,5 +90,5 @@ export function useDeck(count: number, enabled: boolean, label: string) {
       </button>
     </div>
   ) : null;
-  return { layer, gestures, controls };
+  return { layer, gestures, controls, move };
 }

@@ -1,4 +1,10 @@
-import { useState } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { Download, ExternalLink, ChevronDown } from "lucide-react";
 import documents from "virtual:ciks-documents";
 import chest from "../art/manuscript-chest-960.webp";
@@ -9,6 +15,59 @@ import { useDeck } from "../components/Deck";
 export function Resources() {
   const [open, setOpen] = useState(false);
   const deck = useDeck(documents.length, true, "resource");
+  const viewport = useRef<HTMLDivElement>(null);
+  const advance = useEffectEvent(deck.move);
+  useEffect(() => {
+    if (!open || documents.length < 2) return;
+    const area = viewport.current!;
+    let last = -Infinity,
+      steps = 0,
+      started = 0,
+      distance = 0,
+      stepped = false;
+    function wheel(event: WheelEvent) {
+      if (!event.cancelable || event.ctrlKey || event.metaKey) return;
+      const { deltaX, deltaY, timeStamp: now } = event;
+      const vertical = Math.abs(deltaY) >= Math.abs(deltaX);
+      const delta = vertical ? deltaY : deltaX;
+      if (!delta) return;
+      // Let a long description scroll to its edge before rotating the deck.
+      const card = area.querySelector<HTMLAnchorElement>("a:not([inert])");
+      if (
+        vertical &&
+        card &&
+        (delta < 0
+          ? card.scrollTop > 0
+          : card.scrollTop + card.clientHeight < card.scrollHeight - 1)
+      )
+        return;
+      if (now - last > 1500 || delta * distance < 0) steps = 0;
+      if (now - last > 160 || delta * distance < 0) {
+        started = now;
+        distance = 0;
+        stepped = false;
+      }
+      last = now;
+      // One step per wheel burst. Sustained scrolling hands back to the page.
+      if (now - started > 680 || (steps >= documents.length && !stepped))
+        return;
+      event.preventDefault();
+      distance +=
+        delta *
+        (event.deltaMode === 1
+          ? 16
+          : event.deltaMode === 2
+            ? area.clientHeight
+            : 1);
+      if (!stepped && Math.abs(distance) >= 32) {
+        stepped = true;
+        steps++;
+        advance(Math.sign(distance));
+      }
+    }
+    area.addEventListener("wheel", wheel, { passive: false });
+    return () => area.removeEventListener("wheel", wheel);
+  }, [open]);
   return (
     <div
       id="resources"
@@ -38,7 +97,7 @@ export function Resources() {
           </button>
           {open && deck.controls}
           <div className="coffer">
-            {["lid", "front", "base"].map((part) => (
+            {["closed-art", "lid", "front", "base"].map((part) => (
               <div className={part} key={part} aria-hidden="true">
                 <img
                   src={chest}
@@ -52,8 +111,11 @@ export function Resources() {
                 />
               </div>
             ))}
-            <div id="documents" inert={!open}>
-              <div {...deck.gestures}>
+            <div id="documents" ref={viewport} inert={!open}>
+              <div
+                {...deck.gestures}
+                style={{ "--deck-size": documents.length } as CSSProperties}
+              >
                 {documents.length === 0 && <p>No documents available yet.</p>}
                 {documents.map((doc, index) => (
                   <a
