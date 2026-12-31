@@ -3,9 +3,9 @@ import { logos } from "../data/assets";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Menu, X } from "lucide-react";
 import { nav, university } from "../data/site";
-export function Header({ reading = false } = {}) {
+export function Header() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(reading ? "syllabus" : "");
+  const [active, setActive] = useState("");
   const button = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   const destination = (
@@ -77,8 +77,6 @@ export function Header({ reading = false } = {}) {
       if (!header.current?.contains(e.target as Node)) setOpen(false);
     }
     document.addEventListener("pointerdown", close);
-    if (reading)
-      return () => document.removeEventListener("pointerdown", close);
     const observer = new ResizeObserver(measure);
     observer.observe(document.body);
     window.addEventListener("resize", measure);
@@ -90,7 +88,7 @@ export function Header({ reading = false } = {}) {
       window.removeEventListener("scroll", update);
       document.removeEventListener("pointerdown", close);
     };
-  }, [reading]);
+  }, []);
   return (
     <>
       <header
@@ -106,11 +104,7 @@ export function Header({ reading = false } = {}) {
         }}
       >
         <div className="wrap flex items-center justify-between">
-          <a
-            href={reading ? "./#top" : "#top"}
-            className="brand"
-            onClick={() => setOpen(false)}
-          >
+          <a href="#top" className="brand" onClick={() => setOpen(false)}>
             {logos.university ? (
               <img
                 src={import.meta.env.BASE_URL + logos.university}
@@ -149,7 +143,7 @@ export function Header({ reading = false } = {}) {
                 key={id}
                 aria-current={active === id ? "location" : undefined}
                 onClick={() => setOpen(false)}
-                href={(reading ? "./#" : "#") + id}
+                href={"#" + id}
               >
                 {label}
                 {id === "contact" && <ArrowUpRight size={16} />}

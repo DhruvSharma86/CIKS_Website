@@ -29,9 +29,35 @@ export function walkthrough() {
     ".scroll-roller-bottom",
   )!;
   const painting = get(".study-painting");
+  let turning: gsap.core.Tween | undefined;
+  function stopTurn() {
+    if (!turning) return;
+    turning.kill();
+    turning = undefined;
+    world?.turn(0);
+    index.removeAttribute("data-turn");
+  }
   const clock = { time: 0 };
   const events = new AbortController(),
     options = { signal: events.signal };
+  index.addEventListener(
+    "book-turn",
+    (event) => {
+      if (!world || !visible || !index.hasAttribute("data-open")) return;
+      stopTurn();
+      const reverse = (event as CustomEvent<boolean>).detail;
+      const state = { p: reverse ? 1 : 0 };
+      index.dataset.turn = "";
+      turning = gsap.to(state, {
+        p: reverse ? 0 : 1,
+        duration: 0.64,
+        ease: "power2.inOut",
+        onUpdate: () => world?.turn(state.p),
+        onComplete: stopTurn,
+      });
+    },
+    options,
+  );
   function statementFor(hash: string): "about" | "vision" | null {
     return hash === "#about" ? "about" : hash === "#vision" ? "vision" : null;
   }
@@ -373,8 +399,10 @@ export function walkthrough() {
     if (door.hidden !== pastGate) door.hidden = pastGate;
     if (!door.hidden) doors.time(t);
     if (!door.hidden)
-      door.style.transform = "translate3d(0,0,0) scale(" + (world ? scale : 1) + ")";
+      door.style.transform =
+        "translate3d(0,0,0) scale(" + (world ? scale : 1) + ")";
     const reading = !!world && t >= library.open[1] && t <= library.close[0];
+    if (!reading || document.hidden) stopTurn();
     if (reading !== index.hasAttribute("data-open"))
       index.toggleAttribute("data-open", reading);
     if (visible && world && !document.hidden) {
@@ -383,7 +411,7 @@ export function walkthrough() {
         const target = pending;
         pending = null;
         if (target === "syllabus")
-          index.querySelector("a")?.focus({ preventScroll: true });
+          index.querySelector("button")?.focus({ preventScroll: true });
         else readStatement(get('button[data-statement="' + target + '"]'));
       }
     }
@@ -393,7 +421,7 @@ export function walkthrough() {
     root.style.setProperty(
       "--distance",
       (stage.clientWidth <= 800 ? library.mobileTravel : library.travel) +
-        "svh",
+        (CSS.supports("height", "100svh") ? "svh" : "vh"),
     );
     journey.resize(stage.clientWidth, stage.clientHeight);
     world?.resize(stage.clientWidth, stage.clientHeight);
@@ -404,11 +432,20 @@ export function walkthrough() {
     ([entry]) => {
       visible = entry.isIntersecting;
       if (visible) paint();
-      else journey.rest();
+      else {
+        stopTurn();
+        journey.rest();
+      }
     },
     { rootMargin: "160px" },
   );
   observer.observe(root);
+  // Safari can resize the sticky stage without dispatching a window resize.
+  const stageSize = new ResizeObserver(() => {
+    resize();
+    paint();
+  });
+  stageSize.observe(stage);
   // Keep offscreen controls out of Tab order without disabling pointer input.
   const frames = new IntersectionObserver((entries) => {
     for (const entry of entries)
@@ -502,6 +539,7 @@ export function walkthrough() {
     cancelAnimationFrame(pendingResize);
     cancelNavScroll();
     resetReader();
+    stopTurn();
     index.removeAttribute("data-open");
     doors.revert();
     events.abort();
@@ -509,6 +547,7 @@ export function walkthrough() {
     dialog.close();
     delete root.dataset.ready;
     frames.disconnect();
+    stageSize.disconnect();
     observer.disconnect();
     world?.dispose();
     world = undefined;

@@ -8,7 +8,7 @@
 }
 :root {
   color: var(--color-ink);
-  --bar: 86px;
+  --bar: calc(86px + env(safe-area-inset-top, 0px));
   scroll-padding-top: var(--bar);
 }
 .wrap {
@@ -35,7 +35,7 @@ header {
   top: 0;
   --glass: #fffbf2;
   background:
-    linear-gradient(115deg, #ffffff66, transparent 40%, #f1d6ab1c 80%, #fff8),
+    linear-gradient(115deg, #ffffff70, transparent 32%, #f1d6ab12 78%, #fff7),
     var(--glass);
   z-index: 10;
   border-bottom: 1px solid #be955c70;
@@ -48,15 +48,13 @@ header.raised {
   box-shadow:
     inset 0 1px #fff,
     inset 0 -1px #ffffffb0,
-    0 4px 16px #381f0c14;
+    0 5px 20px #381f0c25;
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  @media (min-width: 801px) {
-    :root[data-quality="full"] header {
-      --glass: rgb(255 250 238 / 83%);
-      -webkit-backdrop-filter: blur(12px) saturate(120%);
-      backdrop-filter: blur(12px) saturate(120%);
-    }
+  :root[data-quality="full"] header {
+    --glass: rgb(255 250 238 / 60%);
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    backdrop-filter: blur(16px) saturate(145%);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
@@ -67,6 +65,11 @@ header.raised {
   }
 }
 header .wrap {
+  padding-top: env(safe-area-inset-top, 0px);
+  max-width: calc(
+    100% - 2 *
+      max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))
+  );
   height: calc(var(--bar) - 1px);
 }
 .brand,
@@ -140,7 +143,7 @@ header button {
 }
 @media (max-width: 1200px) {
   :root {
-    --bar: 72px;
+    --bar: calc(72px + env(safe-area-inset-top, 0px));
   }
   header button {
     display: block;
@@ -150,7 +153,8 @@ header button {
     position: absolute;
     inset: 100% 0 auto;
     background: #fffcf7;
-    max-height: calc(100dvh - var(--bar));
+    max-height: calc(100vh - var(--bar));
+    max-height: calc(100dvh - var(--bar) - env(safe-area-inset-bottom, 0px));
     overflow: auto;
     padding: 12px 6% 24px;
     box-shadow: 0 16px 22px #38251b19;
@@ -624,7 +628,7 @@ article:before {
 .scroll-guide {
   position: fixed;
   right: calc(14px + env(safe-area-inset-right));
-  bottom: calc(14px + env(safe-area-inset-bottom));
+  bottom: max(14px, calc(6px + env(safe-area-inset-bottom, 0px)));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -704,7 +708,7 @@ body:has(dialog[open]) .scroll-guide {
   box-shadow: 0 0 0 2px white;
 }
 @supports not (height: 100dvh) {
-  :root {
+  .passage {
     --stage: calc(100vh - var(--bar));
   }
 }

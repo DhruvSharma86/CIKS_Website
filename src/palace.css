@@ -2,7 +2,6 @@
   position: relative;
   background: #dbcbaf;
   --stage: calc(100svh - var(--bar));
-  --stage: calc(100dvh - var(--bar));
 }
 .facade {
   position: relative;
@@ -179,4 +178,10 @@ main {
 }
 .lintel.stone {
   background: url(./materials/blocks.webp) center / 520px;
+}
+
+@supports (height: 100dvh) {
+  .passage {
+    --stage: calc(100dvh - var(--bar));
+  }
 }

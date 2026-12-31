@@ -75,7 +75,7 @@ export async function createScene(
     last = key;
     const bounds = positionCamera(camera, painting, view, open, width, height);
     table.render(renderer, camera, bounds);
-    book(open);
+    book.pose(open);
     renderer.render(scene, camera);
   }
   function dispose() {
@@ -93,5 +93,9 @@ export async function createScene(
     table.dispose();
     renderer.dispose();
   }
-  return { resize, draw, dispose };
+  function turn(progress: number) {
+    book.turn(progress);
+    renderer.render(scene, camera);
+  }
+  return { resize, draw, turn, dispose };
 }
