@@ -123,6 +123,19 @@ try {
       }),
       "Static reading sections must remain in normal flow",
     );
+    if (width <= 768) {
+      assert.equal(await page.locator(".event-entries").count(), 0);
+      assert(
+        await page
+          .locator(".carpet")
+          .evaluate(
+            (rug) =>
+              Math.abs(
+                rug.offsetWidth - rug.closest(".event-stage").clientWidth,
+              ) <= 1,
+          ),
+      );
+    }
     assert(metrics.cta <= height);
     assert.deepEqual(metrics.clipped, []);
     if (await menu.isVisible()) {
@@ -265,6 +278,21 @@ try {
     await page.waitForSelector(".book-index[data-turn]", { state: "detached" });
     assert.equal(await page.evaluate(() => scrollY), startY);
   }
+  async function checkGlass() {
+    assert(
+      await page.locator("header").evaluate((header) => {
+        const style = getComputedStyle(header);
+        const stage = document.querySelector(".guided .facade");
+        return (
+          style.backdropFilter.includes("blur(") &&
+          parseFloat(style.getPropertyValue("--density")) < 1 &&
+          getComputedStyle(stage).top === "0px" &&
+          stage.offsetHeight >= innerHeight - 1
+        );
+      }),
+    );
+  }
+  await checkGlass();
   const seek = async (id) => {
     console.log("Direct navigation", id);
     await page
@@ -286,6 +314,7 @@ try {
         (id === "contact" && link?.hash === "#contact")
       );
     }, id);
+    await checkGlass();
   };
   await seek("about");
   await modal.waitFor({ state: "visible" });
@@ -459,6 +488,7 @@ try {
       intro.opacity === "1"
     );
   });
+  await checkGlass();
   await stop(3.48);
   await page.waitForFunction(() => {
     const gather = Number(
@@ -533,6 +563,16 @@ try {
   await seek("resources");
   const chest = page.locator(".chest-trigger");
   assert.equal(await page.locator(".contact-room #resources").count(), 1);
+  const coffer = page.locator(".coffer");
+  assert(
+    await coffer.evaluate((box) => {
+      const rect = (name) => box.querySelector(name).getBoundingClientRect();
+      return (
+        Math.abs(rect(".lid").bottom - rect(".front").top) < 1 &&
+        Math.abs(rect(".front").bottom - rect(".base").top) < 1
+      );
+    }),
+  );
   await chest.tap();
   await page.waitForFunction(() => {
     const rotation = (part) =>
@@ -552,6 +592,46 @@ try {
     if ((await item.getAttribute("target")) === "_blank") {
       assert.match(await item.getAttribute("href"), /^https:\/\//);
     } else assert(await item.getAttribute("download"));
+  }
+  await coffer.evaluate(async (box) => {
+    await Promise.all(
+      box.getAnimations({ subtree: true }).map((a) => a.finished),
+    );
+  });
+  const count = await page.locator("#documents a").count();
+  if (count > 1) {
+    const size = await coffer.evaluate((box) => [
+      box.offsetWidth,
+      box.offsetHeight,
+    ]);
+    for (let i = 1; i <= count; i++) {
+      await page.getByRole("button", { name: "Next resource" }).click();
+      assert.equal(
+        await page
+          .locator("#documents a:not([inert])")
+          .getAttribute("data-rank"),
+        "0",
+      );
+      assert.equal(
+        await page.innerText("#resources output"),
+        (i % count) + 1 + " / " + count,
+      );
+      assert.deepEqual(
+        await coffer.evaluate((box) => [box.offsetWidth, box.offsetHeight]),
+        size,
+      );
+    }
+    assert(
+      await coffer.evaluate((box) => {
+        const card = box.querySelector("a");
+        const extra = Array.from({ length: 10 }, () => card.cloneNode(true));
+        const height = box.offsetHeight;
+        card.parentNode.append(...extra);
+        const stable = box.offsetHeight === height;
+        extra.forEach((node) => node.remove());
+        return stable;
+      }),
+    );
   }
   await page.locator("#contact .social a").first().focus();
   assert.equal(await chest.getAttribute("aria-expanded"), "true");

@@ -42,10 +42,12 @@ export async function createScene(
     .closest(".facade")!
     .querySelector<HTMLElement>(".book-index")!;
   let last = "";
-  let width = 0,
+  let headerHeight = 0,
+    width = 0,
     height = 0;
   function resize(w: number, h: number) {
     if (w === width && h === height) return;
+    headerHeight = document.querySelector("header")?.offsetHeight ?? 0;
     width = w;
     height = h;
     last = "";
@@ -73,7 +75,15 @@ export async function createScene(
     const key = [view.pan, view.move, view.entry, open].join();
     if (key === last) return;
     last = key;
-    const bounds = positionCamera(camera, painting, view, open, width, height);
+    const bounds = positionCamera(
+      camera,
+      painting,
+      view,
+      open,
+      width,
+      height,
+      headerHeight,
+    );
     table.render(renderer, camera, bounds);
     book.pose(open);
     renderer.render(scene, camera);

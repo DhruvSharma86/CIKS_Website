@@ -96,6 +96,7 @@ export function positionCamera(
   open: number,
   w: number,
   h: number,
+  headerHeight: number,
 ) {
   const { pan, move, entry } = view;
   const { width, height, deskX, deskY, frameX } = study;
@@ -108,12 +109,16 @@ export function positionCamera(
     halfW,
     width - halfW,
   );
-  const wallY = clamp(study.frames[1].y, halfH, height - halfH);
+  const wallY = clamp(
+    study.frames[1].y - headerHeight / (2 * base),
+    halfH,
+    height - halfH,
+  );
   const frameSpan = study.frames[2].y - study.frames[0].y + study.frameHeight;
   const frameScale = Math.min(
     1,
     (1.87 * halfW) / study.frameWidth,
-    (1.85 * halfH) / frameSpan,
+    (h - headerHeight - 36) / (base * frameSpan),
   );
   painting.style.setProperty("--frame-scale", String(frameScale));
   const startX = clamp(785, halfW, width - halfW);

@@ -62,7 +62,7 @@ Keep the facade opening centered and align the door pair with the cutout. The vi
 
 Use Header.tsx for menu disclosure, active link and floating guidance. ResizeObserver refreshes the section positions outside the scroll handler. Follow [the camera reference](ANIMATION_ARCHITECTURE.md#responsive-route) for sticky layout and the static fallback. Keep editable content in src/data, resources and events. [The editing guide](MANUAL_EDITING_GUIDE.md#event-albums) describes the build-time photo limits.
 
-The shared glass surface in `src/glass.css` gives the sticky header 64% ivory, reflective highlights and standard or WebKit backdrop filtering with 8–16 px blur and 138% saturation. Reduced transparency, lightweight mode and browsers without filter support use solid ivory.
+The sticky header samples the scene through `src/glass.css` in both quality modes. Dark scenes switch to ivory lettering and a reversed university mark. The round emblem uses a circular crop. Reduced transparency and browsers without backdrop filtering use a solid fallback.
 
 ## In-book syllabus
 

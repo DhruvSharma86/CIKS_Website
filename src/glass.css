@@ -34,8 +34,35 @@ body .glass.smoked {
 }
 header.glass {
   border-top: 0;
-  --glass-alpha: 0.64;
+  --glass-alpha: 0.38;
+  --shine: #fff5;
+  --glass-blur: 14px;
   border-inline: 0;
+}
+header.glass.on-dark {
+  --tint: 32 17 10;
+  --glass-alpha: 0.46;
+  --shine: #fff2;
+  color: ivory;
+}
+header.on-dark .brand > img {
+  filter: brightness(0) invert(1);
+}
+header.on-dark nav:not(.open) a,
+header.on-dark button {
+  color: ivory;
+  border-color: #ffda9a;
+}
+header.on-dark nav:not(.open) a[aria-current] {
+  color: #ffe3a6;
+  background: transparent;
+}
+header.on-dark nav a::after {
+  background: currentColor;
+}
+header.glass nav.open {
+  --glass-alpha: 0.9;
+  color: #401e10;
 }
 header.glass.raised {
   box-shadow:
@@ -67,6 +94,8 @@ header.glass nav a[aria-current] {
   padding-inline: 14px;
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  html header.glass,
+  html header nav.open.glass,
   html[data-quality="full"] .glass,
   html[data-quality="full"] #garden .glass.wrap {
     --density: var(--glass-alpha);
@@ -83,6 +112,9 @@ header.glass nav a[aria-current] {
 @media (prefers-reduced-motion: no-preference) {
   body .glass {
     transition:
+      background-color 0.32s,
+      color 0.32s,
+      filter 0.32s,
       background-position 0.32s,
       box-shadow 0.25s,
       border-color 0.25s;

@@ -318,7 +318,7 @@ export function walkthrough() {
           ? "syllabus"
           : statementFor(hash);
 
-      const barOffset = parseFloat(getComputedStyle(stage).top) || 0;
+      const barOffset = document.querySelector("header")?.offsetHeight || 0;
       const maxScroll = Math.max(
         0,
         document.documentElement.scrollHeight - window.innerHeight,

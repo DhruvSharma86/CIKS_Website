@@ -2,6 +2,8 @@
   --walnut: url(../materials/walnut-1600.webp);
 }
 .route-stop {
+  /* Match scroll-padding and the scripted header offset. */
+  margin-top: var(--bar);
   clip-path: inset(50%);
   position: absolute;
   height: 1px;
