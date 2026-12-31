@@ -2,17 +2,17 @@
 
 Native scrolling drives one sticky stage. src/motion.ts enables the guided route at heights of 540px or more when motion is allowed. src/camera.ts binds GSAP ScrollTrigger to the route clock, wall dialogs and WebGL scene. Reduced motion, small heights or missing WebGL2 leave readable sections in flow. Preserve keyboard access and fragment alignment on resize.
 
-Use src/data/animation.ts for timing and original study coordinates. Desktop travel is 765.1svh and mobile travel is 795.4svh through 800 px. Route units are positions, independent of elapsed time.
+Use src/data/animation.ts for timing and original study coordinates. Desktop travel is 721.9svh and mobile travel is 696svh through 800 px. Route units are positions, independent of elapsed time.
 
 | Position | Action |
 | --- | --- |
-| 0–0.94 | Enter through the doors directly into the study |
-| 0.92–1.64 | Pan to the three frames. #about and #vision open their respective readers at 1.36 and 1.47 |
-| 1.64–4.05 | Approach the desk. Open at 2.51–2.89. Hold the interactive index until 3.68 with #syllabus at 3.28. Close at 4.05 and keep the camera at the desk |
-| 4.05–5.29 | Close both curtains, switch at full coverage at 4.67 and immediately reveal chess with its heading and description |
-| 5.52–10.79 | #leadership establishes the board, then follows five targets |
-| 10.79–11.80 | Switch at 11.295 under full cover. Leave 17% of each panel visible |
-| 12.05 | #astra ends the pinned journey on all screens. Events follows in document flow |
+| 0–0.47 | Enter through the doors directly into the study |
+| 0.45–0.96 | Pan to the three frames. #about and #vision open their respective readers at 0.68 and 0.79 |
+| 0.96–3.37 | Approach the desk. Open at 1.83–2.21. Hold the interactive index until 3.00 with #syllabus at 2.60. Close at 3.37 and keep the camera at the desk |
+| 3.37–4.61 | Close both curtains, switch at full coverage at 3.99 and immediately reveal chess with its heading and description |
+| 4.84–10.11 | #leadership establishes the board, then follows five targets |
+| 10.11–11.12 | Switch at 10.615 under full cover. Leave 17% of each panel visible |
+| 11.37 | #astra ends the pinned journey on all screens. Events follows in document flow |
 
 src/route.ts places anchors outside transformed layers, disables obscured controls and uses the same timing in reverse. The first curtain has no closed hold. The second retains its middle 8% cover. The portrait hall, camera and A.S.T.R.Ā title stay fixed outside the carriage. One native horizontal scroller carries the rope, pivots and frames. Changes in support velocity excite a damped pendulum with integration steps no longer than 1/120 second. Large jumps skip the impulse. Portraits have no controls. Vertical scrolling leaves the chosen member in place.
 
@@ -53,6 +53,10 @@ The normal route starts importing the Three.js scene on first scroll, wheel, key
 
 On Save-Data, up to four logical cores or at most 2 GB reported device memory, quality.ts selects lighter parallax, fewer ambient effects, smaller material maps, a 600k render budget and 60 Hz pendulum substeps instead of 120 Hz. Width independently controls image selection. Reduced motion, short screens and unavailable WebGL use the in-flow reading route. Reduced motion also skips the chest timeline.
 
-Closing.tsx mounts Albums on first activation. In closing.css the palace moves left, then a shared easing curve drives the woven surface clip and travelling roll. The palace toggles both directions and stays level with the carpet. Albums overlap in manifest order, with the newest in front. Only the album row scrolls horizontally. ResizeObserver exposes arrows when that row overflows. Reduced motion skips the transitions.
+On phones, `src/components/Deck.tsx` shares circular indexing and swipe handling between Events and Resources. The desktop palace is unmounted and an observer loads albums within 600 px of the viewport. Only the front item is interactive. Vertical gestures remain native. Mobile resources use one grid cell regardless of item count.
 
-Only individual photo albums use Overlay.tsx for modal focus, Back, Escape, outside dismissal and scroll restoration. Resources.tsx renders a disclosure in the garden. The button controls #documents and its inert state. Three slices of the same responsive image share one registration. In resources.css the upper seam is 120 px and the foot hinges are 365 px down the 960 px version. The lid rotates 132 degrees around its rear edge and the front folds down 115 degrees. The base stays below the expandable list. A grid row opens to intrinsic height. Multiple resource links stick below the header at staggered offsets. Use overflow: clip on the garden and inner list so the page remains the scroll container. A single link, reduced motion or a short screen uses ordinary flow. CSS transitions reverse on close and reduced motion uses the final poses directly. No camera, scroll lock or animation loop is involved.
+The five paths in `src/data/chess.ts` trace the front rank at 2000 × 1125 with local origin (790, 510). Keep the SVG inside the chess world so it inherits the same transform. The profile opacity drives its light. Recheck paths and anchors if the board artwork changes.
+
+On desktop, Closing.tsx mounts Albums on first activation. In closing.css the palace moves left, then a shared easing curve drives the woven surface clip and travelling roll. The palace toggles both directions and stays level with the carpet. Albums overlap in manifest order, with the newest in front. The roll uses moving weave and rotating end caps. The album row appears after the roll clears, then scrolls horizontally. ResizeObserver exposes arrows when that row overflows. Reduced motion skips the transitions.
+
+Only individual photo albums use Overlay.tsx for modal focus, Back, Escape, outside dismissal and scroll restoration. Resources.tsx renders a disclosure in the garden. The button controls #documents and its inert state. Three slices of the same responsive image share one registration. In resources.css the upper seam is 120 px and the foot hinges are 365 px down the 960 px version. The lid rotates 132 degrees around its rear edge and the front folds down 115 degrees. The base stays below the expandable list. A grid row opens to intrinsic height. useResourceStack.ts sticks the panel below the header. Travel is one step per additional card, compressed when the footer limits available scroll. Only the intersecting track listens for scroll. A queued frame translates the incoming link and scales the five preceding layers. Keyboard opening uses ordinary flow. Use overflow: clip on the garden and inner list so the page remains the scroll container. A single link, reduced motion or a short screen uses ordinary flow. CSS transitions reverse on close and reduced motion uses the final poses directly. No camera, scroll lock or animation loop is involved.

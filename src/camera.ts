@@ -318,16 +318,7 @@ export function walkthrough() {
           ? "syllabus"
           : statementFor(hash);
 
-      const guidedTarget = [
-        "about",
-        "vision",
-        "syllabus",
-        "leadership",
-        "astra",
-      ].includes(targetId);
-      const barOffset = guidedTarget
-        ? parseFloat(getComputedStyle(stage).top) || 0
-        : document.querySelector("header")?.offsetHeight || 0;
+      const barOffset = parseFloat(getComputedStyle(stage).top) || 0;
       const maxScroll = Math.max(
         0,
         document.documentElement.scrollHeight - window.innerHeight,

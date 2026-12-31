@@ -4,7 +4,7 @@
  */
 export function BookToChessTransition() {
   return (
-    <div className="chess-intro-caption">
+    <div className="chess-intro-caption glass smoked">
       <span className="chess-intro-eyebrow">
         From the Knowledge Book to the Table of Leadership
       </span>

@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from "react";
+import { useDeck } from "../components/Deck";
 import { Overlay } from "../components/Overlay";
 import albums from "virtual:event-albums";
 import type { Album, Photo } from "../data/events";
@@ -40,7 +41,8 @@ function Photograph({
   );
 }
 
-export default function Albums() {
+export default function Albums({ mobile }: { mobile: boolean }) {
+  const deck = useDeck(albums.length, mobile, "album");
   const [gallery, setGallery] = useState<{
     album: Album;
     opener: HTMLElement;
@@ -51,9 +53,13 @@ export default function Albums() {
       {!albums.length ? (
         <p>Events will be listed here.</p>
       ) : (
-        <ol className="album-stack">
+        <ol className="album-stack" {...deck.gestures}>
           {albums.map((album, index) => (
-            <li key={album.id} style={{ "--depth": -index } as CSSProperties}>
+            <li
+              key={album.id}
+              style={{ "--depth": -index } as CSSProperties}
+              {...deck.layer(index)}
+            >
               <button
                 type="button"
                 aria-haspopup="dialog"
@@ -67,6 +73,7 @@ export default function Albums() {
           ))}
         </ol>
       )}
+      {deck.controls}
       {gallery && album && (
         <Overlay
           label={album.title}

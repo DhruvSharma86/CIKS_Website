@@ -8,13 +8,14 @@ import "@fontsource/cormorant-garamond/latin-600.css";
 import "@fontsource/cormorant-garamond/latin-ext-600.css";
 import "@fontsource/cormorant-garamond/latin-500-italic.css";
 import "./style.css";
-import "./glass.css";
 import "./journey.css";
 import "./palace.css";
+import "./glass.css";
 import "./content-protection.css";
 import { Header } from "./components/Header";
 import { Hero } from "./sections/Hero";
 import { Page, Footer } from "./sections/Page";
+import "./mobile.css";
 for (const [token, file] of Object.entries({
   courtyard: layers.architecture,
   boughs: layers.canopy,

@@ -1,7 +1,7 @@
 .passage {
   position: relative;
   background: #dbcbaf;
-  --stage: 100svh;
+  --stage: calc(100svh - var(--bar));
 }
 .facade {
   position: relative;
@@ -17,7 +17,7 @@
 }
 .guided .facade {
   position: sticky;
-  top: 0;
+  top: var(--bar);
 }
 .exterior {
   display: none;
@@ -182,6 +182,6 @@ main {
 
 @supports (height: 100dvh) {
   .passage {
-    --stage: 100dvh;
+    --stage: calc(100dvh - var(--bar));
   }
 }

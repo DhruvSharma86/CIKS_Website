@@ -20,6 +20,7 @@ function board(section: HTMLElement, signal: AbortSignal) {
   const panels = Array.from(
     section.querySelectorAll<HTMLElement>(".chess-profile-slot"),
   );
+  const lights = section.querySelectorAll<SVGGElement>(".piece-lights g");
   const markers = section.querySelectorAll<HTMLElement>(".chess-marker");
   let selected = -1,
     selectedAt = 0,
@@ -64,11 +65,12 @@ function board(section: HTMLElement, signal: AbortSignal) {
       const local = clock - i;
       const show = direct
         ? Number(i === selected)
-        : ease(local, 0.14, 0.34) * (1 - ease(local, 0.98, 1.18));
+        : ease(local, 0.29, 0.55) * (1 - ease(local, 0.95, 1.2));
       const y = (1 - show) * (local < 0.7 ? 14 : -12);
       if (show !== lastPanelShow[i]) {
         lastPanelShow[i] = show;
         panel.style.opacity = String(show);
+        lights[i].style.opacity = String(show);
         if (panel.inert !== (show === 0)) panel.inert = show === 0;
       }
       if (y !== lastPanelY[i]) {
@@ -78,7 +80,6 @@ function board(section: HTMLElement, signal: AbortSignal) {
       const pressed = String(i === selected);
       if (markers[i].getAttribute("aria-pressed") !== pressed)
         markers[i].setAttribute("aria-pressed", pressed);
-      markers[i].classList.toggle("lit", show > 0.5);
     });
   }
   const view = (
@@ -96,12 +97,20 @@ function board(section: HTMLElement, signal: AbortSignal) {
     const dx = width * actual,
       dy = (dx * 9) / 16;
     // Keep the entire front rank inside the portrait crop at the overview.
-    const focus =
-      mix(from.x, to.x, f) + (compact ? 2 * (1 - ease(zoom, 1.13, 1.8)) : 0);
+    // Keep each piece beside its desktop card or centred above the phone card.
+    function focalX(target: CameraTarget) {
+      const leader = chessLeadership.find((l) => l.camera === target);
+      if (!leader) return target.x + (compact ? 2 : 0);
+      const clearance = compact
+        ? 0
+        : (leader.side === "right" ? 1 : -1) * w * 0.155;
+      return leader.anchor.x + (100 * clearance) / dx;
+    }
+    const focus = mix(focalX(from), focalX(to), f);
     const limit = Math.max(0, (dx * 0.914 - w) / 2);
     const x = Math.min(limit, Math.max(-limit, (0.5 - focus / 100) * dx));
     const y =
-      h * (h < 530 ? 0.245 : compact ? 0.32 : 0.4) -
+      h * (h < 530 ? 0.245 : compact ? 0.365 : 0.4) -
       dy * (mix(from.y, to.y, f) / 100 + 0.1);
     const nextTransform =
       "translate3d(-50%,0,0) translate3d(" +
@@ -229,9 +238,11 @@ export function rooms(root: HTMLElement) {
     controller.abort();
     gallery.dispose();
     sections[1].classList.remove("picked");
+    root
+      .querySelectorAll<SVGGElement>(".piece-lights g")
+      .forEach((light) => light.style.removeProperty("opacity"));
     for (const button of root.querySelectorAll(".chess-marker")) {
       button.removeAttribute("aria-pressed");
-      button.classList.remove("lit");
     }
     root
       .querySelectorAll<HTMLElement>(".chess-profile-slot")

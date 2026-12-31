@@ -14,14 +14,10 @@ import { PortraitFrame } from "./PortraitFrame";
  * 7. Director's quote or message
  * 8. Biography (if available)
  */
-export function LeadershipProfile({
-  leader,
-}: {
-  leader: ChessLeaderRecord;
-}) {
+export function LeadershipProfile({ leader }: { leader: ChessLeaderRecord }) {
   return (
     <article
-      className={`chess-profile align-${leader.side}`}
+      className={`chess-profile glass smoked align-${leader.side}`}
       data-piece={leader.piece}
       aria-label={`${leader.pieceLabel}: ${leader.name}`}
     >

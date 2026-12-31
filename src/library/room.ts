@@ -103,29 +103,19 @@ export function positionCamera(
   const halfW = w / (2 * base),
     halfH = h / (2 * base);
   const clamp = T.MathUtils.clamp;
-  const safeTop = (w <= 1200 ? 72 : 86) + 18;
-  const safeBottom = 22;
-  const usableH = Math.max(240, h - safeTop - safeBottom);
-  const frameSpan = study.frames[2].y - study.frames[0].y + study.frameHeight;
-  const frameScale = Math.min(
-    1,
-    ((w - 36) / base) / (study.frameWidth + 16),
-    ((usableH - 16) / base) / frameSpan,
-  );
-  painting.style.setProperty("--frame-scale", String(frameScale));
-  const scaledHalfFrameW = (study.frameWidth * frameScale) / 2;
-  const minRightMargin = 24 / base;
   const wallX = clamp(
-    Math.max(width / 2, frameX + scaledHalfFrameW + minRightMargin - halfW),
+    Math.max(width / 2, frameX + Math.min(230, halfW) - halfW),
     halfW,
     width - halfW,
   );
-  const safeCenterOffset = ((safeTop - safeBottom) / 2) / base;
-  const wallY = clamp(
-    study.frames[1].y - safeCenterOffset,
-    halfH,
-    height - halfH,
+  const wallY = clamp(study.frames[1].y, halfH, height - halfH);
+  const frameSpan = study.frames[2].y - study.frames[0].y + study.frameHeight;
+  const frameScale = Math.min(
+    1,
+    (1.87 * halfW) / study.frameWidth,
+    (1.85 * halfH) / frameSpan,
   );
+  painting.style.setProperty("--frame-scale", String(frameScale));
   const startX = clamp(785, halfW, width - halfW);
   const centerX = mix(startX, wallX, pan);
   const centerY = wallY;

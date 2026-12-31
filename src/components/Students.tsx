@@ -9,7 +9,7 @@ export function Students() {
       <h2 id="students-title">A.S.T.R.Ā</h2>
       <div className="portrait-window">
         <div className="carriage">
-          <div className="student-intro">
+          <div className="student-intro glass smoked">
             <span className="eyebrow">Student representatives</span>
             <h3>Vision</h3>
             <p>{studentVision}</p>
@@ -56,7 +56,7 @@ export function Students() {
           </ol>
         </div>
       </div>
-      <div className="member-controls">
+      <div className="member-controls glass smoked">
         <button type="button" aria-label="Previous member">
           <ChevronLeft />
         </button>

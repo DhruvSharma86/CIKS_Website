@@ -69,6 +69,8 @@ try {
     [320, 640],
     [360, 800],
     [390, 844],
+    [393, 852],
+    [402, 874],
     [412, 915],
     [430, 932],
     [768, 1024],
@@ -227,7 +229,7 @@ try {
     () =>
       Math.abs(
         document.querySelector("#syllabus").getBoundingClientRect().top -
-          parseFloat(getComputedStyle(document.querySelector(".facade")).top),
+          document.querySelector("header").offsetHeight,
       ) < 2,
   );
   const reader = page.locator(".book-index");
@@ -271,15 +273,11 @@ try {
       .click();
     await page.waitForFunction((id) => {
       const link = document.querySelector('nav [aria-current="location"]');
-      const guided = ["about", "vision", "syllabus", "leadership", "astra"].includes(id);
-      const expectedTop = guided
-        ? parseFloat(getComputedStyle(document.querySelector(".facade")).top)
-        : document.querySelector("header").offsetHeight;
       return (
         (link?.hash === "#" + id &&
           Math.abs(
             document.getElementById(id).getBoundingClientRect().top -
-              expectedTop,
+              document.querySelector("header").offsetHeight,
           ) <= 0.5) ||
         (id === "resources" &&
           link?.hash === "#contact" &&
@@ -307,6 +305,16 @@ try {
   for (const piece of await pieces.all()) {
     await piece.click();
     assert.equal(await piece.getAttribute("aria-pressed"), "true");
+    assert(
+      await piece.evaluate((button) => {
+        const index = [...document.querySelectorAll(".chess-marker")].indexOf(
+          button,
+        );
+        return [...document.querySelectorAll(".piece-lights g")].every(
+          (light, i) => Number(light.style.opacity) === Number(i === index),
+        );
+      }),
+    );
     const panel = page.locator(
       "#" + (await piece.getAttribute("aria-controls")),
     );
@@ -323,7 +331,7 @@ try {
   const heading = page.locator("#students-title");
   assert.equal(await heading.innerText(), "A.S.T.R.Ā");
   const titleBox = await heading.boundingBox();
-  assert(titleBox.y >= -1);
+  assert(titleBox.y >= 0);
   assert(
     titleBox.y + titleBox.height <
       (await page.locator(".student-track").boundingBox()).y,
@@ -436,7 +444,7 @@ try {
   );
   assert.equal(await strip.evaluate((el) => el.scrollLeft), lastMemberX);
   // Reverse through the opening curtain directly to the closed book.
-  await stop(3.79);
+  await stop(4.23);
   await page.waitForFunction(() => {
     const gather = Number(
       document.querySelector(".drape").style.getPropertyValue("--gather"),
@@ -451,7 +459,7 @@ try {
       intro.opacity === "1"
     );
   });
-  await stop(3.25);
+  await stop(3.48);
   await page.waitForFunction(() => {
     const gather = Number(
       document.querySelector(".drape").style.getPropertyValue("--gather"),
@@ -462,7 +470,7 @@ try {
       !document.querySelector(".reading-room").inert
     );
   });
-  for (const time of [1.0, 0.53]) {
+  for (const time of [1.05, 0.64]) {
     await stop(time);
     await page.waitForFunction(
       () => !document.querySelector(".reading-room").inert,

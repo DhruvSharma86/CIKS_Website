@@ -38,7 +38,7 @@ export function Overlay({
     >
       <div className="album-pages">
         <div className="album-toolbar">
-          <button type="button" onClick={close}>
+          <button className="glass" type="button" onClick={close}>
             <ArrowLeft size={18} aria-hidden /> Back
           </button>
           <h3>{label}</h3>

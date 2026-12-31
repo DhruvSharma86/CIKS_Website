@@ -31,27 +31,9 @@
   left: 8px;
 }
 header {
-  position: fixed;
-  inset: 0 0 auto;
-  background: var(--header-glass-highlight), var(--header-glass-tint);
+  position: sticky;
+  top: 0;
   z-index: 10;
-  border-bottom: 1px solid rgb(198 154 70 / 0.38);
-  box-shadow:
-    inset 0 1px 0 var(--header-glass-edge),
-    inset 0 -1px 0 rgb(255 250 232 / 0.3),
-    0 4px 18px rgb(42 18 6 / 0.08);
-  transition:
-    box-shadow 0.28s ease,
-    background-color 0.28s ease,
-    border-color 0.28s ease;
-}
-header.raised {
-  background: var(--header-glass-highlight), var(--header-glass-tint-raised);
-  border-bottom-color: var(--glass-edge-gold);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.72),
-    inset 0 -1px 0 rgb(255 248 228 / 0.4),
-    0 10px 28px rgb(36 14 4 / 0.16);
 }
 header .wrap {
   padding-top: env(safe-area-inset-top, 0px);
@@ -90,7 +72,6 @@ nav a {
   position: relative;
   min-height: 44px;
   gap: 9px;
-  text-shadow: 0 1px 10px rgb(255 250 236 / 0.72);
 }
 nav a:hover,
 nav a[aria-current] {
@@ -126,36 +107,6 @@ nav a:last-child {
   padding: 0 18px;
   border-radius: 6px;
 }
-header.on-dark nav a {
-  color: #fff6e6;
-  text-shadow: 0 1px 10px rgb(16 6 2 / 0.68);
-}
-header.on-dark nav a:hover,
-header.on-dark nav a[aria-current] {
-  color: #f6cf84;
-}
-header.on-dark nav a:not(:last-child)::after {
-  background: #f0be64;
-}
-header.on-dark nav a:last-child {
-  border-color: rgb(238 194 114 / 0.72);
-  color: #ffebc2;
-}
-header.on-dark nav a:last-child[aria-current] {
-  background: rgb(212 166 90 / 0.24);
-}
-header.on-dark .brand > img {
-  background: rgb(255 250 238 / 0.88);
-  padding: 5px 10px;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgb(12 5 2 / 0.28);
-}
-header.on-dark > .wrap > button {
-  color: #fff6e6;
-}
-header.on-dark .brand span {
-  border-left-color: rgb(232 194 128 / 0.45);
-}
 header button {
   display: none;
   cursor: pointer;
@@ -172,13 +123,12 @@ header button {
     display: none;
     position: absolute;
     inset: 100% 0 auto;
-    background: var(--glass-highlight), var(--glass-tint-strong);
-    border-bottom: 1px solid var(--glass-edge-gold-strong);
+    background: #fffcf7;
     max-height: calc(100vh - var(--bar));
     max-height: calc(100dvh - var(--bar) - env(safe-area-inset-bottom, 0px));
     overflow: auto;
     padding: 12px 6% 24px;
-    box-shadow: var(--glass-shadow-raised);
+    box-shadow: 0 16px 22px #38251b19;
   }
   nav.open {
     display: block;
@@ -267,7 +217,7 @@ footer .wrap {
   background:
     radial-gradient(ellipse at 32% 52%, #ffe2a1aa, transparent 55%),
     linear-gradient(115deg, #fcf0d3, #fffbef 71%, #faf0db);
-  min-height: min(calc(56vw + var(--bar)), 100svh);
+  min-height: min(56vw, calc(100svh - var(--bar)));
 }
 .scene {
   position: relative;
@@ -288,7 +238,7 @@ footer .wrap {
   height: 100%;
 }
 .copy {
-  padding: calc(var(--bar) + 32px) 0 56px;
+  padding: 72px 0;
   position: relative;
   margin-left: 1.7%;
 }
@@ -638,7 +588,6 @@ article:before {
 }
 .brand span img {
   width: clamp(34px, 9vw, 42px);
-  border-radius: 50%;
 }
 @media (max-width: 480px) {
   .brand span {
@@ -657,24 +606,15 @@ article:before {
   min-height: 44px;
   min-width: 44px;
   padding: 0 11px;
-  border: 1px solid var(--glass-edge-gold-strong);
+  border: 1px solid #b18139;
   border-radius: 32px;
-  color: #5c2e0a;
-  background: var(--glass-highlight), var(--glass-tint-strong);
-  box-shadow: var(--glass-shadow-raised);
+  color: #65360e;
+  background: #fff6e2f5;
+  box-shadow:
+    inset 0 0 0 3px #efd9ac,
+    0 3px 12px #29100033;
   font: 600 14px var(--font-serif);
   z-index: 6;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.22s ease,
-    border-color 0.22s ease;
-}
-.scroll-guide:is(:hover, :focus-visible) {
-  border-color: #d6a44e;
-  transform: translateY(-1px);
-}
-.scroll-guide:active {
-  transform: translateY(1px) scale(0.97);
 }
 .scroll-guide span {
   white-space: nowrap;
@@ -694,7 +634,7 @@ body:has(dialog[open]) .scroll-guide {
 }
 @media (prefers-reduced-motion: no-preference) {
   .scroll-guide:not(.to-top) svg {
-    animation: guide-down 2s ease-in-out infinite;
+    animation: guide-down 2s ease-in-out 2;
   }
   @keyframes guide-down {
     50% {
@@ -740,6 +680,6 @@ body:has(dialog[open]) .scroll-guide {
 }
 @supports not (height: 100dvh) {
   .passage {
-    --stage: 100vh;
+    --stage: calc(100vh - var(--bar));
   }
 }

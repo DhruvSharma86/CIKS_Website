@@ -27,7 +27,7 @@ export function Header() {
       const passage = document.querySelector<HTMLElement>(".passage.guided");
       const h = bar.offsetHeight;
       const start = passage
-        ? passage.getBoundingClientRect().top + scrollY
+        ? passage.getBoundingClientRect().top + scrollY - h
         : 0;
       const unit = passage
         ? (passage.offsetHeight -
@@ -68,12 +68,6 @@ export function Header() {
       for (const position of positions)
         if (position.top <= y + 2) current = position.id;
       if (y >= limit - 2) current = "contact";
-      const onDark =
-        current === "vision" ||
-        current === "syllabus" ||
-        current === "leadership" ||
-        current === "astra";
-      bar.classList.toggle("on-dark", onDark);
       if (current !== lastActive) {
         setActive(current);
         lastActive = current;
@@ -98,6 +92,7 @@ export function Header() {
   return (
     <>
       <header
+        className="glass"
         ref={header}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
@@ -143,7 +138,11 @@ export function Header() {
           >
             {open ? <X /> : <Menu />}
           </button>
-          <nav id="navigation" aria-label="Main" className={open ? "open" : ""}>
+          <nav
+            id="navigation"
+            aria-label="Main"
+            className={open ? "open glass" : ""}
+          >
             {Object.entries(nav).map(([id, label]) => (
               <a
                 key={id}
@@ -160,7 +159,7 @@ export function Header() {
       </header>
       {destination && (
         <a
-          className={`scroll-guide${destination === "top" ? " to-top" : ""}`}
+          className={`glass scroll-guide${destination === "top" ? " to-top" : ""}`}
           href={"#" + destination}
           aria-label={
             destination === "top"

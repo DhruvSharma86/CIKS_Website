@@ -119,11 +119,9 @@ For routine updates, edit the source files below. Leave `dist/` and the website 
 
 ### Managing the Resources chest
 
-Choose **Resources** in the navigation to reach the chest beside Contact, or above it on phones. The carved-wood chest keeps a **fixed, realistic size** regardless of how many resources you add — it opens inline (no modal overlay or scroll lock) and stays open until you select **Close chest**.
+Choose **Resources** in the navigation to reach the chest beside Contact, or above it on phones. The lid and front panel open in place. Visitors can scroll through the list, use Contact and select **Close chest** when finished.
 
-Inside the open chest, documents are arranged as a **physical circular card stack** (`01 / 05`). Use the **Previous / Next** arrow buttons, **up/down swipe** on touch devices, or **arrow keys** when focused inside the deck to cycle front-to-back (`01 → 02 → 03 → 04 → 05 → 01`) and back again. Clicking the active front card opens or downloads that resource directly. Normal webpage scrolling stays completely unblocked.
-
-The chest currently contains **five clearly labeled demonstration entries (`01`–`05`)** using `https://paruluniversity.ac.in/` and `https://example.com/`. No official brochure or proposal PDF is published yet. Replace them in [`src/data/resources.json`](src/data/resources.json) using the steps below. The circular stack automatically handles `0`, `1` (no controls/counter), `5`, or any number of entries with zero animation code changes.
+The chest contains five numbered demonstrations. **Sample Resource — Demo Link** opens the university website. The four other examples open https://example.com/. No brochure or proposal is published. To replace the demo with your first PDF, follow the steps below and replace the demo object in [`src/data/resources.json`](src/data/resources.json).
 
 ### Adding a downloadable PDF
 
@@ -169,7 +167,7 @@ Add one object to the same list. Use `external` for a full HTTPS address. The li
 
 Both types require `title`, `category` and exactly one destination, either `filename` or `external`. Only entries with `"approved": true` appear. You may add `description` and `published` (a date in `YYYY-MM-DD` format). The website supplies the file type, icon and action automatically.
 
-Use a unique stable string `id` for each entry. If omitted, the filename or HTTPS URL serves as its ID. Add optional `size` as display text such as `"1.2 MB"` after checking the file. Reorder whole objects in `src/data/resources.json` to change display order. One item appears alone. Multiple items stack during normal page scrolling, with a simple list for reduced motion.
+Use a unique stable string `id` for each entry. If omitted, the filename or HTTPS URL serves as its ID. Add optional `size` as display text such as `"1.2 MB"` after checking the file. Reorder whole objects in `src/data/resources.json` to change display order. One item appears alone. On desktop with two or more items, `src/sections/useResourceStack.ts` anchors the panel and adds one scroll step per extra item. Scrolling up restores earlier cards. Keyboard opening, reduced motion and short viewports use a simple list. Zero items show an empty message. To replace all demos, remove the five objects whose category is `Demo` and add only the cleared entries described above.
 
 ### Replacing or removing a resource
 
@@ -187,7 +185,9 @@ Use a unique stable string `id` for each entry. If omitted, the filename or HTTP
 
 ### 1. Adding an organized event or updating photos
 
-Select the palace entrance to unroll the album carpet. When albums overflow, swipe horizontally, use the trackpad or select the arrows. Select the palace again to roll up the carpet. Vertical scrolling continues to Resources and Contact. Only opening an individual album locks the page. Back, Escape or an outside click dismisses its photographs.
+On desktop, select the palace entrance to unroll the album carpet. When albums overflow, swipe horizontally, use the trackpad or select the arrows. Select the palace again to roll up the carpet. Vertical scrolling continues to Resources and Contact. Only opening an individual album locks the page. Back, Escape or an outside click dismisses its photographs.
+
+At widths through 768 px and on short landscape screens through 940 × 520 px, the albums appear directly on the carpet. Swipe or use the arrows to cycle between entries. Tap the front album for its gallery. The open chest uses the same circular controls for multiple resources. Single entries need no arrows. The controls live in `src/components/Deck.tsx` and `src/mobile.css`. Both layouts use the same folders and JSON.
 
 Albums are discovered automatically at build time by `eventAlbums.ts` — no React or list changes are needed.
 
@@ -278,6 +278,12 @@ On Safari the sticky stage follows the dynamic viewport while the scroll distanc
 
 The [architecture notes](docs/ARCHITECTURE.md#responsive-navigation-and-reading) describe the glass header and its opaque fallback.
 
+### Adjusting the visual effects
+
+- In `src/glass.css`, apply `glass` to an ivory UI surface, `glass smoked` for light text on bronze or `glass glaze` for frame inserts. Lower `--glass-alpha` for more transmission. Adjust `--glass-blur` and `--glass-rim` for blur and border colour. The header has a local opacity override. Resource cards use a dense tint to keep earlier text hidden.
+- In `src/data/animation.ts`, the guided entrance uses `doors`, `enter` and `wall`. The `about` and `vision` anchors are at 0.68 and 0.79. To lengthen the entrance only, shift all later times from About onward by the same amount and extend `wall` accordingly. Multiply `travel` and `mobileTravel` by the new `astra` endpoint divided by its old value to retain later pacing. Check both directions and update route samples in `tests/smoke.mjs`.
+- In `src/sections/closing.css`, adjust `--unroll` (940ms) on `.event-stage` for the roll duration. `--lead` (440ms) allows the palace to move first. The album reveal follows both automatically. Event folders and metadata follow [Adding an organized event](#1-adding-an-organized-event-or-updating-photos).
+
 ### 3. Adding or Updating the 12 A.S.T.R.Ā Student Members
 
 The `#astra` portrait hall renders **12 display-only hanging 3:4 portrait frames**.
@@ -333,35 +339,6 @@ The Events card and the garden chest use lazy-loaded 480 px and 960 px WebP vari
 
 - Official brand originals live untouched in `public/assets/branding/` (`CIKS.webp`, `PU_Logo.webp`, `ASTRA.webp`). The sticky header and 3D book cover load `CIKS-512.webp` and `pu_logo1.webp` via `logos` in `src/data/assets.ts`.
 - Full-size texture masters live in `src/materials/` (`plaster.webp`, `walnut.webp`, `walnut-normal.webp`, `walnut-roughness.webp`). Regenerate responsive copies (`plaster-540.webp`, `walnut-1600.webp`) with Sharp if replacing masters.
-
-### 6. Visual & Animation Configuration
-
-Adjust global styling and motion parameters from the centralized files below without modifying component logic:
-
-| Setting | File | Key / Token |
-| --- | --- | --- |
-| Header liquid glass transparency & tint | `src/glass.css` | `--header-glass-tint`, `--header-glass-tint-raised` |
-| Header backdrop blur, saturation & reflection | `src/glass.css` | `--header-glass-blur`, `--header-glass-sat`, `--header-glass-edge`, `--header-glass-highlight` |
-| Panel / card liquid glass transparency (light UI) | `src/glass.css` | `--glass-tint`, `--glass-tint-strong`, `--glass-card-tint` |
-| Panel / pill liquid glass transparency (dark UI) | `src/glass.css` | `--glass-dark-tint`, `--glass-dark-solid` |
-| General backdrop blur, saturation & shadows | `src/glass.css` | `--glass-blur`, `--glass-blur-soft`, `--glass-sat`, `--glass-shadow*` |
-| About-to-Vision & route scroll distance | `src/data/animation.ts` | `library.travel`, `library.mobileTravel`, `doors`, `enter`, `wall`, `about`, `vision` |
-| Directional scroll speed (down slower / up brisk) | `src/data/animation.ts` | `scrollTiming.downScrub`, `upScrub`, `downBase`/`Divisor`/`Max`, `upBase`/`Divisor`/`Max` |
-| Events carpet roll duration & easing | `src/sections/closing.css` | `.carpet { --turn; --shift; }` |
-| Fixed resource chest dimensions | `src/sections/resources.css` | `.coffer { height: 42.6cqw; min-height: 228px; }` |
-| Circular card stack spacing, tilt & swipe | `src/sections/Resources.tsx` | `STACK_Y_STEP`, `STACK_SCALE_STEP`, `STACK_ROTATIONS`, `SWIPE_THRESHOLD` |
-| Circular card arc animation duration | `src/sections/resources.css` | `.doc-slot`, `@keyframes card-to-back`, `@keyframes card-to-front` |
-
-> **Physical materials excluded from glass:** Wooden doors, stone architecture, books/paper pages, chess pieces, curtains, woven carpets, the carved wooden chest, background artwork, and official logos intentionally keep their opaque/physical appearance.
-
-```css
-/* Example: adjust header liquid glass transparency and blur in src/glass.css */
-:root {
-  --header-glass-tint: rgb(255 250 238 / 0.22);
-  --header-glass-blur: 16px;
-  --header-glass-sat: 155%;
-}
-```
 
 ---
 
