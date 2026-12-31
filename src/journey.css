@@ -6,7 +6,7 @@
 #garden {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   background: #fbf3e3;
   color: #38251b;
 }

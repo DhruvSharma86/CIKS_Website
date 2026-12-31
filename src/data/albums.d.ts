@@ -5,6 +5,8 @@ declare module "virtual:event-albums" {
 
 declare module "virtual:ciks-documents" {
   const documents: ({
+    id: string;
+    size?: string;
     title: string;
     category: string;
     description?: string;

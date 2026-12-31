@@ -32,7 +32,9 @@ export function Events() {
   function move(step: number) {
     const el = rail.current!;
     const card = el.querySelector<HTMLElement>(".album-stack li");
-    if (card) el.scrollBy({ left: step * (card.offsetWidth - 22) });
+    const second = card?.nextElementSibling as HTMLElement | null;
+    if (card && second)
+      el.scrollBy({ left: step * (second.offsetLeft - card.offsetLeft) });
   }
   function returnHome() {
     setOpened(false);
@@ -86,23 +88,16 @@ export function Events() {
           </div>
         </div>
       </div>
-      <div className="event-controls">
-        {opened && (
-          <>
-            {overflow && (
-              <button aria-label="Previous album" onClick={() => move(-1)}>
-                ←
-              </button>
-            )}
-            <button onClick={returnHome}>Back to entrance</button>
-            {overflow && (
-              <button aria-label="Next album" onClick={() => move(1)}>
-                →
-              </button>
-            )}
-          </>
-        )}
-      </div>
+      {opened && overflow && (
+        <div className="event-controls">
+          <button aria-label="Previous album" onClick={() => move(-1)}>
+            ←
+          </button>
+          <button aria-label="Next album" onClick={() => move(1)}>
+            →
+          </button>
+        </div>
+      )}
     </section>
   );
 }

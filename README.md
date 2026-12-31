@@ -135,6 +135,7 @@ This example shows two disabled entries. Copy only the entries you need, replace
 ```json
 [
   {
+    "id": "workshop-brochure",
     "title": "Workshop brochure",
     "category": "Workshop documents",
     "filename": "brochures/workshop.pdf",
@@ -156,6 +157,7 @@ Add one object to the same list. Use `external` for a full HTTPS address. The li
 
 ```json
 {
+  "id": "demo",
   "title": "Sample Resource — Demo Link",
   "category": "Demo",
   "external": "https://paruluniversity.ac.in/",
@@ -164,6 +166,8 @@ Add one object to the same list. Use `external` for a full HTTPS address. The li
 ```
 
 Both types require `title`, `category` and exactly one destination, either `filename` or `external`. Only entries with `"approved": true` appear. You may add `description` and `published` (a date in `YYYY-MM-DD` format). The website supplies the file type, icon and action automatically.
+
+Use a unique stable string `id` for each entry. If omitted, the filename or HTTPS URL serves as its ID. Add optional `size` as display text such as `"1.2 MB"` after checking the file. Reorder whole objects in `src/data/resources.json` to change display order. One item appears alone. Multiple items stack during normal page scrolling, with a simple list for reduced motion.
 
 ### Replacing or removing a resource
 
@@ -181,7 +185,7 @@ Both types require `title`, `category` and exactly one destination, either `file
 
 ### 1. Adding an organized event or updating photos
 
-Select the palace entrance to unroll the album carpet. When albums overflow, swipe horizontally, use the trackpad or select the arrows. Back to entrance rolls the carpet up and recentres the palace. Vertical scrolling continues to Resources and Contact. Only opening an individual album locks the page. Back, Escape or an outside click dismisses its photographs.
+Select the palace entrance to unroll the album carpet. When albums overflow, swipe horizontally, use the trackpad or select the arrows. Select the palace again to roll up the carpet. Vertical scrolling continues to Resources and Contact. Only opening an individual album locks the page. Back, Escape or an outside click dismisses its photographs.
 
 Albums are discovered automatically at build time by `eventAlbums.ts` — no React or list changes are needed.
 
@@ -191,7 +195,7 @@ Albums are discovered automatically at build time by `eventAlbums.ts` — no Rea
 **Steps:**
 1. Copy approved images directly into the event folder (`.webp`, `.jpg`/`.jpeg`, `.png`, or `.avif`). Name them in viewing order (e.g. `1.jpg`, `2.jpg` then `3.jpg` through `10.jpg` and onward).
    - Sharp automatically keeps smaller originals as the top size, caps oversized files inside `1920 × 2560` WebP, and generates `480`, `960`, and `1600` px WebP variants during `npm run build` / `build:review`.
-   - Keep `events/.gitkeep` in place.
+   - Keep `events/.gitkeep` in place. If you replace the entire `events/` directory while the dev server is running, restart `npm run dev` to refresh its file watcher.
 2. Add an `event.json` file inside the same folder (double quotes, no trailing commas):
 
 ```json
@@ -210,8 +214,12 @@ Albums are discovered automatically at build time by `eventAlbums.ts` — no Rea
 - Set `"date": null` for folders under `events/pending/`, and `"description": null` if awaiting copy approval.
 - The `cover` filename must exist in the folder; it appears on the album stack and first in the opened gallery without duplicating the file.
 - Remaining photos display in numeric filename order; albums sort newest-first (undated `pending/` albums appear after dated ones).
+- The folder path relative to `events/` is the unique album ID. Edit `title` to rename an event, change `cover` to another image filename in that folder, and update its `alt` entry. Move the folder if the date changes month. The year and month must match `date`.
+- Pending entries accept an optional integer `order` (lower first, omitted last). Ties use the folder ID. For example, a minimal pending manifest alongside `1.jpg` is `{"title":"Event title","date":null,"cover":"1.jpg","order":2}`. Confirmed dates always take precedence.
 - **Updating Saptotsav:** add numbered JPEGs to `events/pending/saptotsav/`. Once its date is confirmed, move the folder to `events/YYYY/MM/saptotsav/` and set `"date"` and `"description"` in `event.json`.
 - **Removing an album:** delete its folder and commit the deletion.
+
+Verify with `npm run dev`, select the palace twice, then check the cover and gallery order. Run `npm run build` and follow [Deployment](#deployment-github-pages). Changes to either manifest or any photos or PDFs require rebuilding and redeploying.
 
 ### 2. Updating Website Text & Links
 

@@ -17,9 +17,14 @@ export function publicDocuments(): Plugin {
       const docs = JSON.parse(readFileSync(manifest, "utf8"));
       const imports: string[] = [],
         entries: string[] = [];
+      const ids = new Set<string>();
       for (const doc of docs) {
         if (doc.approved !== true) continue;
         const { filename, title, category } = doc;
+        doc.id ??= filename ?? doc.external;
+        if (typeof doc.id !== "string" || !doc.id.trim() || ids.has(doc.id))
+          this.error("Approved resources need unique IDs in resources.json");
+        ids.add(doc.id);
         if (!title?.trim() || !category?.trim())
           this.error("Each approved resource needs a title and category");
         if (doc.external !== undefined) {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Download, ExternalLink, ChevronDown } from "lucide-react";
 import documents from "virtual:ciks-documents";
 import chest from "../art/manuscript-chest-960.webp";
@@ -39,7 +39,7 @@ export function Resources() {
               <img
                 src={chest}
                 srcSet={`${small} 480w, ${chest} 960w`}
-                sizes="(max-width:740px) min(78vw, 480px), min(36vw,480px)"
+                sizes="(max-width:740px) 84vw, min(40vw,560px)"
                 width="960"
                 height="409"
                 alt=""
@@ -51,9 +51,10 @@ export function Resources() {
           <div id="documents" inert={!open}>
             <div>
               {documents.length === 0 && <p>No documents available yet.</p>}
-              {documents.map((doc) => (
+              {documents.map((doc, index) => (
                 <a
-                  key={doc.url}
+                  key={doc.id}
+                  style={{ "--layer": Math.min(index, 6) } as CSSProperties}
                   href={doc.url}
                   {...(doc.type === "PDF"
                     ? { download: doc.filename.split("/").pop() }
@@ -65,6 +66,7 @@ export function Resources() {
                     <small>
                       {doc.category} ·{" "}
                       {doc.type === "PDF" ? "Download PDF" : "Opens in new tab"}
+                      {doc.size && ` · ${doc.size}`}
                       {doc.published && (
                         <time dateTime={doc.published}> · {doc.published}</time>
                       )}
