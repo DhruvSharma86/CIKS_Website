@@ -193,3 +193,18 @@
     opacity: 1;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-title-page,
+  .chapter-text {
+    animation: chapter-reveal 140ms ease-out 500ms backwards;
+  }
+}
+@keyframes chapter-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
