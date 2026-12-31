@@ -432,7 +432,7 @@ try {
   );
   assert.equal(await strip.evaluate((el) => el.scrollLeft), lastMemberX);
   // Reverse through the opening curtain directly to the closed book.
-  await stop(4.91);
+  await stop(4.18);
   await page.waitForFunction(() => {
     const gather = Number(
       document.querySelector(".drape").style.getPropertyValue("--gather"),
@@ -447,7 +447,7 @@ try {
       intro.opacity === "1"
     );
   });
-  await stop(4.16);
+  await stop(3.43);
   await page.waitForFunction(() => {
     const gather = Number(
       document.querySelector(".drape").style.getPropertyValue("--gather"),
@@ -458,7 +458,7 @@ try {
       !document.querySelector(".reading-room").inert
     );
   });
-  for (const time of [1.73, 1.26]) {
+  for (const time of [1.0, 0.53]) {
     await stop(time);
     await page.waitForFunction(
       () => !document.querySelector(".reading-room").inert,

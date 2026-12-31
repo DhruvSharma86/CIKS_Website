@@ -33,36 +33,21 @@
 header {
   position: sticky;
   top: 0;
-  --glass: #fffbf2;
-  background:
-    linear-gradient(115deg, #ffffff70, transparent 32%, #f1d6ab12 78%, #fff7),
-    var(--glass);
+  background: var(--glass-highlight), var(--glass-tint);
   z-index: 10;
-  border-bottom: 1px solid #be955c70;
+  border-bottom: 1px solid var(--glass-edge-gold);
   box-shadow:
-    inset 0 1px #fff,
-    inset 0 -1px #ffffffb0;
-  transition: box-shadow 0.3s;
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 -1px 0 rgb(190 145 78 / 0.22);
+  transition:
+    box-shadow 0.28s ease,
+    background-color 0.28s ease,
+    border-color 0.28s ease;
 }
 header.raised {
-  box-shadow:
-    inset 0 1px #fff,
-    inset 0 -1px #ffffffb0,
-    0 5px 20px #381f0c25;
-}
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  :root[data-quality="full"] header {
-    --glass: rgb(255 250 238 / 60%);
-    -webkit-backdrop-filter: blur(16px) saturate(145%);
-    backdrop-filter: blur(16px) saturate(145%);
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  :root[data-quality] header {
-    --glass: #fffbf2;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
+  background: var(--glass-highlight), var(--glass-tint-strong);
+  border-bottom-color: var(--glass-edge-gold-strong);
+  box-shadow: var(--glass-shadow-raised);
 }
 header .wrap {
   padding-top: env(safe-area-inset-top, 0px);
@@ -152,12 +137,13 @@ header button {
     display: none;
     position: absolute;
     inset: 100% 0 auto;
-    background: #fffcf7;
+    background: var(--glass-highlight), var(--glass-tint-strong);
+    border-bottom: 1px solid var(--glass-edge-gold-strong);
     max-height: calc(100vh - var(--bar));
     max-height: calc(100dvh - var(--bar) - env(safe-area-inset-bottom, 0px));
     overflow: auto;
     padding: 12px 6% 24px;
-    box-shadow: 0 16px 22px #38251b19;
+    box-shadow: var(--glass-shadow-raised);
   }
   nav.open {
     display: block;
@@ -635,15 +621,24 @@ article:before {
   min-height: 44px;
   min-width: 44px;
   padding: 0 11px;
-  border: 1px solid #b18139;
+  border: 1px solid var(--glass-edge-gold-strong);
   border-radius: 32px;
-  color: #65360e;
-  background: #fff6e2f5;
-  box-shadow:
-    inset 0 0 0 3px #efd9ac,
-    0 3px 12px #29100033;
+  color: #5c2e0a;
+  background: var(--glass-highlight), var(--glass-tint-strong);
+  box-shadow: var(--glass-shadow-raised);
   font: 600 14px var(--font-serif);
   z-index: 6;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+.scroll-guide:is(:hover, :focus-visible) {
+  border-color: #d6a44e;
+  transform: translateY(-1px);
+}
+.scroll-guide:active {
+  transform: translateY(1px) scale(0.97);
 }
 .scroll-guide span {
   white-space: nowrap;

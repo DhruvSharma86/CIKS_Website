@@ -119,9 +119,9 @@ For routine updates, edit the source files below. Leave `dist/` and the website 
 
 ### Managing the Resources chest
 
-Choose **Resources** in the navigation to reach the chest beside Contact, or above it on phones. The lid and front panel open in place. Visitors can scroll through the list, use Contact and select **Close chest** when finished.
+Choose **Resources** in the navigation to reach the chest beside Contact, or above it on phones. The deepened carved-wood chest opens inline (no modal overlay or scroll lock), and visitors can scroll through progressively stacked resource cards while keeping Contact accessible, then select **Close chest** when finished.
 
-The chest currently contains **Sample Resource — Demo Link**. No brochure or proposal is published. To replace the demo with your first PDF, follow the steps below and replace the demo object in [`src/data/resources.json`](src/data/resources.json).
+The chest currently contains **five clearly labeled demonstration entries (`01`–`05`)** using `https://paruluniversity.ac.in/` and `https://example.com/`. No official brochure or proposal PDF is published yet. To replace these demos with approved PDFs or official links, edit [`src/data/resources.json`](src/data/resources.json) using the steps below. The stacking animation automatically adapts to `0`, `1` (no extra scroll distance), `5`, `10+`, or any number of entries without modifying component code.
 
 ### Adding a downloadable PDF
 
@@ -331,6 +331,35 @@ The Events card and the garden chest use lazy-loaded 480 px and 960 px WebP vari
 
 - Official brand originals live untouched in `public/assets/branding/` (`CIKS.webp`, `PU_Logo.webp`, `ASTRA.webp`). The sticky header and 3D book cover load `CIKS-512.webp` and `pu_logo1.webp` via `logos` in `src/data/assets.ts`.
 - Full-size texture masters live in `src/materials/` (`plaster.webp`, `walnut.webp`, `walnut-normal.webp`, `walnut-roughness.webp`). Regenerate responsive copies (`plaster-540.webp`, `walnut-1600.webp`) with Sharp if replacing masters.
+
+### 6. Visual & Animation Configuration
+
+Adjust global styling and motion parameters from the centralized files below without modifying component logic:
+
+| Setting | File | Key / Token |
+| --- | --- | --- |
+| Liquid glass transparency (light UI) | `src/glass.css` | `--glass-tint`, `--glass-tint-strong`, `--glass-card-tint` |
+| Liquid glass transparency (dark UI) | `src/glass.css` | `--glass-dark-tint`, `--glass-dark-solid` |
+| Backdrop blur & saturation | `src/glass.css` | `--glass-blur`, `--glass-blur-soft`, `--glass-sat` |
+| Glass borders & highlights | `src/glass.css` | `--glass-edge`, `--glass-edge-gold`, `--glass-edge-gold-strong`, `--glass-highlight` |
+| Glass dimensional shadows | `src/glass.css` | `--glass-shadow`, `--glass-shadow-raised`, `--glass-shadow-dark` |
+| About-to-Vision & route scroll distance | `src/data/animation.ts` | `library.travel`, `library.mobileTravel`, `doors`, `enter`, `wall`, `about`, `vision` |
+| Directional scroll speed (down slower / up brisk) | `src/data/animation.ts` | `scrollTiming.downScrub`, `upScrub`, `downBase`/`Divisor`/`Max`, `upBase`/`Divisor`/`Max` |
+| Events carpet roll duration & easing | `src/sections/closing.css` | `.carpet { --turn; --shift; }` |
+| Resource chest height & interior depth | `src/sections/resources.css` | `.coffer { min-height: 59.5cqw; }`, `.coffer .lid`, `.coffer .front`, `.coffer .base` |
+| Resource card sticky offset & spacing | `src/sections/resources.css` | `#documents:not([inert]) .doc-slot:not(:only-child)` (`top`, `margin-bottom`) |
+| Resource card stacking scale & dim depth | `src/sections/Resources.tsx` | `STACK_SCALE_STEP`, `STACK_MIN_SCALE`, `STACK_DIM_STEP`, `STACK_MIN_BRIGHTNESS` |
+
+> **Physical materials excluded from glass:** Wooden doors, stone architecture, books/paper pages, chess pieces, curtains, woven carpets, the carved wooden chest, background artwork, and official logos intentionally keep their opaque/physical appearance.
+
+```css
+/* Example: slightly frostier liquid glass in src/glass.css */
+:root {
+  --glass-tint: rgb(255 251 240 / 0.64);
+  --glass-blur: 22px;
+  --glass-sat: 175%;
+}
+```
 
 ---
 
