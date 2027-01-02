@@ -3,8 +3,8 @@
 Official departmental website for the **Centre for Indian Knowledge Systems (CIKS)** at **Parul University**, Vadodara, Gujarat, India. It introduces the centre, its institutional vision and objectives, its syllabus, leadership, the **A.S.T.R.Ā** student collective, and departmental events.
 
 - **Live site (GitHub Pages):** https://dhruvsharma86.github.io/CIKS_Website/
-- **Walkthrough journey:** Gurukul Hero → Carved entrance doors → Study room (Vision, Objectives and About CIKS open on parchment) → 3D Syllabus index and in-book chapters → Chessboard Leadership (5 pieces: King, Queen, Bishop, Knight, Rook) → A.S.T.R.Ā student representative hall (12 display-only hanging portrait frames) → Organized Events → Garden with Resources and Contact → Footer.
-- **Accessibility & resilience:** Native scrolling (slower scenic downward glide, brisker upward return via `scrollTiming` in `src/data/animation.ts`), direct section anchors, keyboard navigation, reduced-motion static layout, WCAG 2.2 AA target, WebGL2 fallback, and client-side content protection (`src/contentProtection.ts`, `src/content-protection.css`).
+- **Walkthrough journey:** Gurukul Hero → Carved entrance doors → Study room (Vision, Objectives and About CIKS open on parchment) → 3D Syllabus index and in-book chapters → Chessboard Leadership (5 pieces: King, Wazir, Bishop, Knight, Rook) → A.S.T.R.Ā student representative hall (12 display-only portraits on one wall) → Organized Events → Garden with Resources and Contact → Footer.
+- **Accessibility & resilience:** Native cinematic scrolling, instant section anchors, keyboard navigation, reduced-motion static layout, WCAG 2.2 AA target, WebGL2 fallback, and client-side content protection (`src/contentProtection.ts`, `src/content-protection.css`).
 
 > **Review vs. production builds:** Default `npm run build` excludes AI-assisted review artwork behind the `reviewArt` gate in `src/main.tsx` and `src/data/assets.ts`. Per owner direction (PR #30), `.github/workflows/pages.yml` currently runs `npm run build:review`, keeping the `AI-assisted artwork awaiting approval` notice visible in the footer.
 
@@ -19,7 +19,7 @@ Official departmental website for the **Centre for Indian Knowledge Systems (CIK
 | Build Tool | **Vite 7** (`@vitejs/plugin-react`) | Fast local dev server, static bundle, custom `eventAlbums` plugin |
 | Styling | **Tailwind CSS 4** (`@tailwindcss/vite`) + scoped native CSS | Preflight reset, tokens, responsive layouts, container queries |
 | 3D Rendering | **Three.js** (`three`, `@types/three`) | WebGL2 library desk, walnut tabletop, hinged hardcover and two parchment pages |
-| Scroll & Motion | **GSAP 3** (`gsap` + `ScrollTrigger`) | Coordinated scroll route, parchment rollers, hero parallax, smooth anchor glide |
+| Scroll & Motion | **GSAP 3** (`gsap` + `ScrollTrigger`) | Coordinated scroll route, parchment rollers, hero parallax, instant anchors |
 | Icons & Fonts | **Lucide React**, **Cormorant Garamond** & **DM Sans** (`@fontsource*`) | Locally bundled UI icons and serif/sans typography |
 | Image Pipeline | **Sharp** (`sharp`) | Build-time auto-orientation and responsive WebP resizing for event albums |
 | Testing & QA | **Playwright** (`tests/smoke.mjs`), **axe-core** | Multi-viewport (`320`–`3840 px`), interaction, reduced-motion, fallback & WCAG checks |
@@ -51,9 +51,8 @@ CIKS_Website/
 │   ├── library/                  # Isolated Three.js scene, hinged book, paper texture and walnut desk
 │   ├── materials/                # Stone/wood/plaster textures and source masters
 │   ├── sections/                 # Hero, Leadership, Page, Closing, Albums, Resources
-│   ├── camera.ts                 # ScrollTrigger route, parchment scroll tween & anchor glide
+│   ├── camera.ts                 # ScrollTrigger route, parchment scroll tween & instant anchors
 │   ├── route.ts                  # Chess camera cues, curtain transitions & section anchors
-│   ├── portraits.ts              # Horizontal portrait gallery dragging, momentum & pendulum swing
 │   ├── motion.ts                 # MatchMedia entry point & hero parallax
 │   ├── contentProtection.ts      # Blocks copy/cut/select/contextmenu/drag/save outside inputs
 │   └── main.tsx                  # App mount & review artwork mode gate
@@ -189,6 +188,8 @@ On desktop, select the palace entrance to unroll the album carpet. When albums o
 
 At widths through 768 px and on short landscape screens through 940 × 520 px, the albums appear directly on the carpet. Swipe or use the arrows to cycle between entries. Tap the front album for its gallery. The open chest uses the same circular controls for multiple resources. Single entries need no arrows. The controls live in `src/components/Deck.tsx` and `src/mobile.css`. Both layouts use the same folders and JSON.
 
+There is no separate upcoming-events feed. To announce a future event, add an approved notice or PDF to Resources using the instructions above. Edit its title or description if the date changes. After the event, remove the notice and add the dated photo album below.
+
 Albums are discovered automatically at build time by `eventAlbums.ts` — no React or list changes are needed.
 
 - **Confirmed date:** create `events/YYYY/MM/event-name/` (two-digit month, lowercase hyphenated slug), e.g. `events/2026/12/annual-symposium/`.
@@ -236,7 +237,7 @@ Edit **`src/data/site.ts`**:
 
 **Optional motion & timing tweaks:**
 - Camera stops, scroll travel distance (`travel`, `mobileTravel`), leaf/bird counts & durations: **`src/data/animation.ts`**.
-- Smooth anchor link click glide duration (`About`, `Vision`, `Syllabus`, `Leadership`, `A.S.T.R.Ā`, `Events`, `Resources`, `Contact`): **`src/camera.ts`** (inside the `document.addEventListener("click", ...)` handler, look for `Math.sqrt(distance)`).
+- Section links in `src/camera.ts` jump immediately and synchronize ScrollTrigger. Manual scrolling uses the native scroll position without extra easing. Test rapid links, Back and reverse scrolling after changing the route. Keep the WebGL budget low on integrated GPUs. Mobile Safari controls and safe areas vary by device, so verify both orientations and toolbar states on an iPhone.
 
 #### Syllabus index and chapters
 
@@ -286,12 +287,12 @@ The [architecture notes](docs/ARCHITECTURE.md#responsive-navigation-and-reading)
 
 ### 3. Adding or Updating the 12 A.S.T.R.Ā Student Members
 
-The `#astra` portrait hall renders **12 display-only hanging 3:4 portrait frames**.
+The `#astra` portrait hall renders **12 display-only 3:4 portrait frames**. The wall uses four columns from 1024 px, three from 640 px and two below that. Extra rows scroll vertically. Move whole student objects to reorder them. Use 900 × 1200 px WebP copies and keep original photographs separately.
 
 1. Place approved vertical **3:4** portraits (WebP recommended) inside:
    `public/images/portraits/students/` (for example `01.webp` through `12.webp`).
 2. Open **`src/data/students.ts`**.
-   - Update `studentVision` (the Vision plaque beside the first portrait).
+   - Update `studentVision` (the Vision plaque above the portraits).
    - Edit each of the 12 entries in `students` in display order:
 
 ```ts
@@ -315,7 +316,7 @@ The `#leadership` chessboard maps five pieces to institutional leaders.
 | Piece (`piece`) | Role | File path | Config `portrait` value |
 | --- | --- | --- | --- |
 | `king` | Director of CIKS | `public/images/portraits/leadership/director.webp` | `"images/portraits/leadership/director.webp"` |
-| `queen` | Leadership Representative | `public/images/portraits/leadership/queen.webp` | `"images/portraits/leadership/queen.webp"` |
+| `wazir` | Leadership Representative | `public/images/portraits/leadership/wazir.webp` | `"images/portraits/leadership/wazir.webp"` |
 | `bishop` | Leadership Representative | `public/images/portraits/leadership/bishop.webp` | `"images/portraits/leadership/bishop.webp"` |
 | `knight` | Leadership Representative | `public/images/portraits/leadership/knight.webp` | `"images/portraits/leadership/knight.webp"` |
 | `rook` | Leadership Representative | `public/images/portraits/leadership/rook.webp` | `"images/portraits/leadership/rook.webp"` |
@@ -346,7 +347,7 @@ The Events card and the garden chest use lazy-loaded 480 px and 960 px WebP vari
 
 1. Use only the existing `CODEX` branch for this work. Leave `main` and `ANTIGRAVITY` untouched.
 2. Run `npm run check`, `npm run lint`, and `npm run build:review`.
-3. Send the tested commit to the authorized release maintainer. A CODEX push alone does not publish the site.
+3. Run `git push origin CODEX` and open a pull request from `CODEX` to `main` for owner approval. A CODEX push alone does not publish the site.
 4. When the approved changes reach `main`, [`.github/workflows/pages.yml`](.github/workflows/pages.yml) automatically installs with `npm ci`, builds with `VITE_BASE=/CIKS_Website/ npm run build:review`, and deploys `./dist` to https://dhruvsharma86.github.io/CIKS_Website/.
 
 *(If GitHub Pages ever stops serving updates, confirm repository Settings → Pages → Source is set to **GitHub Actions**.)*

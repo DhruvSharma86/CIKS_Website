@@ -1,4 +1,3 @@
-import { portraits } from "./portraits";
 import { library as path } from "./data/animation";
 import { chessLeadership, chessScene, type CameraTarget } from "./data/chess";
 
@@ -188,7 +187,16 @@ export function rooms(root: HTMLElement) {
   const controller = new AbortController();
   const chess = board(sections[1], controller.signal);
   const world = find(".chess-world");
-  const gallery = portraits(sections[2], controller.signal);
+  // Extra wall rows continue below the sticky stage in normal page scroll.
+  const wallSize = new ResizeObserver(([entry]) => {
+    const extra = Math.max(
+      0,
+      sections[2].offsetHeight - entry.target.parentElement!.clientHeight,
+    );
+    root.toggleAttribute("data-tall-wall", extra > 0);
+    root.style.setProperty("--wall-extra", extra + "px");
+  });
+  wallSize.observe(sections[2]);
   let width = 0,
     height = 0,
     previous = -1,
@@ -202,7 +210,6 @@ export function rooms(root: HTMLElement) {
     world.style.width = boardWidth(w, h) + "px";
     width = w;
     height = h;
-    gallery.resize(w, h);
   }
   function draw(t: number) {
     const curtain = (range: readonly [number, number]) => {
@@ -221,14 +228,14 @@ export function rooms(root: HTMLElement) {
       drape.style.setProperty("--gather", gather);
     }
     for (const [i, el] of sections.entries()) {
-      el.style.visibility = i === current ? "visible" : "hidden";
+      if (previous !== current)
+        el.style.visibility = i === current ? "visible" : "hidden";
       const inactive = i !== current || (i !== 0 && closure > 0.25);
       if (el.inert !== inactive) el.inert = inactive;
     }
     if (current !== 1 && previous === 1) chess(boardSwitch, width, height);
     previous = current;
     if (current === 1) chess(t, width, height);
-    if (current !== 2) gallery.rest();
   }
   function dispose() {
     for (const { content, anchor } of rail) {
@@ -236,7 +243,9 @@ export function rooms(root: HTMLElement) {
       anchor.remove();
     }
     controller.abort();
-    gallery.dispose();
+    wallSize.disconnect();
+    root.removeAttribute("data-tall-wall");
+    root.style.removeProperty("--wall-extra");
     sections[1].classList.remove("picked");
     root
       .querySelectorAll<SVGGElement>(".piece-lights g")
@@ -257,5 +266,5 @@ export function rooms(root: HTMLElement) {
       el.inert = false;
     }
   }
-  return { resize, draw, dispose, rest: gallery.rest };
+  return { resize, draw, dispose };
 }

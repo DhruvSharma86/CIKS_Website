@@ -80,9 +80,6 @@ header.glass nav a[aria-current] {
   padding: 10px 16px;
   border-radius: 14px;
 }
-.glass.student-intro {
-  padding: 18px;
-}
 .glass.glaze {
   --glass-alpha: 0.96;
   --glass-rim: #b88246;

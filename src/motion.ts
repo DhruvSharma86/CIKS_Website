@@ -1,6 +1,5 @@
 import { lightweight } from "./quality";
 import { walkthrough } from "./camera";
-import { scrollTiming } from "./data/animation";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
@@ -50,24 +49,20 @@ export function startMotion() {
     (ctx) => {
       if (!ctx.conditions?.motion) return;
       const mobile = lightweight || ctx.conditions.mobile;
-      const downLag = mobile
-        ? scrollTiming.downMobileScrub
-        : scrollTiming.downScrub;
-      const upLag = mobile ? scrollTiming.upMobileScrub : scrollTiming.upScrub;
       const hero = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
           trigger: ".hero",
           start: "top top",
           end: "bottom top",
-          scrub: downLag,
+          scrub: true,
         },
       });
       hero
         .to(".foreground", { x: mobile ? -1 : -6, y: mobile ? 1 : 3 }, 0)
         .to(".scene", { scale: mobile ? 0.996 : 0.987 }, 0)
         .to(".architecture", { y: mobile ? 2 : 8 }, 0);
-      const lintel = gsap.to(".lintel", {
+      gsap.to(".lintel", {
         scaleY: mobile ? 1.06 : 1.18,
         scaleX: 1.015,
         ease: "sine.inOut",
@@ -75,24 +70,9 @@ export function startMotion() {
           trigger: ".lintel",
           start: "top bottom",
           end: "bottom top",
-          scrub: downLag,
+          scrub: true,
         },
       });
-      let lastY = scrollY;
-      let goingDown = true;
-      const onScroll = () => {
-        const y = scrollY;
-        if (Math.abs(y - lastY) < 1) return;
-        const down = y > lastY;
-        lastY = y;
-        if (down === goingDown) return;
-        goingDown = down;
-        const lag = down ? downLag : upLag;
-        hero.scrollTrigger?.getTween()?.duration(lag);
-        lintel.scrollTrigger?.getTween()?.duration(lag);
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      return () => window.removeEventListener("scroll", onScroll);
     },
   );
   return () => {

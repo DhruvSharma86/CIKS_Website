@@ -2,7 +2,7 @@
 // Modern chess pieces are used with Indian heritage craftsmanship; this is not claimed as
 // an exact historical reconstruction of Chaturaṅga.
 
-export type ChessPieceKey = "king" | "queen" | "bishop" | "knight" | "rook";
+export type ChessPieceKey = "king" | "wazir" | "bishop" | "knight" | "rook";
 
 export type CameraTarget = {
   /** Horizontal focal point on the chessboard scene (percentage 0-100). */
@@ -57,7 +57,7 @@ const positions: Record<ChessPieceKey, Position> = {
     anchor: { x: 60, y: 59.5 },
     camera: { x: 61.5, y: 53, scale: 2.0 },
   },
-  queen: {
+  wazir: {
     side: "left",
     anchor: { x: 56.25, y: 61.3 },
     camera: { x: 56.5, y: 54.5, scale: 1.92 },
@@ -102,18 +102,18 @@ const leaders: Omit<ChessLeaderRecord, keyof Position>[] = [
     placeholder: "Director's Portrait",
   },
   {
-    // QUEEN — drop approved image at public/images/portraits/leadership/queen.webp
-    piece: "queen",
-    pieceLabel: "Queen",
+    // WAZIR — drop approved image at public/images/portraits/leadership/wazir.webp
+    piece: "wazir",
+    pieceLabel: "Wazir",
     sanskritHint: "Mantrī · Leadership",
     name: "Name pending",
     designation: "Leadership Representative · Pending confirmation",
     organization: "Centre for Indian Knowledge Systems",
     message: "Profile and approved message pending confirmation.",
     portrait: "",
-    portraitAlt: "Queen leadership representative",
+    portraitAlt: "Wazir leadership representative",
     objectPosition: "50% 20%",
-    placeholder: "Queen's Portrait",
+    placeholder: "Wazir's Portrait",
   },
   {
     // BISHOP — drop approved image at public/images/portraits/leadership/bishop.webp
@@ -173,7 +173,7 @@ export const pieceLight: Record<
     base: [410, 235],
     path: "M406 75h10v5h6v11h-6v8Q443 103 425 133Q441 143 423 151Q425 178 433 190L430 199Q456 235 411 236Q363 237 391 200L388 191Q398 168 399 151Q382 143 397 133Q381 103 406 99V92H401V80H406Z",
   },
-  queen: {
+  wazir: {
     base: [334, 252],
     path: "M328 115Q332 98 341 109L341 115Q354 115 357 125L348 150Q365 159 346 166Q347 190 357 210L354 216Q385 248 334 252Q287 252 310 217L309 210Q323 185 321 166Q306 160 320 150L312 125Q316 116 328 115Z",
   },
