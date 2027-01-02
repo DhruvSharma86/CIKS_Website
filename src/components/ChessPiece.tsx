@@ -21,7 +21,7 @@ export function ChessPiece({
       {type === "king" && (
         <path d="M22 4h4v5h5v4h-5v4c4 1 7 4 7 8 0 3-2 6-5 7l2 17h4v5H14v-5h4l2-17c-3-1-5-4-5-7 0-4 3-7 7-8v-4h-5V9h5V4zm-10 52h24v4H12v-4z" />
       )}
-      {type === "queen" && (
+      {type === "wazir" && (
         <path d="M24 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm-13 6a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm26 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM13 18l5 9 6-13 6 13 5-9-3 14H16l-3-14zm5 16h12l2 15h4v5H12v-5h4l2-15zm-6 22h24v4H12v-4z" />
       )}
       {type === "bishop" && (

@@ -1,7 +1,7 @@
 import { rooms } from "./route";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { library, scrollTiming } from "./data/animation";
+import { library } from "./data/animation";
 import type { createScene } from "./library/scene";
 
 export function walkthrough() {
@@ -212,77 +212,21 @@ export function walkthrough() {
         dialog.close();
       }
       pending = dialog.open ? null : statementFor(location.hash);
-      paint();
+      const target = document.getElementById(location.hash.slice(1));
+      if (target) jump(target);
+      else ScrollTrigger.update();
     },
     options,
   );
-  let navTween: gsap.core.Tween | undefined;
   const routeRef: { trigger?: ScrollTrigger } = {};
-  let lastScrollY = window.scrollY;
-  let scrollingDown = true;
-  const scrubFor = (down: boolean) => {
-    const mobile = innerWidth <= 800;
-    return down
-      ? mobile
-        ? scrollTiming.downMobileScrub
-        : scrollTiming.downScrub
-      : mobile
-        ? scrollTiming.upMobileScrub
-        : scrollTiming.upScrub;
-  };
-  const cancelNavScroll = () => {
-    if (navTween) {
-      navTween.kill();
-      navTween = undefined;
-      routeRef.trigger?.getTween()?.duration(scrubFor(scrollingDown));
-    }
-  };
-  for (const event of ["wheel", "touchstart", "pointerdown"])
-    window.addEventListener(
-      event,
-      () => {
-        pending = null;
-        cancelNavScroll();
-      },
-      { signal: events.signal, passive: true },
-    );
-  window.addEventListener(
-    "scroll",
-    () => {
-      const y = window.scrollY;
-      if (Math.abs(y - lastScrollY) < 1) return;
-      const down = y > lastScrollY;
-      lastScrollY = y;
-      if (down === scrollingDown) return;
-      scrollingDown = down;
-      if (!navTween) {
-        routeRef.trigger?.getTween()?.duration(scrubFor(down));
-      }
-    },
-    { signal: events.signal, passive: true },
-  );
-  window.addEventListener(
-    "keydown",
-    (e) => {
-      if (
-        [
-          "ArrowUp",
-          "ArrowDown",
-          "PageUp",
-          "PageDown",
-          "Home",
-          "End",
-          " ",
-        ].includes(e.key)
-      ) {
-        cancelNavScroll();
-      }
-    },
-    options,
-  );
-  // Smooth anchor navigation shares its destination with the floating guide.
-  // Downward travel is slower and scenic; upward travel is brisk.
-  // Manual scroll input cancels immediately; reduced motion jumps directly.
+  function jump(target: HTMLElement) {
+    // A queued dialog close must not restore the previous stop after a link.
+    wall = undefined;
+    resizeTime = undefined;
+    target.scrollIntoView({ behavior: "instant", block: "start" });
+    ScrollTrigger.update();
+    paint();
+  }
   document.addEventListener(
     "click",
     (event) => {
@@ -307,7 +251,6 @@ export function walkthrough() {
           : document.getElementById(targetId);
       if (!target || targetId === "main") return;
       event.preventDefault();
-      cancelNavScroll();
       if (dialog.open) {
         wall = undefined;
         dialog.close();
@@ -318,63 +261,7 @@ export function walkthrough() {
           ? "syllabus"
           : statementFor(hash);
 
-      const barOffset = document.querySelector("header")?.offsetHeight || 0;
-      const maxScroll = Math.max(
-        0,
-        document.documentElement.scrollHeight - window.innerHeight,
-      );
-      const rawTop =
-        targetId === "top"
-          ? 0
-          : target.getBoundingClientRect().top + window.scrollY - barOffset;
-      const destY = Math.max(0, Math.min(maxScroll, rawTop));
-      const startY = window.scrollY;
-      const distance = Math.abs(destY - startY);
-
-      if (prefersReducedMotion() || distance < 4) {
-        window.scrollTo({ top: destY, behavior: "instant" });
-        ScrollTrigger.update();
-        paint();
-        return;
-      }
-
-      const mobile = innerWidth <= 800;
-      const goingDown = destY > startY;
-      const duration = goingDown
-        ? Math.min(
-            mobile ? scrollTiming.downMobileMax : scrollTiming.downMax,
-            scrollTiming.downBase +
-              Math.sqrt(distance) /
-                (mobile
-                  ? scrollTiming.downMobileDivisor
-                  : scrollTiming.downDivisor),
-          )
-        : Math.min(
-            mobile ? scrollTiming.upMobileMax : scrollTiming.upMax,
-            scrollTiming.upBase +
-              Math.sqrt(distance) /
-                (mobile
-                  ? scrollTiming.upMobileDivisor
-                  : scrollTiming.upDivisor),
-          );
-      scrollingDown = goingDown;
-      routeRef.trigger?.getTween()?.duration(scrollTiming.navScrub);
-      const scrollProxy = { y: startY };
-      navTween = gsap.to(scrollProxy, {
-        y: destY,
-        duration,
-        ease: goingDown ? "sine.inOut" : "power2.out",
-        onUpdate: () => {
-          window.scrollTo({ top: scrollProxy.y, behavior: "instant" });
-          ScrollTrigger.update();
-        },
-        onComplete: () => {
-          navTween = undefined;
-          routeRef.trigger?.getTween()?.duration(scrubFor(scrollingDown));
-          ScrollTrigger.update();
-          paint();
-        },
-      });
+      jump(target);
     },
     options,
   );
@@ -407,7 +294,7 @@ export function walkthrough() {
       index.toggleAttribute("data-open", reading);
     if (visible && world && !document.hidden) {
       if (t <= (library.toBoard[0] + library.toBoard[1]) / 2) world.draw(t);
-      if (pending && !navTween && Math.abs(t - library[pending]) < 0.015) {
+      if (pending && Math.abs(t - library[pending]) < 0.015) {
         const target = pending;
         pending = null;
         if (target === "syllabus")
@@ -434,7 +321,6 @@ export function walkthrough() {
       if (visible) paint();
       else {
         stopTurn();
-        journey.rest();
       }
     },
     { rootMargin: "160px" },
@@ -478,7 +364,7 @@ export function walkthrough() {
       trigger: root,
       start: () => "top " + getComputedStyle(stage).top,
       end: () => "+=" + (root.offsetHeight - stage.offsetHeight),
-      scrub: scrubFor(scrollingDown),
+      scrub: true,
       onRefreshInit: resize,
       // matchMedia temporarily rewinds scrub timelines during measurement.
       // Only paint the restored position, never the transient zero.
@@ -512,9 +398,7 @@ export function walkthrough() {
           paint();
           return;
         }
-        cancelNavScroll();
         const trigger = route.scrollTrigger!;
-        trigger.getTween()?.duration(scrubFor(scrollingDown));
         if (!trigger.isActive) {
           resize();
           trigger.refresh();
@@ -537,7 +421,6 @@ export function walkthrough() {
   function cleanup() {
     alive = false;
     cancelAnimationFrame(pendingResize);
-    cancelNavScroll();
     resetReader();
     stopTurn();
     index.removeAttribute("data-open");

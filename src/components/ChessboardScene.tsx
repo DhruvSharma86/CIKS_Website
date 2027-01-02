@@ -18,7 +18,7 @@ export function ChessboardScene() {
           <div className="chess-atmosphere" />
           <svg
             className="piece-lights"
-            viewBox="0 0 2000 1125"
+            viewBox="800 540 480 360"
             aria-hidden="true"
           >
             <defs>

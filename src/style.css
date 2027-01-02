@@ -448,9 +448,6 @@ article:before {
   --rise: 80%;
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root {
-    scroll-behavior: smooth;
-  }
   .drift {
     animation: descend var(--time) var(--delay) linear both;
   }

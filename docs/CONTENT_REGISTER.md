@@ -31,7 +31,7 @@ Record source, named approver, revision and date for each accepted item. Reconfi
 ## Current data files (post-V17 cleanup)
 
 - `src/data/site.ts`: header/hero copy, navigation order, `vision`, seven `objectives`, About CIKS (`draft.heading` and `draft.intro`) and `contact` (blank `email` slot plus supplied Instagram/LinkedIn URLs). The unused `lab` export was removed during code cleanup while preserving the supplied A.S.T.R.Ā name, expansion, and tagline above.
-- `src/data/chess.ts`: five leadership chess pieces (`king` = Director, `queen`, `bishop`, `knight`, `rook`), awaiting approved names, portraits, messages, and bios.
+- `src/data/chess.ts`: five leadership chess pieces (`king` = Director, `wazir`, `bishop`, `knight`, `rook`), awaiting approved names, portraits, messages, and bios.
 - `src/data/students.ts`: twelve display-only A.S.T.R.Ā student representative rows and `studentVision`, awaiting approved profiles and photographs.
 - `src/data/domains.ts` and `src/data/people.ts` were removed in V17.
 

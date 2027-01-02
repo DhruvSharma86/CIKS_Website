@@ -22,6 +22,7 @@ export function Header() {
     const positions: { id: string; top: number }[] = [];
     let lastActive = "",
       atTop: boolean | undefined,
+      sharedGarden = false,
       limit = 0;
     function measure() {
       const passage = document.querySelector<HTMLElement>(".passage.guided");
@@ -45,6 +46,7 @@ export function Header() {
         const target = document.getElementById(id);
         if (!target) continue;
         const top = target.getBoundingClientRect().top + scrollY - h;
+        if (id === "resources") sharedGarden = top >= limit - 2;
         const guided = passage && id in focus;
         positions.push({
           id,
@@ -65,7 +67,12 @@ export function Header() {
       let current = "";
       for (const position of positions)
         if (position.top <= y + 2) current = position.id;
-      if (y >= limit - 2) current = "contact";
+      // Side-by-side garden links can share the last scroll position.
+      if (y >= limit - 2)
+        current =
+          location.hash === "#resources" && sharedGarden
+            ? "resources"
+            : "contact";
       if (current !== lastActive) {
         setActive(current);
         lastActive = current;
@@ -74,6 +81,9 @@ export function Header() {
     function close(e: Event) {
       if (!header.current?.contains(e.target as Node)) setOpen(false);
     }
+    const afterClick = () => queueMicrotask(update);
+    document.addEventListener("click", afterClick);
+    window.addEventListener("hashchange", update);
     document.addEventListener("pointerdown", close);
     const observer = new ResizeObserver(measure);
     observer.observe(document.body);
@@ -82,6 +92,8 @@ export function Header() {
     window.addEventListener("scroll", update, { passive: true });
     return () => {
       observer.disconnect();
+      document.removeEventListener("click", afterClick);
+      window.removeEventListener("hashchange", update);
       window.removeEventListener("resize", measure);
       window.removeEventListener("scroll", update);
       document.removeEventListener("pointerdown", close);

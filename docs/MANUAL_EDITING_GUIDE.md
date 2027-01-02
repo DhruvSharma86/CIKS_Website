@@ -51,7 +51,7 @@ Run `npm ci` after checkout and `npm run dev` to preview. Follow the [handoff ch
 | Profile | Path relative to `public/` | File location |
 | --- | --- | --- |
 | Director (`king`) | `"images/portraits/leadership/director.webp"` | `public/images/portraits/leadership/director.webp` |
-| Queen (`queen`) | `"images/portraits/leadership/queen.webp"` | `public/images/portraits/leadership/queen.webp` |
+| Wazir (`wazir`) | `"images/portraits/leadership/wazir.webp"` | `public/images/portraits/leadership/wazir.webp` |
 | Bishop (`bishop`) | `"images/portraits/leadership/bishop.webp"` | `public/images/portraits/leadership/bishop.webp` |
 | Knight (`knight`) | `"images/portraits/leadership/knight.webp"` | `public/images/portraits/leadership/knight.webp` |
 | Rook (`rook`) | `"images/portraits/leadership/rook.webp"` | `public/images/portraits/leadership/rook.webp` |

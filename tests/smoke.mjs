@@ -136,6 +136,12 @@ try {
           ),
       );
     }
+    const columns = await page
+      .locator(".student-track")
+      .evaluate(
+        (el) => getComputedStyle(el).gridTemplateColumns.split(" ").length,
+      );
+    assert.equal(columns, width < 640 ? 2 : width < 1024 ? 3 : 4);
     assert(metrics.cta <= height);
     assert.deepEqual(metrics.clipped, []);
     if (await menu.isVisible()) {
@@ -308,7 +314,7 @@ try {
               document.querySelector("header").offsetHeight,
           ) <= 0.5) ||
         (id === "resources" &&
-          link?.hash === "#contact" &&
+          link?.hash === "#resources" &&
           document.querySelector(".chest-trigger").getBoundingClientRect()
             .bottom <= innerHeight) ||
         (id === "contact" && link?.hash === "#contact")
@@ -331,6 +337,7 @@ try {
   const boardY = await page.evaluate(() => scrollY);
   const pieces = page.locator(".chess-marker");
   assert.equal(await pieces.count(), 5);
+  assert.equal(await pieces.nth(1).getAttribute("aria-label"), "Explore Wazir");
   for (const piece of await pieces.all()) {
     await piece.click();
     assert.equal(await piece.getAttribute("aria-pressed"), "true");
@@ -372,50 +379,6 @@ try {
       .count(),
     0,
   );
-  const strip = page.locator(".portrait-window");
-  const buttons = page.locator(".member-controls button");
-  const progress = page.locator(".member-controls output");
-  const atMember = async (n) =>
-    page.waitForFunction(
-      (n) =>
-        document.querySelector(".member-controls output").textContent ===
-        n + " / 12",
-      n,
-    );
-  await buttons.last().click();
-  await atMember(1);
-  await page.waitForFunction(
-    () =>
-      Math.abs(
-        document.querySelector(".portrait-window").scrollLeft -
-          parseFloat(
-            document.querySelector(".students").style.getPropertyValue("--bay"),
-          ),
-      ) < 1,
-  );
-  const area = await strip.boundingBox();
-  const x = area.x + area.width * 0.7,
-    y = area.y + area.height * 0.45;
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  await page.mouse.move(x - 400, y, { steps: 8 });
-  await page.mouse.up();
-  await page.waitForFunction(
-    () =>
-      parseInt(document.querySelector(".member-controls output").textContent) >=
-      2,
-  );
-  while (await buttons.first().isEnabled()) {
-    const before = await progress.textContent();
-    await buttons.first().click();
-    await page.waitForFunction(
-      (text) =>
-        document.querySelector(".member-controls output").textContent !== text,
-      before,
-    );
-    await page.waitForTimeout(500);
-  }
-  assert.equal(await progress.textContent(), "Vision");
   const stop = async (t) =>
     page.evaluate(async (time) => {
       const root = document.querySelector(".passage"),
@@ -433,45 +396,27 @@ try {
         requestAnimationFrame(() => requestAnimationFrame(resolve)),
       );
     }, t);
-  for (let i = 1; i <= 12; i++) {
-    await strip.evaluate((el, i) => {
-      el.scrollLeft = ((el.scrollWidth - el.clientWidth) * i) / 12;
-    }, i);
-    await page.waitForFunction((i) => {
-      const r = document
-        .querySelectorAll(".student-track li")
-        [i - 1].getBoundingClientRect();
-      return (
-        Math.abs(r.left + r.width / 2 - innerWidth / 2) < innerWidth * 0.05
-      );
-    }, i);
-    const portrait = await page
-      .locator(".student-track .mount")
-      .nth(i - 1)
-      .boundingBox();
-    assert(
-      portrait.x > 0 && portrait.x + portrait.width < page.viewportSize().width,
-    );
-    assert(portrait.y + portrait.height <= page.viewportSize().height);
-    assert.deepEqual(await heading.boundingBox(), titleBox);
-  }
-  // Vertical travel must reveal Events immediately and leave the rope alone.
-  const lastMemberX = await strip.evaluate((el) => el.scrollLeft);
-  await page.mouse.move(x, y);
+  const mounts = page.locator(".student-track .mount");
+  assert(
+    (await mounts.last().boundingBox()).y +
+      (await mounts.last().boundingBox()).height <=
+      page.viewportSize().height,
+  );
+  const neighbor = await mounts.nth(1).boundingBox();
+  await mounts.first().hover();
+  assert.deepEqual(await mounts.nth(1).boundingBox(), neighbor);
   await page.mouse.wheel(0, 240);
   await page.waitForFunction(
     () =>
       document.querySelector("#events").getBoundingClientRect().top <
       innerHeight - 100,
   );
-  assert.equal(await strip.evaluate((el) => el.scrollLeft), lastMemberX);
   await page.mouse.wheel(0, -240);
   await page.waitForFunction(
     () =>
       document.querySelector("#events").getBoundingClientRect().top >=
       innerHeight - 2,
   );
-  assert.equal(await strip.evaluate((el) => el.scrollLeft), lastMemberX);
   // Reverse through the opening curtain directly to the closed book.
   await stop(4.23);
   await page.waitForFunction(() => {
