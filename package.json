@@ -32,7 +32,7 @@
     "eslint-plugin-react-hooks": "^7",
     "playwright": "^1.57",
     "prettier": "^3",
-    "sharp": "^0.34.5",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.1.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8",

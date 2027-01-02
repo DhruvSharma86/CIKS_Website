@@ -29,6 +29,7 @@ export function PortraitFrame({
       <div className="portrait-frame-mat">
         {showImage ? (
           <img
+            draggable={false}
             src={import.meta.env.BASE_URL + src}
             alt={alt}
             loading="lazy"

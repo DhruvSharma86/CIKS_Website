@@ -2,7 +2,7 @@
 
 Native scrolling drives one sticky stage. src/motion.ts enables the guided route at heights of 540px or more when motion is allowed. src/camera.ts binds GSAP ScrollTrigger to the route clock, wall dialogs and WebGL scene. Reduced motion, small heights or missing WebGL2 leave readable sections in flow. Preserve keyboard access and fragment alignment on resize.
 
-Use src/data/animation.ts for timing and original study coordinates. Desktop travel is 721.9svh and mobile travel is 696svh through 800 px. Route units are positions, independent of elapsed time.
+Use src/data/animation.ts for timing and original study coordinates. Desktop travel is 650svh and mobile travel is 640svh through 800 px. Route units are positions, independent of elapsed time.
 
 | Position | Action |
 | --- | --- |
@@ -39,6 +39,8 @@ Only guided mode positions the statement and syllabus anchors absolutely. The fa
 Header.tsx measures fragment positions on resize. The header updates React state only when the active section changes. Menus and open dialogs hide the guide. At the end it targets #top.
 
 The renderer caps backing pixels at 680k on mobile and 1.55M on desktop. The desk pass shades the visible cutout before tilt, then the full tabletop. Keep its bounds in room.ts aligned with .study-rear and .study-apron. The fully open hold reuses the last rendered frame. Suspend WebGL draws outside the passage.
+
+The static reader uses a shared IntersectionObserver with a 1200 px margin to load the board, hall and garden once. In guided mode the camera sets data-board during the book approach and data-hall at Leadership because the rooms occupy the same stage. Keep the curtain switch, room visibility and keyboard availability synchronized. The active section and chess selection update only when their state changes.
 
 ## Direct exploration
 

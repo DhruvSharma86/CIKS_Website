@@ -1,7 +1,7 @@
 import { heroAsset, layers } from "./data/assets";
 import { startContentProtection } from "./contentProtection";
 import { startMotion } from "./motion";
-import { StrictMode, useEffect, useLayoutEffect, type ReactNode } from "react";
+import { StrictMode, useEffect, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/dm-sans/wght.css";
 import "@fontsource/cormorant-garamond/latin-600.css";
@@ -26,11 +26,8 @@ for (const [token, file] of Object.entries({
     "--" + token,
     "url(" + heroAsset(file) + ")",
   );
-function Site({ children }: { children: ReactNode }) {
-  useEffect(startContentProtection, []);
-  return children;
-}
 function App() {
+  useEffect(startContentProtection, []);
   useLayoutEffect(startMotion, []);
   // The browser may resolve a URL fragment before the SPA creates its target.
   useLayoutEffect(() => {
@@ -67,9 +64,7 @@ async function mount() {
     await import("./art/review.css");
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
-      <Site>
-        <App />
-      </Site>
+      <App />
     </StrictMode>,
   );
 }

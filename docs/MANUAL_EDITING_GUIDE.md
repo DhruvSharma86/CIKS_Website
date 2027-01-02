@@ -1,4 +1,4 @@
-# University editing guide · V21
+# University editing guide
 
 Work in the existing repository. Keep a copy of supplied originals and obtain clearance for names and images. Only the content files below and public images need editing. Save text in UTF-8.
 

@@ -45,15 +45,13 @@ export function Header() {
       for (const id of Object.keys(nav)) {
         const target = document.getElementById(id);
         if (!target) continue;
+        if (passage && id in focus) {
+          positions.push({ id, top: start + unit * focus[id] });
+          continue;
+        }
         const top = target.getBoundingClientRect().top + scrollY - h;
         if (id === "resources") sharedGarden = top >= limit - 2;
-        const guided = passage && id in focus;
-        positions.push({
-          id,
-          top: guided
-            ? start + unit * focus[id]
-            : Math.min(limit, top - innerHeight * 0.16),
-        });
+        positions.push({ id, top: Math.min(limit, top - innerHeight * 0.16) });
       }
       update();
     }
@@ -81,7 +79,11 @@ export function Header() {
     function close(e: Event) {
       if (!header.current?.contains(e.target as Node)) setOpen(false);
     }
-    const afterClick = () => queueMicrotask(update);
+    // The guided route uses pushState (no hashchange) even at shared stops.
+    function afterClick(event: MouseEvent) {
+      if (event.target instanceof Element && event.target.closest('a[href^="#"]'))
+        queueMicrotask(update);
+    }
     document.addEventListener("click", afterClick);
     window.addEventListener("hashchange", update);
     document.addEventListener("pointerdown", close);
@@ -118,6 +120,7 @@ export function Header() {
           <a href="#top" className="brand" onClick={() => setOpen(false)}>
             {logos.university ? (
               <img
+                draggable={false}
                 src={import.meta.env.BASE_URL + logos.university}
                 width={1536}
                 height={206}
@@ -129,6 +132,7 @@ export function Header() {
             <span>
               {logos.centre ? (
                 <img
+                  draggable={false}
                   width={512}
                   height={512}
                   src={import.meta.env.BASE_URL + logos.centre}

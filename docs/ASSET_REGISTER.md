@@ -32,7 +32,7 @@ Place approved WebPs in `public/assets/hero/` using a shared 9:8 transparent can
 
 No approved group painting, otla reference, person photographs or brand originals were available. The current scene uses the earlier botanical assets with original sky and rounded otla SVGs replacing morning.webp and steps.webp. The latter two remain archived in place. On the 900 × 800 design grid reserve the left seat around (145, 540) for the teacher and the ground between x 310–680 and y 580–680 for twelve seated learners. Deliver a coordinated set of full-frame layers with contact shadows and identical registration, then inspect the mobile crop. The people slot disables fallback-only tree sizing.
 
-The portal and arcade in [Architecture](../src/components/Architecture.tsx), retired door surfaces in door.svg (removed in V7), CSS alcove, cornices and mounts in journey.css and procedural grain.svg are original design studies. Replace each decorative surface independently while retaining the HTML and door hinges. All founder frames use neutral placeholders until approved photographs arrive.
+The retired Architecture component’s portal and arcade, retired door surfaces in door.svg (removed in V7), CSS alcove, cornices and mounts in journey.css and procedural grain.svg are original design studies. Replace each decorative surface independently while retaining the HTML and door hinges. All founder frames use neutral placeholders until approved photographs arrive.
 
 ## V3 surfaces
 

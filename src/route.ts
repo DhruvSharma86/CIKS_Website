@@ -45,6 +45,7 @@ function board(section: HTMLElement, signal: AbortSignal) {
     },
     { signal },
   );
+  let lastSelection: number | undefined;
   let lastIntroOpacity = "",
     lastWorldTransform = "";
   const lastPanelShow = panels.map(() => -1);
@@ -52,7 +53,13 @@ function board(section: HTMLElement, signal: AbortSignal) {
   function showDetails() {
     const clock = (time - path.leaders) / path.leaderStep;
     const direct = selected !== -1;
-    section.classList.toggle("picked", direct);
+    if (selected !== lastSelection) {
+      section.classList.toggle("picked", direct);
+      markers.forEach((marker, i) =>
+        marker.setAttribute("aria-pressed", String(i === selected)),
+      );
+      lastSelection = selected;
+    }
     const introOpacity = String(
       direct ? 0 : 1 - ease(time, path.leaders - 0.09, path.leaders + 0.21),
     );
@@ -76,9 +83,6 @@ function board(section: HTMLElement, signal: AbortSignal) {
         lastPanelY[i] = y;
         panel.style.transform = "translate3d(0," + y + "px,0)";
       }
-      const pressed = String(i === selected);
-      if (markers[i].getAttribute("aria-pressed") !== pressed)
-        markers[i].setAttribute("aria-pressed", pressed);
     });
   }
   const view = (
@@ -200,6 +204,7 @@ export function rooms(root: HTMLElement) {
   let width = 0,
     height = 0,
     previous = -1,
+    blocked = false,
     lastGather = "";
   function resize(w: number, h: number) {
     if (width === w && height === h) return;
@@ -227,11 +232,14 @@ export function rooms(root: HTMLElement) {
       lastGather = gather;
       drape.style.setProperty("--gather", gather);
     }
-    for (const [i, el] of sections.entries()) {
-      if (previous !== current)
-        el.style.visibility = i === current ? "visible" : "hidden";
-      const inactive = i !== current || (i !== 0 && closure > 0.25);
-      if (el.inert !== inactive) el.inert = inactive;
+    const obscured = current !== 0 && closure > 0.25;
+    if (previous !== current || blocked !== obscured) {
+      sections.forEach((el, i) => {
+        if (previous !== current)
+          el.style.visibility = i === current ? "visible" : "hidden";
+        el.inert = i !== current || obscured;
+      });
+      blocked = obscured;
     }
     if (current !== 1 && previous === 1) chess(boardSwitch, width, height);
     previous = current;

@@ -50,7 +50,7 @@ CIKS_Website/
 │   ├── data/                     # Editable text, profiles, syllabus/, animation timings and resources.json
 │   ├── library/                  # Isolated Three.js scene, hinged book, paper texture and walnut desk
 │   ├── materials/                # Stone/wood/plaster textures and source masters
-│   ├── sections/                 # Hero, Leadership, Page, Closing, Albums, Resources
+│   ├── sections/                 # Hero, Page, Closing, Albums, Resources
 │   ├── camera.ts                 # ScrollTrigger route, parchment scroll tween & instant anchors
 │   ├── route.ts                  # Chess camera cues, curtain transitions & section anchors
 │   ├── motion.ts                 # MatchMedia entry point & hero parallax
@@ -70,7 +70,7 @@ CIKS_Website/
 
 ### 1. Clone and install
 ```bash
-git clone https://github.com/DhruvSharma86/CIKS_Website.git
+git clone --branch CODEX https://github.com/DhruvSharma86/CIKS_Website.git
 cd CIKS_Website
 npm ci
 ```
@@ -97,6 +97,8 @@ VITE_BASE=/CIKS_Website/ npm run build:review
 VITE_BASE=/CIKS_Website/ npm run preview -- --port 4173
 ```
 
+The examples above use Bash. In PowerShell, set `$env:VITE_BASE = "/CIKS_Website/"` before running the two npm commands and use `Remove-Item Env:VITE_BASE` afterwards. Install a local Chromium browser with `npx playwright install chromium` if needed.
+
 Run the automated Playwright smoke suite against a running preview server (in a second terminal):
 ```bash
 npm run smoke
@@ -112,9 +114,18 @@ For routine updates, edit the source files below. Leave `dist/` and the website 
 
 | Update | Where to make the change |
 | --- | --- |
+| About, Vision, Objectives, links, email and social accounts | [src/data/site.ts](src/data/site.ts) |
+| Syllabus order, titles and content | [index.json](src/data/syllabus/index.json) and [chapter files](src/data/syllabus/chapters/) |
+| Leadership profiles and messages | [src/data/chess.ts](src/data/chess.ts) |
+| Student Vision, names, roles and portraits | [src/data/students.ts](src/data/students.ts) |
+| Authorized logo changes | [src/data/assets.ts](src/data/assets.ts) and [brand originals](public/assets/branding/) |
 | [Organized event album](#1-adding-an-organized-event-or-updating-photos) | A folder under [`events/`](events/) with photographs and `event.json` |
 | [Downloadable PDF](#adding-a-downloadable-pdf) | The approved file under [`resources/`](resources/) and an entry in [`src/data/resources.json`](src/data/resources.json) |
 | [External link](#adding-an-external-resource) | One entry in [`src/data/resources.json`](src/data/resources.json) |
+
+The approved site has Organized Events only. Upcoming Events was retired and has no active data file. Publish confirmed albums after the event. Keep unapproved names, student photographs, drafts and private PDFs outside this public repository.
+
+For new images use lowercase names with hyphens, exact extensions and no spaces. Use 900 × 1200 px WebP for portraits, with the face near the top centre. Keep event originals at their natural proportions and aim for at least 1600 px on the long edge where available. Avoid enlarging small originals. Preserve existing case-sensitive paths, especially for official logos. For an approved replacement, keep the same proportions and transparency, add the new file and update the matching `logos` value in `src/data/assets.ts`. Check the header in both themes and the seal on the book.
 
 ### Managing the Resources chest
 
@@ -222,7 +233,7 @@ Albums are discovered automatically at build time by `eventAlbums.ts` — no Rea
 - **Updating Saptotsav:** add numbered JPEGs to `events/pending/saptotsav/`. Once its date is confirmed, move the folder to `events/YYYY/MM/saptotsav/` and set `"date"` and `"description"` in `event.json`.
 - **Removing an album:** delete its folder and commit the deletion.
 
-Verify with `npm run dev`, select the palace twice, then check the cover and gallery order. Run `npm run build` and follow [Deployment](#deployment-github-pages). Changes to either manifest or any photos or PDFs require rebuilding and redeploying.
+Verify with `npm run dev`. Select the palace once on desktop or go straight to the stack on mobile. Open the front album and check the cover and gallery order. Run `npm run build` and follow [Deployment](#deployment-github-pages). Changes to either manifest or any photos or PDFs require rebuilding and redeploying.
 
 ### 2. Updating Website Text & Links
 
@@ -363,6 +374,15 @@ The Events card and the garden chest use lazy-loaded 480 px and 960 px WebP vari
 ## Browser and performance checks
 
 See [compatibility and measured results](docs/VALIDATION.md#codex-browser-and-performance-checks) for target browsers, test coverage and release checks. [Motion settings](docs/ANIMATION_ARCHITECTURE.md#quality-and-resources) explain how the site adapts to device capacity and reduced motion.
+
+## Troubleshooting and maintenance
+
+- **A change is missing.** Check the branch, run the build again, then check the commit in the latest successful Pages run. Preview serves the last build. Refresh the browser after deployment.
+- **A portrait or album is missing.** Match case and extension exactly. Use a path relative to `public/` for portraits. Check JSON commas, quotes and cover names. Restart the dev server after adding directories.
+- **Only the static reading layout appears.** Check reduced motion, viewport height and WebGL2 availability. Short windows below 540 px use normal document flow. Keep this fallback available.
+- **A download fails.** Verify approval, the PDF header and exact filename. Do not use a direct link into the source folder.
+- **A release check fails.** Keep the change on CODEX. Read the first error in the build log. Compare both theme preferences and test a phone before requesting review. Run `npm audit` before releases, review individual advisories and commit lockfile changes alongside dependency changes. Avoid forced upgrades.
+- **Performance.** The camera loads on first interaction or deep link. The static route waits until the board, hall and garden are nearby before fetching their large backgrounds. New UI utilities belong in TSX or `index.html` so Tailwind can discover them. Use `npx prettier --check path/to/file.tsx` to check formatting on edited files.
 
 ## Documentation Index
 

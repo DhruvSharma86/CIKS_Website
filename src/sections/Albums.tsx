@@ -28,6 +28,7 @@ function Photograph({
   if (failed) return <span>{photo.alt} (unavailable)</span>;
   return (
     <img
+      draggable={false}
       onError={() => setFailed(true)}
       src={photo.src}
       srcSet={photo.srcSet}
