@@ -16,6 +16,7 @@ import { Header } from "./components/Header";
 import { Hero } from "./sections/Hero";
 import { Page, Footer } from "./sections/Page";
 import "./mobile.css";
+import "./appearance.css";
 for (const [token, file] of Object.entries({
   courtyard: layers.architecture,
   boughs: layers.canopy,

@@ -263,8 +263,8 @@ try {
   const checkChapter = async (i) => {
     await reader.locator(".chapter-text p").waitFor();
     assert.equal(await reader.locator("h2").innerText(), chapters[i]);
-    assert.equal(await actions.first().isDisabled(), i === 0);
-    assert.equal(await actions.last().isDisabled(), i === chapters.length - 1);
+    assert(await actions.first().isEnabled());
+    assert(await actions.last().isEnabled());
     assert.equal(new URL(page.url()).hash, "#syllabus");
     await page.waitForSelector(".book-index[data-turn]", { state: "detached" });
   };
@@ -279,7 +279,7 @@ try {
       await actions.first().click();
       await checkChapter(0);
     }
-    await actions.nth(1).click();
+    await actions.nth(i === 0 ? 0 : i === chapters.length - 1 ? 2 : 1).click();
     await links.first().waitFor();
     await page.waitForSelector(".book-index[data-turn]", { state: "detached" });
     assert.equal(await page.evaluate(() => scrollY), startY);
