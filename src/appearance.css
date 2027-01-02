@@ -1,0 +1,160 @@
+/* Keep native scrolling and keyboard access in bounded reading surfaces. */
+:where(.reader-copy, .chess-profile, #events dialog, #documents a, header nav) {
+  scrollbar-width: none;
+}
+:where(
+  .reader-copy,
+  .chess-profile,
+  #events dialog,
+  #documents a,
+  header nav
+)::-webkit-scrollbar {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --walnut-night: #251913;
+    --mahogany: #382019;
+    --bronze: #b98650;
+    --night-ink: #fff1d6;
+    --night-gold: #efc487;
+    --night-glass: 39 24 19;
+    --color-ink: var(--night-ink);
+  }
+  body,
+  footer {
+    background: var(--walnut-night);
+    color: var(--night-ink);
+  }
+  .skip {
+    background: var(--mahogany);
+  }
+  :focus-visible {
+    outline-color: var(--night-gold);
+  }
+  header.glass,
+  header.glass.on-dark,
+  header.glass nav.open,
+  #garden .resource-panel.glass,
+  #garden.contact-room #contact.glass,
+  #events .glass,
+  #resources .deck-nav button.glass,
+  body .scroll-guide.glass {
+    --tint: var(--night-glass);
+    --shine: #ffe2b21c;
+    --glass-rim: #c39a60ab;
+    color: var(--night-ink);
+  }
+  header.glass,
+  header.glass.on-dark {
+    --glass-alpha: 0.72;
+  }
+  header.glass .brand > img {
+    filter: brightness(0) invert(1);
+  }
+  header.glass nav a,
+  header.glass button {
+    color: var(--night-ink);
+    border-color: var(--bronze);
+  }
+  header.glass nav a:is([aria-current], :hover) {
+    color: var(--night-gold);
+    background: transparent;
+  }
+  header.glass nav a::after {
+    background: var(--night-gold);
+  }
+  .hero {
+    background:
+      radial-gradient(ellipse at 30% 50%, #61402a, transparent 62%),
+      var(--walnut-night);
+  }
+  .hero::after {
+    background: linear-gradient(transparent, var(--walnut-night));
+  }
+  .copy :is(.eyebrow, em, small),
+  #garden :is(.eyebrow, .social, .chest-trigger, .deck-nav),
+  #events .album-row small {
+    color: var(--night-gold);
+  }
+  .hero .copy p {
+    color: var(--night-ink);
+  }
+  .hero .actions .action {
+    border-color: var(--bronze);
+    color: var(--night-ink);
+  }
+  .hero .actions .action:first-child,
+  .hero .actions .action:hover {
+    background: #883810;
+  }
+  .scene::after,
+  .guided .reading-room::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(#28172830, #441d080c 65%, #31150f20);
+  }
+  .wall-frame {
+    color: #481e0c;
+  }
+  .passage {
+    background: var(--mahogany);
+  }
+  .passage:not(.guided) .book-index {
+    background: #f4e2c1;
+    padding: 4%;
+  }
+  .book-index,
+  .reader-sheet,
+  .wall-frame,
+  .student-plaque,
+  #garden #documents a {
+    color-scheme: light;
+  }
+  .book-index :focus-visible,
+  .reader-sheet :focus-visible,
+  #documents a:focus-visible {
+    outline-color: #743209;
+  }
+  body .glass.smoked {
+    --tint: 32 19 16;
+    --glass-alpha: 0.89;
+  }
+  #events,
+  #events .album-pages {
+    color: var(--night-ink);
+    background: linear-gradient(#281912ec, #251610fa), var(--paper-texture);
+  }
+  #events .album-toolbar,
+  #events .album-stack button {
+    background: var(--mahogany);
+    color: var(--night-ink);
+  }
+  #events time,
+  #events .album-toolbar small,
+  #events .album-stack small {
+    color: var(--night-gold);
+  }
+  #garden.contact-room {
+    background: var(--walnut-night);
+    color: var(--night-ink);
+  }
+  #garden .arcade {
+    opacity: 0.66;
+  }
+  #garden #documents a.glass {
+    color: #49250d;
+  }
+  #garden #documents small {
+    color: #88370d;
+  }
+  #garden #documents p {
+    color: #49250d;
+  }
+  footer {
+    border-top: 1px solid var(--bronze);
+  }
+}

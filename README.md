@@ -243,9 +243,9 @@ Edit **`src/data/site.ts`**:
 
 The five sample chapters are temporary. Replace them with approved material before publication. Edit JSON in UTF-8 with double quotes and no trailing commas.
 
-- [src/data/syllabus/index.json](src/data/syllabus/index.json) controls the title and order of each chapter. Move a whole object to reorder it. Use a unique, stable lowercase ID with letters, numbers and hyphens. Renaming a title preserves existing links when the ID stays the same. The book splits the list across both pages, with additional entries accessible by scrolling each list. Chapter numbers and Previous/Next follow the array order.
+- [src/data/syllabus/index.json](src/data/syllabus/index.json) controls the title and order of each chapter. Move a whole object to reorder it. Use a unique, stable lowercase ID with letters, numbers and hyphens. Renaming a title preserves existing links when the ID stays the same. The book splits the list across both pages, automatically adding pages for extra entries. Chapter numbers and Previous/Next follow the array order.
 - [src/data/syllabus/chapters/](src/data/syllabus/chapters/) holds one file named `<id>.json` per chapter. Edit `paragraphs` there. Each string becomes one paragraph. The optional lists below can be omitted. To remove a chapter, remove its index entry and its JSON file. Check for shared files before removing attachments.
-- Open Syllabus and select a chapter to turn the sheet within the book. Previous Chapter, Next Chapter and Back to Index keep the current URL and scroll position. Scroll the text inside a page when necessary. Continue scrolling the site to close the cover and enter Leadership. Reduced motion and unsupported WebGL use the same buttons in a static reader.
+- Open Syllabus and select a chapter to turn the sheet within the book. Previous Chapter, Next Chapter and Back to Index keep the current URL and scroll position. Previous on the first chapter and Next on the last turn back to the index. Adding, removing or moving chapters automatically changes these boundaries. Long text flows onto extra pages. Use the numbered page controls to read them without scrolling inside the book. Page breaks adapt to screen size and font loading. The static reader shows the full text in normal page flow. Continue scrolling the site to close the cover and enter Leadership. Reduced motion and unsupported WebGL use the same buttons in a static reader.
 
 **Example procedure for a sixth sample chapter**
 
@@ -273,11 +273,17 @@ The five sample chapters are temporary. Replace them with approved material befo
 { "filename": "syllabus/sample-6.pdf", "title": "Sample Chapter 6 notes", "category": "Syllabus", "approved": true }
 ```
 
-5. Run `npm run build`, then `npm run preview`. Check the sixth entry, turn to the sixth chapter, open every attachment, follow Previous and return to the index. The sixth chapter has a disabled Next button until another follows it. Rebuild and redeploy for all text, order and attachment updates. No camera, component, style or route edits are needed.
+5. Run `npm run build`, then `npm run preview`. Check the sixth entry, turn to the sixth chapter, open every attachment, follow Previous and return to the index. Next on chapter six returns to the index until a seventh chapter follows it. Rebuild and redeploy for all text, order and attachment updates. No camera, component, style or route edits are needed.
 
 On Safari the sticky stage follows the dynamic viewport while the scroll distance uses the small viewport. Safe-area insets protect the header and floating guide. The glass header uses native blur and saturation with an opaque fallback on low-power devices, reduced transparency or missing filter support.
 
 The [architecture notes](docs/ARCHITECTURE.md#responsive-navigation-and-reading) describe the glass header and its opaque fallback.
+
+### Automatic appearance
+
+The site follows the browser or system appearance and responds to changes while open. There is no switch or saved preference. Edit the light palette in `src/style.css` and the dark media query in `src/appearance.css`. For example, change `--night-gold` for accents, `--night-ink` for text and `--night-glass` for translucent surfaces (space-separated RGB values). Keep the paper and printed cards readable in both modes.
+
+If changing the page background, match the initial body background and corresponding `theme-color` in `index.html` to avoid a flash during startup. Safari controls its own address bar and may ignore or adjust the tint. Check safe areas and both toolbar states on an iPhone after rebuilding and redeploying.
 
 ### Adjusting the visual effects
 
