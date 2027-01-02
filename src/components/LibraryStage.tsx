@@ -2,7 +2,8 @@ import { SyllabusIndex } from "./SyllabusIndex";
 
 import { library, study } from "../data/animation";
 
-import { Leadership } from "../sections/Leadership";
+import { ChessboardScene } from "./ChessboardScene";
+import { Students } from "./Students";
 
 import { vision, objectives, draft } from "../data/site";
 import "./library.css";
@@ -100,7 +101,8 @@ export function LibraryStage() {
             aria-hidden="true"
           />
         </dialog>
-        <Leadership />
+        <ChessboardScene />
+        <Students />
         <div className="drape" aria-hidden="true">
           <i />
           <i />

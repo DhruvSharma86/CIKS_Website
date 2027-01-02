@@ -32,35 +32,12 @@ function isMediaOrBackgroundTarget(target: EventTarget | null): boolean {
   return Boolean(bg && bg !== "none");
 }
 
-function markImagesNonDraggable(root: ParentNode) {
-  root.querySelectorAll("img").forEach((img) => {
-    img.setAttribute("draggable", "false");
-  });
-}
-
 export function startContentProtection(): () => void {
   const controller = new AbortController();
   const opts: AddEventListenerOptions = {
     signal: controller.signal,
     capture: true,
   };
-
-  // Mark existing images non-draggable immediately
-  markImagesNonDraggable(document);
-
-  // Keep dynamically mounted images (dialogs, event albums, lazy views) non-draggable
-  const observer = new MutationObserver((mutations) => {
-    for (const mutation of mutations) {
-      mutation.addedNodes.forEach((node) => {
-        if (node instanceof HTMLImageElement) {
-          node.setAttribute("draggable", "false");
-        } else if (node instanceof Element) {
-          markImagesNonDraggable(node);
-        }
-      });
-    }
-  });
-  observer.observe(document.body, { childList: true, subtree: true });
 
   // Block copy, cut, and text selection outside editable form inputs
   for (const eventName of ["copy", "cut", "selectstart"] as const) {
@@ -109,7 +86,6 @@ export function startContentProtection(): () => void {
   );
 
   return () => {
-    observer.disconnect();
     controller.abort();
   };
 }

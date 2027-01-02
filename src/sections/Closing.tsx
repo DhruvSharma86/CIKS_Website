@@ -77,6 +77,7 @@ export function Events() {
               }}
             >
               <img
+                draggable={false}
                 src={palace}
                 srcSet={`${palaceSmall} 480w, ${palace} 960w`}
                 sizes="(max-width: 600px) 88vw, 680px"

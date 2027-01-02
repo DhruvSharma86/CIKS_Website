@@ -1,4 +1,6 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "./**/*.tsx";
+@source "../index.html";
 @theme {
   --color-gold: #c69a46;
   --color-ivory: #fbf3e3;

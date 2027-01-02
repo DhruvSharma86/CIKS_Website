@@ -7,16 +7,17 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 
 export function startMotion() {
   const media = gsap.matchMedia();
-  const board = document.querySelector<HTMLElement>(".chess-section")!;
+  const passage = document.querySelector<HTMLElement>(".passage")!;
+  const board = passage.querySelector(".chess-section")!;
+  const hall = passage.querySelector(".students")!;
   const contact = document.querySelector<HTMLElement>("#garden")!;
   const upcoming = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        if (entry.target === board) {
-          if (board.closest(".guided")) continue;
-          board.closest<HTMLElement>(".passage")!.dataset.board = "";
-        } else entry.target.classList.add("nearby");
+        // Static rooms use proximity. Guided rooms share one physical stage
+        // and use the camera's data-board and data-hall cues instead.
+        entry.target.classList.add("nearby");
         upcoming.unobserve(entry.target);
       }
     },
@@ -24,6 +25,7 @@ export function startMotion() {
   );
   upcoming.observe(contact);
   upcoming.observe(board);
+  upcoming.observe(hall);
   // Leave the exhibit in flow where a fixed reading stage cannot fit.
   media.add(
     "(prefers-reduced-motion: no-preference) and (min-height: 540px)",

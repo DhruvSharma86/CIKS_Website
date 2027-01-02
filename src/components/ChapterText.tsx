@@ -33,6 +33,7 @@ export default function ChapterText({ id }: { id: string }) {
       ))}
       {body.images?.map(({ file, alt }) => (
         <img
+          draggable={false}
           key={file}
           loading="lazy"
           decoding="async"

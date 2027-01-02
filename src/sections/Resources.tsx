@@ -100,6 +100,7 @@ export function Resources() {
             {["closed-art", "lid", "front", "base"].map((part) => (
               <div className={part} key={part} aria-hidden="true">
                 <img
+                  draggable={false}
                   src={chest}
                   srcSet={`${small} 480w, ${chest} 960w`}
                   sizes="(max-width:740px) 84vw, min(40vw,560px)"

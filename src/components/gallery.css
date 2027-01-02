@@ -1,5 +1,4 @@
 .students {
-  --walnut: url(../materials/walnut-1600.webp);
   --hall-art: url(../art/portrait-hall.webp);
   text-align: center;
   color: #ffedc4;
@@ -9,7 +8,9 @@
     var(--hall-art) center/cover,
     #311609;
 }
-.guided:not([data-hall]) .students {
+.guided:not([data-hall]) .students,
+.passage:not(.guided, [data-hall]) .students:not(.nearby) {
+  --walnut: none;
   background: #311609;
 }
 .passage.guided {

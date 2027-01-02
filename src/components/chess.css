@@ -322,7 +322,8 @@
   color: #f3d69d;
 }
 
-.passage:not([data-board]) .chess-backdrop {
+.guided:not([data-board]) .chess-section .chess-backdrop,
+.passage:not(.guided, [data-board]) .chess-section:not(.nearby) .chess-backdrop {
   background-image: none;
 }
 /* Crop the screen-blended layer to the front rank on the 2000 × 1125 board. */

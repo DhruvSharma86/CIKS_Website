@@ -268,6 +268,7 @@ export function walkthrough() {
   root.classList.add("guided");
   const journey = rooms(root);
 
+  let lastDoorScale = 0;
   function paint() {
     if (!alive) return;
     const t = wall?.time ?? resizeTime ?? clock.time;
@@ -284,10 +285,14 @@ export function walkthrough() {
     const scale = 1 / (1 - 0.91 * step * step * (3 - 2 * step));
     const pastGate = !!world && scale > 9;
     if (door.hidden !== pastGate) door.hidden = pastGate;
-    if (!door.hidden) doors.time(t);
-    if (!door.hidden)
-      door.style.transform =
-        "translate3d(0,0,0) scale(" + (world ? scale : 1) + ")";
+    if (!door.hidden) {
+      doors.time(t);
+      const nextScale = world ? scale : 1;
+      if (nextScale !== lastDoorScale) {
+        door.style.transform = "translate3d(0,0,0) scale(" + nextScale + ")";
+        lastDoorScale = nextScale;
+      }
+    }
     const reading = !!world && t >= library.open[1] && t <= library.close[0];
     if (!reading || document.hidden) stopTurn();
     if (reading !== index.hasAttribute("data-open"))
@@ -304,14 +309,16 @@ export function walkthrough() {
     }
   }
   function resize() {
-    if (!alive || !stage.clientWidth || !stage.clientHeight) return;
+    if (!alive) return;
+    const { clientWidth: width, clientHeight: height } = stage;
+    if (!width || !height) return;
     root.style.setProperty(
       "--distance",
-      (stage.clientWidth <= 800 ? library.mobileTravel : library.travel) +
+      (width <= 800 ? library.mobileTravel : library.travel) +
         (CSS.supports("height", "100svh") ? "svh" : "vh"),
     );
-    journey.resize(stage.clientWidth, stage.clientHeight);
-    world?.resize(stage.clientWidth, stage.clientHeight);
+    journey.resize(width, height);
+    world?.resize(width, height);
   }
   resize();
   document.addEventListener("visibilitychange", paint, options);

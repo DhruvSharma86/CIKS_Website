@@ -27,6 +27,20 @@ try {
   });
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.locator("#astra li").count(), 12);
+  // The static route should defer distant art even when motion is reduced.
+  assert(
+    await page.locator(".students").evaluate((hall) =>
+      hall.getBoundingClientRect().top <= innerHeight + 1200 ||
+      getComputedStyle(hall).backgroundImage === "none",
+    ),
+  );
+  for (const colorScheme of ["dark", "light"]) {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    assert.equal(
+      await page.evaluate(() => getComputedStyle(document.body).backgroundColor),
+      colorScheme === "dark" ? "rgb(37, 25, 19)" : "rgb(255, 252, 247)",
+    );
+  }
   assert.equal(
     await page
       .locator("#heritage, .landmarks, .corner, a[href='#heritage']")
@@ -364,6 +378,9 @@ try {
   );
   await seek("astra");
   assert.equal(await guide.getAttribute("href"), "#events");
+  await page.waitForFunction(() =>
+    getComputedStyle(document.querySelector(".students")).backgroundImage.includes("url("),
+  );
   const heading = page.locator("#students-title");
   assert.equal(await heading.innerText(), "A.S.T.R.Ā");
   const titleBox = await heading.boundingBox();
@@ -486,6 +503,9 @@ try {
     const last = gallery.locator("img").last();
     await last.scrollIntoViewIfNeeded();
     await last.evaluate((image) => image.decode());
+    assert(await gallery.locator("img").evaluateAll((images) =>
+      images.every((image) => !image.draggable && image.hasAttribute("alt")),
+    ));
     await gallery.locator("button").click();
     await page.waitForFunction(
       () => document.querySelectorAll("dialog[open]").length === 0,

@@ -35,6 +35,7 @@ export function Hero() {
             ([name, file]) =>
               file && (
                 <img
+                  draggable={false}
                   className={name}
                   key={name}
                   alt=""

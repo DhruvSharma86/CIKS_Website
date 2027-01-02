@@ -308,6 +308,6 @@ html:has(.facade dialog[open]) {
 .guided:not([data-ready]) .study-painting {
   --study-art: none;
 }
-.guided:not([data-ready]) {
+.guided:not([data-ready]) .reading-room {
   --walnut: none;
 }

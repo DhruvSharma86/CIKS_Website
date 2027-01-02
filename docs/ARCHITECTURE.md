@@ -66,12 +66,12 @@ The sticky header samples the scene through `src/glass.css` in both quality mode
 
 ## In-book syllabus
 
-`src/components/SyllabusIndex.tsx` owns the selected position in `src/data/syllabus/index.json`. Native buttons dispatch a book-turn event to the guided scene. The lazy ChapterText component requests only the selected JSON from `src/data/syllabus/chapters/`. Previous and Next follow the array order. Back restores focus to the selected entry. All views use the same document and scroll position.
+`src/components/SyllabusIndex.tsx` owns the selected position in `src/data/syllabus/index.json`. Native buttons dispatch a book-turn event to the guided scene. The lazy ChapterText component requests only the selected JSON from `src/data/syllabus/chapters/`. Previous and Next follow the array order and return to the index at either boundary. Paper.tsx paginates overflow in the guided view. Static text remains in flow. Back restores focus to the selected entry. All views use the same document and scroll position.
 
 Images resolve under `public/images/syllabus/` using the configured base. PDFs reuse the approved Resources manifest. See the [complete example](../README.md#syllabus-index-and-chapters).
 
 ## Events and documents
 
-Closing.tsx renders a single centered Organized Events entry button that loads Albums.tsx and the virtual album manifest on demand. eventAlbums.ts turns event folders into dated or pending albums. The palace and albums share one native horizontal strip. Opening the entrance scrolls to the newest album. Dated albums descend by date, followed by pending entries. Arrows and Back to entrance change only the horizontal offset. The progress bar tracks that offset. Vertical gestures stay native. Opening a cover mounts a separate vertically scrollable viewer with responsive lazy images.
+Closing.tsx renders a single centered Organized Events entry button that loads Albums.tsx and the virtual album manifest on demand. eventAlbums.ts turns event folders into dated or pending albums. On desktop the palace toggles the carpet. Arrows appear only when the rail overflows. Compact layouts show the circular stack directly. Dated albums descend by date, followed by pending entries. Vertical gestures stay native. Opening a cover mounts a separate vertically scrollable viewer with responsive lazy images.
 
 Closing.tsx places the #resources and #contact panels inside #garden. The desktop panels share a row and stack in that order through 740 px. Navigation retains both anchors. Resources.tsx reads virtual:ciks-documents. The resources.ts plugin accepts explicitly approved public HTTPS links or local PDF filenames in src/data/resources.json. It checks the PDF header and emits original bytes at hashed URLs under the configured base. This is a publication filter. Keep private files out of the repository. See [Upgradability](../README.md#upgradability).
